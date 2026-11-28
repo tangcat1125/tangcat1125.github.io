@@ -1,0 +1,12 @@
+.game-credit a{font-size:.88em;color:#166663}
+.slime-pet{position:fixed;z-index:50;left:0;top:0;width:76px;height:66px;border:0;background:transparent;cursor:pointer;padding:0;transition:transform .58s ease-in-out;touch-action:manipulation}
+.slime-body{position:absolute;inset:15px 4px 7px;border-radius:55% 55% 40% 40%;background:radial-gradient(ellipse at 34% 22%,#effcff 4%,#93e2ff 34%,#5cc8ff 65%,#2995c6);box-shadow:inset 0 -4px 0 #329cc6,0 4px 5px #17394c33;transform-origin:bottom}
+.slime-body:before{content:"";position:absolute;top:-8px;left:27px;width:15px;height:14px;background:#c5f1ff;border-radius:90% 12% 40% 40%;transform:rotate(-20deg)}
+.slime-body:after{content:"";position:absolute;left:17px;top:16px;width:7px;height:9px;border-radius:45%;background:radial-gradient(circle at 35% 25%,white 17%,#12273d 25%);box-shadow:24px 0 #12273d,-6px 9px 0 -1px #ef91ae,30px 9px 0 -1px #ef91ae}
+.slime-mouth{position:absolute;top:25px;left:29px;width:10px;height:6px;border-bottom:2px solid #163953;border-radius:50%}
+.slime-pet[data-mood="eat"] .slime-mouth{background:#173850;height:10px}
+.slime-pet[data-mood="cuddle"] .slime-body{animation:cuddle 1.2s ease-in-out infinite alternate}
+.slime-pet span{position:absolute;right:0;bottom:100%;white-space:nowrap;background:white;color:#163953;border:1px solid #a4cede;padding:3px 8px;border-radius:12px;font:600 13px system-ui;box-shadow:0 2px 6px #1232}
+.slime-pet span:empty{display:none}
+@keyframes cuddle{to{transform:rotate(-8deg) scale(1.06,.94)}}
+@media(prefers-reduced-motion:reduce){.slime-pet{transition:none}.slime-pet[data-mood] .slime-body{animation:none}}
