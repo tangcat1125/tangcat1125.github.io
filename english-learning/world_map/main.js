@@ -19,9 +19,13 @@ const playMode = getPlayMode();
 $('m-player').textContent = `⭐ ${profile.alias}（${profile.grade}年級 ${profile.className}班）`;
 $('m-mode').textContent = playMode === 'listening' ? '🔊 聽音點選模式（隱藏單字）' : '🎤 口語辨識模式';
 
-// === 1. 讀取「已過關」關卡清單（過關後該關變黃色光圈，學生可隨時回去複習！） ===
+const mapUrlParams = new URLSearchParams(window.location.search);
+const isFreshStart = mapUrlParams.get('new') === '1';
+
+// === 1. 讀取「已過關」關卡清單（全新 START 時歸零；過關後該關變黃色光圈，學生可隨時回去複習！） ===
 function loadClearedChaptersSet() {
   const set = new Set();
+  if (isFreshStart) return set;
   try {
     const raw = JSON.parse(localStorage.getItem('monster_cleared_chapters') || '[]');
     if (Array.isArray(raw)) raw.forEach((n) => set.add(Number(n)));
@@ -628,7 +632,7 @@ MAP_NODES.forEach((n, idx) => {
 $('btn-enter-stage').addEventListener('click', () => {
   const node = MAP_NODES[selectedIdx];
   if (node.isVillage) window.location.href = '../village/index.html';
-  else window.location.href = `../battle/index.html?chapter=${node.chapterIdx}`;
+  else window.location.href = `../battle/index.html?chapter=${node.chapterIdx}${isFreshStart ? '&new=1' : ''}`;
 });
 
 const raycaster = new THREE.Raycaster();
@@ -716,26 +720,20 @@ window.addEventListener('resize', () => {
 });
 
 async function init() {
-  try {
-    const latest = JSON.parse(localStorage.getItem('monster_latest_progress') || 'null');
-    if (latest?.evoIndex !== undefined) heroEvoIndex = Math.max(heroEvoIndex, latest.evoIndex);
-    const saves = await listPublicSaves();
-    const mySave = saves.find((s) =>
-      String(s.student_profile?.grade) === String(profile.grade) &&
-      String(s.student_profile?.className) === String(profile.className) &&
-      String(s.student_profile?.seat ?? s.student_profile?.seatNo) === String(profile.seat)
-    );
-    if (mySave?.character_stats) {
-      heroEvoIndex = Math.max(heroEvoIndex, mySave.character_stats.evoIndex || 0);
-      const savedChap = mySave.character_stats.chapterIndex || 0;
-      for (let i = 0; i < savedChap; i++) clearedChapters.add(i);
-      const targetNodeIdx = MAP_NODES.findIndex((n) => n.chapterIdx === savedChap);
-      if (targetNodeIdx >= 0) selectedIdx = targetNodeIdx;
-    } else if (latest?.nextChapterIndex !== undefined) {
-      const targetNodeIdx = MAP_NODES.findIndex((n) => n.chapterIdx === latest.nextChapterIndex);
-      if (targetNodeIdx >= 0) selectedIdx = targetNodeIdx;
-    }
-  } catch {}
+  // 若從首頁按「START 開始冒險（?new=1）」，嚴格保持初始「藍色史萊姆」與「第一關」，不自動偷抓舊存檔！
+  if (!isFreshStart) {
+    try {
+      const latest = JSON.parse(localStorage.getItem('monster_latest_progress') || 'null');
+      if (latest?.evoIndex !== undefined) heroEvoIndex = Math.max(heroEvoIndex, latest.evoIndex);
+      if (latest?.nextChapterIndex !== undefined) {
+        const targetNodeIdx = MAP_NODES.findIndex((n) => n.chapterIdx === latest.nextChapterIndex);
+        if (targetNodeIdx >= 0) selectedIdx = targetNodeIdx;
+      }
+    } catch {}
+  } else {
+    heroEvoIndex = 0;
+    selectedIdx = 0;
+  }
 
   // 若存檔中帶有更多已過關關卡，立即同步更新該關光圈為黃色＋可複習標籤
   MAP_NODES.forEach((node, idx) => {

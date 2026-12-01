@@ -1678,7 +1678,8 @@ async function init() {
 
   // 若從世界大地圖指定關卡進入 (?chapter=N)
   if (urlChap !== null) {
-    const savedRaw = localStorage.getItem('monster_latest_progress');
+    const isFresh = params.get('new') === '1';
+    const savedRaw = isFresh ? null : localStorage.getItem('monster_latest_progress');
     const savedProgress = savedRaw ? (() => { try { return JSON.parse(savedRaw); } catch { return null; } })() : null;
     if (state.isListeningMode) {
       enterBattle('choice', { ...(savedProgress || {}), nextChapterIndex: urlChap });

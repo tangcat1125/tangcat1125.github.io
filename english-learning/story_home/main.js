@@ -64,8 +64,14 @@ syncProfileInputsFromStorage();
 
 document.getElementById('btn-start-adventure').addEventListener('click', () => {
   saveProfileFromInputs();
-  // 開頭動畫結束進入 START → 進入 3D 世界大地圖（呈現小勇者史萊姆與各關卡地貌小圈圈）
-  window.location.href = '../world_map/index.html';
+  // 全新開始冒險：清空先前暫存進度，確保一律以「藍色史萊姆」初始狀態從第一關出發！（要續關請按「呼喚存檔」）
+  try {
+    localStorage.removeItem('monster_latest_progress');
+    localStorage.removeItem('monster_cleared_chapters');
+    sessionStorage.removeItem('monster_village_state');
+    sessionStorage.removeItem('monster_village_resume');
+  } catch {}
+  window.location.href = '../world_map/index.html?new=1';
 });
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
