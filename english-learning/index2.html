@@ -428,7 +428,7 @@
   <script type="module">
     import { probeDeviceCapabilities } from './shared/device-probe.js';
     import { PLAYER_EVOLUTIONS, ENEMY_TEMPLATES, CHAPTERS } from './shared/game-data.js';
-    import { loadGradeVocab, getChapterWordPool, buildElderQuizDeck, buildConfusableChoices } from './shared/vocab-loader.js';
+    import { loadGradeVocab, getChapterWordPool, buildElderQuizDeck, buildConfusableChoices, buildFreshChoices, markWordAsked } from './shared/vocab-loader.js';
     import { getStudentProfile, setStudentProfile, getPlayMode, setPlayMode, saveGameProgress, listPublicSaves } from './shared/save-manager.js';
     import { sfx, speakText, stopSpeaking } from './shared/audio-sfx.js';
     import { VoiceController, checkAnswerMatch } from './shared/speech-engine.js';
@@ -694,7 +694,8 @@
       const w = state.deck.shift();
       state.curWord = w;
       state.recentWords.push(w.word.toLowerCase());
-      if (state.recentWords.length > 22) state.recentWords.shift();
+      if (state.recentWords.length > 60) state.recentWords.shift();
+      markWordAsked(w.word);
 
       if (state.isListening) {
         $('q-word').textContent = '🔊 聽音辨字';
@@ -706,7 +707,7 @@
 
       const opts = state.evoIndex >= 3
         ? buildConfusableChoices(w, state.words, 4)
-        : [...(w.backupOptions || [w.word])].sort(() => Math.random() - 0.5);
+        : buildFreshChoices(w, state.words, 4);
 
       const grid = $('b-choices');
       grid.innerHTML = '';

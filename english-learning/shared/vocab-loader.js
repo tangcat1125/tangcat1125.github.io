@@ -9,11 +9,33 @@ export function shuffleArray(arr) {
   return copy;
 }
 
+const LS_ASKED_KEY = 'monster_asked_words_history_v2';
+
+export function getGlobalAskedWords() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(LS_ASKED_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+export function markWordAsked(word) {
+  if (!word) return;
+  const k = String(word).toLowerCase();
+  const arr = getGlobalAskedWords().filter((x) => x !== k);
+  arr.push(k);
+  // 記住最近 180 個已出過的單字（跨頁、跨村莊、跨重整皆生效，徹底消滅單字重複！）
+  if (arr.length > 180) arr.splice(0, arr.length - 180);
+  try { localStorage.setItem(LS_ASKED_KEY, JSON.stringify(arr)); } catch {}
+}
+
 export async function loadGradeVocab(grade = 3) {
   const g = [3, 4, 5, 6].includes(Number(grade)) ? Number(grade) : 3;
   let base = [];
   try {
-    const res = await fetch(`../data/vocab/grade${g}.json`);
+    // 加上版本參數 ?v=330，確保 GitHub Pages 與瀏覽器立刻載入最新 330 字遞增詞庫，不讀到舊 60 字快取！
+    const res = await fetch(`../data/vocab/grade${g}.json?v=330`, { cache: 'no-cache' });
     if (res.ok) base = await res.json();
   } catch {}
   if (!base.length) {
@@ -73,13 +95,15 @@ export function getChapterWordPool(allWords, chapterIndex = 0, wrongWordNames = 
     getChapterCoreWords(allWords, c).forEach((w) => prevWordsSet.add(w.word.toLowerCase()));
   }
 
-  const recentSet = new Set(recentWords.map((s) => String(s).toLowerCase()));
+  // 合併「本次遊玩＋跨頁歷史（最近 180 題）」已出過單字，完全沒出現過的新單字永遠排在最前面！
+  const globalAsked = getGlobalAskedWords();
+  const recentSet = new Set([...globalAsked, ...recentWords].map((s) => String(s).toLowerCase()));
   const primary = getChapterCoreWords(allWords, chap).filter(
     (w) => !prevWordsSet.has(w.word.toLowerCase())
   );
   const primarySet = new Set(primary.map((w) => w.word.toLowerCase()));
 
-  // 大容量不重複擴充池：將尚未過關的同級／進階新詞排在本關核心詞之後，避免 10 字一直繞圈重複！
+  // 大容量不重複擴充池：本關核心詞（30~70 字）全部考完後，無縫銜接後續未學關卡新詞！
   const extendedNew = allWords.filter((w) => {
     const k = w.word.toLowerCase();
     return !prevWordsSet.has(k) && !primarySet.has(k);
@@ -87,10 +111,14 @@ export function getChapterWordPool(allWords, chapterIndex = 0, wrongWordNames = 
 
   const freshPrimary = shuffleArray(primary.filter((w) => !recentSet.has(w.word.toLowerCase())));
   const freshExtended = shuffleArray(extendedNew.filter((w) => !recentSet.has(w.word.toLowerCase())));
-  const cooledDown = shuffleArray([
+
+  // 若全部 180+ 題都已考過，依「最久沒出現」的順序冷卻重排，絕不連續撞題！
+  const rankMap = new Map();
+  globalAsked.forEach((w, idx) => rankMap.set(w, idx));
+  const cooledDown = [
     ...primary.filter((w) => recentSet.has(w.word.toLowerCase())),
     ...extendedNew.filter((w) => recentSet.has(w.word.toLowerCase())),
-  ]);
+  ].sort((a, b) => (rankMap.get(a.word.toLowerCase()) ?? -1) - (rankMap.get(b.word.toLowerCase()) ?? -1));
 
   const combined = [...freshPrimary, ...freshExtended, ...cooledDown];
   const seen = new Set();
@@ -103,6 +131,19 @@ export function getChapterWordPool(allWords, chapterIndex = 0, wrongWordNames = 
     }
   }
   return unique.length ? unique : shuffleArray(allWords);
+}
+
+/**
+ * 動態產生不重複的 4 選 1 選項（避免每次干擾選項都一樣）
+ */
+export function buildFreshChoices(targetWordObj, allWords = [], count = 4) {
+  const target = targetWordObj.word;
+  const targetLower = target.toLowerCase();
+  const others = shuffleArray(
+    allWords.map((w) => w.word).filter((w) => w && w.toLowerCase() !== targetLower)
+  );
+  const picked = [target, ...others.slice(0, count - 1)];
+  return shuffleArray(picked);
 }
 
 // === 地龍進化後進階干擾：生成相近拼字選項（讓玩家必須仔細辨識拼字與發音） ===

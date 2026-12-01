@@ -15,7 +15,7 @@ import {
 import { sfx, speakText, stopSpeaking } from '../shared/audio-sfx.js';
 import { VoiceController, checkAnswerMatch } from '../shared/speech-engine.js';
 import { PLAYER_EVOLUTIONS, ENEMY_TEMPLATES, CHAPTERS } from '../shared/game-data.js';
-import { loadGradeVocab, getChapterWordPool, buildConfusableChoices } from '../shared/vocab-loader.js';
+import { loadGradeVocab, getChapterWordPool, buildConfusableChoices, buildFreshChoices, markWordAsked } from '../shared/vocab-loader.js';
 import { getStudentProfile, getPlayMode, saveGameProgress, consumePendingLoadSave } from '../shared/save-manager.js';
 
 const $ = (id) => document.getElementById(id);
@@ -997,7 +997,8 @@ function nextWord() {
   const w = state.chapterDeck.shift();
   state.currentWord = w;
   state.recentWords.push(w.word.toLowerCase());
-  if (state.recentWords.length > 22) state.recentWords.shift();
+  if (state.recentWords.length > 60) state.recentWords.shift();
+  markWordAsked(w.word);
 
   // 若老師於首頁選擇「聽音點選模式」，判讀區不出現英文單字拼字，改為聽音辨字！
   if (state.isListeningMode) {
@@ -1014,10 +1015,10 @@ function nextWord() {
 
   const grid = $('choice-grid');
   grid.innerHTML = '';
-  // 進化成地龍（evoIndex >= 3）後啟用「相近字干擾選項」，增加拼字辨識難度！
+  // 進化成地龍（evoIndex >= 3）後啟用「相近字干擾選項」；其餘動態從 330 字庫抽全新干擾項！
   const opts = state.evoIndex >= 3
     ? buildConfusableChoices(w, state.words, 4)
-    : [...(w.backupOptions || [w.word])].sort(() => Math.random() - 0.5);
+    : buildFreshChoices(w, state.words, 4);
   opts.forEach((opt) => {
     const b = document.createElement('button');
     b.type = 'button';
