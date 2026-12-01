@@ -1,4 +1,5 @@
-// === Web Speech API 寬鬆語音辨識引擎（支援 70%-80% 模糊相似度容錯）(shared/speech-engine.js) ===
+// === Web Speech API 寬鬆語音辨識引擎（支援 70%-80% 模糊相似度容錯；收音期間自動靜音所有音樂）(shared/speech-engine.js) ===
+import { sfx } from './audio-sfx.js';
 
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
@@ -33,6 +34,9 @@ export class VoiceController {
     this.isRecording = true;
     this.latestTranscripts = [];
     this.resolved = false;
+
+    // 口說辨識開始：立即靜音所有背景音樂，確保麥克風只收學生正確發音！
+    sfx.suspendBGMForVoice('stt');
 
     const startTime = performance.now();
     const tick = () => {
@@ -124,6 +128,8 @@ export class VoiceController {
       try { this.recognition.stop(); } catch {}
       this.recognition = null;
     }
+    // 口說辨識結束：恢復背景音樂
+    sfx.resumeBGMForVoice('stt');
   }
 }
 

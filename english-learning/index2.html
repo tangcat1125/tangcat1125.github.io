@@ -518,7 +518,13 @@
 
     function showView(id) {
       ['view-home', 'view-map', 'view-battle', 'view-village'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
+      if (id === 'view-home' || id === 'view-map' || id === 'view-village') {
+        sfx.startBGM('main');
+      } else if (id === 'view-battle') {
+        sfx.startBGM(state.activeTpl?.isBoss ? 'boss' : 'battle');
+      }
     }
+    sfx.startBGM('main');
 
     function getEvo() { return PLAYER_EVOLUTIONS[Math.min(state.evoIndex, PLAYER_EVOLUTIONS.length - 1)]; }
 

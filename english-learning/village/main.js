@@ -575,6 +575,8 @@ window.addEventListener('resize', () => {
 async function init() {
   allWords = await loadGradeVocab(studentProfile.grade);
   updateTopUI();
+  // 進入村長和平點立即播放主音樂 Across_the_Uncharted_Plains.mp3（聽發音／口說考核時自動靜音）
+  sfx.startBGM('village');
   animate();
 }
 init();

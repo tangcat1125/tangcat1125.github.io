@@ -26,6 +26,7 @@ import {
   setPendingLoadSave,
 } from '../shared/save-manager.js';
 import { loadGradeVocab } from '../shared/vocab-loader.js';
+import { sfx } from '../shared/audio-sfx.js';
 
 const canvas = document.getElementById('story-canvas');
 const captionEl = document.getElementById('story-caption');
@@ -867,4 +868,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
+// 遊戲主頁播放專屬主音樂 Across_the_Uncharted_Plains.mp3
+sfx.startBGM('home');
 animate();

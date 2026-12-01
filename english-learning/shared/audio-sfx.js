@@ -1,4 +1,7 @@
-// === 數位背景音樂（Chiptune / Fantasy BGM）、戰鬥音效與語音朗讀 (shared/audio-sfx.js) ===
+// === 音樂與音效核心（主頁／村莊／大地圖使用 Across_the_Uncharted_Plains.mp3；作戰使用原創數位戰鬥曲；口說／聽發音自動靜音所有音樂）(shared/audio-sfx.js) ===
+
+const MAIN_THEME_URL = new URL('../music/Across_the_Uncharted_Plains.mp3', import.meta.url).href;
+const MP3_THEMES = new Set(['main', 'home', 'world_map', 'village']);
 
 class SoundFX {
   constructor() {
@@ -7,6 +10,15 @@ class SoundFX {
     this.bgmTimer = null;
     this.currentTheme = null;
     this.bgmStep = 0;
+
+    // 主音樂 MP3 播放器（遊戲主頁、村長和平村莊、世界大地圖共用）
+    this.mainAudio = null;
+    this.pendingUnlockTheme = null;
+    this._unlockBound = false;
+
+    // 口說（stt）或聽發音（tts）期間強制暫停所有背景音樂，讓學生清楚聽音與正確發音！
+    this.voiceLocks = new Set();
+    this._ttsSafetyTimer = null;
   }
 
   ensure() {
@@ -20,9 +32,59 @@ class SoundFX {
     return this.ctx;
   }
 
+  _ensureMainAudio() {
+    if (!this.mainAudio) {
+      this.mainAudio = new Audio(MAIN_THEME_URL);
+      this.mainAudio.loop = true;
+      this.mainAudio.preload = 'auto';
+      this.mainAudio.volume = 0.42;
+    }
+    return this.mainAudio;
+  }
+
+  _bindAutoplayUnlock() {
+    if (this._unlockBound) return;
+    this._unlockBound = true;
+    const unlock = () => {
+      if (this.muted || this.voiceLocks.size > 0) return;
+      if (this.pendingUnlockTheme) {
+        const th = this.pendingUnlockTheme;
+        this.pendingUnlockTheme = null;
+        this.startBGM(th);
+      } else if (this.currentTheme && MP3_THEMES.has(this.currentTheme) && this.mainAudio?.paused) {
+        this.mainAudio.play().catch(() => {});
+      }
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock, { passive: true });
+  }
+
   setMuted(flag) {
     this.muted = !!flag;
-    if (this.muted) this.stopBGM();
+    if (this.muted) {
+      this.stopBGM();
+    }
+  }
+
+  // 口說（'stt'）或聽發音（'tts'）啟動時：立刻關閉／暫停所有背景音樂！
+  suspendBGMForVoice(lockKey = 'voice') {
+    this.voiceLocks.add(lockKey);
+    if (this.mainAudio && !this.mainAudio.paused) {
+      try { this.mainAudio.pause(); } catch {}
+    }
+  }
+
+  // 口說或聽發音結束後：若兩者皆已結束且未靜音，平滑恢復原本場地的背景音樂
+  resumeBGMForVoice(lockKey = 'voice') {
+    this.voiceLocks.delete(lockKey);
+    if (this.voiceLocks.size > 0 || this.muted) return;
+    if (this.currentTheme && MP3_THEMES.has(this.currentTheme)) {
+      const a = this._ensureMainAudio();
+      a.play().catch(() => {
+        this.pendingUnlockTheme = this.currentTheme;
+        this._bindAutoplayUnlock();
+      });
+    }
   }
 
   tone(freq, dur = 0.14, type = 'sine', vol = 0.13, delay = 0) {
@@ -42,15 +104,44 @@ class SoundFX {
     osc.stop(now + dur);
   }
 
-  // === 數位背景音樂循環引擎 ===
+  // === 背景音樂總控：主頁／大地圖／村莊播 Across_the_Uncharted_Plains.mp3；作戰播原創數位曲 ===
   startBGM(theme = 'battle') {
-    if (this.muted) return;
-    if (this.currentTheme === theme && this.bgmTimer) return;
-    this.stopBGM();
     this.currentTheme = theme;
+    if (this.muted) return;
+
+    // 1. 遊戲主頁、世界大地圖、村長和平村莊 → 播放專屬主音樂 MP3！
+    if (MP3_THEMES.has(theme)) {
+      if (this.bgmTimer) {
+        clearInterval(this.bgmTimer);
+        this.bgmTimer = null;
+      }
+      const audio = this._ensureMainAudio();
+      if (this.voiceLocks.size > 0) {
+        try { audio.pause(); } catch {}
+        return;
+      }
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          this.pendingUnlockTheme = theme;
+          this._bindAutoplayUnlock();
+        });
+      }
+      return;
+    }
+
+    // 2. 作戰／魔王／結局 → 暫停 MP3，播放原創數位背景音樂！
+    if (this.mainAudio && !this.mainAudio.paused) {
+      try { this.mainAudio.pause(); } catch {}
+    }
+    if (this.bgmTimer && this._activeSynthTheme === theme) return;
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+    this._activeSynthTheme = theme;
     this.bgmStep = 0;
 
-    // 音階頻率表
     const N = {
       C3: 131, D3: 147, E3: 165, F3: 175, G3: 196, A3: 220, Bb3: 233, B3: 247,
       C4: 262, D4: 294, Eb4: 311, E4: 330, F4: 349, Fs4: 370, G4: 392, Ab4: 415, A4: 440, Bb4: 466, B4: 494,
@@ -58,15 +149,6 @@ class SoundFX {
     };
 
     const tracks = {
-      // 村莊溫馨輕快旋律
-      village: {
-        tempo: 260,
-        leadType: 'triangle',
-        bassType: 'sine',
-        lead: [N.E4, N.G4, N.C5, N.B4, N.A4, N.G4, N.E4, 0, N.F4, N.A4, N.G4, N.E4, N.D4, 0, N.G4, 0],
-        bass: [N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0],
-      },
-      // 輕快冒險戰鬥數位音樂
       battle: {
         tempo: 175,
         leadType: 'square',
@@ -74,7 +156,6 @@ class SoundFX {
         lead: [N.E4, N.E4, N.G4, N.A4, N.C5, N.B4, N.A4, N.G4, N.F4, N.A4, N.G4, N.E4, N.D4, N.E4, N.G4, 0],
         bass: [N.C3, N.G3, N.C3, N.G3, N.A3, N.E3, N.A3, N.E3, N.F3, N.C3, N.G3, N.D3, N.G3, N.D3, N.G3, N.B3],
       },
-      // 魔王／暗黑龍震撼戰鬥曲
       boss: {
         tempo: 145,
         leadType: 'sawtooth',
@@ -82,7 +163,6 @@ class SoundFX {
         lead: [N.D4, N.F4, N.Ab4, N.G4, N.F4, N.Eb4, N.D4, 0, N.D4, N.A4, N.Bb4, N.A4, N.G4, N.F4, N.E4, 0],
         bass: [N.D3, N.D3, N.A3, N.D3, N.Bb3, N.Bb3, N.A3, N.G3, N.D3, N.D3, N.A3, N.D3, N.G3, N.F3, N.E3, N.A3],
       },
-      // 溫馨結局致謝音樂盒
       ending: {
         tempo: 320,
         leadType: 'sine',
@@ -94,7 +174,8 @@ class SoundFX {
 
     const tr = tracks[theme] || tracks.battle;
     this.bgmTimer = setInterval(() => {
-      if (this.muted) return;
+      // 口說或聽發音期間完全靜音數位音樂，不干擾學生聽音與發音！
+      if (this.muted || this.voiceLocks.size > 0) return;
       const idx = this.bgmStep % tr.lead.length;
       const lFreq = tr.lead[idx];
       const bFreq = tr.bass[idx];
@@ -109,6 +190,10 @@ class SoundFX {
       clearInterval(this.bgmTimer);
       this.bgmTimer = null;
     }
+    if (this.mainAudio && !this.mainAudio.paused) {
+      try { this.mainAudio.pause(); } catch {}
+    }
+    this._activeSynthTheme = null;
     this.currentTheme = null;
   }
 
@@ -123,7 +208,6 @@ class SoundFX {
   special() { [440, 660, 880, 1320].forEach((f, i) => this.tone(f, 0.18, 'sawtooth', 0.11, i * 0.06)); }
   summon() { [220, 277, 330, 440, 554].forEach((f, i) => this.tone(f, 0.28, 'triangle', 0.12, i * 0.08)); }
   stageClear() {
-    // 過關音樂短曲
     const seq = [[523,0],[659,0.1],[784,0.2],[1046,0.32],[784,0.46],[1046,0.58]];
     seq.forEach(([f, d]) => this.tone(f, 0.22, 'triangle', 0.15, d));
   }
@@ -140,16 +224,40 @@ class SoundFX {
 export const sfx = new SoundFX();
 
 export function stopSpeaking() {
+  if (sfx._ttsSafetyTimer) {
+    clearTimeout(sfx._ttsSafetyTimer);
+    sfx._ttsSafetyTimer = null;
+  }
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
+  sfx.resumeBGMForVoice('tts');
 }
 
 export function speakText(text, lang = 'en-US', rate = 0.92) {
   if (!('speechSynthesis' in window)) return;
+  if (sfx._ttsSafetyTimer) {
+    clearTimeout(sfx._ttsSafetyTimer);
+    sfx._ttsSafetyTimer = null;
+  }
   window.speechSynthesis.cancel();
+
+  // 聽發音時立即關閉所有背景音樂，讓學生清楚聽見單字發音！
+  sfx.suspendBGMForVoice('tts');
+
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = lang;
   utter.rate = rate;
+  const finish = () => {
+    if (sfx._ttsSafetyTimer) {
+      clearTimeout(sfx._ttsSafetyTimer);
+      sfx._ttsSafetyTimer = null;
+    }
+    sfx.resumeBGMForVoice('tts');
+  };
+  utter.onend = finish;
+  utter.onerror = finish;
+  // 保底計時器：避免部分瀏覽器未觸發 onend 導致音樂沒恢復
+  sfx._ttsSafetyTimer = setTimeout(finish, 4200);
   window.speechSynthesis.speak(utter);
 }

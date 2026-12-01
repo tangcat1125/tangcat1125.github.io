@@ -753,6 +753,8 @@ async function init() {
 
   await buildHeroModel(heroEvoIndex);
   selectNode(selectedIdx);
+  // 大地圖播放專屬主音樂 Across_the_Uncharted_Plains.mp3
+  sfx.startBGM('world_map');
   animate();
 }
 
