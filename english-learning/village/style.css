@@ -251,3 +251,17 @@ html, body {
 @media (max-width: 680px) {
   .village-dock { grid-template-columns: 1fr; }
 }
+
+
+/* === 手機直式載具響應式優化 === */
+@media (max-width: 680px) {
+  .v-top { top: 8px; left: 8px; right: 8px; flex-direction: column; align-items: stretch; gap: 6px; }
+  .v-banner { font-size: 0.78rem; padding: 7px 10px; }
+  .v-stats { justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+  .v-pill, .v-btn-sm { font-size: 0.74rem; padding: 5px 9px; }
+  .v-dock { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: 96vw; flex-direction: column; gap: 7px; }
+  .v-action-btn { width: 100%; padding: 10px 12px; border-radius: 14px; }
+  .v-action-title { font-size: 0.94rem; }
+  .v-action-sub { font-size: 0.74rem; }
+  .v-modal-card { width: 96vw; padding: 14px; max-height: 88dvh; }
+}

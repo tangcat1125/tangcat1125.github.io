@@ -2,30 +2,49 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>怪物的英文大作戰｜設備自主檢測與入口</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>怪物的英文大作戰｜3D 英語學習網</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: linear-gradient(160deg, #38bdf8 0%, #bae6fd 55%, #86efac 100%);
       color: #0f172a;
     }
+    .shell-center {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    /* 全螢幕無縫遊戲外框：讓瀏覽器網址列永遠只顯示 .../english-learning/，不外露子頁面與關卡參數！ */
+    #game-frame {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #0f172a;
+      z-index: 20;
+    }
     .card {
-      width: min(660px, 100%);
+      width: min(640px, 100%);
       background: rgba(255, 255, 255, 0.96);
       border: 3px solid #ffffff;
       border-radius: 22px;
-      padding: 26px 28px;
+      padding: 22px 24px;
       box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
     }
-    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.3rem, 4.5vw, 1.65rem); }
     .badge {
       display: inline-block;
       background: #fef3c7;
@@ -33,17 +52,17 @@
       padding: 5px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       margin-bottom: 10px;
     }
     .badge-ok { background: #dcfce7; color: #166534; }
     .badge-warn { background: #fee2e2; color: #991b1b; }
-    p { line-height: 1.65; color: #334155; margin: 8px 0; }
+    p { line-height: 1.65; color: #334155; margin: 8px 0; font-size: 0.94rem; }
     .box {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 14px;
       margin: 12px 0;
     }
     .issue-list { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; gap: 8px; }
@@ -52,29 +71,13 @@
       border-radius: 12px;
       border-left: 5px solid #f59e0b;
       background: #fffbeb;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.5;
     }
     .issue-item.critical { border-left-color: #dc2626; background: #fef2f2; }
-    .info-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 0.86rem;
-      color: #475569;
-      line-height: 1.6;
-    }
-    code {
-      background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .info-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.84rem; color: #475569; line-height: 1.6; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -84,73 +87,59 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 12px;
       font-weight: 900;
       box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
     }
-    .btn-lite {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3);
-    }
-    .btn-ghost {
-      background: #f1f5f9;
-      color: #334155;
-      border: 2px solid #cbd5e1;
-      box-shadow: none;
-    }
+    .btn-lite { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.3); }
+    .btn-ghost { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; box-shadow: none; }
     .hidden { display: none !important; }
+    @media (max-width: 600px) {
+      .card { padding: 18px 16px; border-radius: 18px; }
+      .actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <!-- 1. 正常設備自動檢測通過（快速自動導向 3D 完整版） -->
-  <div id="redirect-msg" class="card">
-    <span class="badge badge-ok">🩺 設備自主檢測中…</span>
-    <h1>⚔️ 怪物的英文大作戰</h1>
-    <p id="probe-status">正在檢測本機 3D 繪圖效能與英語語音辨識（STT）支援度…</p>
-    <div class="actions">
-      <a class="btn" href="./story_home/index.html">🎮 立即進入 3D 完整版</a>
-      <a class="btn btn-ghost" href="./index2.html">⚡ 切換低配順暢版 (index2)</a>
-    </div>
-  </div>
+  <iframe id="game-frame" class="hidden" title="怪物的英文大作戰" allow="microphone; autoplay; fullscreen"></iframe>
 
-  <!-- 2. 偵測到舊設備／無 WebGL／無 STT 時：自主暫停並告知老師問題與建議方案 -->
-  <div id="teacher-notice" class="card hidden">
-    <span class="badge badge-warn">🩺 給老師的設備自主檢測報告</span>
-    <h1>偵測到本設備可能無法順暢執行 3D 或語音辨識</h1>
-    <p>
-      系統在啟動時已完成硬體與瀏覽器自主檢測，發現以下狀況，建議老師依班級設備情形選擇最適合的版本：
-    </p>
-    <ul id="issue-list" class="issue-list"></ul>
-    <div class="box">
-      <strong>其他檢測項目：</strong>
-      <ul id="info-list" class="info-list"></ul>
+  <div id="shell-center" class="shell-center">
+    <!-- 1. 設備自主檢測畫面 -->
+    <div id="redirect-msg" class="card">
+      <span class="badge badge-ok">🩺 設備自主檢測中…</span>
+      <h1>⚔️ 怪物的英文大作戰</h1>
+      <p id="probe-status">正在檢測本機 3D 繪圖效能與英語語音辨識（STT）支援度…</p>
     </div>
-    <div class="actions">
-      <button id="btn-go-lite" class="btn btn-lite" type="button">⚡ 進入低配順暢版（index2，免 3D／自動配對聽音點選）</button>
-      <button id="btn-go-3d" class="btn btn-ghost" type="button">🎮 仍要嘗試標準 3D 完整版</button>
-    </div>
-  </div>
 
-  <!-- 3. file:// 開啟提示 -->
-  <div id="file-warning" class="card hidden">
-    <span class="badge">⚠️ 偵測到以本機檔案（file://）直接開啟</span>
-    <h1>怪物的英文大作戰｜啟動說明</h1>
-    <p>
-      瀏覽器基於安全性限制，無法直接由 <code>index.html</code> 啟動本機伺服器，且會封鎖 3D 模組（ESM）與麥克風權限。
-    </p>
-    <div class="box">
-      <strong>方式一：本機遊玩（含 save data 存檔）</strong><br/>
-      請先雙擊資料夾內的 <code>start_server.bat</code>，再點擊：<br/>
-      <a id="live-btn" class="btn" href="http://localhost:8766/index.html" style="margin-top:8px;">🚀 進入遊戲（自動檢測設備）</a>
-      <a class="btn btn-lite" href="http://localhost:8766/index2.html" style="margin-top:8px;">⚡ 直接開啟低配版 (index2)</a>
+    <!-- 2. 偵測到舊設備／無 WebGL／無 STT 時：自主暫停並告知老師問題與建議方案 -->
+    <div id="teacher-notice" class="card hidden">
+      <span class="badge badge-warn">🩺 給老師的設備自主檢測報告</span>
+      <h1>偵測到本設備可能無法順暢執行 3D 或語音辨識</h1>
+      <p>系統啟動時已完成硬體與瀏覽器自主檢測，發現以下狀況，請老師選擇最適合本設備的版本：</p>
+      <ul id="issue-list" class="issue-list"></ul>
+      <div class="box">
+        <strong>其他檢測項目：</strong>
+        <ul id="info-list" class="info-list"></ul>
+      </div>
+      <div class="actions">
+        <button id="btn-go-lite" class="btn btn-lite" type="button">⚡ 進入低配順暢版（免 3D／自動配對聽音點選）</button>
+        <button id="btn-go-3d" class="btn btn-ghost" type="button">🎮 仍要嘗試標準 3D 完整版</button>
+      </div>
     </div>
-    <div class="box">
-      <strong>方式二：部署至 GitHub Pages（給教室 Chromebook／iPad／手機）</strong><br/>
-      開啟 <code>https://...</code> 網址時會自動檢測設備；若為老舊設備會主動提醒老師並切換至低配順暢版 <code>index2.html</code>。
+
+    <!-- 3. file:// 開啟提示 -->
+    <div id="file-warning" class="card hidden">
+      <span class="badge">⚠️ 偵測到以本機檔案（file://）直接開啟</span>
+      <h1>怪物的英文大作戰｜啟動說明</h1>
+      <p>瀏覽器基於安全性限制，無法直接由 <code>file://</code> 載入 3D 模組與麥克風權限。</p>
+      <div class="box">
+        <strong>本機遊玩（含 save data 存檔）</strong><br/>
+        請先雙擊資料夾內的 <code>start_server.bat</code>，再開啟 <code>http://localhost:8766/</code>。
+      </div>
     </div>
   </div>
 
@@ -158,24 +147,30 @@
     import { probeDeviceCapabilities } from './shared/device-probe.js';
     import { setPlayMode } from './shared/save-manager.js';
 
+    const frame = document.getElementById('game-frame');
+    const center = document.getElementById('shell-center');
+
+    function launchInsideShell(targetPath) {
+      center.classList.add('hidden');
+      frame.src = targetPath;
+      frame.classList.remove('hidden');
+    }
+
     if (window.location.protocol === 'file:') {
       document.getElementById('redirect-msg').classList.add('hidden');
       document.getElementById('file-warning').classList.remove('hidden');
     } else {
       const report = probeDeviceCapabilities();
-      try {
-        sessionStorage.setItem('monster_device_report', JSON.stringify(report));
-      } catch {}
+      try { sessionStorage.setItem('monster_device_report', JSON.stringify(report)); } catch {}
 
-      // 若強制帶入 ?force3d=1 或檢測完全通過，0.55 秒後自動進入 3D 故事首頁
       const params = new URLSearchParams(window.location.search);
-      if (report.ok && params.get('diagnose') !== '1') {
-        document.getElementById('probe-status').textContent = '✅ 設備檢測完全通過（支援 WebGL 3D 與語音辨識），正在進入故事首頁…';
-        setTimeout(() => {
-          window.location.replace('./story_home/index.html');
-        }, 550);
+      const forceDiag = params.get('diagnose') === '1';
+
+      if (report.ok && !forceDiag) {
+        // 檢測完全通過：直接在全螢幕內嵌框啟動 3D 完整版，網址列永遠維持乾淨的 .../english-learning/！
+        document.getElementById('probe-status').textContent = '✅ 設備檢測通過，正在載入 3D 冒險世界…';
+        launchInsideShell('./story_home/index.html');
       } else {
-        // 偵測到問題（低配／軟體渲染／無 WebGL／無 STT／非 HTTPS）：明確告知教師方問題！
         document.getElementById('redirect-msg').classList.add('hidden');
         document.getElementById('teacher-notice').classList.remove('hidden');
 
@@ -192,7 +187,7 @@
           li.className = 'issue-item';
           li.style.borderLeftColor = '#10b981';
           li.style.background = '#ecfdf5';
-          li.innerHTML = '<strong>✅ 本機檢測完全通過！</strong><br/>目前為手動診斷檢視模式，您可自由選擇 3D 完整版或低配順暢版。';
+          li.innerHTML = '<strong>✅ 本機檢測完全通過！</strong><br/>您可自由選擇標準 3D 完整版或免 3D 低配順暢版。';
           issueEl.appendChild(li);
         }
 
@@ -205,11 +200,11 @@
 
         document.getElementById('btn-go-lite').addEventListener('click', () => {
           if (report.sttUnavailable) setPlayMode('listening');
-          window.location.href = './index2.html';
+          launchInsideShell('./index2.html');
         });
         document.getElementById('btn-go-3d').addEventListener('click', () => {
           if (report.sttUnavailable) setPlayMode('listening');
-          window.location.href = './story_home/index.html';
+          launchInsideShell('./story_home/index.html');
         });
       }
     }

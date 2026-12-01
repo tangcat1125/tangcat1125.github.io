@@ -29,9 +29,10 @@ class BattleArena3D {
     this.renderer.setSize(window.innerWidth, window.innerHeight);
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 160);
-    this.camPosGoal = new THREE.Vector3(-5.2, 3.6, 7.2);
-    this.camLookGoal = new THREE.Vector3(-0.2, 0.35, -0.4);
+    const isPortrait = window.innerWidth / window.innerHeight < 0.85;
+    this.camera = new THREE.PerspectiveCamera(isPortrait ? 58 : 48, window.innerWidth / window.innerHeight, 0.1, 160);
+    this.camPosGoal = isPortrait ? new THREE.Vector3(-4.8, 4.3, 10.6) : new THREE.Vector3(-5.2, 3.6, 7.2);
+    this.camLookGoal = isPortrait ? new THREE.Vector3(-0.2, -0.55, -0.4) : new THREE.Vector3(-0.2, 0.35, -0.4);
     this.camLookCur = this.camLookGoal.clone();
     this.camera.position.copy(this.camPosGoal);
     this.camera.lookAt(this.camLookCur);
@@ -45,13 +46,15 @@ class BattleArena3D {
 
     this.playerObj = null;
     this.playerRoot = new THREE.Group();
-    this.playerBasePos = new THREE.Vector3(-2.4, 0, 1.3);
+    this.playerBasePos = isPortrait ? new THREE.Vector3(-1.85, 0, 1.4) : new THREE.Vector3(-2.4, 0, 1.3);
     this.playerRoot.position.copy(this.playerBasePos);
+    if (isPortrait) this.playerRoot.scale.setScalar(0.80);
     this.scene.add(this.playerRoot);
 
     this.enemyUnits = []; // 支援單體或 2~3 隻小組敵人！
     this.enemyRoot = new THREE.Group();
-    this.enemyTargetPos = new THREE.Vector3(1.6, 0, -2.0);
+    this.enemyTargetPos = isPortrait ? new THREE.Vector3(1.25, 0, -2.0) : new THREE.Vector3(1.6, 0, -2.0);
+    if (isPortrait) this.enemyRoot.scale.setScalar(0.80);
     this.scene.add(this.enemyRoot);
 
     // 水池（最終關暗黑龍泡澡演出用）
@@ -530,9 +533,16 @@ class BattleArena3D {
   }
 
   _onResize() {
-    this.camera.aspect = window.innerWidth / window.innerHeight;
+    const aspect = window.innerWidth / window.innerHeight;
+    const isPortrait = aspect < 0.85;
+    this.camera.fov = isPortrait ? 58 : 48;
+    this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.camPosGoal.set(isPortrait ? -4.8 : -5.2, isPortrait ? 4.3 : 3.6, isPortrait ? 10.6 : 7.2);
+    this.camLookGoal.set(-0.2, isPortrait ? -0.55 : 0.35, -0.4);
+    this.playerRoot.scale.setScalar(isPortrait ? 0.80 : 1.0);
+    this.enemyRoot.scale.setScalar(isPortrait ? 0.80 : 1.0);
   }
 
   _loop() {

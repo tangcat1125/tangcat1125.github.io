@@ -125,9 +125,10 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xbfe7ff, 44, 115);
 
-// 45 度立體視角（高度約 16.5、Z 距離約 23.5，完美呈現遠山、藍天白雲與 3D 地標層次）
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
-const camBasePos = new THREE.Vector3(0, 16.5, 24.5);
+// 45 度立體視角（手機直式自動拉高拉遠並加大 FOV，完整呈現整座島嶼！）
+const isPortraitMap = () => window.innerWidth / window.innerHeight < 0.85;
+const camera = new THREE.PerspectiveCamera(isPortraitMap() ? 55 : 42, window.innerWidth / window.innerHeight, 0.1, 180);
+const camBasePos = isPortraitMap() ? new THREE.Vector3(0, 23.5, 34.5) : new THREE.Vector3(0, 16.5, 24.5);
 const camBaseLook = new THREE.Vector3(0, 0.2, 1.2);
 const camGoalPos = camBasePos.clone();
 const camGoalLook = camBaseLook.clone();
@@ -590,13 +591,14 @@ function selectNode(idx) {
   const tz = node.pos.z + oz;
   heroTarget.set(tx, getWorldMapHeight(tx, tz), tz);
 
-  // 45 度視角隨選取關卡微微跟隨平移，絕不遮擋第一關！
+  // 45 度視角隨選取關卡微微跟隨平移（手機直式自動拉遠避免裁切）
+  const pMode = isPortraitMap();
   camGoalPos.set(
     THREE.MathUtils.clamp(node.pos.x * 0.28, -4.5, 4.5),
-    16.2,
-    24.0 + THREE.MathUtils.clamp(node.pos.z * 0.25, -2.5, 3.0)
+    pMode ? 23.5 : 16.2,
+    (pMode ? 34.0 : 24.0) + THREE.MathUtils.clamp(node.pos.z * 0.25, -2.5, 3.0)
   );
-  camGoalLook.set(node.pos.x * 0.22, 0.3, node.pos.z * 0.22 + 0.6);
+  camGoalLook.set(node.pos.x * 0.22, 0.3, node.pos.z * 0.22 + (pMode ? 1.8 : 0.6));
 
   $('sel-title').textContent = isCleared ? `⭐ ${node.label}（已過關・可隨時複習）` : node.label;
   $('sel-desc').textContent = node.desc;
@@ -705,9 +707,12 @@ function animate() {
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  const aspect = window.innerWidth / window.innerHeight;
+  camera.fov = aspect < 0.85 ? 55 : 42;
+  camera.aspect = aspect;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  selectNode(selectedIdx);
 });
 
 async function init() {

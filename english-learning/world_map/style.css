@@ -156,3 +156,20 @@ html, body {
   box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
 }
 .enter-btn:hover { filter: brightness(1.06); }
+
+
+/* === 手機直式載具響應式優化 === */
+@media (max-width: 680px) {
+  .map-top { top: 8px; left: 8px; right: 8px; flex-direction: column; align-items: stretch; gap: 6px; }
+  .map-badge { justify-content: space-between; font-size: 0.76rem; padding: 6px 10px; flex-wrap: wrap; gap: 4px; }
+  .map-actions { justify-content: flex-end; gap: 6px; }
+  .nav-btn { font-size: 0.76rem; padding: 6px 10px; }
+  .map-tag { font-size: 0.68rem; padding: 3px 7px; border-width: 1.5px; }
+  .map-dock { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: 96vw; gap: 6px; }
+  .stage-strip { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .stage-btn { flex: 0 0 auto; font-size: 0.76rem; padding: 6px 10px; }
+  .selected-card { flex-direction: column; align-items: stretch; padding: 10px 12px; gap: 8px; border-radius: 14px; }
+  .sel-title { font-size: 1rem; }
+  .sel-desc { font-size: 0.78rem; }
+  .enter-btn { width: 100%; padding: 10px 14px; font-size: 0.92rem; }
+}
