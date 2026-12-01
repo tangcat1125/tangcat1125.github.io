@@ -349,6 +349,7 @@
         <strong id="b-stage-title">第一關・新手草原 (1 / 4)</strong>
         <div class="row">
           <button id="b-btn-save" class="btn btn-amber" type="button" style="padding:7px 12px; font-size:0.86rem;">💾 存檔</button>
+          <button id="b-btn-quit" class="btn" type="button" style="padding:7px 12px; font-size:0.86rem; background:#dc2626;">🏳️ 放棄（靜音回首頁）</button>
           <button id="b-btn-map" class="btn btn-ghost" type="button" style="padding:7px 12px; font-size:0.86rem;">🗺️ 回大地圖</button>
         </div>
       </div>
@@ -922,6 +923,14 @@
       showToast(res.savedToDisk ? `💾 已存檔至 ${res.folder}` : '💾 已儲存至本機快取');
     }
     $('b-btn-save').addEventListener('click', doSave);
+    $('b-btn-quit').addEventListener('click', () => {
+      clearBattleTimers();
+      voice.stop(false);
+      stopSpeaking();
+      sfx.setMuted(true);
+      sfx.stopBGM();
+      showView('view-home');
+    });
     $('b-btn-map').addEventListener('click', () => { clearBattleTimers(); renderMap(); showView('view-map'); });
 
     // === 6. 和平村莊（複習考核＋存檔店） ===

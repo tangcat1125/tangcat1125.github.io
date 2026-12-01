@@ -924,6 +924,14 @@ window.addEventListener('resize', () => {
   updateTitlePortraitLayout();
 });
 
-// 遊戲主頁播放專屬主音樂 Across_the_Uncharted_Plains.mp3
-sfx.startBGM('home');
+// 若從戰鬥按下「🏳️ 放棄」（?silent=1），直接靜音跳至待機首頁不播任何音樂，方便上課前立即收心！
+const homeParams = new URLSearchParams(window.location.search);
+if (homeParams.get('silent') === '1') {
+  sfx.setMuted(true);
+  sfx.stopBGM();
+  finishStoryNow();
+} else {
+  // 遊戲主頁播放專屬主音樂 Across_the_Uncharted_Plains.mp3
+  sfx.startBGM('home');
+}
 animate();

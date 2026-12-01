@@ -1475,6 +1475,17 @@ $('btn-bgm').addEventListener('click', () => {
   $('btn-bgm').textContent = state.bgmOn ? '🎵 音樂：開' : '🔇 音樂：關';
 });
 
+// 放棄鍵（快要上課時一鍵靜音結束，立刻刷回無音樂首頁待機！）
+$('btn-quit-silent')?.addEventListener('click', () => {
+  state.locked = true;
+  clearStageTimers();
+  voice.stop(false);
+  stopSpeaking();
+  sfx.setMuted(true);
+  sfx.stopBGM();
+  window.location.href = '../story_home/index.html?silent=1';
+});
+
 function setMicUI(recording) {
   $('btn-mic').classList.toggle('recording', recording);
   $('mic-btn-label').textContent = recording ? '點擊提前送出' : '點我唸單字';
