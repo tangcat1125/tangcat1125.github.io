@@ -186,3 +186,19 @@ html, body {
 @media (max-width: 680px) {
   .sel-title, .sel-desc { text-align: center; }
 }
+
+
+/* 可點擊切換口語／聽音辨識模式膠囊 */
+.mode-chip {
+  border: 2px solid #fde047;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.mode-chip:hover { transform: scale(1.04); }
+.mode-chip:active { transform: scale(0.96); }
+.mode-chip.is-listening {
+  background: #38bdf8;
+  border-color: #bae6fd;
+  color: #082f49;
+}

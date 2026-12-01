@@ -8,16 +8,34 @@ import {
   loadDragonModel,
 } from '../shared/voxel-models.js';
 import { PLAYER_EVOLUTIONS } from '../shared/game-data.js';
-import { getStudentProfile, getPlayMode, listPublicSaves } from '../shared/save-manager.js';
+import { getStudentProfile, getPlayMode, setPlayMode, listPublicSaves } from '../shared/save-manager.js';
 import { sfx } from '../shared/audio-sfx.js';
 
 const $ = (id) => document.getElementById(id);
 
 const profile = getStudentProfile();
-const playMode = getPlayMode();
+let playMode = getPlayMode();
 
 $('m-player').textContent = `⭐ ${profile.alias}（${profile.grade}年級 ${profile.className}班）`;
-$('m-mode').textContent = playMode === 'listening' ? '🔊 聽音點選模式（隱藏單字）' : '🎤 口語辨識模式';
+
+function renderModeChip() {
+  const el = $('m-mode');
+  if (playMode === 'listening') {
+    el.textContent = '🔊 聽音辨識模式 ⇄';
+    el.classList.add('is-listening');
+  } else {
+    el.textContent = '🎤 口語辨識模式 ⇄';
+    el.classList.remove('is-listening');
+  }
+}
+renderModeChip();
+
+$('m-mode').addEventListener('click', () => {
+  playMode = playMode === 'listening' ? 'voice' : 'listening';
+  setPlayMode(playMode);
+  sfx.hop();
+  renderModeChip();
+});
 
 const mapUrlParams = new URLSearchParams(window.location.search);
 const isFreshStart = mapUrlParams.get('new') === '1';
