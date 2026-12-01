@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>怪物的英文大作戰｜前 45 度戰鬥冒險</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="battle-canvas" aria-label="3D 怪物戰鬥畫面"></canvas>
+
+  <!-- 特效層與飄浮數字／經驗值飛球層 -->
+  <div id="fx-overlay" class="fx-overlay" aria-hidden="true"></div>
+  <div id="popup-layer" class="popup-layer" aria-hidden="true"></div>
+
+  <!-- ========== 語音測試前導關（讀取 data/voice_test.json） ========== -->
+  <section id="screen-voicetest" class="overlay-screen active">
+    <div class="card vt-card">
+      <div class="pill pill-sky">🎤 步驟 1：語音暖身測試（前三關 70% 寬鬆容錯）</div>
+      <h2 id="vt-title">冒險前語音暖身測試</h2>
+      <p id="vt-desc" class="vt-desc">請大聲唸出畫面上的英文通關密語！</p>
+
+      <div class="vt-word-box">
+        <div id="vt-word" class="vt-word">hello</div>
+        <div id="vt-meaning" class="vt-meaning">你好（通關密語） /həˈloʊ/</div>
+      </div>
+
+      <div id="vt-subtitle" class="subtitle-box">點擊麥克風唸出單字，或直接點選下方備援模式</div>
+      <div class="timer-track"><div id="vt-timer-bar" class="timer-fill"></div></div>
+
+      <div class="vt-controls">
+        <button id="btn-vt-mic" class="mic-btn mic-btn-sm" type="button">
+          <span class="mic-icon">🎤</span>
+          <span id="vt-mic-label" class="mic-label">點我測試</span>
+        </button>
+      </div>
+
+      <div class="vt-footer">
+        <button id="btn-vt-hear" class="btn-ghost" type="button">🔊 聽發音</button>
+        <button id="btn-vt-skip-voice" class="btn-ghost" type="button">⏩ 跳過測試（語音開始）</button>
+        <button id="btn-vt-choice" class="btn-ghost" type="button">👆 改用點選模式開始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 進化動畫專屬覆蓋層（15 秒自動環景拉遠＋四射光芒＋可跳過） ========== -->
+  <section id="evo-cutscene-overlay" class="evo-overlay hidden">
+    <div class="evo-top-right">
+      <button id="btn-skip-evo" class="hud-btn btn-skip-evo" type="button">⏩ 跳過動畫</button>
+    </div>
+    <div class="evo-dialog">
+      <div id="evo-badge" class="evo-badge">✨ 勇者進化中！（自動播放 · 剩餘 15 秒）</div>
+      <p id="evo-dialog-text" class="evo-dialog-text">「喔！我怎麼全身在發光啊！」</p>
+      <div class="evo-progress-track" aria-hidden="true">
+        <div id="evo-progress-fill" class="evo-progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 最終關戰前演出：暗黑龍水池泡澡對話 ========== -->
+  <section id="dark-bath-overlay" class="bath-overlay hidden">
+    <div class="bath-dialog">
+      <div class="bath-speaker">🟣 暗黑龍（正把我們的水池當泡澡池…）</div>
+      <p class="bath-line">「哼哼…小勇者，你來挑戰我了嗎？」</p>
+      <button id="btn-start-dark-boss" class="hud-btn btn-boss-go" type="button">⚔️ 沒錯！把我們的家鄉還來！（開始決戰）</button>
+    </div>
+  </section>
+
+  <!-- ========== 正式戰鬥主 HUD ========== -->
+  <main id="screen-battle" class="battle-hud">
+    <header class="top-bar">
+      <div class="hud-left">
+        <div class="player-badge">
+          <div class="form-name" id="hud-form">⭐ 藍色史萊姆</div>
+          <div class="player-nums">
+            <span>❤️ HP <strong id="hud-hp">3 / 3</strong></span>
+            <span>⚔️ ATK <strong id="hud-atk">1</strong></span>
+            <span>🧪 <strong id="hud-potions">0</strong></span>
+          </div>
+          <div class="bar-track bar-player-hp"><div id="hud-hp-bar" class="bar-fill"></div></div>
+        </div>
+
+        <div id="hud-exp-box" class="exp-box">
+          <div class="exp-row">
+            <span>進化經驗 EXP</span>
+            <strong id="hud-exp-text">0 / 3</strong>
+          </div>
+          <div class="bar-track bar-exp"><div id="hud-exp-bar" class="bar-fill"></div></div>
+          <div id="hud-special-hint" class="special-hint">答對 3 次進化為紅色史萊姆</div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stage-pill">
+          <span id="hud-chapter">第 1 關</span> · <strong id="hud-stage">1 / 4</strong>
+          <span id="hud-streak" class="streak-tag hidden">連對 x0</span>
+        </div>
+        <button id="btn-bgm" class="hud-btn" type="button">🎵 音樂：開</button>
+        <button id="btn-save" class="hud-btn btn-save" type="button">💾 存檔</button>
+        <button id="btn-toggle-mode" class="hud-btn" type="button">👆 改用點選</button>
+        <a href="../story_home/index.html" class="hud-btn btn-home-link">🏠 首頁</a>
+      </div>
+    </header>
+
+    <!-- 敵方怪物資訊與血條 -->
+    <div id="enemy-hud" class="enemy-hud">
+      <div class="enemy-title-row">
+        <span id="enemy-name" class="enemy-name">壞蛋藍色史萊姆</span>
+        <span id="enemy-tier" class="enemy-tier">一般怪物</span>
+      </div>
+      <div class="enemy-stat-row">
+        <span id="enemy-hp-text">HP 2 / 2</span>
+        <span id="enemy-atk-text">ATK 1 ｜ EXP +1</span>
+      </div>
+      <div class="bar-track bar-enemy-hp"><div id="enemy-hp-bar" class="bar-fill"></div></div>
+      <div id="enemy-status-tags" class="status-tags"></div>
+    </div>
+
+    <!-- HUD 右側：光龍支援召喚鍵 -->
+    <aside id="light-dragon-dock" class="light-dragon-dock hidden">
+      <button id="btn-summon-light" class="light-btn" type="button" disabled>
+        <span class="light-icon">🐉✨</span>
+        <span class="light-title">光龍支援</span>
+        <span id="light-charge-text" class="light-charge">集氣 0 / 4</span>
+      </button>
+    </aside>
+
+    <div class="viewport-spacer" aria-hidden="true"></div>
+
+    <!-- 下方英文單字題目與作答區 -->
+    <section class="bottom-panel">
+      <!-- 地龍進化後專屬：敵方主動突襲／大絕招限時答題倒數條 -->
+      <div id="ult-timer-banner" class="ult-timer-banner hidden">
+        <div class="ult-timer-row">
+          <span id="ult-timer-label">🔥 敵方大絕招蓄力！限時內答對才能破解！</span>
+          <strong id="ult-timer-sec">8.0s</strong>
+        </div>
+        <div class="ult-timer-track"><div id="ult-timer-fill" class="ult-timer-fill"></div></div>
+      </div>
+
+      <div class="word-card">
+        <div class="word-top">
+          <div class="word-display">
+            <span id="q-word" class="word-en">apple</span>
+            <span id="q-meaning" class="word-zh">蘋果</span>
+            <span id="q-phonetic" class="word-ph">/ˈæp.əl/</span>
+          </div>
+          <div class="word-tools">
+            <button id="btn-hear-word" class="tool-btn" type="button">🔊 聽發音</button>
+            <button id="btn-hint" class="tool-btn tool-hint" type="button">💡 提示</button>
+          </div>
+        </div>
+        <div id="q-hint" class="hint-line hidden"></div>
+        <div id="subtitle-box" class="subtitle-box">
+          確認英文單字後，點擊下方麥克風大聲唸出攻擊怪物！
+        </div>
+      </div>
+
+      <div id="voice-dock" class="voice-dock">
+        <div class="timer-track"><div id="mic-timer-bar" class="timer-fill"></div></div>
+        <button id="btn-mic" class="mic-btn" type="button" aria-label="點我唸單字">
+          <span class="mic-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="mic-icon">🎤</span>
+          <span id="mic-btn-label" class="mic-label">點我唸單字</span>
+        </button>
+      </div>
+
+      <div id="choice-dock" class="choice-dock hidden">
+        <div id="choice-grid" class="choice-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 復活藥水選擇彈窗 ========== -->
+  <section id="modal-revive" class="overlay-screen">
+    <div class="card">
+      <div class="pill pill-gold">🧪 觸發復活藥水！</div>
+      <h2>勇者倒下了，要使用復活藥水嗎？</h2>
+      <p id="revive-desc" class="vt-desc">使用 1 瓶復活藥水即可滿血復活繼續戰鬥！</p>
+      <div class="vic-actions">
+        <button id="btn-use-potion" class="hud-btn btn-save" type="button">🧪 使用復活藥水復活！</button>
+        <button id="btn-give-up" class="hud-btn" type="button">放棄（進入結束動畫）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 進化門檻提示彈窗（例如：需進化成地龍／冰龍才能挑戰魔王） ========== -->
+  <section id="modal-evo-gate" class="overlay-screen">
+    <div class="card">
+      <div class="pill pill-sky">🌟 挑戰魔王條件</div>
+      <h2 id="evo-gate-title">需要進一步進化才能挑戰本關魔王！</h2>
+      <p id="evo-gate-desc" class="vt-desc"></p>
+      <div class="vic-actions">
+        <button id="btn-train-more" class="hud-btn btn-save" type="button">💪 繼續打小怪累積經驗進化！</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

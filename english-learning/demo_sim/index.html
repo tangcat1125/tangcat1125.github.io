@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>怪物的英文大作戰｜遊戲模擬示範</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="demo-canvas" aria-label="遊戲模擬示範畫面"></canvas>
+
+  <header class="demo-header">
+    <div class="demo-badge">🎬 遊戲玩法模擬示範（獨立模組）</div>
+    <a href="../story_home/index.html" class="btn-back">🏠 返回首頁</a>
+  </header>
+
+  <!-- 雙方血條 -->
+  <div class="hp-row">
+    <div class="hp-card ally">
+      <div class="hp-title">💙 我方：藍色史萊姆 <span id="ally-hp-text">HP 3 / 3</span></div>
+      <div class="bar"><div id="ally-hp-fill" class="fill fill-blue" style="width:100%"></div></div>
+    </div>
+    <div class="hp-card enemy">
+      <div class="hp-title">❤️ 敵方：紅色史萊姆 <span id="enemy-hp-text">HP 3 / 3</span></div>
+      <div class="bar"><div id="enemy-hp-fill" class="fill fill-red" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <!-- 英文單字對話框與示範操作 -->
+  <section class="demo-panel">
+    <div id="step-guide" class="step-guide">
+      步驟 1 / 2：藍色史萊姆遭遇紅色史萊姆（HP 3，需唸對三次）！請確認單字並按麥克風唸出。
+    </div>
+
+    <div class="word-dialog">
+      <div class="word-main">
+        <span id="demo-word" class="word-en">apple</span>
+        <span id="demo-meaning" class="word-zh">蘋果 /ˈæp.əl/</span>
+      </div>
+      <button id="btn-hear" class="btn-hear" type="button">🔊 聽發音</button>
+    </div>
+
+    <div id="demo-subtitle" class="demo-subtitle">
+      點擊下方「模擬麥克風答題」體驗第一題答對的攻擊效果！
+    </div>
+
+    <div class="demo-actions">
+      <button id="btn-demo-mic" class="mic-btn" type="button">
+        <span class="mic-icon">🎤</span>
+        <span id="btn-demo-label">步驟1：唸對「apple」攻擊！</span>
+      </button>
+    </div>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

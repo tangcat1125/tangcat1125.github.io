@@ -1,0 +1,22 @@
+[
+  { "id": 1,  "word": "apple",    "meaning": "蘋果",   "phonetic": "/ˈæp.əl/",   "level": 1, "acceptKeywords": ["apple", "apples", "an apple"], "backupOptions": ["apple", "banana", "orange", "grape"], "hint": "A 開頭的紅色水果" },
+  { "id": 2,  "word": "water",    "meaning": "水",     "phonetic": "/ˈwɔː.tər/", "level": 1, "acceptKeywords": ["water", "waters"], "backupOptions": ["water", "milk", "juice", "tea"], "hint": "W 開頭，史萊姆最喜歡的水池裡有它" },
+  { "id": 3,  "word": "happy",    "meaning": "快樂的", "phonetic": "/ˈhæp.i/",   "level": 1, "acceptKeywords": ["happy", "happily"], "backupOptions": ["happy", "angry", "sad", "tired"], "hint": "H 開頭，開心的心情" },
+  { "id": 4,  "word": "blue",     "meaning": "藍色",   "phonetic": "/bluː/",     "level": 1, "acceptKeywords": ["blue", "blew"], "backupOptions": ["blue", "red", "green", "yellow"], "hint": "B 開頭，天空和藍史萊姆的顏色" },
+  { "id": 5,  "word": "red",      "meaning": "紅色",   "phonetic": "/rɛd/",      "level": 1, "acceptKeywords": ["red", "read"], "backupOptions": ["red", "blue", "black", "white"], "hint": "R 開頭，火焰與紅史萊姆的顏色" },
+  { "id": 6,  "word": "jump",     "meaning": "跳躍",   "phonetic": "/dʒʌmp/",    "level": 1, "acceptKeywords": ["jump", "jumps", "jumping"], "backupOptions": ["jump", "run", "sleep", "walk"], "hint": "J 開頭，史萊姆最會做的動作" },
+  { "id": 7,  "word": "fire",     "meaning": "火",     "phonetic": "/faɪər/",    "level": 2, "acceptKeywords": ["fire", "fires"], "backupOptions": ["fire", "ice", "wind", "earth"], "hint": "F 開頭，熱熱的火焰" },
+  { "id": 8,  "word": "fly",      "meaning": "飛翔",   "phonetic": "/flaɪ/",     "level": 2, "acceptKeywords": ["fly", "flies", "flying"], "backupOptions": ["fly", "swim", "climb", "sit"], "hint": "F 開頭，展開翅膀在天空飛" },
+  { "id": 9,  "word": "brave",    "meaning": "勇敢的", "phonetic": "/breɪv/",    "level": 2, "acceptKeywords": ["brave", "braver"], "backupOptions": ["brave", "shy", "slow", "cold"], "hint": "B 開頭，小勇者的特質" },
+  { "id": 10, "word": "magic",    "meaning": "魔法",   "phonetic": "/ˈmædʒ.ɪk/", "level": 2, "acceptKeywords": ["magic", "magical"], "backupOptions": ["magic", "music", "mirror", "market"], "hint": "M 開頭，發射光球的力量" },
+  { "id": 11, "word": "forest",   "meaning": "森林",   "phonetic": "/ˈfɔːr.ɪst/","level": 2, "acceptKeywords": ["forest", "forests"], "backupOptions": ["forest", "desert", "ocean", "city"], "hint": "F 開頭，森龍守護的樹林" },
+  { "id": 12, "word": "ice",      "meaning": "冰",     "phonetic": "/aɪs/",      "level": 2, "acceptKeywords": ["ice", "eyes"], "backupOptions": ["ice", "fire", "rock", "sand"], "hint": "I 開頭，冰冰涼涼的" },
+  { "id": 13, "word": "dragon",   "meaning": "巨龍",   "phonetic": "/ˈdræɡ.ən/", "level": 3, "acceptKeywords": ["dragon", "dragons"], "backupOptions": ["dragon", "tiger", "eagle", "lion"], "hint": "D 開頭，傳說中的神獸" },
+  { "id": 14, "word": "shadow",   "meaning": "影子／暗影", "phonetic": "/ˈʃæd.oʊ/", "level": 3, "acceptKeywords": ["shadow", "shadows"], "backupOptions": ["shadow", "light", "star", "cloud"], "hint": "S 開頭，黑暗中的影子" },
+  { "id": 15, "word": "light",    "meaning": "光芒",   "phonetic": "/laɪt/",     "level": 3, "acceptKeywords": ["light", "lights", "right"], "backupOptions": ["light", "dark", "night", "rain"], "hint": "L 開頭，光龍帶來的希望" },
+  { "id": 16, "word": "home",     "meaning": "家鄉",   "phonetic": "/hoʊm/",     "level": 1, "acceptKeywords": ["home", "homes"], "backupOptions": ["home", "school", "park", "shop"], "hint": "H 開頭，史萊姆想搶回來的家" },
+  { "id": 17, "word": "shield",   "meaning": "盾牌",   "phonetic": "/ʃiːld/",    "level": 3, "acceptKeywords": ["shield", "shields"], "backupOptions": ["shield", "sword", "crown", "ring"], "hint": "S 開頭，保護自己的防具" },
+  { "id": 18, "word": "friend",   "meaning": "朋友",   "phonetic": "/frɛnd/",    "level": 2, "acceptKeywords": ["friend", "friends"], "backupOptions": ["friend", "enemy", "king", "giant"], "hint": "F 開頭，一起冒險的夥伴" },
+  { "id": 19, "word": "smile",    "meaning": "微笑",   "phonetic": "/smaɪl/",    "level": 1, "acceptKeywords": ["smile", "smiles", "smiling"], "backupOptions": ["smile", "cry", "shout", "yawn"], "hint": "S 開頭，開心的表情" },
+  { "id": 20, "word": "victory",  "meaning": "勝利",   "phonetic": "/ˈvɪk.tər.i/","level": 3, "acceptKeywords": ["victory", "victor"], "backupOptions": ["victory", "history", "story", "memory"], "hint": "V 開頭，打敗大魔王的榮耀" }
+]

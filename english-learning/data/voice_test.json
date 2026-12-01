@@ -1,0 +1,23 @@
+{
+  "title": "冒險前語音暖身測試",
+  "description": "請大聲唸出畫面上的英文通關密語，確認麥克風與喇叭正常！",
+  "maxSeconds": 6,
+  "items": [
+    {
+      "id": "vt1",
+      "lang": "en-US",
+      "word": "hello",
+      "meaning": "你好（通關密語）",
+      "phonetic": "/həˈloʊ/",
+      "acceptKeywords": ["hello", "halo", "hallo", "hi"]
+    },
+    {
+      "id": "vt2",
+      "lang": "en-US",
+      "word": "ready",
+      "meaning": "準備好了",
+      "phonetic": "/ˈrɛdi/",
+      "acceptKeywords": ["ready", "red", "lady", "i am ready", "im ready"]
+    }
+  ]
+}

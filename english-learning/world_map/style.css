@@ -1,0 +1,158 @@
+/* === 3D 世界大地圖樣式 (world_map/style.css) === */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  user-select: none;
+}
+
+#map-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.map-header {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 15;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-pill {
+  background: rgba(15, 23, 42, 0.84);
+  color: #f8fafc;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(6px);
+  font-size: 0.94rem;
+}
+.mode-chip {
+  background: #fef08a;
+  color: #854d0e;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.82rem;
+}
+
+.header-actions { display: flex; gap: 8px; }
+.top-btn {
+  text-decoration: none;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+}
+.btn-village { background: linear-gradient(135deg, #22c55e, #15803d); }
+.btn-home    { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+
+/* 3D 節點對應的螢幕標籤 */
+.node-labels {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.map-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  border: 2px solid #38bdf8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.map-tag.boss { border-color: #e879f9; background: rgba(59, 7, 100, 0.88); color: #fdf4ff; }
+.map-tag.cleared { border-color: #facc15; background: rgba(113, 63, 18, 0.9); color: #fef08a; box-shadow: 0 0 12px rgba(250, 204, 21, 0.65); }
+.map-tag.active { border-color: #facc15; background: #fef08a; color: #422006; transform: translate(-50%, -115%) scale(1.08); }
+
+.map-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(880px, 95vw);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stage-btn {
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.stage-btn:hover { transform: translateY(-2px); }
+.stage-btn.cleared { background: rgba(161, 98, 7, 0.9); border-color: #facc15; color: #fef08a; }
+.stage-btn.active { background: #facc15; color: #422006; border-color: #fef08a; }
+.stage-btn.boss { background: rgba(88, 28, 135, 0.88); border-color: #e879f9; }
+.stage-btn.boss.active { background: #d946ef; color: #fff; }
+
+.selected-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid #ffffff;
+  border-radius: 18px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+}
+.sel-title { font-size: 1.2rem; font-weight: 900; color: #0f172a; }
+.sel-desc  { font-size: 0.9rem; font-weight: 700; color: #475569; margin-top: 2px; }
+
+.enter-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.08rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+}
+.enter-btn:hover { filter: brightness(1.06); }

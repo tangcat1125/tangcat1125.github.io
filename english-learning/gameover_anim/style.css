@@ -1,0 +1,99 @@
+/* === 獨立結束動畫樣式 (gameover_anim/style.css) === */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  user-select: none;
+}
+
+#gameover-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bubble-wrap {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: floatBubble 2.2s ease-in-out infinite;
+}
+
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  color: #0f172a;
+  border: 4px solid #facc15;
+  border-radius: 28px;
+  padding: 16px 32px;
+  font-size: clamp(1.5rem, 4.5vw, 2.3rem);
+  font-weight: 900;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  white-space: nowrap;
+}
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  border-width: 18px 14px 0 14px;
+  border-style: solid;
+  border-color: #facc15 transparent transparent transparent;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.status-note {
+  margin: 0;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  text-decoration: none;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 16px;
+  padding: 13px 24px;
+  font-weight: 900;
+  font-size: 1.08rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+}
+.btn-home  { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+.btn-retry { background: linear-gradient(135deg, #10b981, #059669); }
+.hidden { display: none !important; }

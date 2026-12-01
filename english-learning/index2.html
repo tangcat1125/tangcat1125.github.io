@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>怪物的英文大作戰｜低配順暢版（免 3D / 舊設備專用）</title>
+  <style>
+    :root {
+      --bg: linear-gradient(160deg, #bae6fd 0%, #dcfce7 55%, #fef9c3 100%);
+      --card: rgba(255, 255, 255, 0.96);
+      --ink: #0f172a;
+      --muted: #475569;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #7c3aed;
+      --sky: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .hidden { display: none !important; }
+
+    /* 頂部教師設備診斷橫幅 */
+    .diag-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+    }
+    .diag-bar.has-issue { border-left: 6px solid #f59e0b; }
+    .diag-bar.all-ok { border-left: 6px solid #10b981; }
+    .diag-pill {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.2);
+      color: #fde047;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+    .btn-sm {
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-sm:hover { background: rgba(255,255,255,0.22); }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid #fff;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    }
+    h1, h2, h3 { margin: 0 0 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+    /* 輸入表單 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; font-weight: 800; color: var(--muted); }
+    input, select {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sky { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .btn-ghost { background: #f1f5f9; color: #334155; border: 2px solid #cbd5e1; box-shadow: none; }
+
+    /* 2D 輕量世界地圖 */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .map-node {
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .map-node:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .map-node.cleared { border-color: #facc15; background: #fefce8; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
+    .map-node.boss { border-color: #a855f7; background: #faf5ff; }
+    .node-tag { font-size: 0.78rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #334155; display: inline-block; margin-bottom: 6px; }
+    .map-node.cleared .node-tag { background: #facc15; color: #422006; }
+    .map-node.boss .node-tag { background: #9333ea; color: #fff; }
+    .node-title { font-size: 1.05rem; font-weight: 900; }
+    .node-desc { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* 2D 輕量戰鬥舞台（零 WebGL，純 CSS 動畫，老電腦 60fps） */
+    .arena-2d {
+      position: relative;
+      border-radius: 18px;
+      padding: 20px 18px;
+      min-height: 220px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      overflow: hidden;
+      border: 3px solid #fff;
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 52%, #4ade80 52%, #16a34a 100%);
+      transition: background 0.4s ease;
+    }
+    .arena-2d.biome-1 { background: linear-gradient(180deg, #312e81 0%, #4c1d95 52%, #3730a3 52%, #1e1b4b 100%); color: #fff; }
+    .arena-2d.biome-2 { background: linear-gradient(180deg, #fdba74 0%, #fed7aa 52%, #c2410c 52%, #7c2d12 100%); color: #fff; }
+    .arena-2d.biome-3 { background: linear-gradient(180deg, #6ee7b7 0%, #a7f3d0 52%, #059669 52%, #065f46 100%); color: #fff; }
+    .arena-2d.biome-4 { background: linear-gradient(180deg, #94a3b8 0%, #e2e8f0 52%, #475569 52%, #1e293b 100%); color: #fff; }
+    .arena-2d.biome-5 { background: linear-gradient(180deg, #1e1b4b 0%, #581c87 52%, #3b0764 52%, #0f172a 100%); color: #fff; }
+
+    .fighter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+    }
+    .sprite-box {
+      font-size: 4.2rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 8px rgba(0,0,0,0.28));
+      animation: hop2d 1.5s ease-in-out infinite;
+    }
+    .sprite-box.hit { animation: shake2d 0.35s linear; }
+    .sprite-box.evo-glow {
+      filter: drop-shadow(0 0 24px #facc15) drop-shadow(0 0 42px #fef08a);
+      transform: scale(1.25);
+    }
+    @keyframes hop2d {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes shake2d {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 12px;
+      min-width: 170px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .bar { width: 100%; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; width: 100%; transition: width 0.25s ease; }
+    .bar-hp { background: #22c55e; }
+    .bar-enemy { background: #ef4444; }
+    .bar-exp { background: #facc15; }
+
+    /* 地龍以上限時大絕招條 */
+    .ult-bar {
+      background: linear-gradient(135deg, #991b1b, #b91c1c);
+      color: #fef2f2;
+      border: 2px solid #fca5a5;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .ult-bar.warn { background: linear-gradient(135deg, #92400e, #b45309); border-color: #fde047; }
+
+    /* 題目與四選一 */
+    .q-word { font-size: 2rem; font-weight: 900; color: #0f172a; }
+    .q-zh { font-size: 1.05rem; font-weight: 800; color: #0369a1; }
+    .subtitle {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .subtitle.ok { background: #ecfdf5; color: #065f46; }
+    .subtitle.miss { background: #fef2f2; color: #991b1b; }
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    .choice-btn {
+      border: 2.5px solid #38bdf8;
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .choice-btn:hover { background: #e0f2fe; }
+    .choice-btn.ok { background: #10b981; border-color: #059669; color: #fff; }
+    .choice-btn.no { background: #fecaca; border-color: #ef4444; color: #991b1b; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fde047;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      z-index: 99;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    }
+    .save-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; margin-top: 10px; }
+    .save-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 2px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 教師端設備自主診斷狀態列 -->
+    <header id="diag-bar" class="diag-bar all-ok">
+      <div>
+        <span class="diag-pill">⚡ 低配順暢版（免 3D / 零 WebGL）</span>
+        <span id="diag-text">正在檢測裝置狀態…</span>
+      </div>
+      <div class="row">
+        <button id="btn-show-diag" class="btn-sm" type="button">🩺 檢視教師診斷細節</button>
+        <a class="btn-sm" href="./story_home/index.html">🎮 切回 3D 完整版</a>
+      </div>
+    </header>
+
+    <!-- 教師診斷詳細展開卡片 -->
+    <section id="diag-detail" class="card hidden">
+      <div class="between">
+        <h3>🩺 給老師的本機設備診斷報告</h3>
+        <button id="btn-close-diag" class="btn btn-ghost" type="button" style="padding:6px 12px;">關閉</button>
+      </div>
+      <ul id="diag-issues-ul" style="padding-left:18px; line-height:1.7; color:#991b1b; font-weight:700;"></ul>
+      <ul id="diag-infos-ul" style="padding-left:18px; line-height:1.7; color:#334155; font-size:0.9rem;"></ul>
+    </section>
+
+    <!-- 畫面 1：首頁設定（學生匿名資料＋作答模式＋呼喚存檔） -->
+    <section id="view-home" class="card">
+      <h1>⚔️ 怪物的英文大作戰（低配順暢版）</h1>
+      <p style="margin:4px 0 10px; color:var(--muted);">專為老舊電腦、Chromebook 與無語音辨識平板設計，免 3D 渲染也能流暢闖關並同步寫入 <code>save data</code>！</p>
+
+      <div class="form-grid">
+        <label class="fld">年級詞庫
+          <select id="inp-grade">
+            <option value="3">國小三年級 (330字)</option>
+            <option value="4">國小四年級 (330字)</option>
+            <option value="5">國小五年級 (330字)</option>
+            <option value="6">國小六年級 (330字)</option>
+          </select>
+        </label>
+        <label class="fld">班級
+          <input id="inp-class" type="text" value="301" maxlength="10" />
+        </label>
+        <label class="fld">座號
+          <input id="inp-seat" type="number" value="1" min="1" max="50" />
+        </label>
+        <label class="fld">匿名英文名
+          <input id="inp-alias" type="text" value="Sunny" maxlength="16" />
+        </label>
+        <label class="fld">老師選擇作答模式
+          <select id="inp-mode">
+            <option value="listening">🔊 聽音點選（隱藏英文單字）</option>
+            <option value="voice">🎤 口語辨識（需麥克風與 STT）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="btn-start-map" class="btn" type="button">🗺️ 進入世界大地圖開始冒險</button>
+        <button id="btn-open-saves" class="btn btn-amber" type="button">📂 呼喚存檔（續關）</button>
+      </div>
+
+      <div id="save-panel" class="hidden" style="margin-top:14px;">
+        <strong>📂 選擇學生存檔續關：</strong>
+        <div id="save-list" class="save-list"></div>
+      </div>
+    </section>
+
+    <!-- 畫面 2：2D 輕量世界大地圖 -->
+    <section id="view-map" class="card hidden">
+      <div class="between">
+        <div>
+          <h2>🗺️ 冒險世界地圖</h2>
+          <div id="map-hero-info" style="font-weight:800; color:var(--sky);"></div>
+        </div>
+        <div class="row">
+          <button id="btn-map-village" class="btn btn-sky" type="button">🏡 前往和平村莊（複習與存檔）</button>
+          <button id="btn-map-home" class="btn btn-ghost" type="button">🏠 返回設定</button>
+        </div>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </section>
+
+    <!-- 畫面 3：2D 輕量戰鬥畫面 -->
+    <section id="view-battle" class="card hidden">
+      <div class="between" style="margin-bottom:10px;">
+        <strong id="b-stage-title">第一關・新手草原 (1 / 4)</strong>
+        <div class="row">
+          <button id="b-btn-save" class="btn btn-amber" type="button" style="padding:7px 12px; font-size:0.86rem;">💾 存檔</button>
+          <button id="b-btn-map" class="btn btn-ghost" type="button" style="padding:7px 12px; font-size:0.86rem;">🗺️ 回大地圖</button>
+        </div>
+      </div>
+
+      <div id="arena-2d" class="arena-2d">
+        <div class="fighter">
+          <div id="p-sprite" class="sprite-box">🔵</div>
+          <div class="stat-pill">
+            <div id="p-name">⭐ 藍色史萊姆</div>
+            <div id="p-nums">HP 3/3 ｜ ATK 1 ｜ 🧪 0</div>
+            <div class="bar"><div id="p-hp-bar" class="bar-fill bar-hp"></div></div>
+            <div id="p-exp-txt" style="font-size:0.76rem; color:#fde047; margin-top:4px;">EXP 0 / 3</div>
+            <div class="bar"><div id="p-exp-bar" class="bar-fill bar-exp"></div></div>
+          </div>
+        </div>
+        <div class="fighter">
+          <div id="e-sprite" class="sprite-box">👾</div>
+          <div class="stat-pill">
+            <div id="e-name">壞蛋藍色史萊姆</div>
+            <div id="e-nums">HP 2/2 ｜ EXP +1</div>
+            <div class="bar"><div id="e-hp-bar" class="bar-fill bar-enemy"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="b-ult-bar" class="ult-bar hidden" style="margin-top:10px;">
+        <div class="between">
+          <span id="b-ult-label">🔥 敵方大絕招蓄力！限時內答對才能破解！</span>
+          <strong id="b-ult-sec">8.0s</strong>
+        </div>
+        <div class="bar"><div id="b-ult-fill" class="bar-fill" style="background:#fde047;"></div></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="between">
+          <div>
+            <span id="q-word" class="q-word">🔊 聽音辨字</span>
+            <span id="q-zh" class="q-zh" style="margin-left:8px;"></span>
+          </div>
+          <div class="row">
+            <button id="b-btn-hear" class="btn btn-sky" type="button" style="padding:8px 14px;">🔊 聽發音</button>
+            <button id="b-btn-mic" class="btn btn-purple hidden" type="button" style="padding:8px 14px;">🎤 開口唸單字</button>
+          </div>
+        </div>
+        <div id="b-subtitle" class="subtitle">聽發音後選出正確英文單字攻擊怪物！</div>
+        <div id="b-choices" class="choice-grid"></div>
+      </div>
+    </section>
+
+    <!-- 畫面 4：和平村莊（村長 70% 考核＋綠史萊姆存檔店） -->
+    <section id="view-village" class="card hidden">
+      <div class="between">
+        <h2>🏡 和平村莊（複習考核與存檔店）</h2>
+        <button id="v-btn-map" class="btn btn-ghost" type="button">🗺️ 回到世界地圖</button>
+      </div>
+      <p id="v-status" style="color:var(--muted); font-weight:700;"></p>
+      <div class="row" style="margin:10px 0;">
+        <button id="v-btn-quiz" class="btn btn-sky" type="button">🧙 找藍史萊姆村長考核（70% 過關）</button>
+        <button id="v-btn-save" class="btn btn-amber" type="button">💚 找綠史萊姆存檔（領 🧪 復活藥水 +1）</button>
+        <button id="v-btn-next" class="btn" type="button">⚔️ 直接前往下一關</button>
+      </div>
+      <div id="v-quiz-box" class="card hidden" style="background:#f8fafc; margin-top:10px;">
+        <div id="vq-prog" style="font-weight:800; color:var(--sky);"></div>
+        <div class="between" style="margin:8px 0;">
+          <div>
+            <span id="vq-word" class="q-word" style="font-size:1.6rem;">🔊 聽音辨字</span>
+            <span id="vq-zh" class="q-zh" style="margin-left:8px;"></span>
+          </div>
+          <button id="vq-hear" class="btn btn-sky" type="button" style="padding:6px 12px;">🔊 聽發音</button>
+        </div>
+        <div id="vq-choices" class="choice-grid"></div>
+        <div id="vq-msg" class="subtitle" style="margin-top:8px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { probeDeviceCapabilities } from './shared/device-probe.js';
+    import { PLAYER_EVOLUTIONS, ENEMY_TEMPLATES, CHAPTERS } from './shared/game-data.js';
+    import { loadGradeVocab, getChapterWordPool, buildElderQuizDeck, buildConfusableChoices } from './shared/vocab-loader.js';
+    import { getStudentProfile, setStudentProfile, getPlayMode, setPlayMode, saveGameProgress, listPublicSaves } from './shared/save-manager.js';
+    import { sfx, speakText, stopSpeaking } from './shared/audio-sfx.js';
+    import { VoiceController, checkAnswerMatch } from './shared/speech-engine.js';
+
+    const $ = (id) => document.getElementById(id);
+    const voice = new VoiceController();
+
+    const MODEL_ICON = {
+      slime_blue: '🔵', slime_red: '🔴', dark_blue_slime: '👿', bat: '🦇',
+      zombie: '🧟', skeleton: '💀', vampire: '🧛', wyvern: '🦅',
+      earth_dragon: '🪨🐉', wood_dragon: '🌿🐉', ice_dragon: '❄️🐉',
+      fire_dragon: '🔥🐉', dark_dragon: '🟣🐉',
+    };
+
+    // === 1. 自主硬體與語音檢測（告知老師本機狀況） ===
+    const probe = probeDeviceCapabilities();
+    const diagBar = $('diag-bar');
+    if (probe.needsTeacherNotice) {
+      diagBar.className = 'diag-bar has-issue';
+      const summary = probe.issues.map((i) => i.title).join(' ／ ');
+      $('diag-text').textContent = `🩺 教師提醒：${summary}（已啟用免 3D 低配模式）`;
+    } else {
+      diagBar.className = 'diag-bar all-ok';
+      $('diag-text').textContent = '✅ 裝置檢測通過（目前使用免 3D 省電低配版）';
+    }
+    const issuesUl = $('diag-issues-ul');
+    probe.issues.forEach((it) => {
+      const li = document.createElement('li');
+      li.textContent = `${it.title}：${it.detail}`;
+      issuesUl.appendChild(li);
+    });
+    if (!probe.issues.length) issuesUl.innerHTML = '<li style="color:#065f46;">未發現硬體或語音限制問題。</li>';
+    const infosUl = $('diag-infos-ul');
+    probe.infos.forEach((t) => {
+      const li = document.createElement('li');
+      li.textContent = t;
+      infosUl.appendChild(li);
+    });
+    $('btn-show-diag').addEventListener('click', () => $('diag-detail').classList.toggle('hidden'));
+    $('btn-close-diag').addEventListener('click', () => $('diag-detail').classList.add('hidden'));
+
+    // === 2. 狀態初始化 ===
+    const savedProfile = getStudentProfile();
+    $('inp-grade').value = String(savedProfile.grade);
+    $('inp-class').value = savedProfile.className;
+    $('inp-seat').value = String(savedProfile.seat);
+    $('inp-alias').value = savedProfile.alias;
+    $('inp-mode').value = probe.sttUnavailable ? 'listening' : getPlayMode();
+
+    const state = {
+      profile: savedProfile,
+      isListening: $('inp-mode').value === 'listening',
+      words: [],
+      deck: [],
+      deckChap: -1,
+      recentWords: [],
+      curWord: null,
+      evoIndex: 0,
+      hp: 3, maxHp: 3, atk: 1, exp: 0, potions: 1,
+      streak: 0,
+      chapterIndex: 0,
+      encounterIndex: 0,
+      activeTpl: null,
+      activeCount: 1,
+      activeLabel: '',
+      enemyHp: 2, enemyMaxHp: 2,
+      vocabLog: { correct: [], wrong: [] },
+      cleared: new Set(),
+      locked: false,
+      ultTimer: null,
+      ultInterval: null,
+      ultActive: false,
+      shopClaimed: false,
+    };
+
+    try {
+      const c = JSON.parse(localStorage.getItem('monster_cleared_chapters') || '[]');
+      if (Array.isArray(c)) c.forEach((n) => state.cleared.add(Number(n)));
+    } catch {}
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function showView(id) {
+      ['view-home', 'view-map', 'view-battle', 'view-village'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
+    }
+
+    function getEvo() { return PLAYER_EVOLUTIONS[Math.min(state.evoIndex, PLAYER_EVOLUTIONS.length - 1)]; }
+
+    function clearBattleTimers() {
+      if (state.ultTimer) { clearTimeout(state.ultTimer); state.ultTimer = null; }
+      if (state.ultInterval) { clearInterval(state.ultInterval); state.ultInterval = null; }
+      state.ultActive = false;
+      $('b-ult-bar').classList.add('hidden');
+    }
+
+    // === 3. 首頁與呼喚存檔 ===
+    $('btn-start-map').addEventListener('click', async () => {
+      state.profile = setStudentProfile({
+        grade: Number($('inp-grade').value),
+        className: $('inp-class').value,
+        seat: Number($('inp-seat').value),
+        alias: $('inp-alias').value,
+      });
+      const modeVal = $('inp-mode').value;
+      if (modeVal === 'voice' && probe.sttUnavailable) {
+        showToast('⚠️ 本機不支援語音辨識，已自動改用「🔊 聽音點選模式」');
+        setPlayMode('listening');
+        state.isListening = true;
+      } else {
+        setPlayMode(modeVal);
+        state.isListening = modeVal === 'listening';
+      }
+      state.words = await loadGradeVocab(state.profile.grade);
+      renderMap();
+      showView('view-map');
+    });
+
+    $('btn-open-saves').addEventListener('click', async () => {
+      $('save-panel').classList.remove('hidden');
+      const list = $('save-list');
+      list.innerHTML = '讀取存檔中…';
+      const saves = await listPublicSaves();
+      list.innerHTML = '';
+      if (!saves.length) {
+        list.innerHTML = '<div style="color:#64748b;">尚無存檔紀錄。</div>';
+        return;
+      }
+      saves.forEach((s) => {
+        const sp = s.student_profile || {};
+        const cs = s.character_stats || {};
+        const div = document.createElement('div');
+        div.className = 'save-item';
+        div.innerHTML = `<div><strong>${sp.grade || 3}年${sp.className || ''}班 ${sp.seat || 1}號（${sp.alias || '勇者'}）</strong><br/><span style="font-size:0.82rem;color:#64748b;">${cs.formName || '藍色史萊姆'} ｜ 第 ${(cs.chapterIndex || 0) + 1} 關 ｜ ${s.source}</span></div>`;
+        const b = document.createElement('button');
+        b.className = 'btn btn-sky';
+        b.style.padding = '7px 12px';
+        b.textContent = '載入續關';
+        b.addEventListener('click', async () => {
+          state.profile = setStudentProfile(sp);
+          state.evoIndex = cs.evoIndex || 0;
+          const evo = getEvo();
+          state.maxHp = cs.maxHp || evo.maxHp;
+          state.hp = cs.hp || state.maxHp;
+          state.atk = cs.atk || evo.atk;
+          state.exp = cs.exp || 0;
+          state.potions = cs.potions ?? 1;
+          state.chapterIndex = cs.chapterIndex || 0;
+          state.vocabLog = s.vocab_log || { correct: [], wrong: [] };
+          for (let i = 0; i < state.chapterIndex; i++) state.cleared.add(i);
+          state.words = await loadGradeVocab(state.profile.grade);
+          state.isListening = $('inp-mode').value === 'listening' || probe.sttUnavailable;
+          renderMap();
+          showView('view-map');
+          showToast(`📂 已載入 ${state.profile.alias} 的進度！`);
+        });
+        div.appendChild(b);
+        list.appendChild(div);
+      });
+    });
+
+    // === 4. 2D 輕量世界地圖 ===
+    function renderMap() {
+      const evo = getEvo();
+      $('map-hero-info').textContent = `${MODEL_ICON[evo.modelType] || '🔵'} ${state.profile.alias}（${state.profile.grade}年級）｜ ${evo.name} ｜ HP ${state.hp}/${state.maxHp} ｜ 🧪 ${state.potions}`;
+      const grid = $('map-grid');
+      grid.innerHTML = '';
+      CHAPTERS.forEach((ch, idx) => {
+        const isCleared = state.cleared.has(idx);
+        const isBoss = idx === 5;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `map-node ${isCleared ? 'cleared' : ''} ${isBoss ? 'boss' : ''}`;
+        btn.innerHTML = `
+          <span class="node-tag">${isCleared ? '⭐ 已過關（可複習）' : isBoss ? '🟣 最終決戰' : `第 ${idx + 1} 關`}</span>
+          <div class="node-title">${ch.name}</div>
+          <div class="node-desc">${isCleared ? '點擊回到本關複習單字！' : `共 ${ch.encounters.length} 場遭遇戰`}</div>
+        `;
+        btn.addEventListener('click', () => startChapter(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    $('btn-map-home').addEventListener('click', () => showView('view-home'));
+    $('btn-map-village').addEventListener('click', () => openVillage());
+
+    // === 5. 2D 輕量戰鬥系統 ===
+    function startChapter(chapIdx) {
+      state.chapterIndex = chapIdx;
+      state.encounterIndex = 0;
+      state.deck = [];
+      state.deckChap = -1;
+      showView('view-battle');
+      loadEncounter(chapIdx, 0);
+    }
+
+    function loadEncounter(chapIdx, encIdx) {
+      clearBattleTimers();
+      state.locked = false;
+      state.chapterIndex = chapIdx;
+      state.encounterIndex = encIdx;
+      const chap = CHAPTERS[chapIdx];
+      let enc = chap.encounters[encIdx];
+
+      // 魔王進化門檻（無彈窗干擾，未達進化自動派本關巡邏小怪練等！）
+      if (enc.requireEvoIndex !== undefined && state.evoIndex < enc.requireEvoIndex) {
+        const mobs = chap.encounters.filter((e) => e.requireEvoIndex === undefined);
+        if (mobs.length) {
+          enc = mobs[Math.floor(Math.random() * mobs.length)];
+          state.encounterIndex = Math.max(0, encIdx - 1);
+        }
+      }
+
+      const tpl = ENEMY_TEMPLATES[enc.template];
+      state.activeTpl = tpl;
+      state.activeCount = enc.count || 1;
+      state.activeLabel = enc.label || tpl.name;
+      state.enemyMaxHp = tpl.hp * state.activeCount;
+      state.enemyHp = state.enemyMaxHp;
+
+      $('arena-2d').className = `arena-2d biome-${chapIdx}`;
+      updateBattleUI();
+      $('b-subtitle').className = 'subtitle';
+      $('b-subtitle').textContent = `⚔️ ${chap.name}：遭遇【${state.activeLabel}】！`;
+      nextBattleWord();
+      scheduleActiveEnemyAttack();
+    }
+
+    function updateBattleUI() {
+      const evo = getEvo();
+      const chap = CHAPTERS[state.chapterIndex];
+      $('b-stage-title').textContent = `${chap.name}（${state.encounterIndex + 1} / ${chap.encounters.length}）`;
+      $('p-sprite').textContent = MODEL_ICON[evo.modelType] || '🔵';
+      $('p-name').textContent = `⭐ ${evo.name}`;
+      $('p-nums').textContent = `HP ${state.hp}/${state.maxHp} ｜ ATK ${state.atk} ｜ 🧪 ${state.potions}`;
+      $('p-hp-bar').style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
+      $('p-exp-txt').textContent = evo.nextExp ? `EXP ${state.exp} / ${evo.nextExp}` : `EXP ${state.exp} (MAX)`;
+      $('p-exp-bar').style.width = evo.nextExp ? `${Math.min(100, (state.exp / evo.nextExp) * 100)}%` : '100%';
+
+      $('e-sprite').textContent = MODEL_ICON[state.activeTpl.modelType] || '👾';
+      $('e-name').textContent = state.activeLabel;
+      $('e-nums').textContent = `HP ${Math.max(0, state.enemyHp)}/${state.enemyMaxHp} ｜ EXP +${state.activeTpl.xp * state.activeCount}`;
+      $('e-hp-bar').style.width = `${Math.max(0, (state.enemyHp / state.enemyMaxHp) * 100)}%`;
+      $('b-btn-mic').classList.toggle('hidden', state.isListening || probe.sttUnavailable);
+    }
+
+    function nextBattleWord() {
+      if (state.deckChap !== state.chapterIndex || !state.deck.length) {
+        const wrongNames = state.vocabLog.wrong.map((x) => x.word || x);
+        state.deck = getChapterWordPool(state.words, state.chapterIndex, wrongNames, state.recentWords);
+        state.deckChap = state.chapterIndex;
+      }
+      const w = state.deck.shift();
+      state.curWord = w;
+      state.recentWords.push(w.word.toLowerCase());
+      if (state.recentWords.length > 22) state.recentWords.shift();
+
+      if (state.isListening) {
+        $('q-word').textContent = '🔊 聽音辨字';
+        $('q-zh').textContent = `中文提示：${w.meaning}`;
+      } else {
+        $('q-word').textContent = w.word;
+        $('q-zh').textContent = `${w.meaning} ${w.phonetic || ''}`;
+      }
+
+      const opts = state.evoIndex >= 3
+        ? buildConfusableChoices(w, state.words, 4)
+        : [...(w.backupOptions || [w.word])].sort(() => Math.random() - 0.5);
+
+      const grid = $('b-choices');
+      grid.innerHTML = '';
+      opts.forEach((opt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          if (state.locked) return;
+          if (checkAnswerMatch([opt], [w.word, ...(w.acceptKeywords || [])], 0.95)) {
+            b.classList.add('ok');
+            onCorrect(opt);
+          } else {
+            b.classList.add('no');
+            b.disabled = true;
+            onWrong(opt);
+          }
+        });
+        grid.appendChild(b);
+      });
+      setTimeout(() => speakText(w.word, 'en-US'), 200);
+    }
+
+    function scheduleActiveEnemyAttack() {
+      if (state.ultTimer) { clearTimeout(state.ultTimer); state.ultTimer = null; }
+      if (state.evoIndex < 3 || state.locked || state.enemyHp <= 0) return;
+      state.ultTimer = setTimeout(() => {
+        if (state.locked || state.enemyHp <= 0 || state.ultActive) return;
+        const isUlt = Math.random() < (state.activeTpl.isBoss ? 0.55 : 0.4);
+        state.ultActive = true;
+        const total = isUlt ? 8000 : 3400;
+        const start = performance.now();
+        const bar = $('b-ult-bar');
+        bar.classList.remove('hidden');
+        bar.classList.toggle('warn', !isUlt);
+        $('b-ult-label').textContent = isUlt
+          ? `🔥 ${state.activeLabel} 施放【大絕招威壓】！限時內答對才能破解！`
+          : `⚠️ ${state.activeLabel} 主動突襲！快答對打斷！`;
+        state.ultInterval = setInterval(() => {
+          const rem = Math.max(0, total - (performance.now() - start));
+          $('b-ult-sec').textContent = `${(rem / 1000).toFixed(1)}s`;
+          $('b-ult-fill').style.width = `${(rem / total) * 100}%`;
+          if (rem <= 0) {
+            clearBattleTimers();
+            const dmg = isUlt ? Math.max(2, Math.ceil(state.maxHp * 0.35)) : 1;
+            applyPlayerDamage(dmg, isUlt ? `💥 大絕招命中 -${dmg} HP！` : `⚡ 敵方主動突襲 -${dmg} HP！`);
+            if (!state.locked && state.hp > 0) scheduleActiveEnemyAttack();
+          }
+        }, 100);
+      }, 7500 + Math.random() * 4000);
+    }
+
+    function onCorrect(ans) {
+      stopSpeaking();
+      sfx.hit();
+      state.vocabLog.correct.push({ word: state.curWord.word, meaning: state.curWord.meaning, at: new Date().toISOString() });
+      state.streak += 1;
+      if (state.ultActive) {
+        clearBattleTimers();
+        showToast('🛡️ 成功破解敵方攻勢！');
+        scheduleActiveEnemyAttack();
+      }
+      const evo = getEvo();
+      const sp = evo.specialTrigger;
+      let dmg = state.atk;
+      if (sp && state.streak % sp.streak === 0 && sp.type === 'half_hp') {
+        dmg = state.activeTpl.isBoss
+          ? Math.max(state.atk * 2, Math.ceil(state.enemyHp * 0.25))
+          : Math.max(state.atk, Math.ceil(state.enemyHp / 2));
+      }
+      state.enemyHp = Math.max(0, state.enemyHp - dmg);
+      $('e-sprite').classList.add('hit');
+      setTimeout(() => $('e-sprite').classList.remove('hit'), 350);
+      $('b-subtitle').className = 'subtitle ok';
+      $('b-subtitle').textContent = `✅ 答對「${ans}」！對 ${state.activeLabel} 造成 -${dmg} 傷害！`;
+      updateBattleUI();
+
+      if (state.enemyHp <= 0) {
+        onEnemyDefeated();
+      } else {
+        setTimeout(() => { if (!state.locked) nextBattleWord(); }, 550);
+      }
+    }
+
+    function onWrong(ans) {
+      sfx.miss();
+      state.vocabLog.wrong.push({ word: state.curWord.word, heard: ans, at: new Date().toISOString() });
+      state.streak = 0;
+      const dmg = Math.min(state.activeTpl.atk, Math.max(1, Math.ceil(state.maxHp * 0.35)));
+      applyPlayerDamage(dmg, `❌ 選到「${ans}」（正確是 ${state.curWord.word}）！受到 -${dmg} HP 反擊！`);
+    }
+
+    function applyPlayerDamage(dmg, msg) {
+      state.hp = Math.max(0, state.hp - dmg);
+      $('p-sprite').classList.add('hit');
+      setTimeout(() => $('p-sprite').classList.remove('hit'), 350);
+      $('b-subtitle').className = 'subtitle miss';
+      $('b-subtitle').textContent = msg;
+      updateBattleUI();
+
+      if (state.hp <= 0) {
+        clearBattleTimers();
+        if (state.potions > 0) {
+          state.potions -= 1;
+          state.hp = state.maxHp;
+          sfx.potion();
+          showToast(`🧪 自動使用復活藥水！原地滿血復活續戰【${state.activeLabel}】！`);
+          updateBattleUI();
+          nextBattleWord();
+          scheduleActiveEnemyAttack();
+        } else {
+          state.locked = true;
+          showToast('😇 勇者倒下了！返回世界地圖重整旗鼓！');
+          setTimeout(() => {
+            state.hp = state.maxHp;
+            renderMap();
+            showView('view-map');
+          }, 1400);
+        }
+      }
+    }
+
+    function onEnemyDefeated() {
+      state.locked = true;
+      clearBattleTimers();
+      sfx.victory();
+      const gained = state.activeTpl.xp * state.activeCount;
+      state.exp += gained;
+      showToast(`🎉 擊敗 ${state.activeLabel}！獲得 +${gained} EXP！`);
+
+      // 自動進化檢查
+      let evolved = false;
+      while (true) {
+        const cur = getEvo();
+        if (!cur.nextExp || state.exp < cur.nextExp || state.evoIndex + 1 >= PLAYER_EVOLUTIONS.length) break;
+        state.exp -= cur.nextExp;
+        state.evoIndex += 1;
+        const next = getEvo();
+        state.maxHp = next.maxHp;
+        state.hp = next.maxHp;
+        state.atk = next.atk;
+        evolved = true;
+      }
+
+      const proceed = () => {
+        const chap = CHAPTERS[state.chapterIndex];
+        if (state.encounterIndex + 1 < chap.encounters.length) {
+          loadEncounter(state.chapterIndex, state.encounterIndex + 1);
+        } else {
+          sfx.stageClear();
+          state.cleared.add(state.chapterIndex);
+          try { localStorage.setItem('monster_cleared_chapters', JSON.stringify([...state.cleared])); } catch {}
+          state.potions += 1;
+          if (state.chapterIndex + 1 >= CHAPTERS.length) {
+            showToast('🏆 恭喜擊敗暗黑龍！奪回家鄉水池！');
+            renderMap();
+            showView('view-map');
+          } else {
+            state.chapterIndex += 1;
+            state.shopClaimed = false;
+            openVillage();
+          }
+        }
+      };
+
+      if (evolved) {
+        sfx.evolve();
+        $('p-sprite').classList.add('evo-glow');
+        $('b-subtitle').className = 'subtitle ok';
+        $('b-subtitle').textContent = `✨ 喔！全身發光！自動進化成【${getEvo().name}】（ATK ${state.atk} / HP ${state.maxHp}）！`;
+        updateBattleUI();
+        setTimeout(() => {
+          $('p-sprite').classList.remove('evo-glow');
+          proceed();
+        }, 2600);
+      } else {
+        updateBattleUI();
+        setTimeout(proceed, 950);
+      }
+    }
+
+    $('b-btn-hear').addEventListener('click', () => { if (state.curWord) speakText(state.curWord.word, 'en-US'); });
+    $('b-btn-mic').addEventListener('click', () => {
+      if (state.locked || !state.curWord) return;
+      sfx.micOn();
+      $('b-subtitle').textContent = `🔴 收音中…請唸出「${state.curWord.word}」`;
+      voice.start({
+        lang: 'en-US',
+        maxMs: 6000,
+        onFinish: (t) => {
+          if (checkAnswerMatch(t, [state.curWord.word, ...(state.curWord.acceptKeywords || [])], 0.70)) onCorrect(t[0] || state.curWord.word);
+          else onWrong(t[0] || '未辨識');
+        },
+        onError: (m) => { $('b-subtitle').textContent = m; },
+      });
+    });
+
+    async function doSave() {
+      const evo = getEvo();
+      const res = await saveGameProgress({
+        studentProfile: state.profile,
+        vocabLog: state.vocabLog,
+        characterStats: {
+          evoIndex: state.evoIndex, formId: evo.id, formName: evo.name,
+          hp: state.hp, maxHp: state.maxHp, atk: state.atk, exp: state.exp,
+          potions: state.potions, chapterIndex: state.chapterIndex, stageIndex: state.chapterIndex,
+        },
+      });
+      showToast(res.savedToDisk ? `💾 已存檔至 ${res.folder}` : '💾 已儲存至本機快取');
+    }
+    $('b-btn-save').addEventListener('click', doSave);
+    $('b-btn-map').addEventListener('click', () => { clearBattleTimers(); renderMap(); showView('view-map'); });
+
+    // === 6. 和平村莊（複習考核＋存檔店） ===
+    let vDeck = [], vIdx = 0, vOk = 0;
+    function openVillage() {
+      clearBattleTimers();
+      showView('view-village');
+      $('v-quiz-box').classList.add('hidden');
+      const nextName = CHAPTERS[Math.min(state.chapterIndex, CHAPTERS.length - 1)].name;
+      $('v-status').textContent = `目前形態：${getEvo().name} ｜ 復活藥水 x${state.potions} ｜ 下一站：${nextName}`;
+    }
+
+    $('v-btn-map').addEventListener('click', () => { renderMap(); showView('view-map'); });
+    $('v-btn-next').addEventListener('click', () => startChapter(state.chapterIndex));
+    $('v-btn-save').addEventListener('click', async () => {
+      if (!state.shopClaimed) {
+        state.shopClaimed = true;
+        state.potions += 1;
+        sfx.potion();
+      }
+      await doSave();
+      openVillage();
+    });
+
+    $('v-btn-quiz').addEventListener('click', () => {
+      const prevIdx = Math.max(0, state.chapterIndex - 1);
+      vDeck = buildElderQuizDeck(state.words, prevIdx, state.chapterIndex, state.vocabLog.wrong, 5);
+      vIdx = 0; vOk = 0;
+      $('v-quiz-box').classList.remove('hidden');
+      renderVillageQuiz();
+    });
+
+    function renderVillageQuiz() {
+      if (vIdx >= vDeck.length) {
+        const pct = Math.round((vOk / Math.max(1, vDeck.length)) * 100);
+        $('vq-choices').innerHTML = '';
+        $('vq-msg').className = pct >= 70 ? 'subtitle ok' : 'subtitle miss';
+        $('vq-msg').textContent = pct >= 70
+          ? `🎉 通過村長考核（${pct}%）！可以點擊「⚔️ 直接前往下一關」出發囉！`
+          : `目前正確率 ${pct}%（需達 70%），請再點一次村長考核！`;
+        return;
+      }
+      const w = vDeck[vIdx];
+      $('vq-prog').textContent = `村長考核 ${vIdx + 1} / ${vDeck.length}（已答對 ${vOk} 題）`;
+      $('vq-word').textContent = state.isListening ? '🔊 聽音辨字' : w.word;
+      $('vq-zh').textContent = `中文提示：${w.meaning}`;
+      $('vq-msg').className = 'subtitle';
+      $('vq-msg').textContent = '請聽發音選出正確單字！';
+      const grid = $('vq-choices');
+      grid.innerHTML = '';
+      [...(w.backupOptions || [w.word])].sort(() => Math.random() - 0.5).forEach((opt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.textContent = opt;
+        b.addEventListener('click', () => {
+          if (checkAnswerMatch([opt], [w.word, ...(w.acceptKeywords || [])], 0.95)) {
+            vOk += 1; sfx.victory();
+            $('vq-msg').textContent = `✅ 答對「${opt}」！`;
+          } else {
+            sfx.miss();
+            $('vq-msg').textContent = `❌ 正確是「${w.word}」`;
+          }
+          vIdx += 1;
+          setTimeout(renderVillageQuiz, 650);
+        });
+        grid.appendChild(b);
+      });
+      setTimeout(() => speakText(w.word, 'en-US'), 200);
+    }
+    $('vq-hear').addEventListener('click', () => { if (vDeck[vIdx]) speakText(vDeck[vIdx].word, 'en-US'); });
+  </script>
+</body>
+</html>

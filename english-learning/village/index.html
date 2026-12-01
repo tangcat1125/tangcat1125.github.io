@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>怪物的英文大作戰｜史萊姆和平村莊</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="village-canvas" aria-label="3D 史萊姆和平村莊"></canvas>
+
+  <!-- 頂部狀態列 -->
+  <header class="top-bar">
+    <div class="info-pill">
+      <strong id="v-banner">🏡 史萊姆和平村莊（過關獎勵：🧪 復活藥水 +1！）</strong>
+    </div>
+    <div class="stat-pills">
+      <span class="pill" id="v-form">💙 藍色史萊姆</span>
+      <span class="pill" id="v-potion">🧪 復活藥水 x1</span>
+      <button id="btn-bgm" class="pill btn-pill" type="button">🎵 音樂：開</button>
+    </div>
+  </header>
+
+  <!-- 底部互動導覽按鈕（點擊後主角會跳躍過去！） -->
+  <nav class="village-dock">
+    <button id="btn-go-elder" class="dock-btn btn-elder" type="button">
+      🏠 跳去「村長家」<small>大隻藍史萊姆村長・複習與預習單字</small>
+    </button>
+    <button id="btn-go-shop" class="dock-btn btn-shop" type="button">
+      🟢 跳去「存檔商店」<small>綠色史萊姆・存檔再送復活藥水</small>
+    </button>
+    <button id="btn-next-chapter" class="dock-btn btn-next" type="button">
+      ⚔️ 前往下一關！<small id="next-chapter-name">第二關・暮光森林</small>
+    </button>
+  </nav>
+
+  <!-- 村長家單字複習 Modal -->
+  <section id="modal-elder" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>💙 村長大人的單字教室</h2>
+        <button class="close-btn" data-close="modal-elder" type="button">✕</button>
+      </div>
+      <p class="npc-talk">「小勇者辛苦啦！出發前先來複習上一關的單字，順便預習下一關的新單字吧！」</p>
+      <div class="tab-row">
+        <button id="tab-prev" class="tab-btn active" type="button">📖 上一關複習</button>
+        <button id="tab-next" class="tab-btn" type="button">✨ 下一關預習</button>
+        <button id="tab-quiz" class="tab-btn tab-quiz" type="button">🎯 村長 70% 出村考核</button>
+      </div>
+      <ul id="elder-word-list" class="word-list"></ul>
+
+      <!-- 村長 70% 複習預習對答考核區 -->
+      <div id="elder-quiz-panel" class="quiz-panel hidden">
+        <div id="quiz-progress" class="quiz-progress">考核題 1 / 5 ｜ 目前正確率：0%（達 70% 即准許出村！）</div>
+        <div class="quiz-word-box">
+          <div id="quiz-word" class="quiz-word">apple</div>
+          <div id="quiz-meaning" class="quiz-meaning">蘋果 /ˈæp.əl/</div>
+        </div>
+        <div id="quiz-feedback" class="quiz-feedback">請按「🎤 開口唸出」或下方四選一回答！</div>
+        <div class="quiz-voice-row">
+          <button id="btn-quiz-hear" class="hear-btn" type="button">🔊 聽發音</button>
+          <button id="btn-quiz-mic" class="action-btn btn-save-ok" type="button">🎤 開口唸出答案</button>
+        </div>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <div id="quiz-result-box" class="shop-result hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 綠色史萊姆存檔商店 Modal -->
+  <section id="modal-shop" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🟢 綠色史萊姆的存檔商店</h2>
+        <button class="close-btn" data-close="modal-shop" type="button">✕</button>
+      </div>
+      <p id="shop-talk" class="npc-talk">
+        「歡迎光臨！請問要不要儲存目前的冒險進度呢？存檔成功我就免費送你一瓶 <strong>🧪 復活藥水</strong> 喔！」
+      </p>
+      <div id="shop-result" class="shop-result hidden"></div>
+      <div class="shop-actions">
+        <button id="btn-confirm-save" class="action-btn btn-save-ok" type="button">💾 要！立即存檔（領取復活藥水）</button>
+        <button class="action-btn btn-cancel" data-close="modal-shop" type="button">先不用，謝謝</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 浮動通知 Toast -->
+  <div id="v-toast" class="v-toast hidden"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

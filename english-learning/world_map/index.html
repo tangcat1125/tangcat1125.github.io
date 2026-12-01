@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>怪物的英文大作戰｜世界大地圖</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="map-canvas" aria-label="3D 世界大地圖"></canvas>
+
+  <!-- 頂部勇者狀態與返回首頁 -->
+  <header class="map-header">
+    <div class="hero-pill">
+      <strong id="m-player">💙 Sunny（3年級）｜ 藍色史萊姆</strong>
+      <span id="m-mode" class="mode-chip">🎤 口語辨識模式</span>
+    </div>
+    <div class="header-actions">
+      <a href="../village/index.html" class="top-btn btn-village">🏡 前往和平村莊</a>
+      <a href="../story_home/index.html" class="top-btn btn-home">🏠 返回故事首頁</a>
+    </div>
+  </header>
+
+  <!-- 浮動 3D 節點標籤層 -->
+  <div id="node-labels" class="node-labels" aria-hidden="true"></div>
+
+  <!-- 底部選關卡面板與出發按鈕 -->
+  <section class="map-dock">
+    <div class="stage-strip" id="stage-strip"></div>
+
+    <div class="selected-card">
+      <div class="sel-info">
+        <div id="sel-title" class="sel-title">第一關・山野小徑</div>
+        <div id="sel-desc" class="sel-desc">遭遇：壞蛋藍色史萊姆、紅色史萊姆、沼澤殭屍</div>
+      </div>
+      <button id="btn-enter-stage" class="enter-btn" type="button">⚔️ 出發挑戰此關卡！</button>
+    </div>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
