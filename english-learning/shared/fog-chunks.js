@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 真實大氣遠景柔霧＋依魔王地貌設計的冒險道路與分塊景色系統 (shared/fog-chunks.js) ===
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { createRollingTerrain, createDenseVoxelForest } from './world-builder.js';

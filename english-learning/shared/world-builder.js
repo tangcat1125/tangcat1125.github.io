@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 高精細微體素自然場景、起伏地形、雕塑級微體素森林、雲朵遠山與精緻木屋 (shared/world-builder.js) ===
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 

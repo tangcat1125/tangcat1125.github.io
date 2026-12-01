@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 學生匿名檔案、存檔管理與老師 Admin 分析引擎 (shared/save-manager.js) ===
 
 const LS_SAVES_KEY = 'monster_english_battle_saves_v2';

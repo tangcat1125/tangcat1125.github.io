@@ -389,3 +389,31 @@ html, body {
   text-wrap: balance;
   line-height: 1.6;
 }
+
+
+/* 開頭共同開發者署名徽章（左上角精緻半透明膠囊） */
+.co-dev-badge {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 20;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1.5px solid rgba(254, 240, 138, 0.65);
+  color: #fef08a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 680px) {
+  .co-dev-badge {
+    top: 8px;
+    left: 8px;
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
+}

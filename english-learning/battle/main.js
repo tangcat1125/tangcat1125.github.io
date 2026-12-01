@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 正式前 45 度戰鬥主程式（章節制、小組敵人、70%語音容錯、飄飛EXP、復活藥水、暗黑龍泡澡戰前演出、進村與結局） ===
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { setupNaturalLighting } from '../shared/lighting.js';

@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 獨立 3D 村莊場景：讀檔起始點＋大隻藍史萊姆村長 70% 出村考核＋綠史萊姆存檔店 (village/main.js) ===
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { setupNaturalLighting } from '../shared/lighting.js';

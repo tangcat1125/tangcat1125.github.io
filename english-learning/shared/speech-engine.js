@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === Web Speech API 寬鬆語音辨識引擎（支援 70%-80% 模糊相似度容錯＋手機即時搶答辨識＋收音期間自動靜音）(shared/speech-engine.js) ===
 import { sfx, stopSpeaking } from './audio-sfx.js';
 

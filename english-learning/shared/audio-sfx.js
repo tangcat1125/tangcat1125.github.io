@@ -1,3 +1,7 @@
+// ============================================================================
+// 《怪物的英文大作戰》｜由 Antigravity Neon 與 貓老師 共同開發
+// Co-developed by Antigravity Neon & Cat Teacher (貓老師)
+// ============================================================================
 // === 音樂與音效核心（主頁／村莊／大地圖使用 Across_the_Uncharted_Plains.mp3；作戰使用原創數位戰鬥曲；口說／聽發音自動靜音所有音樂）(shared/audio-sfx.js) ===
 
 const MAIN_THEME_URL = new URL('../music/Across_the_Uncharted_Plains.mp3', import.meta.url).href;
