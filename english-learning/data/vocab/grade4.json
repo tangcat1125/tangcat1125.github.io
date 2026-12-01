@@ -13,10 +13,10 @@
       "slow"
     ],
     "backupOptions": [
-      "egg",
-      "market",
-      "island",
-      "slow"
+      "three",
+      "frog",
+      "slow",
+      "old"
     ]
   },
   {
@@ -33,10 +33,10 @@
       "aunt"
     ],
     "backupOptions": [
-      "zebra",
-      "mirror",
-      "science",
-      "aunt"
+      "horse",
+      "walk",
+      "aunt",
+      "hair"
     ]
   },
   {
@@ -53,10 +53,10 @@
       "tiger"
     ],
     "backupOptions": [
+      "sing",
       "tiger",
-      "morning",
-      "strong",
-      "kind"
+      "peach",
+      "cap"
     ]
   },
   {
@@ -73,10 +73,10 @@
       "cola"
     ],
     "backupOptions": [
+      "bag",
       "cola",
-      "build",
-      "clean",
-      "police"
+      "milk",
+      "medicine"
     ]
   },
   {
@@ -93,10 +93,10 @@
       "happy"
     ],
     "backupOptions": [
-      "quiet",
-      "April",
-      "tired",
-      "happy"
+      "four",
+      "yellow",
+      "happy",
+      "bedroom"
     ]
   },
   {
@@ -113,10 +113,10 @@
       "monkey"
     ],
     "backupOptions": [
-      "monkey",
-      "chef",
-      "dance",
-      "fly"
+      "fish",
+      "noodles",
+      "hand",
+      "monkey"
     ]
   },
   {
@@ -133,10 +133,10 @@
       "tooth"
     ],
     "backupOptions": [
-      "station",
-      "rabbit",
       "tooth",
-      "rice"
+      "snack",
+      "black",
+      "four"
     ]
   },
   {
@@ -153,10 +153,10 @@
       "zebra"
     ],
     "backupOptions": [
-      "write",
-      "cook",
       "zebra",
-      "lantern"
+      "banana",
+      "bear",
+      "mango"
     ]
   },
   {
@@ -173,10 +173,10 @@
       "snake"
     ],
     "backupOptions": [
-      "Taiwan",
       "snake",
-      "milk",
-      "cloud"
+      "dinner",
+      "ear",
+      "bread"
     ]
   },
   {
@@ -193,10 +193,10 @@
       "mother"
     ],
     "backupOptions": [
-      "cap",
-      "smile",
+      "cat",
+      "leg",
       "mother",
-      "learn"
+      "tea"
     ]
   },
   {
@@ -214,9 +214,9 @@
     ],
     "backupOptions": [
       "cake",
-      "island",
-      "February",
-      "homework"
+      "happy",
+      "pear",
+      "hot"
     ]
   },
   {
@@ -233,10 +233,10 @@
       "lion"
     ],
     "backupOptions": [
-      "bad",
-      "solve",
-      "monkey",
-      "lion"
+      "leg",
+      "lion",
+      "eight",
+      "skating"
     ]
   },
   {
@@ -253,9 +253,9 @@
       "arm"
     ],
     "backupOptions": [
-      "keyboard",
-      "bad",
-      "car",
+      "bowl",
+      "peach",
+      "cow",
       "arm"
     ]
   },
@@ -273,10 +273,10 @@
       "eye"
     ],
     "backupOptions": [
-      "island",
-      "camping",
-      "favorite",
-      "eye"
+      "lamp",
+      "medicine",
+      "eye",
+      "read"
     ]
   },
   {
@@ -293,10 +293,10 @@
       "small"
     ],
     "backupOptions": [
-      "sleep",
-      "small",
-      "shield",
-      "farmer"
+      "draw",
+      "shirt",
+      "long",
+      "small"
     ]
   },
   {
@@ -313,10 +313,10 @@
       "bread"
     ],
     "backupOptions": [
-      "Wednesday",
-      "science",
+      "banana",
       "bread",
-      "August"
+      "window",
+      "play"
     ]
   },
   {
@@ -333,9 +333,9 @@
       "fast"
     ],
     "backupOptions": [
-      "station",
-      "scooter",
-      "juice",
+      "elephant",
+      "foot",
+      "dress",
       "fast"
     ]
   },
@@ -354,9 +354,9 @@
     ],
     "backupOptions": [
       "grandpa",
-      "evening",
-      "toothache",
-      "December"
+      "bird",
+      "mouth",
+      "rice"
     ]
   },
   {
@@ -373,10 +373,10 @@
       "elephant"
     ],
     "backupOptions": [
-      "slow",
-      "pants",
-      "pilot",
-      "elephant"
+      "tall",
+      "elephant",
+      "cap",
+      "yard"
     ]
   },
   {
@@ -393,16 +393,16 @@
       "candy"
     ],
     "backupOptions": [
-      "hand",
+      "Sunday",
+      "sister",
       "candy",
-      "watch",
-      "join"
+      "hat"
     ]
   },
   {
-    "id": "g4_c1_21",
+    "id": "g4_c2_01",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "rice",
     "meaning": "米飯",
     "phonetic": "/raɪs/",
@@ -413,16 +413,16 @@
       "rice"
     ],
     "backupOptions": [
-      "thirsty",
-      "rice",
-      "sheep",
-      "kind"
+      "fast",
+      "tiger",
+      "chair",
+      "rice"
     ]
   },
   {
-    "id": "g4_c1_22",
+    "id": "g4_c2_02",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "brother",
     "meaning": "兄弟",
     "phonetic": "/ˈbrʌð.ər/",
@@ -433,16 +433,16 @@
       "brother"
     ],
     "backupOptions": [
-      "computer",
+      "nine",
       "brother",
-      "Sunday",
-      "explore"
+      "hot",
+      "snowy"
     ]
   },
   {
-    "id": "g4_c1_23",
+    "id": "g4_c2_03",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "short",
     "meaning": "矮的／短的",
     "phonetic": "/ʃɔːrt/",
@@ -453,16 +453,16 @@
       "short"
     ],
     "backupOptions": [
-      "hospital",
-      "neighbor",
-      "bad",
-      "short"
+      "write",
+      "short",
+      "cheese",
+      "slow"
     ]
   },
   {
-    "id": "g4_c1_24",
+    "id": "g4_c2_04",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "uncle",
     "meaning": "叔叔／舅舅",
     "phonetic": "/ˈʌŋ.kəl/",
@@ -473,16 +473,16 @@
       "uncle"
     ],
     "backupOptions": [
-      "notebook",
-      "student",
-      "math",
-      "uncle"
+      "breakfast",
+      "good",
+      "uncle",
+      "metro"
     ]
   },
   {
-    "id": "g4_c1_25",
+    "id": "g4_c2_05",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "bear",
     "meaning": "熊",
     "phonetic": "/bɛr/",
@@ -493,16 +493,16 @@
       "bear"
     ],
     "backupOptions": [
+      "big",
       "bear",
-      "ocean",
-      "balloon",
-      "surprised"
+      "family",
+      "grape"
     ]
   },
   {
-    "id": "g4_c1_26",
+    "id": "g4_c2_06",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "tall",
     "meaning": "高的",
     "phonetic": "/tɔːl/",
@@ -513,16 +513,16 @@
       "tall"
     ],
     "backupOptions": [
-      "September",
-      "phone",
       "tall",
-      "July"
+      "bear",
+      "leg",
+      "tooth"
     ]
   },
   {
-    "id": "g4_c1_27",
+    "id": "g4_c2_07",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "egg",
     "meaning": "雞蛋",
     "phonetic": "/ɛɡ/",
@@ -533,16 +533,16 @@
       "egg"
     ],
     "backupOptions": [
-      "snow",
-      "store",
-      "old",
+      "Saturday",
+      "jacket",
+      "seven",
       "egg"
     ]
   },
   {
-    "id": "g4_c1_28",
+    "id": "g4_c2_08",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "turtle",
     "meaning": "烏龜",
     "phonetic": "/ˈtɜːr.təl/",
@@ -553,16 +553,16 @@
       "turtle"
     ],
     "backupOptions": [
-      "baker",
-      "summer",
-      "mirror",
-      "turtle"
+      "grape",
+      "green",
+      "turtle",
+      "cook"
     ]
   },
   {
-    "id": "g4_c1_29",
+    "id": "g4_c2_09",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "father",
     "meaning": "爸爸",
     "phonetic": "/ˈfɑː.ðər/",
@@ -573,16 +573,16 @@
       "father"
     ],
     "backupOptions": [
-      "camping",
       "father",
-      "ship",
-      "Monday"
+      "apple",
+      "aunt",
+      "door"
     ]
   },
   {
-    "id": "g4_c1_30",
+    "id": "g4_c2_10",
     "grade": 4,
-    "chapter": 0,
+    "chapter": 1,
     "word": "nose",
     "meaning": "鼻子",
     "phonetic": "/noʊz/",
@@ -593,14 +593,14 @@
       "nose"
     ],
     "backupOptions": [
-      "sofa",
-      "believe",
       "nose",
-      "bakery"
+      "pen",
+      "skating",
+      "cat"
     ]
   },
   {
-    "id": "g4_c2_01",
+    "id": "g4_c2_11",
     "grade": 4,
     "chapter": 1,
     "word": "big",
@@ -613,14 +613,14 @@
       "big"
     ],
     "backupOptions": [
-      "math",
-      "March",
       "big",
-      "skirt"
+      "cook",
+      "draw",
+      "eight"
     ]
   },
   {
-    "id": "g4_c2_02",
+    "id": "g4_c2_12",
     "grade": 4,
     "chapter": 1,
     "word": "good",
@@ -633,14 +633,14 @@
       "good"
     ],
     "backupOptions": [
-      "expensive",
-      "snow",
-      "good",
-      "head"
+      "museum",
+      "eat",
+      "wash",
+      "good"
     ]
   },
   {
-    "id": "g4_c2_03",
+    "id": "g4_c2_13",
     "grade": 4,
     "chapter": 1,
     "word": "angry",
@@ -653,14 +653,14 @@
       "angry"
     ],
     "backupOptions": [
-      "eat",
-      "England",
-      "evening",
-      "angry"
+      "blue",
+      "angry",
+      "fork",
+      "skating"
     ]
   },
   {
-    "id": "g4_c2_04",
+    "id": "g4_c2_14",
     "grade": 4,
     "chapter": 1,
     "word": "family",
@@ -673,14 +673,14 @@
       "family"
     ],
     "backupOptions": [
+      "black",
+      "warm",
       "family",
-      "new",
-      "star",
-      "cloudy"
+      "jacket"
     ]
   },
   {
-    "id": "g4_c2_05",
+    "id": "g4_c2_15",
     "grade": 4,
     "chapter": 1,
     "word": "sheep",
@@ -693,14 +693,14 @@
       "sheep"
     ],
     "backupOptions": [
-      "badminton",
+      "zebra",
+      "tall",
       "sheep",
-      "think",
-      "fast"
+      "cookie"
     ]
   },
   {
-    "id": "g4_c2_06",
+    "id": "g4_c2_16",
     "grade": 4,
     "chapter": 1,
     "word": "baby",
@@ -713,14 +713,14 @@
       "baby"
     ],
     "backupOptions": [
-      "wind",
-      "cute",
+      "chef",
+      "bathroom",
       "baby",
-      "Chinese"
+      "old"
     ]
   },
   {
-    "id": "g4_c2_07",
+    "id": "g4_c2_17",
     "grade": 4,
     "chapter": 1,
     "word": "leg",
@@ -733,14 +733,14 @@
       "leg"
     ],
     "backupOptions": [
-      "egg",
-      "art",
-      "store",
-      "leg"
+      "cup",
+      "leg",
+      "short",
+      "hiking"
     ]
   },
   {
-    "id": "g4_c2_08",
+    "id": "g4_c2_18",
     "grade": 4,
     "chapter": 1,
     "word": "old",
@@ -753,14 +753,14 @@
       "old"
     ],
     "backupOptions": [
-      "snake",
-      "dance",
+      "foot",
+      "bee",
       "old",
-      "cool"
+      "eraser"
     ]
   },
   {
-    "id": "g4_c2_09",
+    "id": "g4_c2_19",
     "grade": 4,
     "chapter": 1,
     "word": "tired",
@@ -774,13 +774,13 @@
     ],
     "backupOptions": [
       "tired",
-      "listen",
-      "rainbow",
-      "snack"
+      "jacket",
+      "draw",
+      "peach"
     ]
   },
   {
-    "id": "g4_c2_10",
+    "id": "g4_c2_20",
     "grade": 4,
     "chapter": 1,
     "word": "long",
@@ -793,14 +793,14 @@
       "long"
     ],
     "backupOptions": [
-      "egg",
-      "restaurant",
-      "long",
-      "picnic"
+      "angry",
+      "white",
+      "blue",
+      "long"
     ]
   },
   {
-    "id": "g4_c2_11",
+    "id": "g4_c2_21",
     "grade": 4,
     "chapter": 1,
     "word": "soup",
@@ -813,14 +813,14 @@
       "soup"
     ],
     "backupOptions": [
-      "walk",
+      "horse",
+      "duck",
       "soup",
-      "message",
-      "metro"
+      "father"
     ]
   },
   {
-    "id": "g4_c2_12",
+    "id": "g4_c2_22",
     "grade": 4,
     "chapter": 1,
     "word": "ear",
@@ -833,14 +833,14 @@
       "ear"
     ],
     "backupOptions": [
-      "panda",
-      "concert",
+      "marker",
       "ear",
-      "run"
+      "angry",
+      "sister"
     ]
   },
   {
-    "id": "g4_c2_13",
+    "id": "g4_c2_23",
     "grade": 4,
     "chapter": 1,
     "word": "juice",
@@ -853,14 +853,14 @@
       "juice"
     ],
     "backupOptions": [
-      "picnic",
-      "island",
-      "artist",
-      "juice"
+      "two",
+      "brother",
+      "juice",
+      "socks"
     ]
   },
   {
-    "id": "g4_c2_14",
+    "id": "g4_c2_24",
     "grade": 4,
     "chapter": 1,
     "word": "cute",
@@ -873,14 +873,14 @@
       "cute"
     ],
     "backupOptions": [
-      "healthy",
-      "science",
-      "school",
-      "cute"
+      "cute",
+      "hair",
+      "hen",
+      "write"
     ]
   },
   {
-    "id": "g4_c2_15",
+    "id": "g4_c2_25",
     "grade": 4,
     "chapter": 1,
     "word": "hand",
@@ -893,14 +893,14 @@
       "hand"
     ],
     "backupOptions": [
+      "eat",
+      "frog",
       "hand",
-      "bread",
-      "windy",
-      "music"
+      "teacher"
     ]
   },
   {
-    "id": "g4_c2_16",
+    "id": "g4_c2_26",
     "grade": 4,
     "chapter": 1,
     "word": "milk",
@@ -913,14 +913,14 @@
       "milk"
     ],
     "backupOptions": [
-      "different",
-      "England",
-      "milk",
-      "scooter"
+      "rice",
+      "fork",
+      "blue",
+      "milk"
     ]
   },
   {
-    "id": "g4_c2_17",
+    "id": "g4_c2_27",
     "grade": 4,
     "chapter": 1,
     "word": "salad",
@@ -933,14 +933,14 @@
       "salad"
     ],
     "backupOptions": [
+      "Friday",
       "salad",
-      "December",
-      "bed",
-      "Sunday"
+      "drink",
+      "thirsty"
     ]
   },
   {
-    "id": "g4_c2_18",
+    "id": "g4_c2_28",
     "grade": 4,
     "chapter": 1,
     "word": "sad",
@@ -953,14 +953,14 @@
       "sad"
     ],
     "backupOptions": [
-      "sad",
-      "evening",
-      "brave",
-      "water"
+      "spoon",
+      "tooth",
+      "water",
+      "sad"
     ]
   },
   {
-    "id": "g4_c2_19",
+    "id": "g4_c2_29",
     "grade": 4,
     "chapter": 1,
     "word": "grandma",
@@ -973,14 +973,14 @@
       "grandma"
     ],
     "backupOptions": [
-      "grandma",
-      "candy",
-      "farmer",
-      "morning"
+      "sleep",
+      "play",
+      "new",
+      "grandma"
     ]
   },
   {
-    "id": "g4_c2_20",
+    "id": "g4_c2_30",
     "grade": 4,
     "chapter": 1,
     "word": "head",
@@ -993,520 +993,520 @@
       "head"
     ],
     "backupOptions": [
-      "airport",
-      "aunt",
-      "family",
-      "head"
+      "fast",
+      "head",
+      "bee",
+      "medicine"
     ]
   },
   {
-    "id": "g4_c2_21",
+    "id": "g4_c3_01",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "hungry",
     "meaning": "餓的",
     "phonetic": "/ˈhʌŋ.ɡri/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "心情",
     "hint": "【心情】提示：字首是「h」，共 6 個字母！",
     "acceptKeywords": [
       "hungry"
     ],
     "backupOptions": [
-      "lunch",
-      "different",
-      "afternoon",
-      "hungry"
+      "board",
+      "hungry",
+      "cheese",
+      "teacher"
     ]
   },
   {
-    "id": "g4_c2_22",
+    "id": "g4_c3_02",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "rabbit",
     "meaning": "兔子",
     "phonetic": "/ˈræb.ɪt/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動物",
     "hint": "【動物】提示：字首是「r」，共 6 個字母！",
     "acceptKeywords": [
       "rabbit"
     ],
     "backupOptions": [
-      "rabbit",
-      "bedroom",
-      "baker",
-      "gentle"
+      "mirror",
+      "wash",
+      "angry",
+      "rabbit"
     ]
   },
   {
-    "id": "g4_c2_23",
+    "id": "g4_c3_03",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "water",
     "meaning": "水",
     "phonetic": "/ˈwɔː.tər/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "飲料",
     "hint": "【飲料】提示：字首是「w」，共 5 個字母！",
     "acceptKeywords": [
       "water"
     ],
     "backupOptions": [
-      "water",
-      "horse",
-      "April",
-      "ocean"
+      "orange",
+      "cold",
+      "sunny",
+      "water"
     ]
   },
   {
-    "id": "g4_c2_24",
+    "id": "g4_c3_04",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "pizza",
     "meaning": "披薩",
     "phonetic": "/ˈpiːt.sə/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "食物",
     "hint": "【食物】提示：字首是「p」，共 5 個字母！",
     "acceptKeywords": [
       "pizza"
     ],
     "backupOptions": [
-      "star",
-      "Friday",
-      "flower",
-      "pizza"
+      "pizza",
+      "nine",
+      "bag",
+      "metro"
     ]
   },
   {
-    "id": "g4_c2_25",
+    "id": "g4_c3_05",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "noodles",
     "meaning": "麵條",
     "phonetic": "/ˈnuː.dəlz/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "食物",
     "hint": "【食物】提示：字首是「n」，共 7 個字母！",
     "acceptKeywords": [
       "noodles"
     ],
     "backupOptions": [
-      "delicious",
-      "tennis",
+      "noodles",
+      "Thursday",
       "rabbit",
-      "noodles"
+      "baker"
     ]
   },
   {
-    "id": "g4_c2_26",
+    "id": "g4_c3_06",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "foot",
     "meaning": "腳",
     "phonetic": "/fʊt/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "身體",
     "hint": "【身體】提示：字首是「f」，共 4 個字母！",
     "acceptKeywords": [
       "foot"
     ],
     "backupOptions": [
-      "neighbor",
-      "scooter",
+      "skating",
+      "summer",
       "foot",
-      "forest"
+      "cookie"
     ]
   },
   {
-    "id": "g4_c2_27",
+    "id": "g4_c3_07",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "panda",
     "meaning": "熊貓",
     "phonetic": "/ˈpæn.də/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動物",
     "hint": "【動物】提示：字首是「p」，共 5 個字母！",
     "acceptKeywords": [
       "panda"
     ],
     "backupOptions": [
-      "police",
-      "panda",
-      "earth",
-      "popular"
+      "camping",
+      "warm",
+      "windy",
+      "panda"
     ]
   },
   {
-    "id": "g4_c2_28",
+    "id": "g4_c3_08",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "thirsty",
     "meaning": "口渴的",
     "phonetic": "/ˈθɜːr.sti/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "心情",
     "hint": "【心情】提示：字首是「t」，共 7 個字母！",
     "acceptKeywords": [
       "thirsty"
     ],
     "backupOptions": [
+      "uncle",
       "thirsty",
-      "cookie",
-      "bedroom",
-      "understand"
+      "skirt",
+      "bird"
     ]
   },
   {
-    "id": "g4_c2_29",
+    "id": "g4_c3_09",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "tea",
     "meaning": "茶",
     "phonetic": "/tiː/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "飲料",
     "hint": "【飲料】提示：字首是「t」，共 3 個字母！",
     "acceptKeywords": [
       "tea"
     ],
     "backupOptions": [
-      "father",
-      "star",
-      "baby",
+      "banana",
+      "bee",
+      "face",
       "tea"
     ]
   },
   {
-    "id": "g4_c2_30",
+    "id": "g4_c3_10",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "hair",
     "meaning": "頭髮",
     "phonetic": "/hɛr/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "身體",
     "hint": "【身體】提示：字首是「h」，共 4 個字母！",
     "acceptKeywords": [
       "hair"
     ],
     "backupOptions": [
-      "hungry",
-      "hand",
-      "basketball",
-      "hair"
+      "sister",
+      "hair",
+      "yard",
+      "tea"
     ]
   },
   {
-    "id": "g4_c2_31",
+    "id": "g4_c3_11",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "giraffe",
     "meaning": "長頸鹿",
     "phonetic": "/dʒəˈræf/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動物",
     "hint": "【動物】提示：字首是「g」，共 7 個字母！",
     "acceptKeywords": [
       "giraffe"
     ],
     "backupOptions": [
-      "face",
-      "cookie",
-      "doctor",
-      "giraffe"
+      "tired",
+      "chair",
+      "giraffe",
+      "cold"
     ]
   },
   {
-    "id": "g4_c2_32",
+    "id": "g4_c3_12",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "cheese",
     "meaning": "起司",
     "phonetic": "/tʃiːz/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "食物",
     "hint": "【食物】提示：字首是「c」，共 6 個字母！",
     "acceptKeywords": [
       "cheese"
     ],
     "backupOptions": [
-      "dark",
-      "heavy",
-      "homework",
-      "cheese"
+      "cheese",
+      "pants",
+      "pizza",
+      "six"
     ]
   },
   {
-    "id": "g4_c2_33",
+    "id": "g4_c3_13",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "new",
     "meaning": "新的",
     "phonetic": "/nuː/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "形容詞",
     "hint": "【形容詞】提示：字首是「n」，共 3 個字母！",
     "acceptKeywords": [
       "new"
     ],
     "backupOptions": [
-      "wind",
-      "treasure",
+      "bakery",
       "new",
-      "heavy"
+      "foot",
+      "doctor"
     ]
   },
   {
-    "id": "g4_c2_34",
+    "id": "g4_c3_14",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "cookie",
     "meaning": "餅乾",
     "phonetic": "/ˈkʊk.i/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "食物",
     "hint": "【食物】提示：字首是「c」，共 6 個字母！",
     "acceptKeywords": [
       "cookie"
     ],
     "backupOptions": [
-      "spring",
+      "warm",
+      "bakery",
       "cookie",
-      "English",
-      "wonderful"
+      "boat"
     ]
   },
   {
-    "id": "g4_c2_35",
+    "id": "g4_c3_15",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "horse",
     "meaning": "馬",
     "phonetic": "/hɔːrs/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動物",
     "hint": "【動物】提示：字首是「h」，共 5 個字母！",
     "acceptKeywords": [
       "horse"
     ],
     "backupOptions": [
-      "eye",
-      "horse",
-      "dinner",
-      "cake"
+      "new",
+      "bed",
+      "drink",
+      "horse"
     ]
   },
   {
-    "id": "g4_c2_36",
+    "id": "g4_c3_16",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "frog",
     "meaning": "青蛙",
     "phonetic": "/frɔːɡ/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動物",
     "hint": "【動物】提示：字首是「f」，共 4 個字母！",
     "acceptKeywords": [
       "frog"
     ],
     "backupOptions": [
-      "tired",
       "frog",
-      "cup",
-      "yesterday"
+      "big",
+      "Thursday",
+      "soup"
     ]
   },
   {
-    "id": "g4_c2_37",
+    "id": "g4_c3_17",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "bad",
     "meaning": "壞的",
     "phonetic": "/bæd/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "形容詞",
     "hint": "【形容詞】提示：字首是「b」，共 3 個字母！",
     "acceptKeywords": [
       "bad"
     ],
     "backupOptions": [
-      "stomachache",
-      "neighbor",
+      "sing",
       "bad",
-      "light"
+      "pink",
+      "snake"
     ]
   },
   {
-    "id": "g4_c2_38",
+    "id": "g4_c3_18",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "face",
     "meaning": "臉",
     "phonetic": "/feɪs/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "身體",
     "hint": "【身體】提示：字首是「f」，共 4 個字母！",
     "acceptKeywords": [
       "face"
     ],
     "backupOptions": [
-      "sing",
-      "beach",
-      "face",
-      "angry"
+      "pants",
+      "snack",
+      "skirt",
+      "face"
     ]
   },
   {
-    "id": "g4_c2_39",
+    "id": "g4_c3_19",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "mouth",
     "meaning": "嘴巴",
     "phonetic": "/maʊθ/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "身體",
     "hint": "【身體】提示：字首是「m」，共 5 個字母！",
     "acceptKeywords": [
       "mouth"
     ],
     "backupOptions": [
-      "sunny",
-      "practice",
+      "play",
+      "purple",
       "mouth",
-      "snack"
+      "cat"
     ]
   },
   {
-    "id": "g4_c2_40",
+    "id": "g4_c3_20",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "sister",
     "meaning": "姊妹",
     "phonetic": "/ˈsɪs.tər/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "家庭",
     "hint": "【家庭】提示：字首是「s」，共 6 個字母！",
     "acceptKeywords": [
       "sister"
     ],
     "backupOptions": [
-      "evening",
-      "sister",
-      "grandma",
-      "spoon"
+      "cake",
+      "sing",
+      "green",
+      "sister"
     ]
   },
   {
-    "id": "g4_c2_41",
+    "id": "g4_c3_21",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "run",
     "meaning": "跑步",
     "phonetic": "/rʌn/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動作",
     "hint": "【動作】提示：字首是「r」，共 3 個字母！",
     "acceptKeywords": [
       "run"
     ],
     "backupOptions": [
-      "run",
-      "snack",
-      "magic",
-      "November"
+      "new",
+      "eat",
+      "hungry",
+      "run"
     ]
   },
   {
-    "id": "g4_c2_42",
+    "id": "g4_c3_22",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "read",
     "meaning": "閱讀",
     "phonetic": "/riːd/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動作",
     "hint": "【動作】提示：字首是「r」，共 4 個字母！",
     "acceptKeywords": [
       "read"
     ],
     "backupOptions": [
-      "scooter",
-      "zebra",
+      "jacket",
       "read",
-      "strong"
+      "cloudy",
+      "Monday"
     ]
   },
   {
-    "id": "g4_c2_43",
+    "id": "g4_c3_23",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "fork",
     "meaning": "叉子",
     "phonetic": "/fɔːrk/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "物品",
     "hint": "【物品】提示：字首是「f」，共 4 個字母！",
     "acceptKeywords": [
       "fork"
     ],
     "backupOptions": [
-      "lantern",
-      "bathroom",
       "fork",
-      "art"
+      "five",
+      "key",
+      "apple"
     ]
   },
   {
-    "id": "g4_c2_44",
+    "id": "g4_c3_24",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "rainy",
     "meaning": "下雨的",
     "phonetic": "/ˈreɪ.ni/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "天氣",
     "hint": "【天氣】提示：字首是「r」，共 5 個字母！",
     "acceptKeywords": [
       "rainy"
     ],
     "backupOptions": [
-      "cake",
-      "table",
-      "smile",
-      "rainy"
+      "tea",
+      "milk",
+      "rainy",
+      "bee"
     ]
   },
   {
-    "id": "g4_c2_45",
+    "id": "g4_c3_25",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "cook",
     "meaning": "煮飯",
     "phonetic": "/kʊk/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動作",
     "hint": "【動作】提示：字首是「c」，共 4 個字母！",
     "acceptKeywords": [
       "cook"
     ],
     "backupOptions": [
-      "bear",
-      "cook",
-      "bowl",
-      "ship"
+      "pizza",
+      "medicine",
+      "eight",
+      "cook"
     ]
   },
   {
-    "id": "g4_c2_46",
+    "id": "g4_c3_26",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "yard",
     "meaning": "庭院",
     "phonetic": "/jɑːrd/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "房間",
     "hint": "【房間】提示：字首是「y」，共 4 個字母！",
     "acceptKeywords": [
@@ -1514,93 +1514,93 @@
     ],
     "backupOptions": [
       "yard",
-      "tennis",
-      "doctor",
-      "new"
+      "jacket",
+      "father",
+      "green"
     ]
   },
   {
-    "id": "g4_c2_47",
+    "id": "g4_c3_27",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "mirror",
     "meaning": "鏡子",
     "phonetic": "/ˈmɪr.ər/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "物品",
     "hint": "【物品】提示：字首是「m」，共 6 個字母！",
     "acceptKeywords": [
       "mirror"
     ],
     "backupOptions": [
-      "classmate",
-      "magic",
-      "mirror",
-      "sofa"
+      "fish",
+      "eat",
+      "play",
+      "mirror"
     ]
   },
   {
-    "id": "g4_c2_48",
+    "id": "g4_c3_28",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "wash",
     "meaning": "清洗",
     "phonetic": "/wɑːʃ/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "動作",
     "hint": "【動作】提示：字首是「w」，共 4 個字母！",
     "acceptKeywords": [
       "wash"
     ],
     "backupOptions": [
-      "bike",
-      "zebra",
       "wash",
-      "candy"
+      "zebra",
+      "farmer",
+      "sad"
     ]
   },
   {
-    "id": "g4_c2_49",
+    "id": "g4_c3_29",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "sofa",
     "meaning": "沙發",
     "phonetic": "/ˈsoʊ.fə/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "家具",
     "hint": "【家具】提示：字首是「s」，共 4 個字母！",
     "acceptKeywords": [
       "sofa"
     ],
     "backupOptions": [
-      "present",
-      "Tuesday",
-      "brother",
-      "sofa"
+      "bathroom",
+      "bed",
+      "sofa",
+      "grape"
     ]
   },
   {
-    "id": "g4_c2_50",
+    "id": "g4_c3_30",
     "grade": 4,
-    "chapter": 1,
+    "chapter": 2,
     "word": "Saturday",
     "meaning": "星期六",
     "phonetic": "/ˈsæt.ər.deɪ/",
-    "difficulty": 1,
+    "difficulty": 2,
     "topic": "星期",
     "hint": "【星期】提示：字首是「S」，共 8 個字母！",
     "acceptKeywords": [
       "saturday"
     ],
     "backupOptions": [
-      "big",
-      "cap",
       "Saturday",
-      "restaurant"
+      "drink",
+      "cheese",
+      "giraffe"
     ]
   },
   {
-    "id": "g4_c3_01",
+    "id": "g4_c3_31",
     "grade": 4,
     "chapter": 2,
     "word": "Friday",
@@ -1613,14 +1613,14 @@
       "friday"
     ],
     "backupOptions": [
-      "cook",
-      "answer",
       "Friday",
-      "headache"
+      "drink",
+      "door",
+      "tall"
     ]
   },
   {
-    "id": "g4_c3_02",
+    "id": "g4_c3_32",
     "grade": 4,
     "chapter": 2,
     "word": "Wednesday",
@@ -1633,14 +1633,14 @@
       "wednesday"
     ],
     "backupOptions": [
-      "watch",
-      "Wednesday",
       "clock",
-      "basketball"
+      "Wednesday",
+      "mother",
+      "stomachache"
     ]
   },
   {
-    "id": "g4_c3_03",
+    "id": "g4_c3_33",
     "grade": 4,
     "chapter": 2,
     "word": "cloudy",
@@ -1653,14 +1653,14 @@
       "cloudy"
     ],
     "backupOptions": [
-      "wash",
-      "car",
+      "skating",
       "cloudy",
-      "new"
+      "dining room",
+      "park"
     ]
   },
   {
-    "id": "g4_c3_04",
+    "id": "g4_c3_34",
     "grade": 4,
     "chapter": 2,
     "word": "key",
@@ -1673,14 +1673,14 @@
       "key"
     ],
     "backupOptions": [
-      "bedroom",
-      "festival",
       "key",
-      "shoes"
+      "pen",
+      "brother",
+      "slow"
     ]
   },
   {
-    "id": "g4_c3_05",
+    "id": "g4_c3_35",
     "grade": 4,
     "chapter": 2,
     "word": "Tuesday",
@@ -1693,16 +1693,16 @@
       "tuesday"
     ],
     "backupOptions": [
-      "planet",
-      "nose",
-      "Tuesday",
-      "wonderful"
+      "pen",
+      "living room",
+      "bear",
+      "Tuesday"
     ]
   },
   {
-    "id": "g4_c3_06",
+    "id": "g4_c4_01",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "play",
     "meaning": "玩耍",
     "phonetic": "/pleɪ/",
@@ -1713,16 +1713,16 @@
       "play"
     ],
     "backupOptions": [
-      "dark",
       "play",
-      "popular",
-      "math"
+      "key",
+      "soup",
+      "white"
     ]
   },
   {
-    "id": "g4_c3_07",
+    "id": "g4_c4_02",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "bedroom",
     "meaning": "臥室",
     "phonetic": "/ˈbɛd.ruːm/",
@@ -1733,16 +1733,16 @@
       "bedroom"
     ],
     "backupOptions": [
-      "computer",
       "bedroom",
-      "hand",
-      "snack"
+      "good",
+      "eat",
+      "bowl"
     ]
   },
   {
-    "id": "g4_c3_08",
+    "id": "g4_c4_03",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "lamp",
     "meaning": "檯燈",
     "phonetic": "/læmp/",
@@ -1753,16 +1753,16 @@
       "lamp"
     ],
     "backupOptions": [
-      "listen",
-      "wonderful",
-      "lamp",
-      "phone"
+      "Thursday",
+      "long",
+      "jump",
+      "lamp"
     ]
   },
   {
-    "id": "g4_c3_09",
+    "id": "g4_c4_04",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "hat",
     "meaning": "帽子",
     "phonetic": "/hæt/",
@@ -1773,16 +1773,16 @@
       "hat"
     ],
     "backupOptions": [
-      "park",
-      "teacher",
-      "hat",
-      "play"
+      "Friday",
+      "chair",
+      "dog",
+      "hat"
     ]
   },
   {
-    "id": "g4_c3_10",
+    "id": "g4_c4_05",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "shoes",
     "meaning": "鞋子",
     "phonetic": "/ʃuːz/",
@@ -1793,16 +1793,16 @@
       "shoes"
     ],
     "backupOptions": [
-      "restaurant",
+      "stomachache",
       "shoes",
-      "castle",
-      "picnic"
+      "fork",
+      "Thursday"
     ]
   },
   {
-    "id": "g4_c3_11",
+    "id": "g4_c4_06",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "fly",
     "meaning": "飛翔",
     "phonetic": "/flaɪ/",
@@ -1813,16 +1813,16 @@
       "fly"
     ],
     "backupOptions": [
-      "brave",
-      "pilot",
       "fly",
-      "basketball"
+      "rice",
+      "hen",
+      "post office"
     ]
   },
   {
-    "id": "g4_c3_12",
+    "id": "g4_c4_07",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "walk",
     "meaning": "走路",
     "phonetic": "/wɔːk/",
@@ -1833,16 +1833,16 @@
       "walk"
     ],
     "backupOptions": [
-      "video",
+      "soup",
+      "breakfast",
       "walk",
-      "guess",
-      "April"
+      "basketball"
     ]
   },
   {
-    "id": "g4_c3_13",
+    "id": "g4_c4_08",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "spoon",
     "meaning": "湯匙",
     "phonetic": "/spuːn/",
@@ -1853,16 +1853,16 @@
       "spoon"
     ],
     "backupOptions": [
-      "sleep",
-      "study",
-      "zebra",
-      "spoon"
+      "marker",
+      "spoon",
+      "hat",
+      "four"
     ]
   },
   {
-    "id": "g4_c3_14",
+    "id": "g4_c4_09",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "bathroom",
     "meaning": "浴室",
     "phonetic": "/ˈbæθ.ruːm/",
@@ -1873,16 +1873,16 @@
       "bathroom"
     ],
     "backupOptions": [
-      "baseball",
-      "friendly",
-      "tall",
+      "cup",
+      "grandpa",
+      "purple",
       "bathroom"
     ]
   },
   {
-    "id": "g4_c3_15",
+    "id": "g4_c4_10",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "cold",
     "meaning": "寒冷的",
     "phonetic": "/koʊld/",
@@ -1893,16 +1893,16 @@
       "cold"
     ],
     "backupOptions": [
-      "badminton",
-      "cold",
-      "long",
-      "favorite"
+      "tall",
+      "cloudy",
+      "basketball",
+      "cold"
     ]
   },
   {
-    "id": "g4_c3_16",
+    "id": "g4_c4_11",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "windy",
     "meaning": "有風的",
     "phonetic": "/ˈwɪn.di/",
@@ -1913,16 +1913,16 @@
       "windy"
     ],
     "backupOptions": [
-      "fever",
+      "Saturday",
+      "doctor",
       "windy",
-      "living room",
-      "jacket"
+      "bread"
     ]
   },
   {
-    "id": "g4_c3_17",
+    "id": "g4_c4_12",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "snowy",
     "meaning": "下雪的",
     "phonetic": "/ˈsnoʊ.i/",
@@ -1933,16 +1933,16 @@
       "snowy"
     ],
     "backupOptions": [
-      "snowy",
-      "toothache",
-      "dangerous",
-      "evening"
+      "stomachache",
+      "rabbit",
+      "key",
+      "snowy"
     ]
   },
   {
-    "id": "g4_c3_18",
+    "id": "g4_c4_13",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "sing",
     "meaning": "唱歌",
     "phonetic": "/sɪŋ/",
@@ -1953,16 +1953,16 @@
       "sing"
     ],
     "backupOptions": [
-      "station",
-      "jump",
+      "skirt",
+      "mango",
       "sing",
-      "pizza"
+      "pig"
     ]
   },
   {
-    "id": "g4_c3_19",
+    "id": "g4_c4_14",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "warm",
     "meaning": "溫暖的",
     "phonetic": "/wɔːrm/",
@@ -1973,16 +1973,16 @@
       "warm"
     ],
     "backupOptions": [
-      "enjoy",
+      "market",
       "warm",
-      "smile",
-      "Friday"
+      "lemon",
+      "snowy"
     ]
   },
   {
-    "id": "g4_c3_20",
+    "id": "g4_c4_15",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "socks",
     "meaning": "襪子",
     "phonetic": "/sɑːks/",
@@ -1993,16 +1993,16 @@
       "socks"
     ],
     "backupOptions": [
-      "Friday",
-      "village",
-      "socks",
-      "dark"
+      "hiking",
+      "monkey",
+      "fork",
+      "socks"
     ]
   },
   {
-    "id": "g4_c3_21",
+    "id": "g4_c4_16",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "drink",
     "meaning": "喝",
     "phonetic": "/drɪŋk/",
@@ -2013,16 +2013,16 @@
       "drink"
     ],
     "backupOptions": [
-      "bike",
+      "candy",
       "drink",
-      "star",
-      "metro"
+      "horse",
+      "hot"
     ]
   },
   {
-    "id": "g4_c3_22",
+    "id": "g4_c4_17",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "cool",
     "meaning": "涼爽的",
     "phonetic": "/kuːl/",
@@ -2033,16 +2033,16 @@
       "cool"
     ],
     "backupOptions": [
+      "window",
       "cool",
-      "homework",
-      "notebook",
-      "thirsty"
+      "mirror",
+      "doctor"
     ]
   },
   {
-    "id": "g4_c3_23",
+    "id": "g4_c4_18",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "Thursday",
     "meaning": "星期四",
     "phonetic": "/ˈθɜːrz.deɪ/",
@@ -2053,16 +2053,16 @@
       "thursday"
     ],
     "backupOptions": [
-      "history",
-      "rainy",
-      "Thursday",
-      "sad"
+      "cap",
+      "neighbor",
+      "coat",
+      "Thursday"
     ]
   },
   {
-    "id": "g4_c3_24",
+    "id": "g4_c4_19",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "pants",
     "meaning": "長褲",
     "phonetic": "/pænts/",
@@ -2073,16 +2073,16 @@
       "pants"
     ],
     "backupOptions": [
-      "sofa",
       "pants",
-      "internet",
-      "science"
+      "small",
+      "stomachache",
+      "breakfast"
     ]
   },
   {
-    "id": "g4_c3_25",
+    "id": "g4_c4_20",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "living room",
     "meaning": "客廳",
     "phonetic": "/ˈlɪv.ɪŋ ruːm/",
@@ -2093,16 +2093,16 @@
       "living room"
     ],
     "backupOptions": [
-      "skirt",
-      "scooter",
+      "fish",
+      "bag",
       "living room",
-      "afternoon"
+      "water"
     ]
   },
   {
-    "id": "g4_c3_26",
+    "id": "g4_c4_21",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "sunny",
     "meaning": "晴朗的",
     "phonetic": "/ˈsʌn.i/",
@@ -2113,16 +2113,16 @@
       "sunny"
     ],
     "backupOptions": [
-      "shoes",
       "sunny",
-      "remember",
-      "bowl"
+      "bear",
+      "socks",
+      "purple"
     ]
   },
   {
-    "id": "g4_c3_27",
+    "id": "g4_c4_22",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "write",
     "meaning": "寫字",
     "phonetic": "/raɪt/",
@@ -2133,16 +2133,16 @@
       "write"
     ],
     "backupOptions": [
-      "fever",
       "write",
-      "sun",
-      "baseball"
+      "duck",
+      "baker",
+      "family"
     ]
   },
   {
-    "id": "g4_c3_28",
+    "id": "g4_c4_23",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "bowl",
     "meaning": "碗",
     "phonetic": "/boʊl/",
@@ -2153,16 +2153,16 @@
       "bowl"
     ],
     "backupOptions": [
-      "understand",
+      "pants",
       "bowl",
-      "kind",
-      "balloon"
+      "pig",
+      "skating"
     ]
   },
   {
-    "id": "g4_c3_29",
+    "id": "g4_c4_24",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "skirt",
     "meaning": "裙子",
     "phonetic": "/skɜːrt/",
@@ -2173,16 +2173,16 @@
       "skirt"
     ],
     "backupOptions": [
-      "March",
-      "uncle",
+      "bird",
+      "pen",
       "skirt",
-      "today"
+      "spoon"
     ]
   },
   {
-    "id": "g4_c3_30",
+    "id": "g4_c4_25",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "cap",
     "meaning": "鴨舌帽",
     "phonetic": "/kæp/",
@@ -2193,16 +2193,16 @@
       "cap"
     ],
     "backupOptions": [
+      "Monday",
+      "salad",
       "cap",
-      "tennis",
-      "face",
-      "artist"
+      "swim"
     ]
   },
   {
-    "id": "g4_c3_31",
+    "id": "g4_c4_26",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "draw",
     "meaning": "畫畫",
     "phonetic": "/drɔː/",
@@ -2213,16 +2213,16 @@
       "draw"
     ],
     "backupOptions": [
-      "sad",
-      "happy",
-      "practice",
+      "monkey",
+      "giraffe",
+      "bee",
       "draw"
     ]
   },
   {
-    "id": "g4_c3_32",
+    "id": "g4_c4_27",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "clock",
     "meaning": "時鐘",
     "phonetic": "/klɑːk/",
@@ -2233,16 +2233,16 @@
       "clock"
     ],
     "backupOptions": [
-      "swim",
-      "spring",
-      "gentle",
-      "clock"
+      "arm",
+      "clock",
+      "pizza",
+      "cook"
     ]
   },
   {
-    "id": "g4_c3_33",
+    "id": "g4_c4_28",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "dress",
     "meaning": "洋裝",
     "phonetic": "/drɛs/",
@@ -2254,15 +2254,15 @@
     ],
     "backupOptions": [
       "dress",
-      "restaurant",
-      "dangerous",
-      "badminton"
+      "Friday",
+      "Saturday",
+      "good"
     ]
   },
   {
-    "id": "g4_c3_34",
+    "id": "g4_c4_29",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "shirt",
     "meaning": "襯衫",
     "phonetic": "/ʃɜːrt/",
@@ -2273,16 +2273,16 @@
       "shirt"
     ],
     "backupOptions": [
-      "scooter",
-      "ship",
-      "baseball",
-      "shirt"
+      "sister",
+      "duck",
+      "shirt",
+      "tired"
     ]
   },
   {
-    "id": "g4_c3_35",
+    "id": "g4_c4_30",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "jump",
     "meaning": "跳躍",
     "phonetic": "/dʒʌmp/",
@@ -2293,16 +2293,16 @@
       "jump"
     ],
     "backupOptions": [
-      "sleep",
-      "Chinese",
-      "big",
+      "sister",
+      "cola",
+      "baker",
       "jump"
     ]
   },
   {
-    "id": "g4_c3_36",
+    "id": "g4_c4_31",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "coat",
     "meaning": "外套",
     "phonetic": "/koʊt/",
@@ -2313,16 +2313,16 @@
       "coat"
     ],
     "backupOptions": [
-      "toothache",
-      "speak",
-      "yesterday",
-      "coat"
+      "brother",
+      "coat",
+      "cook",
+      "cake"
     ]
   },
   {
-    "id": "g4_c3_37",
+    "id": "g4_c4_32",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "dance",
     "meaning": "跳舞",
     "phonetic": "/dæns/",
@@ -2333,16 +2333,16 @@
       "dance"
     ],
     "backupOptions": [
-      "dance",
-      "windy",
-      "clock",
-      "science"
+      "zebra",
+      "write",
+      "duck",
+      "dance"
     ]
   },
   {
-    "id": "g4_c3_38",
+    "id": "g4_c4_33",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "Monday",
     "meaning": "星期一",
     "phonetic": "/ˈmʌn.deɪ/",
@@ -2353,16 +2353,16 @@
       "monday"
     ],
     "backupOptions": [
-      "dream",
-      "speak",
       "Monday",
-      "library"
+      "cloudy",
+      "draw",
+      "baby"
     ]
   },
   {
-    "id": "g4_c3_39",
+    "id": "g4_c4_34",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "hot",
     "meaning": "炎熱的",
     "phonetic": "/hɑːt/",
@@ -2373,16 +2373,16 @@
       "hot"
     ],
     "backupOptions": [
-      "join",
-      "holiday",
+      "eraser",
+      "old",
       "hot",
-      "summer"
+      "ant"
     ]
   },
   {
-    "id": "g4_c3_40",
+    "id": "g4_c4_35",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "jacket",
     "meaning": "夾克",
     "phonetic": "/ˈdʒæk.ɪt/",
@@ -2393,16 +2393,16 @@
       "jacket"
     ],
     "backupOptions": [
-      "friendly",
-      "hair",
-      "table",
-      "jacket"
+      "sleep",
+      "jacket",
+      "doctor",
+      "cloudy"
     ]
   },
   {
-    "id": "g4_c3_41",
+    "id": "g4_c4_36",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "dining room",
     "meaning": "餐廳",
     "phonetic": "/ˈdaɪ.nɪŋ ruːm/",
@@ -2413,16 +2413,16 @@
       "dining room"
     ],
     "backupOptions": [
-      "small",
-      "panda",
-      "doctor",
-      "dining room"
+      "pencil",
+      "dining room",
+      "mango",
+      "skirt"
     ]
   },
   {
-    "id": "g4_c3_42",
+    "id": "g4_c4_37",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "Sunday",
     "meaning": "星期日",
     "phonetic": "/ˈsʌn.deɪ/",
@@ -2433,16 +2433,16 @@
       "sunday"
     ],
     "backupOptions": [
-      "Sunday",
-      "carry",
-      "school",
-      "mountain"
+      "good",
+      "table",
+      "medicine",
+      "Sunday"
     ]
   },
   {
-    "id": "g4_c3_43",
+    "id": "g4_c4_38",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 3,
     "word": "table",
     "meaning": "餐桌",
     "phonetic": "/ˈteɪ.bəl/",
@@ -2453,740 +2453,1400 @@
       "table"
     ],
     "backupOptions": [
-      "table",
-      "history",
-      "key",
-      "aunt"
+      "hand",
+      "dance",
+      "spoon",
+      "table"
     ]
   },
   {
-    "id": "g4_c3_44",
+    "id": "g4_c5_01",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "kitchen",
     "meaning": "廚房",
     "phonetic": "/ˈkɪtʃ.ən/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "房間",
     "hint": "【房間】提示：字首是「k」，共 7 個字母！",
     "acceptKeywords": [
       "kitchen"
     ],
     "backupOptions": [
-      "read",
-      "panda",
-      "candy",
+      "lemon",
+      "run",
+      "sad",
       "kitchen"
     ]
   },
   {
-    "id": "g4_c3_45",
+    "id": "g4_c5_02",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "bed",
     "meaning": "床",
     "phonetic": "/bɛd/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "家具",
     "hint": "【家具】提示：字首是「b」，共 3 個字母！",
     "acceptKeywords": [
       "bed"
     ],
     "backupOptions": [
-      "cloud",
-      "sing",
-      "moon",
-      "bed"
+      "read",
+      "green",
+      "bed",
+      "hen"
     ]
   },
   {
-    "id": "g4_c3_46",
+    "id": "g4_c5_03",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "phone",
     "meaning": "電話",
     "phonetic": "/foʊn/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "物品",
     "hint": "【物品】提示：字首是「p」，共 5 個字母！",
     "acceptKeywords": [
       "phone"
     ],
     "backupOptions": [
-      "lake",
-      "shoes",
       "phone",
-      "message"
+      "clock",
+      "windy",
+      "board"
     ]
   },
   {
-    "id": "g4_c3_47",
+    "id": "g4_c5_04",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "eat",
     "meaning": "吃",
     "phonetic": "/iːt/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "動作",
     "hint": "【動作】提示：字首是「e」，共 3 個字母！",
     "acceptKeywords": [
       "eat"
     ],
     "backupOptions": [
-      "Tuesday",
-      "message",
-      "eat",
-      "noodles"
+      "shirt",
+      "park",
+      "new",
+      "eat"
     ]
   },
   {
-    "id": "g4_c3_48",
+    "id": "g4_c5_05",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "sleep",
     "meaning": "睡覺",
     "phonetic": "/sliːp/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "動作",
     "hint": "【動作】提示：字首是「s」，共 5 個字母！",
     "acceptKeywords": [
       "sleep"
     ],
     "backupOptions": [
-      "study",
+      "juice",
       "sleep",
-      "guess",
-      "yesterday"
+      "walk",
+      "hiking"
     ]
   },
   {
-    "id": "g4_c3_49",
+    "id": "g4_c5_06",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "swim",
     "meaning": "游泳",
     "phonetic": "/swɪm/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "動作",
     "hint": "【動作】提示：字首是「s」，共 4 個字母！",
     "acceptKeywords": [
       "swim"
     ],
     "backupOptions": [
-      "cookie",
-      "cheese",
+      "aunt",
       "swim",
-      "quiet"
+      "green",
+      "turtle"
     ]
   },
   {
-    "id": "g4_c3_50",
+    "id": "g4_c5_07",
     "grade": 4,
-    "chapter": 2,
+    "chapter": 4,
     "word": "cup",
     "meaning": "杯子",
     "phonetic": "/kʌp/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "物品",
     "hint": "【物品】提示：字首是「c」，共 3 個字母！",
     "acceptKeywords": [
       "cup"
     ],
     "backupOptions": [
-      "jacket",
+      "walk",
       "cup",
-      "lunch",
+      "ant",
+      "tired"
+    ]
+  },
+  {
+    "id": "g4_c5_08",
+    "grade": 4,
+    "chapter": 4,
+    "word": "lemon",
+    "meaning": "檸檬",
+    "phonetic": "/ˈlɛm.ən/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「l」，共 5 個字母！",
+    "acceptKeywords": [
+      "lemon"
+    ],
+    "backupOptions": [
+      "chef",
+      "lemon",
+      "phone",
+      "Monday"
+    ]
+  },
+  {
+    "id": "g4_c5_09",
+    "grade": 4,
+    "chapter": 4,
+    "word": "hen",
+    "meaning": "母雞",
+    "phonetic": "/hɛn/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「h」，共 3 個字母！",
+    "acceptKeywords": [
+      "hen"
+    ],
+    "backupOptions": [
+      "cookie",
+      "driver",
+      "warm",
+      "hen"
+    ]
+  },
+  {
+    "id": "g4_c5_10",
+    "grade": 4,
+    "chapter": 4,
+    "word": "pink",
+    "meaning": "粉紅色",
+    "phonetic": "/pɪŋk/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「p」，共 4 個字母！",
+    "acceptKeywords": [
+      "pink"
+    ],
+    "backupOptions": [
+      "big",
+      "pink",
+      "arm",
+      "neighbor"
+    ]
+  },
+  {
+    "id": "g4_c5_11",
+    "grade": 4,
+    "chapter": 4,
+    "word": "marker",
+    "meaning": "彩色筆",
+    "phonetic": "/ˈmɑːr.kər/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「m」，共 6 個字母！",
+    "acceptKeywords": [
+      "marker"
+    ],
+    "backupOptions": [
+      "Sunday",
+      "water",
+      "marker",
+      "one"
+    ]
+  },
+  {
+    "id": "g4_c5_12",
+    "grade": 4,
+    "chapter": 4,
+    "word": "chair",
+    "meaning": "椅子",
+    "phonetic": "/tʃɛr/",
+    "difficulty": 3,
+    "topic": "教室",
+    "hint": "【教室】提示：字首是「c」，共 5 個字母！",
+    "acceptKeywords": [
+      "chair"
+    ],
+    "backupOptions": [
+      "cake",
+      "yard",
+      "chair",
       "sofa"
     ]
   },
   {
-    "id": "g4_c3_51",
+    "id": "g4_c5_13",
     "grade": 4,
-    "chapter": 2,
-    "word": "cough",
-    "meaning": "咳嗽",
-    "phonetic": "/kɔːf/",
-    "difficulty": 2,
-    "topic": "健康",
-    "hint": "【健康】提示：字首是「c」，共 5 個字母！",
+    "chapter": 4,
+    "word": "white",
+    "meaning": "白色",
+    "phonetic": "/waɪt/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「w」，共 5 個字母！",
     "acceptKeywords": [
-      "cough"
+      "white"
     ],
     "backupOptions": [
-      "cough",
-      "clever",
-      "birthday",
-      "bedroom"
+      "white",
+      "uncle",
+      "nine",
+      "desk"
     ]
   },
   {
-    "id": "g4_c3_52",
+    "id": "g4_c5_14",
     "grade": 4,
-    "chapter": 2,
-    "word": "airport",
-    "meaning": "機場",
-    "phonetic": "/ˈɛr.pɔːrt/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「a」，共 7 個字母！",
+    "chapter": 4,
+    "word": "yellow",
+    "meaning": "黃色",
+    "phonetic": "/ˈjɛl.oʊ/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「y」，共 6 個字母！",
     "acceptKeywords": [
-      "airport"
+      "yellow"
     ],
     "backupOptions": [
-      "remember",
-      "afternoon",
-      "yesterday",
-      "airport"
+      "bed",
+      "read",
+      "yellow",
+      "mirror"
     ]
   },
   {
-    "id": "g4_c3_53",
+    "id": "g4_c5_15",
     "grade": 4,
-    "chapter": 2,
-    "word": "artist",
-    "meaning": "藝術家",
-    "phonetic": "/ˈɑːr.tɪst/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「a」，共 6 個字母！",
+    "chapter": 4,
+    "word": "gray",
+    "meaning": "灰色",
+    "phonetic": "/ɡreɪ/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「g」，共 4 個字母！",
     "acceptKeywords": [
-      "artist"
+      "gray"
     ],
     "backupOptions": [
-      "artist",
-      "bakery",
-      "Saturday",
-      "ship"
+      "gray",
+      "sheep",
+      "bee",
+      "ear"
     ]
   },
   {
-    "id": "g4_c3_54",
+    "id": "g4_c5_16",
     "grade": 4,
-    "chapter": 2,
-    "word": "summer",
-    "meaning": "夏天",
-    "phonetic": "/ˈsʌm.ər/",
-    "difficulty": 2,
-    "topic": "季節",
-    "hint": "【季節】提示：字首是「s」，共 6 個字母！",
+    "chapter": 4,
+    "word": "red",
+    "meaning": "紅色",
+    "phonetic": "/rɛd/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「r」，共 3 個字母！",
     "acceptKeywords": [
-      "summer"
+      "red"
     ],
     "backupOptions": [
-      "gentle",
-      "key",
-      "Christmas",
-      "summer"
+      "water",
+      "chair",
+      "red",
+      "soup"
     ]
   },
   {
-    "id": "g4_c3_55",
+    "id": "g4_c5_17",
     "grade": 4,
-    "chapter": 2,
-    "word": "singer",
-    "meaning": "歌手",
-    "phonetic": "/ˈsɪŋ.ər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「s」，共 6 個字母！",
+    "chapter": 4,
+    "word": "bee",
+    "meaning": "蜜蜂",
+    "phonetic": "/biː/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「b」，共 3 個字母！",
     "acceptKeywords": [
-      "singer"
+      "bee"
     ],
     "backupOptions": [
-      "eye",
-      "farmer",
-      "swim",
-      "singer"
+      "sister",
+      "bee",
+      "cool",
+      "wash"
     ]
   },
   {
-    "id": "g4_c4_01",
+    "id": "g4_c5_18",
     "grade": 4,
-    "chapter": 3,
-    "word": "friend",
-    "meaning": "朋友",
-    "phonetic": "/frɛnd/",
-    "difficulty": 2,
-    "topic": "人物",
-    "hint": "【人物】提示：字首是「f」，共 6 個字母！",
+    "chapter": 4,
+    "word": "ten",
+    "meaning": "十",
+    "phonetic": "/tɛn/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「t」，共 3 個字母！",
     "acceptKeywords": [
-      "friend"
+      "ten"
     ],
     "backupOptions": [
-      "fall",
-      "dress",
-      "friend",
-      "Christmas"
+      "ten",
+      "six",
+      "father",
+      "peach"
     ]
   },
   {
-    "id": "g4_c4_02",
+    "id": "g4_c5_19",
     "grade": 4,
-    "chapter": 3,
-    "word": "skating",
-    "meaning": "溜冰",
-    "phonetic": "/ˈskeɪ.tɪŋ/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「s」，共 7 個字母！",
+    "chapter": 4,
+    "word": "pen",
+    "meaning": "原子筆",
+    "phonetic": "/pɛn/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「p」，共 3 個字母！",
     "acceptKeywords": [
-      "skating"
+      "pen"
     ],
     "backupOptions": [
-      "skating",
-      "mountain",
-      "eye",
-      "milk"
+      "neighbor",
+      "post office",
+      "pen",
+      "uncle"
     ]
   },
   {
-    "id": "g4_c4_03",
+    "id": "g4_c5_20",
     "grade": 4,
-    "chapter": 3,
-    "word": "camping",
-    "meaning": "露營",
-    "phonetic": "/ˈkæm.pɪŋ/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「c」，共 7 個字母！",
+    "chapter": 4,
+    "word": "board",
+    "meaning": "黑板",
+    "phonetic": "/bɔːrd/",
+    "difficulty": 3,
+    "topic": "教室",
+    "hint": "【教室】提示：字首是「b」，共 5 個字母！",
     "acceptKeywords": [
-      "camping"
+      "board"
+    ],
+    "backupOptions": [
+      "board",
+      "chef",
+      "kitchen",
+      "grandma"
+    ]
+  },
+  {
+    "id": "g4_c5_21",
+    "grade": 4,
+    "chapter": 4,
+    "word": "pencil",
+    "meaning": "鉛筆",
+    "phonetic": "/ˈpɛn.səl/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「p」，共 6 個字母！",
+    "acceptKeywords": [
+      "pencil"
+    ],
+    "backupOptions": [
+      "baby",
+      "cap",
+      "pencil",
+      "ten"
+    ]
+  },
+  {
+    "id": "g4_c5_22",
+    "grade": 4,
+    "chapter": 4,
+    "word": "eraser",
+    "meaning": "橡皮擦",
+    "phonetic": "/ɪˈreɪ.sər/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「e」，共 6 個字母！",
+    "acceptKeywords": [
+      "eraser"
+    ],
+    "backupOptions": [
+      "write",
+      "eraser",
+      "fast",
+      "toothache"
+    ]
+  },
+  {
+    "id": "g4_c5_23",
+    "grade": 4,
+    "chapter": 4,
+    "word": "book",
+    "meaning": "書本",
+    "phonetic": "/bʊk/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「b」，共 4 個字母！",
+    "acceptKeywords": [
+      "book"
+    ],
+    "backupOptions": [
+      "three",
+      "book",
+      "toothache",
+      "hand"
+    ]
+  },
+  {
+    "id": "g4_c5_24",
+    "grade": 4,
+    "chapter": 4,
+    "word": "duck",
+    "meaning": "鴨子",
+    "phonetic": "/dʌk/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「d」，共 4 個字母！",
+    "acceptKeywords": [
+      "duck"
+    ],
+    "backupOptions": [
+      "yard",
+      "duck",
+      "living room",
+      "fly"
+    ]
+  },
+  {
+    "id": "g4_c5_25",
+    "grade": 4,
+    "chapter": 4,
+    "word": "one",
+    "meaning": "一",
+    "phonetic": "/wʌn/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「o」，共 3 個字母！",
+    "acceptKeywords": [
+      "one"
+    ],
+    "backupOptions": [
+      "three",
+      "one",
+      "cat",
+      "clock"
+    ]
+  },
+  {
+    "id": "g4_c5_26",
+    "grade": 4,
+    "chapter": 4,
+    "word": "bird",
+    "meaning": "小鳥",
+    "phonetic": "/bɜːrd/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「b」，共 4 個字母！",
+    "acceptKeywords": [
+      "bird"
+    ],
+    "backupOptions": [
+      "bird",
+      "baker",
+      "medicine",
+      "lion"
+    ]
+  },
+  {
+    "id": "g4_c5_27",
+    "grade": 4,
+    "chapter": 4,
+    "word": "orange",
+    "meaning": "柳丁／橘色",
+    "phonetic": "/ˈɔːr.ɪndʒ/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「o」，共 6 個字母！",
+    "acceptKeywords": [
+      "orange"
+    ],
+    "backupOptions": [
+      "orange",
+      "juice",
+      "three",
+      "mirror"
+    ]
+  },
+  {
+    "id": "g4_c5_28",
+    "grade": 4,
+    "chapter": 4,
+    "word": "black",
+    "meaning": "黑色",
+    "phonetic": "/blæk/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「b」，共 5 個字母！",
+    "acceptKeywords": [
+      "black"
     ],
     "backupOptions": [
       "family",
-      "English",
-      "camping",
-      "play"
+      "Tuesday",
+      "black",
+      "chef"
     ]
   },
   {
-    "id": "g4_c4_04",
+    "id": "g4_c5_29",
     "grade": 4,
-    "chapter": 3,
-    "word": "driver",
-    "meaning": "司機",
-    "phonetic": "/ˈdraɪ.vər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「d」，共 6 個字母！",
+    "chapter": 4,
+    "word": "eight",
+    "meaning": "八",
+    "phonetic": "/eɪt/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「e」，共 5 個字母！",
     "acceptKeywords": [
-      "driver"
+      "eight"
     ],
     "backupOptions": [
-      "bathroom",
-      "arm",
-      "driver",
-      "write"
+      "student",
+      "four",
+      "window",
+      "eight"
     ]
   },
   {
-    "id": "g4_c4_05",
+    "id": "g4_c5_30",
     "grade": 4,
-    "chapter": 3,
-    "word": "classmate",
-    "meaning": "同學",
-    "phonetic": "/ˈklæs.meɪt/",
-    "difficulty": 2,
-    "topic": "人物",
-    "hint": "【人物】提示：字首是「c」，共 9 個字母！",
+    "chapter": 4,
+    "word": "green",
+    "meaning": "綠色",
+    "phonetic": "/ɡriːn/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「g」，共 5 個字母！",
     "acceptKeywords": [
-      "classmate"
+      "green"
     ],
     "backupOptions": [
-      "nervous",
-      "moon",
-      "teamwork",
-      "classmate"
-    ]
-  },
-  {
-    "id": "g4_c4_06",
-    "grade": 4,
-    "chapter": 3,
-    "word": "bike",
-    "meaning": "腳踏車",
-    "phonetic": "/baɪk/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「b」，共 4 個字母！",
-    "acceptKeywords": [
-      "bike"
-    ],
-    "backupOptions": [
-      "rabbit",
-      "water",
-      "interesting",
-      "bike"
-    ]
-  },
-  {
-    "id": "g4_c4_07",
-    "grade": 4,
-    "chapter": 3,
-    "word": "post office",
-    "meaning": "郵局",
-    "phonetic": "/poʊst ˈɔː.fɪs/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「p」，共 11 個字母！",
-    "acceptKeywords": [
+      "brown",
+      "green",
+      "cow",
       "post office"
+    ]
+  },
+  {
+    "id": "g4_c5_31",
+    "grade": 4,
+    "chapter": 4,
+    "word": "five",
+    "meaning": "五",
+    "phonetic": "/faɪv/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「f」，共 4 個字母！",
+    "acceptKeywords": [
+      "five"
     ],
     "backupOptions": [
-      "homework",
+      "five",
+      "windy",
       "post office",
-      "prepare",
+      "cake"
+    ]
+  },
+  {
+    "id": "g4_c5_32",
+    "grade": 4,
+    "chapter": 4,
+    "word": "peach",
+    "meaning": "桃子",
+    "phonetic": "/piːtʃ/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「p」，共 5 個字母！",
+    "acceptKeywords": [
+      "peach"
+    ],
+    "backupOptions": [
+      "peach",
+      "Monday",
+      "cheese",
+      "dog"
+    ]
+  },
+  {
+    "id": "g4_c5_33",
+    "grade": 4,
+    "chapter": 4,
+    "word": "desk",
+    "meaning": "書桌",
+    "phonetic": "/dɛsk/",
+    "difficulty": 3,
+    "topic": "教室",
+    "hint": "【教室】提示：字首是「d」，共 4 個字母！",
+    "acceptKeywords": [
+      "desk"
+    ],
+    "backupOptions": [
+      "warm",
+      "bathroom",
+      "zebra",
+      "desk"
+    ]
+  },
+  {
+    "id": "g4_c5_34",
+    "grade": 4,
+    "chapter": 4,
+    "word": "cow",
+    "meaning": "乳牛",
+    "phonetic": "/kaʊ/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「c」，共 3 個字母！",
+    "acceptKeywords": [
+      "cow"
+    ],
+    "backupOptions": [
+      "cow",
+      "pants",
+      "brother",
       "bedroom"
     ]
   },
   {
-    "id": "g4_c4_08",
+    "id": "g4_c5_35",
     "grade": 4,
-    "chapter": 3,
-    "word": "park",
-    "meaning": "公園",
-    "phonetic": "/pɑːrk/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「p」，共 4 個字母！",
+    "chapter": 4,
+    "word": "three",
+    "meaning": "三",
+    "phonetic": "/θriː/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「t」，共 5 個字母！",
     "acceptKeywords": [
-      "park"
+      "three"
     ],
     "backupOptions": [
-      "thirsty",
-      "shield",
+      "doctor",
+      "windy",
+      "three",
+      "mother"
+    ]
+  },
+  {
+    "id": "g4_c5_36",
+    "grade": 4,
+    "chapter": 4,
+    "word": "mango",
+    "meaning": "芒果",
+    "phonetic": "/ˈmæŋ.ɡoʊ/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「m」，共 5 個字母！",
+    "acceptKeywords": [
+      "mango"
+    ],
+    "backupOptions": [
+      "mango",
+      "phone",
+      "banana",
+      "pants"
+    ]
+  },
+  {
+    "id": "g4_c5_37",
+    "grade": 4,
+    "chapter": 4,
+    "word": "nine",
+    "meaning": "九",
+    "phonetic": "/naɪn/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「n」，共 4 個字母！",
+    "acceptKeywords": [
+      "nine"
+    ],
+    "backupOptions": [
+      "nine",
+      "long",
+      "uncle",
+      "bad"
+    ]
+  },
+  {
+    "id": "g4_c5_38",
+    "grade": 4,
+    "chapter": 4,
+    "word": "door",
+    "meaning": "門",
+    "phonetic": "/dɔːr/",
+    "difficulty": 3,
+    "topic": "教室",
+    "hint": "【教室】提示：字首是「d」，共 4 個字母！",
+    "acceptKeywords": [
+      "door"
+    ],
+    "backupOptions": [
+      "bowl",
+      "teacher",
+      "desk",
+      "door"
+    ]
+  },
+  {
+    "id": "g4_c5_39",
+    "grade": 4,
+    "chapter": 4,
+    "word": "four",
+    "meaning": "四",
+    "phonetic": "/fɔːr/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「f」，共 4 個字母！",
+    "acceptKeywords": [
+      "four"
+    ],
+    "backupOptions": [
+      "stomachache",
+      "giraffe",
+      "dog",
+      "four"
+    ]
+  },
+  {
+    "id": "g4_c5_40",
+    "grade": 4,
+    "chapter": 4,
+    "word": "cat",
+    "meaning": "貓咪",
+    "phonetic": "/kæt/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「c」，共 3 個字母！",
+    "acceptKeywords": [
+      "cat"
+    ],
+    "backupOptions": [
+      "zebra",
+      "father",
+      "Saturday",
+      "cat"
+    ]
+  },
+  {
+    "id": "g4_c5_41",
+    "grade": 4,
+    "chapter": 4,
+    "word": "fish",
+    "meaning": "魚",
+    "phonetic": "/fɪʃ/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「f」，共 4 個字母！",
+    "acceptKeywords": [
+      "fish"
+    ],
+    "backupOptions": [
+      "fish",
+      "eight",
+      "Tuesday",
+      "drink"
+    ]
+  },
+  {
+    "id": "g4_c5_42",
+    "grade": 4,
+    "chapter": 4,
+    "word": "pear",
+    "meaning": "梨子",
+    "phonetic": "/pɛr/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「p」，共 4 個字母！",
+    "acceptKeywords": [
+      "pear"
+    ],
+    "backupOptions": [
+      "pear",
+      "Sunday",
+      "ear",
+      "slow"
+    ]
+  },
+  {
+    "id": "g4_c6_01",
+    "grade": 4,
+    "chapter": 5,
+    "word": "pig",
+    "meaning": "小豬",
+    "phonetic": "/pɪɡ/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「p」，共 3 個字母！",
+    "acceptKeywords": [
+      "pig"
+    ],
+    "backupOptions": [
+      "baby",
+      "father",
+      "mother",
+      "pig"
+    ]
+  },
+  {
+    "id": "g4_c6_02",
+    "grade": 4,
+    "chapter": 5,
+    "word": "dog",
+    "meaning": "小狗",
+    "phonetic": "/dɔːɡ/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「d」，共 3 個字母！",
+    "acceptKeywords": [
+      "dog"
+    ],
+    "backupOptions": [
+      "draw",
+      "grandma",
+      "pants",
+      "dog"
+    ]
+  },
+  {
+    "id": "g4_c6_03",
+    "grade": 4,
+    "chapter": 5,
+    "word": "grape",
+    "meaning": "葡萄",
+    "phonetic": "/ɡreɪp/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「g」，共 5 個字母！",
+    "acceptKeywords": [
+      "grape"
+    ],
+    "backupOptions": [
+      "toothache",
+      "grape",
+      "metro",
+      "Monday"
+    ]
+  },
+  {
+    "id": "g4_c6_04",
+    "grade": 4,
+    "chapter": 5,
+    "word": "blue",
+    "meaning": "藍色",
+    "phonetic": "/bluː/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「b」，共 4 個字母！",
+    "acceptKeywords": [
+      "blue"
+    ],
+    "backupOptions": [
+      "arm",
+      "turtle",
+      "blue",
+      "juice"
+    ]
+  },
+  {
+    "id": "g4_c6_05",
+    "grade": 4,
+    "chapter": 5,
+    "word": "apple",
+    "meaning": "蘋果",
+    "phonetic": "/ˈæp.əl/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「a」，共 5 個字母！",
+    "acceptKeywords": [
+      "apple"
+    ],
+    "backupOptions": [
+      "apple",
+      "warm",
+      "lemon",
+      "grape"
+    ]
+  },
+  {
+    "id": "g4_c6_06",
+    "grade": 4,
+    "chapter": 5,
+    "word": "ant",
+    "meaning": "螞蟻",
+    "phonetic": "/ænt/",
+    "difficulty": 3,
+    "topic": "動物",
+    "hint": "【動物】提示：字首是「a」，共 3 個字母！",
+    "acceptKeywords": [
+      "ant"
+    ],
+    "backupOptions": [
+      "bear",
       "park",
-      "dictionary"
+      "farmer",
+      "ant"
     ]
   },
   {
-    "id": "g4_c4_09",
+    "id": "g4_c6_07",
     "grade": 4,
-    "chapter": 3,
-    "word": "hiking",
-    "meaning": "健行",
-    "phonetic": "/ˈhaɪ.kɪŋ/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「h」，共 6 個字母！",
+    "chapter": 5,
+    "word": "ruler",
+    "meaning": "尺",
+    "phonetic": "/ˈruː.lər/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「r」，共 5 個字母！",
     "acceptKeywords": [
+      "ruler"
+    ],
+    "backupOptions": [
+      "play",
+      "baby",
+      "ruler",
       "hiking"
+    ]
+  },
+  {
+    "id": "g4_c6_08",
+    "grade": 4,
+    "chapter": 5,
+    "word": "seven",
+    "meaning": "七",
+    "phonetic": "/ˈsɛv.ən/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「s」，共 5 個字母！",
+    "acceptKeywords": [
+      "seven"
     ],
     "backupOptions": [
-      "hiking",
-      "hobby",
+      "write",
+      "seven",
+      "long",
+      "driver"
+    ]
+  },
+  {
+    "id": "g4_c6_09",
+    "grade": 4,
+    "chapter": 5,
+    "word": "banana",
+    "meaning": "香蕉",
+    "phonetic": "/bəˈnæn.ə/",
+    "difficulty": 3,
+    "topic": "水果",
+    "hint": "【水果】提示：字首是「b」，共 6 個字母！",
+    "acceptKeywords": [
+      "banana"
+    ],
+    "backupOptions": [
+      "banana",
+      "toothache",
+      "shirt",
+      "fish"
+    ]
+  },
+  {
+    "id": "g4_c6_10",
+    "grade": 4,
+    "chapter": 5,
+    "word": "purple",
+    "meaning": "紫色",
+    "phonetic": "/ˈpɜːr.pəl/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「p」，共 6 個字母！",
+    "acceptKeywords": [
+      "purple"
+    ],
+    "backupOptions": [
+      "duck",
+      "pants",
+      "Monday",
+      "purple"
+    ]
+  },
+  {
+    "id": "g4_c6_11",
+    "grade": 4,
+    "chapter": 5,
+    "word": "window",
+    "meaning": "窗戶",
+    "phonetic": "/ˈwɪn.doʊ/",
+    "difficulty": 3,
+    "topic": "教室",
+    "hint": "【教室】提示：字首是「w」，共 6 個字母！",
+    "acceptKeywords": [
+      "window"
+    ],
+    "backupOptions": [
+      "window",
+      "bathroom",
+      "long",
+      "cook"
+    ]
+  },
+  {
+    "id": "g4_c6_12",
+    "grade": 4,
+    "chapter": 5,
+    "word": "bag",
+    "meaning": "書包",
+    "phonetic": "/bæɡ/",
+    "difficulty": 3,
+    "topic": "文具",
+    "hint": "【文具】提示：字首是「b」，共 3 個字母！",
+    "acceptKeywords": [
+      "bag"
+    ],
+    "backupOptions": [
+      "desk",
+      "ear",
+      "sleep",
+      "bag"
+    ]
+  },
+  {
+    "id": "g4_c6_13",
+    "grade": 4,
+    "chapter": 5,
+    "word": "brown",
+    "meaning": "棕色",
+    "phonetic": "/braʊn/",
+    "difficulty": 3,
+    "topic": "顏色",
+    "hint": "【顏色】提示：字首是「b」，共 5 個字母！",
+    "acceptKeywords": [
+      "brown"
+    ],
+    "backupOptions": [
+      "tooth",
+      "lamp",
+      "horse",
+      "brown"
+    ]
+  },
+  {
+    "id": "g4_c6_14",
+    "grade": 4,
+    "chapter": 5,
+    "word": "two",
+    "meaning": "二",
+    "phonetic": "/tuː/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「t」，共 3 個字母！",
+    "acceptKeywords": [
+      "two"
+    ],
+    "backupOptions": [
+      "boat",
+      "two",
+      "sleep",
+      "ant"
+    ]
+  },
+  {
+    "id": "g4_c6_15",
+    "grade": 4,
+    "chapter": 5,
+    "word": "six",
+    "meaning": "六",
+    "phonetic": "/sɪks/",
+    "difficulty": 3,
+    "topic": "數字",
+    "hint": "【數字】提示：字首是「s」，共 3 個字母！",
+    "acceptKeywords": [
+      "six"
+    ],
+    "backupOptions": [
       "cake",
-      "explore"
+      "tiger",
+      "drink",
+      "six"
     ]
   },
   {
-    "id": "g4_c4_10",
+    "id": "g4_c6_16",
     "grade": 4,
-    "chapter": 3,
-    "word": "station",
-    "meaning": "車站",
-    "phonetic": "/ˈsteɪ.ʃən/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「s」，共 7 個字母！",
-    "acceptKeywords": [
-      "station"
-    ],
-    "backupOptions": [
-      "elephant",
-      "fever",
-      "station",
-      "thirsty"
-    ]
-  },
-  {
-    "id": "g4_c4_11",
-    "grade": 4,
-    "chapter": 3,
-    "word": "dinner",
-    "meaning": "晚餐",
-    "phonetic": "/ˈdɪn.ər/",
-    "difficulty": 2,
-    "topic": "三餐",
-    "hint": "【三餐】提示：字首是「d」，共 6 個字母！",
-    "acceptKeywords": [
-      "dinner"
-    ],
-    "backupOptions": [
-      "France",
-      "bus",
-      "recycle",
-      "dinner"
-    ]
-  },
-  {
-    "id": "g4_c4_12",
-    "grade": 4,
-    "chapter": 3,
-    "word": "boat",
-    "meaning": "小船",
-    "phonetic": "/boʊt/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「b」，共 4 個字母！",
-    "acceptKeywords": [
-      "boat"
-    ],
-    "backupOptions": [
-      "jogging",
-      "hobby",
-      "polite",
-      "boat"
-    ]
-  },
-  {
-    "id": "g4_c4_13",
-    "grade": 4,
-    "chapter": 3,
-    "word": "home",
-    "meaning": "家鄉／家",
-    "phonetic": "/hoʊm/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「h」，共 4 個字母！",
-    "acceptKeywords": [
-      "home"
-    ],
-    "backupOptions": [
-      "home",
-      "planet",
-      "tomorrow",
-      "student"
-    ]
-  },
-  {
-    "id": "g4_c4_14",
-    "grade": 4,
-    "chapter": 3,
+    "chapter": 5,
     "word": "lunch",
     "meaning": "午餐",
     "phonetic": "/lʌntʃ/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "三餐",
     "hint": "【三餐】提示：字首是「l」，共 5 個字母！",
     "acceptKeywords": [
       "lunch"
     ],
     "backupOptions": [
-      "good",
-      "pizza",
-      "lunch",
-      "gentle"
+      "bad",
+      "eight",
+      "cup",
+      "lunch"
     ]
   },
   {
-    "id": "g4_c4_15",
+    "id": "g4_c6_17",
     "grade": 4,
-    "chapter": 3,
-    "word": "breakfast",
-    "meaning": "早餐",
-    "phonetic": "/ˈbrɛk.fəst/",
-    "difficulty": 2,
-    "topic": "三餐",
-    "hint": "【三餐】提示：字首是「b」，共 9 個字母！",
-    "acceptKeywords": [
-      "breakfast"
-    ],
-    "backupOptions": [
-      "fall",
-      "homework",
-      "breakfast",
-      "salad"
-    ]
-  },
-  {
-    "id": "g4_c4_16",
-    "grade": 4,
-    "chapter": 3,
-    "word": "ship",
-    "meaning": "輪船",
-    "phonetic": "/ʃɪp/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「s」，共 4 個字母！",
-    "acceptKeywords": [
-      "ship"
-    ],
-    "backupOptions": [
-      "ship",
-      "America",
-      "cough",
-      "understand"
-    ]
-  },
-  {
-    "id": "g4_c4_17",
-    "grade": 4,
-    "chapter": 3,
-    "word": "fever",
-    "meaning": "發燒",
-    "phonetic": "/ˈfiː.vər/",
-    "difficulty": 2,
-    "topic": "健康",
-    "hint": "【健康】提示：字首是「f」，共 5 個字母！",
-    "acceptKeywords": [
-      "fever"
-    ],
-    "backupOptions": [
-      "museum",
-      "small",
-      "fever",
-      "history"
-    ]
-  },
-  {
-    "id": "g4_c4_18",
-    "grade": 4,
-    "chapter": 3,
-    "word": "hospital",
-    "meaning": "醫院",
-    "phonetic": "/ˈhɑːs.pɪ.təl/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「h」，共 8 個字母！",
-    "acceptKeywords": [
-      "hospital"
-    ],
-    "backupOptions": [
-      "nurse",
-      "plane",
-      "hospital",
-      "join"
-    ]
-  },
-  {
-    "id": "g4_c4_19",
-    "grade": 4,
-    "chapter": 3,
-    "word": "neighbor",
-    "meaning": "鄰居",
-    "phonetic": "/ˈneɪ.bər/",
-    "difficulty": 2,
-    "topic": "人物",
-    "hint": "【人物】提示：字首是「n」，共 8 個字母！",
-    "acceptKeywords": [
-      "neighbor"
-    ],
-    "backupOptions": [
-      "friendly",
-      "neighbor",
-      "Halloween",
-      "new"
-    ]
-  },
-  {
-    "id": "g4_c4_20",
-    "grade": 4,
-    "chapter": 3,
-    "word": "theater",
-    "meaning": "劇院",
-    "phonetic": "/ˈθiː.ə.tər/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「t」，共 7 個字母！",
-    "acceptKeywords": [
-      "theater"
-    ],
-    "backupOptions": [
-      "summer",
-      "badminton",
-      "classmate",
-      "theater"
-    ]
-  },
-  {
-    "id": "g4_c4_21",
-    "grade": 4,
-    "chapter": 3,
-    "word": "metro",
-    "meaning": "捷運",
-    "phonetic": "/ˈmɛt.roʊ/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「m」，共 5 個字母！",
-    "acceptKeywords": [
-      "metro"
-    ],
-    "backupOptions": [
-      "big",
-      "metro",
-      "foot",
-      "lamp"
-    ]
-  },
-  {
-    "id": "g4_c4_22",
-    "grade": 4,
-    "chapter": 3,
+    "chapter": 5,
     "word": "stomachache",
     "meaning": "胃痛",
     "phonetic": "/ˈstʌm.ək.eɪk/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "健康",
     "hint": "【健康】提示：字首是「s」，共 11 個字母！",
     "acceptKeywords": [
       "stomachache"
     ],
     "backupOptions": [
-      "boat",
+      "coat",
+      "tooth",
       "stomachache",
-      "grass",
-      "clever"
+      "short"
     ]
   },
   {
-    "id": "g4_c4_23",
+    "id": "g4_c6_18",
     "grade": 4,
-    "chapter": 3,
-    "word": "headache",
-    "meaning": "頭痛",
-    "phonetic": "/ˈhɛd.eɪk/",
-    "difficulty": 2,
-    "topic": "健康",
-    "hint": "【健康】提示：字首是「h」，共 8 個字母！",
+    "chapter": 5,
+    "word": "dinner",
+    "meaning": "晚餐",
+    "phonetic": "/ˈdɪn.ər/",
+    "difficulty": 3,
+    "topic": "三餐",
+    "hint": "【三餐】提示：字首是「d」，共 6 個字母！",
     "acceptKeywords": [
-      "headache"
+      "dinner"
     ],
     "backupOptions": [
-      "headache",
-      "America",
-      "cloudy",
-      "read"
+      "milk",
+      "dinner",
+      "museum",
+      "dance"
     ]
   },
   {
-    "id": "g4_c4_24",
+    "id": "g4_c6_19",
     "grade": 4,
-    "chapter": 3,
+    "chapter": 5,
+    "word": "skating",
+    "meaning": "溜冰",
+    "phonetic": "/ˈskeɪ.tɪŋ/",
+    "difficulty": 3,
+    "topic": "運動",
+    "hint": "【運動】提示：字首是「s」，共 7 個字母！",
+    "acceptKeywords": [
+      "skating"
+    ],
+    "backupOptions": [
+      "seven",
+      "Saturday",
+      "purple",
+      "skating"
+    ]
+  },
+  {
+    "id": "g4_c6_20",
+    "grade": 4,
+    "chapter": 5,
     "word": "market",
     "meaning": "市場",
     "phonetic": "/ˈmɑːr.kɪt/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "地點",
     "hint": "【地點】提示：字首是「m」，共 6 個字母！",
     "acceptKeywords": [
       "market"
     ],
     "backupOptions": [
-      "clock",
+      "slow",
       "market",
-      "baby",
-      "hungry"
+      "elephant",
+      "green"
     ]
   },
   {
-    "id": "g4_c4_25",
+    "id": "g4_c6_21",
     "grade": 4,
-    "chapter": 3,
+    "chapter": 5,
+    "word": "museum",
+    "meaning": "博物館",
+    "phonetic": "/mjuːˈziː.əm/",
+    "difficulty": 3,
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「m」，共 6 個字母！",
+    "acceptKeywords": [
+      "museum"
+    ],
+    "backupOptions": [
+      "sunny",
+      "driver",
+      "summer",
+      "museum"
+    ]
+  },
+  {
+    "id": "g4_c6_22",
+    "grade": 4,
+    "chapter": 5,
+    "word": "farmer",
+    "meaning": "農夫",
+    "phonetic": "/ˈfɑːr.mər/",
+    "difficulty": 3,
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「f」，共 6 個字母！",
+    "acceptKeywords": [
+      "farmer"
+    ],
+    "backupOptions": [
+      "hen",
+      "farmer",
+      "rainy",
+      "leg"
+    ]
+  },
+  {
+    "id": "g4_c6_23",
+    "grade": 4,
+    "chapter": 5,
+    "word": "driver",
+    "meaning": "司機",
+    "phonetic": "/ˈdraɪ.vər/",
+    "difficulty": 3,
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「d」，共 6 個字母！",
+    "acceptKeywords": [
+      "driver"
+    ],
+    "backupOptions": [
+      "driver",
+      "board",
+      "eraser",
+      "red"
+    ]
+  },
+  {
+    "id": "g4_c6_24",
+    "grade": 4,
+    "chapter": 5,
+    "word": "basketball",
+    "meaning": "籃球",
+    "phonetic": "/ˈbæs.kɪt.bɔːl/",
+    "difficulty": 3,
+    "topic": "運動",
+    "hint": "【運動】提示：字首是「b」，共 10 個字母！",
+    "acceptKeywords": [
+      "basketball"
+    ],
+    "backupOptions": [
+      "mother",
+      "yard",
+      "basketball",
+      "father"
+    ]
+  },
+  {
+    "id": "g4_c6_25",
+    "grade": 4,
+    "chapter": 5,
+    "word": "breakfast",
+    "meaning": "早餐",
+    "phonetic": "/ˈbrɛk.fəst/",
+    "difficulty": 3,
+    "topic": "三餐",
+    "hint": "【三餐】提示：字首是「b」，共 9 個字母！",
+    "acceptKeywords": [
+      "breakfast"
+    ],
+    "backupOptions": [
+      "three",
+      "breakfast",
+      "play",
+      "metro"
+    ]
+  },
+  {
+    "id": "g4_c6_26",
+    "grade": 4,
+    "chapter": 5,
+    "word": "chef",
+    "meaning": "主廚",
+    "phonetic": "/ʃɛf/",
+    "difficulty": 3,
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「c」，共 4 個字母！",
+    "acceptKeywords": [
+      "chef"
+    ],
+    "backupOptions": [
+      "jacket",
+      "chef",
+      "hen",
+      "write"
+    ]
+  },
+  {
+    "id": "g4_c6_27",
+    "grade": 4,
+    "chapter": 5,
+    "word": "summer",
+    "meaning": "夏天",
+    "phonetic": "/ˈsʌm.ər/",
+    "difficulty": 3,
+    "topic": "季節",
+    "hint": "【季節】提示：字首是「s」，共 6 個字母！",
+    "acceptKeywords": [
+      "summer"
+    ],
+    "backupOptions": [
+      "summer",
+      "cook",
+      "good",
+      "bee"
+    ]
+  },
+  {
+    "id": "g4_c6_28",
+    "grade": 4,
+    "chapter": 5,
     "word": "toothache",
     "meaning": "牙痛",
     "phonetic": "/ˈtuːθ.eɪk/",
-    "difficulty": 2,
+    "difficulty": 3,
     "topic": "健康",
     "hint": "【健康】提示：字首是「t」，共 9 個字母！",
     "acceptKeywords": [
@@ -3194,3409 +3854,349 @@
     ],
     "backupOptions": [
       "toothache",
-      "rice",
-      "wind",
-      "August"
-    ]
-  },
-  {
-    "id": "g4_c4_26",
-    "grade": 4,
-    "chapter": 3,
-    "word": "doctor",
-    "meaning": "醫生",
-    "phonetic": "/ˈdɑːk.tər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「d」，共 6 個字母！",
-    "acceptKeywords": [
-      "doctor"
-    ],
-    "backupOptions": [
-      "careful",
-      "doctor",
-      "important",
-      "jump"
-    ]
-  },
-  {
-    "id": "g4_c4_27",
-    "grade": 4,
-    "chapter": 3,
-    "word": "bank",
-    "meaning": "銀行",
-    "phonetic": "/bæŋk/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「b」，共 4 個字母！",
-    "acceptKeywords": [
-      "bank"
-    ],
-    "backupOptions": [
-      "jacket",
-      "bank",
-      "keyboard",
-      "evening"
-    ]
-  },
-  {
-    "id": "g4_c4_28",
-    "grade": 4,
-    "chapter": 3,
-    "word": "tennis",
-    "meaning": "網球",
-    "phonetic": "/ˈtɛn.ɪs/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「t」，共 6 個字母！",
-    "acceptKeywords": [
-      "tennis"
-    ],
-    "backupOptions": [
-      "winter",
-      "homework",
-      "tennis",
-      "singer"
-    ]
-  },
-  {
-    "id": "g4_c4_29",
-    "grade": 4,
-    "chapter": 3,
-    "word": "snack",
-    "meaning": "點心",
-    "phonetic": "/snæk/",
-    "difficulty": 2,
-    "topic": "三餐",
-    "hint": "【三餐】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "snack"
-    ],
-    "backupOptions": [
-      "snack",
-      "sing",
-      "October",
-      "jump"
-    ]
-  },
-  {
-    "id": "g4_c4_30",
-    "grade": 4,
-    "chapter": 3,
-    "word": "police",
-    "meaning": "警察",
-    "phonetic": "/pəˈliːs/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「p」，共 6 個字母！",
-    "acceptKeywords": [
-      "police"
-    ],
-    "backupOptions": [
-      "police",
-      "cap",
-      "lunch",
-      "cool"
-    ]
-  },
-  {
-    "id": "g4_c4_31",
-    "grade": 4,
-    "chapter": 3,
-    "word": "restaurant",
-    "meaning": "餐廳",
-    "phonetic": "/ˈrɛs.tə.rɑːnt/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「r」，共 10 個字母！",
-    "acceptKeywords": [
-      "restaurant"
-    ],
-    "backupOptions": [
-      "sunny",
-      "restaurant",
-      "cheese",
-      "internet"
-    ]
-  },
-  {
-    "id": "g4_c4_32",
-    "grade": 4,
-    "chapter": 3,
-    "word": "basketball",
-    "meaning": "籃球",
-    "phonetic": "/ˈbæs.kɪt.bɔːl/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「b」，共 10 個字母！",
-    "acceptKeywords": [
-      "basketball"
-    ],
-    "backupOptions": [
-      "nurse",
-      "metro",
-      "basketball",
-      "October"
-    ]
-  },
-  {
-    "id": "g4_c4_33",
-    "grade": 4,
-    "chapter": 3,
-    "word": "baker",
-    "meaning": "麵包師",
-    "phonetic": "/ˈbeɪ.kər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「b」，共 5 個字母！",
-    "acceptKeywords": [
-      "baker"
-    ],
-    "backupOptions": [
-      "practice",
-      "baker",
-      "strong",
-      "dream"
-    ]
-  },
-  {
-    "id": "g4_c4_34",
-    "grade": 4,
-    "chapter": 3,
-    "word": "chef",
-    "meaning": "主廚",
-    "phonetic": "/ʃɛf/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「c」，共 4 個字母！",
-    "acceptKeywords": [
-      "chef"
-    ],
-    "backupOptions": [
-      "Friday",
       "chef",
-      "protect",
-      "long"
-    ]
-  },
-  {
-    "id": "g4_c4_35",
-    "grade": 4,
-    "chapter": 3,
-    "word": "school",
-    "meaning": "學校",
-    "phonetic": "/skuːl/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「s」，共 6 個字母！",
-    "acceptKeywords": [
-      "school"
-    ],
-    "backupOptions": [
-      "dinner",
-      "bowl",
-      "school",
-      "beach"
-    ]
-  },
-  {
-    "id": "g4_c4_36",
-    "grade": 4,
-    "chapter": 3,
-    "word": "plane",
-    "meaning": "飛機",
-    "phonetic": "/pleɪn/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「p」，共 5 個字母！",
-    "acceptKeywords": [
-      "plane"
-    ],
-    "backupOptions": [
-      "run",
-      "hospital",
-      "pizza",
-      "plane"
-    ]
-  },
-  {
-    "id": "g4_c4_37",
-    "grade": 4,
-    "chapter": 3,
-    "word": "museum",
-    "meaning": "博物館",
-    "phonetic": "/mjuːˈziː.əm/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「m」，共 6 個字母！",
-    "acceptKeywords": [
+      "neighbor",
       "museum"
-    ],
-    "backupOptions": [
-      "museum",
-      "basketball",
-      "run",
-      "weekend"
-    ]
-  },
-  {
-    "id": "g4_c4_38",
-    "grade": 4,
-    "chapter": 3,
-    "word": "bus",
-    "meaning": "公車",
-    "phonetic": "/bʌs/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「b」，共 3 個字母！",
-    "acceptKeywords": [
-      "bus"
-    ],
-    "backupOptions": [
-      "moon",
-      "kitchen",
-      "dangerous",
-      "bus"
-    ]
-  },
-  {
-    "id": "g4_c4_39",
-    "grade": 4,
-    "chapter": 3,
-    "word": "train",
-    "meaning": "火車",
-    "phonetic": "/treɪn/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「t」，共 5 個字母！",
-    "acceptKeywords": [
-      "train"
-    ],
-    "backupOptions": [
-      "planet",
-      "birthday",
-      "homework",
-      "train"
-    ]
-  },
-  {
-    "id": "g4_c4_40",
-    "grade": 4,
-    "chapter": 3,
-    "word": "fishing",
-    "meaning": "釣魚",
-    "phonetic": "/ˈfɪʃ.ɪŋ/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「f」，共 7 個字母！",
-    "acceptKeywords": [
-      "fishing"
-    ],
-    "backupOptions": [
-      "fishing",
-      "dangerous",
-      "run",
-      "learn"
-    ]
-  },
-  {
-    "id": "g4_c4_41",
-    "grade": 4,
-    "chapter": 3,
-    "word": "farmer",
-    "meaning": "農夫",
-    "phonetic": "/ˈfɑːr.mər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「f」，共 6 個字母！",
-    "acceptKeywords": [
-      "farmer"
-    ],
-    "backupOptions": [
-      "believe",
-      "protect",
-      "dictionary",
-      "farmer"
-    ]
-  },
-  {
-    "id": "g4_c4_42",
-    "grade": 4,
-    "chapter": 3,
-    "word": "taxi",
-    "meaning": "計程車",
-    "phonetic": "/ˈtæk.si/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「t」，共 4 個字母！",
-    "acceptKeywords": [
-      "taxi"
-    ],
-    "backupOptions": [
-      "taxi",
-      "angry",
-      "healthy",
-      "message"
-    ]
-  },
-  {
-    "id": "g4_c4_43",
-    "grade": 4,
-    "chapter": 3,
-    "word": "winter",
-    "meaning": "冬天",
-    "phonetic": "/ˈwɪn.tər/",
-    "difficulty": 2,
-    "topic": "季節",
-    "hint": "【季節】提示：字首是「w」，共 6 個字母！",
-    "acceptKeywords": [
-      "winter"
-    ],
-    "backupOptions": [
-      "restaurant",
-      "drink",
-      "winter",
-      "Sunday"
-    ]
-  },
-  {
-    "id": "g4_c4_44",
-    "grade": 4,
-    "chapter": 3,
-    "word": "car",
-    "meaning": "汽車",
-    "phonetic": "/kɑːr/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「c」，共 3 個字母！",
-    "acceptKeywords": [
-      "car"
-    ],
-    "backupOptions": [
-      "coat",
-      "post office",
-      "bridge",
-      "car"
-    ]
-  },
-  {
-    "id": "g4_c4_45",
-    "grade": 4,
-    "chapter": 3,
-    "word": "soccer",
-    "meaning": "足球",
-    "phonetic": "/ˈsɑː.kər/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「s」，共 6 個字母！",
-    "acceptKeywords": [
-      "soccer"
-    ],
-    "backupOptions": [
-      "soccer",
-      "summer",
-      "different",
-      "cake"
-    ]
-  },
-  {
-    "id": "g4_c4_46",
-    "grade": 4,
-    "chapter": 3,
-    "word": "jogging",
-    "meaning": "慢跑",
-    "phonetic": "/ˈdʒɑː.ɡɪŋ/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「j」，共 7 個字母！",
-    "acceptKeywords": [
-      "jogging"
-    ],
-    "backupOptions": [
-      "practice",
-      "jogging",
-      "light",
-      "baseball"
-    ]
-  },
-  {
-    "id": "g4_c4_47",
-    "grade": 4,
-    "chapter": 3,
-    "word": "nurse",
-    "meaning": "護理師",
-    "phonetic": "/nɜːrs/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「n」，共 5 個字母！",
-    "acceptKeywords": [
-      "nurse"
-    ],
-    "backupOptions": [
-      "bus",
-      "nurse",
-      "swim",
-      "rainy"
-    ]
-  },
-  {
-    "id": "g4_c4_48",
-    "grade": 4,
-    "chapter": 3,
-    "word": "baseball",
-    "meaning": "棒球",
-    "phonetic": "/ˈbeɪs.bɔːl/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「b」，共 8 個字母！",
-    "acceptKeywords": [
-      "baseball"
-    ],
-    "backupOptions": [
-      "happy",
-      "homework",
-      "baseball",
-      "hungry"
-    ]
-  },
-  {
-    "id": "g4_c4_49",
-    "grade": 4,
-    "chapter": 3,
-    "word": "pilot",
-    "meaning": "飛行員",
-    "phonetic": "/ˈpaɪ.lət/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「p」，共 5 個字母！",
-    "acceptKeywords": [
-      "pilot"
-    ],
-    "backupOptions": [
-      "dress",
-      "aunt",
-      "pilot",
-      "rainy"
-    ]
-  },
-  {
-    "id": "g4_c4_50",
-    "grade": 4,
-    "chapter": 3,
-    "word": "teacher",
-    "meaning": "老師",
-    "phonetic": "/ˈtiː.tʃər/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「t」，共 7 個字母！",
-    "acceptKeywords": [
-      "teacher"
-    ],
-    "backupOptions": [
-      "brother",
-      "skating",
-      "teacher",
-      "father"
-    ]
-  },
-  {
-    "id": "g4_c4_51",
-    "grade": 4,
-    "chapter": 3,
-    "word": "scooter",
-    "meaning": "機車",
-    "phonetic": "/ˈskuː.tər/",
-    "difficulty": 2,
-    "topic": "交通",
-    "hint": "【交通】提示：字首是「s」，共 7 個字母！",
-    "acceptKeywords": [
-      "scooter"
-    ],
-    "backupOptions": [
-      "July",
-      "scooter",
-      "June",
-      "sofa"
-    ]
-  },
-  {
-    "id": "g4_c4_52",
-    "grade": 4,
-    "chapter": 3,
-    "word": "medicine",
-    "meaning": "藥物",
-    "phonetic": "/ˈmɛd.ə.sən/",
-    "difficulty": 2,
-    "topic": "健康",
-    "hint": "【健康】提示：字首是「m」，共 8 個字母！",
-    "acceptKeywords": [
-      "medicine"
-    ],
-    "backupOptions": [
-      "fall",
-      "build",
-      "store",
-      "medicine"
-    ]
-  },
-  {
-    "id": "g4_c4_53",
-    "grade": 4,
-    "chapter": 3,
-    "word": "bakery",
-    "meaning": "麵包店",
-    "phonetic": "/ˈbeɪ.kə.ri/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「b」，共 6 個字母！",
-    "acceptKeywords": [
-      "bakery"
-    ],
-    "backupOptions": [
-      "star",
-      "bakery",
-      "grass",
-      "study"
-    ]
-  },
-  {
-    "id": "g4_c4_54",
-    "grade": 4,
-    "chapter": 3,
-    "word": "student",
-    "meaning": "學生",
-    "phonetic": "/ˈstuː.dənt/",
-    "difficulty": 2,
-    "topic": "職業",
-    "hint": "【職業】提示：字首是「s」，共 7 個字母！",
-    "acceptKeywords": [
-      "student"
-    ],
-    "backupOptions": [
-      "bear",
-      "pizza",
-      "wonderful",
-      "student"
-    ]
-  },
-  {
-    "id": "g4_c4_55",
-    "grade": 4,
-    "chapter": 3,
-    "word": "zoo",
-    "meaning": "動物園",
-    "phonetic": "/zuː/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「z」，共 3 個字母！",
-    "acceptKeywords": [
-      "zoo"
-    ],
-    "backupOptions": [
-      "toothache",
-      "zoo",
-      "listen",
-      "rainbow"
-    ]
-  },
-  {
-    "id": "g4_c4_56",
-    "grade": 4,
-    "chapter": 3,
-    "word": "store",
-    "meaning": "商店",
-    "phonetic": "/stɔːr/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "store"
-    ],
-    "backupOptions": [
-      "bus",
-      "fast",
-      "Taiwan",
-      "store"
-    ]
-  },
-  {
-    "id": "g4_c4_57",
-    "grade": 4,
-    "chapter": 3,
-    "word": "fall",
-    "meaning": "秋天",
-    "phonetic": "/fɔːl/",
-    "difficulty": 2,
-    "topic": "季節",
-    "hint": "【季節】提示：字首是「f」，共 4 個字母！",
-    "acceptKeywords": [
-      "fall"
-    ],
-    "backupOptions": [
-      "village",
-      "airport",
-      "fall",
-      "art"
-    ]
-  },
-  {
-    "id": "g4_c4_58",
-    "grade": 4,
-    "chapter": 3,
-    "word": "library",
-    "meaning": "圖書館",
-    "phonetic": "/ˈlaɪ.brɛr.i/",
-    "difficulty": 2,
-    "topic": "地點",
-    "hint": "【地點】提示：字首是「l」，共 7 個字母！",
-    "acceptKeywords": [
-      "library"
-    ],
-    "backupOptions": [
-      "friend",
-      "library",
-      "fall",
-      "teamwork"
-    ]
-  },
-  {
-    "id": "g4_c4_59",
-    "grade": 4,
-    "chapter": 3,
-    "word": "spring",
-    "meaning": "春天",
-    "phonetic": "/sprɪŋ/",
-    "difficulty": 2,
-    "topic": "季節",
-    "hint": "【季節】提示：字首是「s」，共 6 個字母！",
-    "acceptKeywords": [
-      "spring"
-    ],
-    "backupOptions": [
-      "soup",
-      "hair",
-      "lamp",
-      "spring"
-    ]
-  },
-  {
-    "id": "g4_c4_60",
-    "grade": 4,
-    "chapter": 3,
-    "word": "badminton",
-    "meaning": "羽毛球",
-    "phonetic": "/ˈbæd.mɪn.tən/",
-    "difficulty": 2,
-    "topic": "運動",
-    "hint": "【運動】提示：字首是「b」，共 9 個字母！",
-    "acceptKeywords": [
-      "badminton"
-    ],
-    "backupOptions": [
-      "angry",
-      "grandma",
-      "badminton",
-      "skating"
-    ]
-  },
-  {
-    "id": "g4_c5_01",
-    "grade": 4,
-    "chapter": 4,
-    "word": "snow",
-    "meaning": "雪",
-    "phonetic": "/snoʊ/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「s」，共 4 個字母！",
-    "acceptKeywords": [
-      "snow"
-    ],
-    "backupOptions": [
-      "grandpa",
-      "snow",
-      "socks",
-      "November"
-    ]
-  },
-  {
-    "id": "g4_c5_02",
-    "grade": 4,
-    "chapter": 4,
-    "word": "weekend",
-    "meaning": "週末",
-    "phonetic": "/ˈwiːk.ɛnd/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「w」，共 7 個字母！",
-    "acceptKeywords": [
-      "weekend"
-    ],
-    "backupOptions": [
-      "solve",
-      "driver",
-      "slow",
-      "weekend"
-    ]
-  },
-  {
-    "id": "g4_c5_03",
-    "grade": 4,
-    "chapter": 4,
-    "word": "study",
-    "meaning": "讀書學習",
-    "phonetic": "/ˈstʌd.i/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "study"
-    ],
-    "backupOptions": [
-      "dark",
-      "yard",
-      "study",
-      "draw"
-    ]
-  },
-  {
-    "id": "g4_c5_04",
-    "grade": 4,
-    "chapter": 4,
-    "word": "August",
-    "meaning": "八月",
-    "phonetic": "/ˈɔː.ɡəst/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「A」，共 6 個字母！",
-    "acceptKeywords": [
-      "august"
-    ],
-    "backupOptions": [
-      "festival",
-      "dictionary",
-      "August",
-      "math"
-    ]
-  },
-  {
-    "id": "g4_c5_05",
-    "grade": 4,
-    "chapter": 4,
-    "word": "evening",
-    "meaning": "傍晚",
-    "phonetic": "/ˈiːv.nɪŋ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「e」，共 7 個字母！",
-    "acceptKeywords": [
-      "evening"
-    ],
-    "backupOptions": [
-      "Thursday",
-      "write",
-      "camping",
-      "evening"
-    ]
-  },
-  {
-    "id": "g4_c5_06",
-    "grade": 4,
-    "chapter": 4,
-    "word": "December",
-    "meaning": "十二月",
-    "phonetic": "/dɪˈsɛm.bər/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「D」，共 8 個字母！",
-    "acceptKeywords": [
-      "december"
-    ],
-    "backupOptions": [
-      "honest",
-      "December",
-      "farmer",
-      "mirror"
-    ]
-  },
-  {
-    "id": "g4_c5_07",
-    "grade": 4,
-    "chapter": 4,
-    "word": "rain",
-    "meaning": "雨",
-    "phonetic": "/reɪn/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「r」，共 4 個字母！",
-    "acceptKeywords": [
-      "rain"
-    ],
-    "backupOptions": [
-      "careful",
-      "wash",
-      "milk",
-      "rain"
-    ]
-  },
-  {
-    "id": "g4_c5_08",
-    "grade": 4,
-    "chapter": 4,
-    "word": "mountain",
-    "meaning": "高山",
-    "phonetic": "/ˈmaʊn.tən/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「m」，共 8 個字母！",
-    "acceptKeywords": [
-      "mountain"
-    ],
-    "backupOptions": [
-      "dream",
-      "neighbor",
-      "mountain",
-      "ocean"
-    ]
-  },
-  {
-    "id": "g4_c5_09",
-    "grade": 4,
-    "chapter": 4,
-    "word": "forest",
-    "meaning": "森林",
-    "phonetic": "/ˈfɔːr.ɪst/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「f」，共 6 個字母！",
-    "acceptKeywords": [
-      "forest"
-    ],
-    "backupOptions": [
-      "flower",
-      "friend",
-      "forest",
-      "message"
-    ]
-  },
-  {
-    "id": "g4_c5_10",
-    "grade": 4,
-    "chapter": 4,
-    "word": "star",
-    "meaning": "星星",
-    "phonetic": "/stɑːr/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「s」，共 4 個字母！",
-    "acceptKeywords": [
-      "star"
-    ],
-    "backupOptions": [
-      "Saturday",
-      "star",
-      "camping",
-      "swim"
-    ]
-  },
-  {
-    "id": "g4_c5_11",
-    "grade": 4,
-    "chapter": 4,
-    "word": "March",
-    "meaning": "三月",
-    "phonetic": "/mɑːrtʃ/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「M」，共 5 個字母！",
-    "acceptKeywords": [
-      "march"
-    ],
-    "backupOptions": [
-      "hat",
-      "March",
-      "Tuesday",
-      "Halloween"
-    ]
-  },
-  {
-    "id": "g4_c5_12",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Chinese",
-    "meaning": "國語",
-    "phonetic": "/tʃaɪˈniːz/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「C」，共 7 個字母！",
-    "acceptKeywords": [
-      "chinese"
-    ],
-    "backupOptions": [
-      "monkey",
-      "Chinese",
-      "light",
-      "fork"
-    ]
-  },
-  {
-    "id": "g4_c5_13",
-    "grade": 4,
-    "chapter": 4,
-    "word": "afternoon",
-    "meaning": "下午",
-    "phonetic": "/ˌæf.tərˈnuːn/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「a」，共 9 個字母！",
-    "acceptKeywords": [
-      "afternoon"
-    ],
-    "backupOptions": [
-      "afternoon",
-      "November",
-      "dark",
-      "lake"
-    ]
-  },
-  {
-    "id": "g4_c5_14",
-    "grade": 4,
-    "chapter": 4,
-    "word": "moon",
-    "meaning": "月亮",
-    "phonetic": "/muːn/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「m」，共 4 個字母！",
-    "acceptKeywords": [
-      "moon"
-    ],
-    "backupOptions": [
-      "moon",
-      "balloon",
-      "cookie",
-      "snow"
-    ]
-  },
-  {
-    "id": "g4_c5_15",
-    "grade": 4,
-    "chapter": 4,
-    "word": "math",
-    "meaning": "數學",
-    "phonetic": "/mæθ/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「m」，共 4 個字母！",
-    "acceptKeywords": [
-      "math"
-    ],
-    "backupOptions": [
-      "fork",
-      "bedroom",
-      "math",
-      "delicious"
-    ]
-  },
-  {
-    "id": "g4_c5_16",
-    "grade": 4,
-    "chapter": 4,
-    "word": "sun",
-    "meaning": "太陽",
-    "phonetic": "/sʌn/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「s」，共 3 個字母！",
-    "acceptKeywords": [
-      "sun"
-    ],
-    "backupOptions": [
-      "rainy",
-      "hobby",
-      "sun",
-      "mother"
-    ]
-  },
-  {
-    "id": "g4_c5_17",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Canada",
-    "meaning": "加拿大",
-    "phonetic": "/ˈkæn.ə.də/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「C」，共 6 個字母！",
-    "acceptKeywords": [
-      "canada"
-    ],
-    "backupOptions": [
-      "milk",
-      "math",
-      "Christmas",
-      "Canada"
-    ]
-  },
-  {
-    "id": "g4_c5_18",
-    "grade": 4,
-    "chapter": 4,
-    "word": "holiday",
-    "meaning": "假日",
-    "phonetic": "/ˈhɑː.lə.deɪ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「h」，共 7 個字母！",
-    "acceptKeywords": [
-      "holiday"
-    ],
-    "backupOptions": [
-      "baby",
-      "quiet",
-      "holiday",
-      "May"
-    ]
-  },
-  {
-    "id": "g4_c5_19",
-    "grade": 4,
-    "chapter": 4,
-    "word": "ocean",
-    "meaning": "海洋",
-    "phonetic": "/ˈoʊ.ʃən/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「o」，共 5 個字母！",
-    "acceptKeywords": [
-      "ocean"
-    ],
-    "backupOptions": [
-      "important",
-      "elephant",
-      "protect",
-      "ocean"
-    ]
-  },
-  {
-    "id": "g4_c5_20",
-    "grade": 4,
-    "chapter": 4,
-    "word": "today",
-    "meaning": "今天",
-    "phonetic": "/təˈdeɪ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「t」，共 5 個字母！",
-    "acceptKeywords": [
-      "today"
-    ],
-    "backupOptions": [
-      "today",
-      "sunny",
-      "earth",
-      "scooter"
-    ]
-  },
-  {
-    "id": "g4_c5_21",
-    "grade": 4,
-    "chapter": 4,
-    "word": "river",
-    "meaning": "河流",
-    "phonetic": "/ˈrɪv.ər/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「r」，共 5 個字母！",
-    "acceptKeywords": [
-      "river"
-    ],
-    "backupOptions": [
-      "big",
-      "river",
-      "Japan",
-      "hat"
-    ]
-  },
-  {
-    "id": "g4_c5_22",
-    "grade": 4,
-    "chapter": 4,
-    "word": "wind",
-    "meaning": "風",
-    "phonetic": "/wɪnd/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「w」，共 4 個字母！",
-    "acceptKeywords": [
-      "wind"
-    ],
-    "backupOptions": [
-      "cap",
-      "snack",
-      "wind",
-      "April"
-    ]
-  },
-  {
-    "id": "g4_c5_23",
-    "grade": 4,
-    "chapter": 4,
-    "word": "September",
-    "meaning": "九月",
-    "phonetic": "/sɛpˈtɛm.bər/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「S」，共 9 個字母！",
-    "acceptKeywords": [
-      "september"
-    ],
-    "backupOptions": [
-      "September",
-      "frog",
-      "ship",
-      "market"
-    ]
-  },
-  {
-    "id": "g4_c5_24",
-    "grade": 4,
-    "chapter": 4,
-    "word": "France",
-    "meaning": "法國",
-    "phonetic": "/fræns/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「F」，共 6 個字母！",
-    "acceptKeywords": [
-      "france"
-    ],
-    "backupOptions": [
-      "library",
-      "Japan",
-      "France",
-      "strong"
-    ]
-  },
-  {
-    "id": "g4_c5_25",
-    "grade": 4,
-    "chapter": 4,
-    "word": "February",
-    "meaning": "二月",
-    "phonetic": "/ˈfɛb.ru.ɛr.i/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「F」，共 8 個字母！",
-    "acceptKeywords": [
-      "february"
-    ],
-    "backupOptions": [
-      "February",
-      "bus",
-      "noodles",
-      "learn"
-    ]
-  },
-  {
-    "id": "g4_c5_26",
-    "grade": 4,
-    "chapter": 4,
-    "word": "clean",
-    "meaning": "打掃",
-    "phonetic": "/kliːn/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「c」，共 5 個字母！",
-    "acceptKeywords": [
-      "clean"
-    ],
-    "backupOptions": [
-      "holiday",
-      "answer",
-      "cola",
-      "clean"
-    ]
-  },
-  {
-    "id": "g4_c5_27",
-    "grade": 4,
-    "chapter": 4,
-    "word": "cloud",
-    "meaning": "雲朵",
-    "phonetic": "/klaʊd/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「c」，共 5 個字母！",
-    "acceptKeywords": [
-      "cloud"
-    ],
-    "backupOptions": [
-      "cheese",
-      "cloud",
-      "zebra",
-      "driver"
-    ]
-  },
-  {
-    "id": "g4_c5_28",
-    "grade": 4,
-    "chapter": 4,
-    "word": "morning",
-    "meaning": "早上",
-    "phonetic": "/ˈmɔːr.nɪŋ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「m」，共 7 個字母！",
-    "acceptKeywords": [
-      "morning"
-    ],
-    "backupOptions": [
-      "Canada",
-      "market",
-      "cough",
-      "morning"
-    ]
-  },
-  {
-    "id": "g4_c5_29",
-    "grade": 4,
-    "chapter": 4,
-    "word": "balloon",
-    "meaning": "氣球",
-    "phonetic": "/bəˈluːn/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「b」，共 7 個字母！",
-    "acceptKeywords": [
-      "balloon"
-    ],
-    "backupOptions": [
-      "Canada",
-      "careful",
-      "cap",
-      "balloon"
-    ]
-  },
-  {
-    "id": "g4_c5_30",
-    "grade": 4,
-    "chapter": 4,
-    "word": "music",
-    "meaning": "音樂",
-    "phonetic": "/ˈmjuː.zɪk/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「m」，共 5 個字母！",
-    "acceptKeywords": [
-      "music"
-    ],
-    "backupOptions": [
-      "grass",
-      "cap",
-      "music",
-      "magic"
-    ]
-  },
-  {
-    "id": "g4_c5_31",
-    "grade": 4,
-    "chapter": 4,
-    "word": "present",
-    "meaning": "禮物",
-    "phonetic": "/ˈprɛz.ənt/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「p」，共 7 個字母！",
-    "acceptKeywords": [
-      "present"
-    ],
-    "backupOptions": [
-      "sheep",
-      "present",
-      "wash",
-      "ship"
-    ]
-  },
-  {
-    "id": "g4_c5_32",
-    "grade": 4,
-    "chapter": 4,
-    "word": "listen",
-    "meaning": "聆聽",
-    "phonetic": "/ˈlɪs.ən/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「l」，共 6 個字母！",
-    "acceptKeywords": [
-      "listen"
-    ],
-    "backupOptions": [
-      "listen",
-      "brave",
-      "jump",
-      "mountain"
-    ]
-  },
-  {
-    "id": "g4_c5_33",
-    "grade": 4,
-    "chapter": 4,
-    "word": "birthday",
-    "meaning": "生日",
-    "phonetic": "/ˈbɜːrθ.deɪ/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「b」，共 8 個字母！",
-    "acceptKeywords": [
-      "birthday"
-    ],
-    "backupOptions": [
-      "dark",
-      "magic",
-      "birthday",
-      "Wednesday"
-    ]
-  },
-  {
-    "id": "g4_c5_34",
-    "grade": 4,
-    "chapter": 4,
-    "word": "flower",
-    "meaning": "花朵",
-    "phonetic": "/ˈflaʊ.ər/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「f」，共 6 個字母！",
-    "acceptKeywords": [
-      "flower"
-    ],
-    "backupOptions": [
-      "polite",
-      "store",
-      "hobby",
-      "flower"
-    ]
-  },
-  {
-    "id": "g4_c5_35",
-    "grade": 4,
-    "chapter": 4,
-    "word": "beach",
-    "meaning": "海灘",
-    "phonetic": "/biːtʃ/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「b」，共 5 個字母！",
-    "acceptKeywords": [
-      "beach"
-    ],
-    "backupOptions": [
-      "spring",
-      "flower",
-      "morning",
-      "beach"
-    ]
-  },
-  {
-    "id": "g4_c5_36",
-    "grade": 4,
-    "chapter": 4,
-    "word": "night",
-    "meaning": "夜晚",
-    "phonetic": "/naɪt/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「n」，共 5 個字母！",
-    "acceptKeywords": [
-      "night"
-    ],
-    "backupOptions": [
-      "mother",
-      "July",
-      "night",
-      "June"
-    ]
-  },
-  {
-    "id": "g4_c5_37",
-    "grade": 4,
-    "chapter": 4,
-    "word": "May",
-    "meaning": "五月",
-    "phonetic": "/meɪ/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「M」，共 3 個字母！",
-    "acceptKeywords": [
-      "may"
-    ],
-    "backupOptions": [
-      "science",
-      "May",
-      "lamp",
-      "cold"
-    ]
-  },
-  {
-    "id": "g4_c5_38",
-    "grade": 4,
-    "chapter": 4,
-    "word": "January",
-    "meaning": "一月",
-    "phonetic": "/ˈdʒæn.ju.ɛr.i/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「J」，共 7 個字母！",
-    "acceptKeywords": [
-      "january"
-    ],
-    "backupOptions": [
-      "January",
-      "screen",
-      "cup",
-      "Korea"
-    ]
-  },
-  {
-    "id": "g4_c5_39",
-    "grade": 4,
-    "chapter": 4,
-    "word": "lantern",
-    "meaning": "燈籠",
-    "phonetic": "/ˈlæn.tərn/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「l」，共 7 個字母！",
-    "acceptKeywords": [
-      "lantern"
-    ],
-    "backupOptions": [
-      "hair",
-      "message",
-      "night",
-      "lantern"
-    ]
-  },
-  {
-    "id": "g4_c5_40",
-    "grade": 4,
-    "chapter": 4,
-    "word": "festival",
-    "meaning": "節慶",
-    "phonetic": "/ˈfɛs.tə.vəl/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「f」，共 8 個字母！",
-    "acceptKeywords": [
-      "festival"
-    ],
-    "backupOptions": [
-      "farmer",
-      "earth",
-      "festival",
-      "Sunday"
-    ]
-  },
-  {
-    "id": "g4_c5_41",
-    "grade": 4,
-    "chapter": 4,
-    "word": "lake",
-    "meaning": "湖泊",
-    "phonetic": "/leɪk/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「l」，共 4 個字母！",
-    "acceptKeywords": [
-      "lake"
-    ],
-    "backupOptions": [
-      "lake",
-      "breakfast",
-      "ship",
-      "earth"
-    ]
-  },
-  {
-    "id": "g4_c5_42",
-    "grade": 4,
-    "chapter": 4,
-    "word": "yesterday",
-    "meaning": "昨天",
-    "phonetic": "/ˈjɛs.tər.deɪ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「y」，共 9 個字母！",
-    "acceptKeywords": [
-      "yesterday"
-    ],
-    "backupOptions": [
-      "yesterday",
-      "family",
-      "delicious",
-      "snack"
-    ]
-  },
-  {
-    "id": "g4_c5_43",
-    "grade": 4,
-    "chapter": 4,
-    "word": "island",
-    "meaning": "島嶼",
-    "phonetic": "/ˈaɪ.lənd/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「i」，共 6 個字母！",
-    "acceptKeywords": [
-      "island"
-    ],
-    "backupOptions": [
-      "delicious",
-      "neighbor",
-      "expensive",
-      "island"
-    ]
-  },
-  {
-    "id": "g4_c5_44",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Korea",
-    "meaning": "韓國",
-    "phonetic": "/kəˈriː.ə/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「K」，共 5 個字母！",
-    "acceptKeywords": [
-      "korea"
-    ],
-    "backupOptions": [
-      "history",
-      "different",
-      "mirror",
-      "Korea"
-    ]
-  },
-  {
-    "id": "g4_c5_45",
-    "grade": 4,
-    "chapter": 4,
-    "word": "July",
-    "meaning": "七月",
-    "phonetic": "/dʒuˈlaɪ/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「J」，共 4 個字母！",
-    "acceptKeywords": [
-      "july"
-    ],
-    "backupOptions": [
-      "July",
-      "cake",
-      "help",
-      "honest"
-    ]
-  },
-  {
-    "id": "g4_c5_46",
-    "grade": 4,
-    "chapter": 4,
-    "word": "June",
-    "meaning": "六月",
-    "phonetic": "/dʒuːn/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「J」，共 4 個字母！",
-    "acceptKeywords": [
-      "june"
-    ],
-    "backupOptions": [
-      "jacket",
-      "June",
-      "beautiful",
-      "video"
-    ]
-  },
-  {
-    "id": "g4_c5_47",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Japan",
-    "meaning": "日本",
-    "phonetic": "/dʒəˈpæn/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「J」，共 5 個字母！",
-    "acceptKeywords": [
-      "japan"
-    ],
-    "backupOptions": [
-      "Japan",
-      "shoes",
-      "Sunday",
-      "skirt"
-    ]
-  },
-  {
-    "id": "g4_c5_48",
-    "grade": 4,
-    "chapter": 4,
-    "word": "America",
-    "meaning": "美國",
-    "phonetic": "/əˈmɛr.ɪ.kə/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「A」，共 7 個字母！",
-    "acceptKeywords": [
-      "america"
-    ],
-    "backupOptions": [
-      "America",
-      "clean",
-      "English",
-      "December"
-    ]
-  },
-  {
-    "id": "g4_c5_49",
-    "grade": 4,
-    "chapter": 4,
-    "word": "tomorrow",
-    "meaning": "明天",
-    "phonetic": "/təˈmɔːr.oʊ/",
-    "difficulty": 3,
-    "topic": "時間",
-    "hint": "【時間】提示：字首是「t」，共 8 個字母！",
-    "acceptKeywords": [
-      "tomorrow"
-    ],
-    "backupOptions": [
-      "tomorrow",
-      "egg",
-      "slow",
-      "treasure"
-    ]
-  },
-  {
-    "id": "g4_c5_50",
-    "grade": 4,
-    "chapter": 4,
-    "word": "history",
-    "meaning": "歷史",
-    "phonetic": "/ˈhɪs.tə.ri/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「h」，共 7 個字母！",
-    "acceptKeywords": [
-      "history"
-    ],
-    "backupOptions": [
-      "toothache",
-      "restaurant",
-      "history",
-      "hiking"
-    ]
-  },
-  {
-    "id": "g4_c5_51",
-    "grade": 4,
-    "chapter": 4,
-    "word": "speak",
-    "meaning": "說話",
-    "phonetic": "/spiːk/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "speak"
-    ],
-    "backupOptions": [
-      "kind",
-      "brave",
-      "speak",
-      "notebook"
-    ]
-  },
-  {
-    "id": "g4_c5_52",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Halloween",
-    "meaning": "萬聖節",
-    "phonetic": "/ˌhæl.oʊˈiːn/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「H」，共 9 個字母！",
-    "acceptKeywords": [
-      "halloween"
-    ],
-    "backupOptions": [
-      "foot",
-      "turtle",
-      "nervous",
-      "Halloween"
-    ]
-  },
-  {
-    "id": "g4_c5_53",
-    "grade": 4,
-    "chapter": 4,
-    "word": "grass",
-    "meaning": "青草",
-    "phonetic": "/ɡræs/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「g」，共 5 個字母！",
-    "acceptKeywords": [
-      "grass"
-    ],
-    "backupOptions": [
-      "Tuesday",
-      "grass",
-      "bread",
-      "egg"
-    ]
-  },
-  {
-    "id": "g4_c5_54",
-    "grade": 4,
-    "chapter": 4,
-    "word": "England",
-    "meaning": "英國",
-    "phonetic": "/ˈɪŋ.ɡlənd/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「E」，共 7 個字母！",
-    "acceptKeywords": [
-      "england"
-    ],
-    "backupOptions": [
-      "kitchen",
-      "England",
-      "recycle",
-      "scooter"
-    ]
-  },
-  {
-    "id": "g4_c5_55",
-    "grade": 4,
-    "chapter": 4,
-    "word": "October",
-    "meaning": "十月",
-    "phonetic": "/ɑːkˈtoʊ.bər/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「O」，共 7 個字母！",
-    "acceptKeywords": [
-      "october"
-    ],
-    "backupOptions": [
-      "sad",
-      "light",
-      "October",
-      "yesterday"
-    ]
-  },
-  {
-    "id": "g4_c5_56",
-    "grade": 4,
-    "chapter": 4,
-    "word": "rainbow",
-    "meaning": "彩虹",
-    "phonetic": "/ˈreɪn.boʊ/",
-    "difficulty": 3,
-    "topic": "自然",
-    "hint": "【自然】提示：字首是「r」，共 7 個字母！",
-    "acceptKeywords": [
-      "rainbow"
-    ],
-    "backupOptions": [
-      "rainbow",
-      "November",
-      "bus",
-      "windy"
-    ]
-  },
-  {
-    "id": "g4_c5_57",
-    "grade": 4,
-    "chapter": 4,
-    "word": "April",
-    "meaning": "四月",
-    "phonetic": "/ˈeɪ.prəl/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「A」，共 5 個字母！",
-    "acceptKeywords": [
-      "april"
-    ],
-    "backupOptions": [
-      "tomorrow",
-      "fever",
-      "April",
-      "sing"
-    ]
-  },
-  {
-    "id": "g4_c5_58",
-    "grade": 4,
-    "chapter": 4,
-    "word": "science",
-    "meaning": "自然科學",
-    "phonetic": "/ˈsaɪ.əns/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「s」，共 7 個字母！",
-    "acceptKeywords": [
-      "science"
-    ],
-    "backupOptions": [
-      "big",
-      "snake",
-      "skating",
-      "science"
-    ]
-  },
-  {
-    "id": "g4_c5_59",
-    "grade": 4,
-    "chapter": 4,
-    "word": "watch",
-    "meaning": "觀看",
-    "phonetic": "/wɑːtʃ/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「w」，共 5 個字母！",
-    "acceptKeywords": [
-      "watch"
-    ],
-    "backupOptions": [
-      "rain",
-      "table",
-      "help",
-      "watch"
-    ]
-  },
-  {
-    "id": "g4_c5_60",
-    "grade": 4,
-    "chapter": 4,
-    "word": "November",
-    "meaning": "十一月",
-    "phonetic": "/noʊˈvɛm.bər/",
-    "difficulty": 3,
-    "topic": "月份",
-    "hint": "【月份】提示：字首是「N」，共 8 個字母！",
-    "acceptKeywords": [
-      "november"
-    ],
-    "backupOptions": [
-      "Korea",
-      "June",
-      "November",
-      "gentle"
-    ]
-  },
-  {
-    "id": "g4_c5_61",
-    "grade": 4,
-    "chapter": 4,
-    "word": "art",
-    "meaning": "美術",
-    "phonetic": "/ɑːrt/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「a」，共 3 個字母！",
-    "acceptKeywords": [
-      "art"
-    ],
-    "backupOptions": [
-      "cold",
-      "short",
-      "dangerous",
-      "art"
-    ]
-  },
-  {
-    "id": "g4_c5_62",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Christmas",
-    "meaning": "聖誕節",
-    "phonetic": "/ˈkrɪs.məs/",
-    "difficulty": 3,
-    "topic": "節慶",
-    "hint": "【節慶】提示：字首是「C」，共 9 個字母！",
-    "acceptKeywords": [
-      "christmas"
-    ],
-    "backupOptions": [
-      "Christmas",
-      "rain",
-      "dangerous",
-      "nervous"
-    ]
-  },
-  {
-    "id": "g4_c5_63",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Australia",
-    "meaning": "澳洲",
-    "phonetic": "/ɔːˈstreɪl.jə/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「A」，共 9 個字母！",
-    "acceptKeywords": [
-      "australia"
-    ],
-    "backupOptions": [
-      "concert",
-      "night",
-      "horse",
-      "Australia"
-    ]
-  },
-  {
-    "id": "g4_c5_64",
-    "grade": 4,
-    "chapter": 4,
-    "word": "Taiwan",
-    "meaning": "台灣",
-    "phonetic": "/ˌtaɪˈwɑːn/",
-    "difficulty": 3,
-    "topic": "國家",
-    "hint": "【國家】提示：字首是「T」，共 6 個字母！",
-    "acceptKeywords": [
-      "taiwan"
-    ],
-    "backupOptions": [
-      "hiking",
-      "Taiwan",
-      "elephant",
-      "quiet"
-    ]
-  },
-  {
-    "id": "g4_c5_65",
-    "grade": 4,
-    "chapter": 4,
-    "word": "English",
-    "meaning": "英文",
-    "phonetic": "/ˈɪŋ.ɡlɪʃ/",
-    "difficulty": 3,
-    "topic": "科目",
-    "hint": "【科目】提示：字首是「E」，共 7 個字母！",
-    "acceptKeywords": [
-      "english"
-    ],
-    "backupOptions": [
-      "plane",
-      "English",
-      "guess",
-      "lion"
-    ]
-  },
-  {
-    "id": "g4_c6_01",
-    "grade": 4,
-    "chapter": 5,
-    "word": "earth",
-    "meaning": "地球",
-    "phonetic": "/ɜːrθ/",
-    "difficulty": 3,
-    "topic": "環保",
-    "hint": "【環保】提示：字首是「e」，共 5 個字母！",
-    "acceptKeywords": [
-      "earth"
-    ],
-    "backupOptions": [
-      "earth",
-      "toothache",
-      "ship",
-      "interesting"
-    ]
-  },
-  {
-    "id": "g4_c6_02",
-    "grade": 4,
-    "chapter": 5,
-    "word": "popular",
-    "meaning": "受歡迎的",
-    "phonetic": "/ˈpɑːp.jə.lər/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「p」，共 7 個字母！",
-    "acceptKeywords": [
-      "popular"
-    ],
-    "backupOptions": [
-      "cloudy",
-      "star",
-      "popular",
-      "run"
-    ]
-  },
-  {
-    "id": "g4_c6_03",
-    "grade": 4,
-    "chapter": 5,
-    "word": "guess",
-    "meaning": "猜測",
-    "phonetic": "/ɡɛs/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「g」，共 5 個字母！",
-    "acceptKeywords": [
-      "guess"
-    ],
-    "backupOptions": [
-      "cute",
-      "guess",
-      "picnic",
-      "teacher"
-    ]
-  },
-  {
-    "id": "g4_c6_04",
-    "grade": 4,
-    "chapter": 5,
-    "word": "think",
-    "meaning": "思考",
-    "phonetic": "/θɪŋk/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「t」，共 5 個字母！",
-    "acceptKeywords": [
-      "think"
-    ],
-    "backupOptions": [
-      "milk",
-      "juice",
-      "cup",
-      "think"
-    ]
-  },
-  {
-    "id": "g4_c6_05",
-    "grade": 4,
-    "chapter": 5,
-    "word": "polite",
-    "meaning": "有禮貌的",
-    "phonetic": "/pəˈlaɪt/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「p」，共 6 個字母！",
-    "acceptKeywords": [
-      "polite"
-    ],
-    "backupOptions": [
-      "magic",
-      "police",
-      "polite",
-      "warm"
-    ]
-  },
-  {
-    "id": "g4_c6_06",
-    "grade": 4,
-    "chapter": 5,
-    "word": "prepare",
-    "meaning": "準備",
-    "phonetic": "/prɪˈpɛr/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「p」，共 7 個字母！",
-    "acceptKeywords": [
-      "prepare"
-    ],
-    "backupOptions": [
-      "smile",
-      "baker",
-      "singer",
-      "prepare"
-    ]
-  },
-  {
-    "id": "g4_c6_07",
-    "grade": 4,
-    "chapter": 5,
-    "word": "village",
-    "meaning": "村莊",
-    "phonetic": "/ˈvɪl.ɪdʒ/",
-    "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「v」，共 7 個字母！",
-    "acceptKeywords": [
-      "village"
-    ],
-    "backupOptions": [
-      "hiking",
-      "village",
-      "clever",
-      "carry"
-    ]
-  },
-  {
-    "id": "g4_c6_08",
-    "grade": 4,
-    "chapter": 5,
-    "word": "believe",
-    "meaning": "相信",
-    "phonetic": "/bɪˈliːv/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「b」，共 7 個字母！",
-    "acceptKeywords": [
-      "believe"
-    ],
-    "backupOptions": [
-      "yard",
-      "believe",
-      "angry",
-      "prepare"
-    ]
-  },
-  {
-    "id": "g4_c6_09",
-    "grade": 4,
-    "chapter": 5,
-    "word": "delicious",
-    "meaning": "美味的",
-    "phonetic": "/dɪˈlɪʃ.əs/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「d」，共 9 個字母！",
-    "acceptKeywords": [
-      "delicious"
-    ],
-    "backupOptions": [
-      "drink",
-      "July",
-      "delicious",
-      "bathroom"
-    ]
-  },
-  {
-    "id": "g4_c6_10",
-    "grade": 4,
-    "chapter": 5,
-    "word": "dark",
-    "meaning": "黑暗的",
-    "phonetic": "/dɑːrk/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「d」，共 4 個字母！",
-    "acceptKeywords": [
-      "dark"
-    ],
-    "backupOptions": [
-      "dark",
-      "frog",
-      "April",
-      "pilot"
-    ]
-  },
-  {
-    "id": "g4_c6_11",
-    "grade": 4,
-    "chapter": 5,
-    "word": "solve",
-    "meaning": "解決",
-    "phonetic": "/sɑːlv/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "solve"
-    ],
-    "backupOptions": [
-      "run",
-      "horse",
-      "taxi",
-      "solve"
-    ]
-  },
-  {
-    "id": "g4_c6_12",
-    "grade": 4,
-    "chapter": 5,
-    "word": "dream",
-    "meaning": "夢想",
-    "phonetic": "/driːm/",
-    "difficulty": 3,
-    "topic": "生活",
-    "hint": "【生活】提示：字首是「d」，共 5 個字母！",
-    "acceptKeywords": [
-      "dream"
-    ],
-    "backupOptions": [
-      "breakfast",
-      "family",
-      "dream",
-      "chef"
-    ]
-  },
-  {
-    "id": "g4_c6_13",
-    "grade": 4,
-    "chapter": 5,
-    "word": "beautiful",
-    "meaning": "美麗的",
-    "phonetic": "/ˈbjuː.tə.fəl/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「b」，共 9 個字母！",
-    "acceptKeywords": [
-      "beautiful"
-    ],
-    "backupOptions": [
-      "beautiful",
-      "post office",
-      "answer",
-      "choose"
-    ]
-  },
-  {
-    "id": "g4_c6_14",
-    "grade": 4,
-    "chapter": 5,
-    "word": "answer",
-    "meaning": "答案",
-    "phonetic": "/ˈæn.sər/",
-    "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「a」，共 6 個字母！",
-    "acceptKeywords": [
-      "answer"
-    ],
-    "backupOptions": [
-      "foot",
-      "travel",
-      "answer",
-      "careful"
-    ]
-  },
-  {
-    "id": "g4_c6_15",
-    "grade": 4,
-    "chapter": 5,
-    "word": "travel",
-    "meaning": "旅行",
-    "phonetic": "/ˈtræv.əl/",
-    "difficulty": 3,
-    "topic": "生活",
-    "hint": "【生活】提示：字首是「t」，共 6 個字母！",
-    "acceptKeywords": [
-      "travel"
-    ],
-    "backupOptions": [
-      "internet",
-      "watch",
-      "travel",
-      "Halloween"
-    ]
-  },
-  {
-    "id": "g4_c6_16",
-    "grade": 4,
-    "chapter": 5,
-    "word": "honest",
-    "meaning": "誠實的",
-    "phonetic": "/ˈɑː.nɪst/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「h」，共 6 個字母！",
-    "acceptKeywords": [
-      "honest"
-    ],
-    "backupOptions": [
-      "basketball",
-      "Japan",
-      "honest",
-      "Tuesday"
-    ]
-  },
-  {
-    "id": "g4_c6_17",
-    "grade": 4,
-    "chapter": 5,
-    "word": "shield",
-    "meaning": "盾牌",
-    "phonetic": "/ʃiːld/",
-    "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「s」，共 6 個字母！",
-    "acceptKeywords": [
-      "shield"
-    ],
-    "backupOptions": [
-      "snowy",
-      "farmer",
-      "shield",
-      "March"
-    ]
-  },
-  {
-    "id": "g4_c6_18",
-    "grade": 4,
-    "chapter": 5,
-    "word": "smile",
-    "meaning": "微笑",
-    "phonetic": "/smaɪl/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「s」，共 5 個字母！",
-    "acceptKeywords": [
-      "smile"
-    ],
-    "backupOptions": [
-      "theater",
-      "smile",
-      "police",
-      "skirt"
-    ]
-  },
-  {
-    "id": "g4_c6_19",
-    "grade": 4,
-    "chapter": 5,
-    "word": "message",
-    "meaning": "訊息",
-    "phonetic": "/ˈmɛs.ɪdʒ/",
-    "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「m」，共 7 個字母！",
-    "acceptKeywords": [
-      "message"
-    ],
-    "backupOptions": [
-      "park",
-      "practice",
-      "rainy",
-      "message"
-    ]
-  },
-  {
-    "id": "g4_c6_20",
-    "grade": 4,
-    "chapter": 5,
-    "word": "planet",
-    "meaning": "行星",
-    "phonetic": "/ˈplæn.ɪt/",
-    "difficulty": 3,
-    "topic": "環保",
-    "hint": "【環保】提示：字首是「p」，共 6 個字母！",
-    "acceptKeywords": [
-      "planet"
-    ],
-    "backupOptions": [
-      "rainbow",
-      "leg",
-      "planet",
-      "hobby"
-    ]
-  },
-  {
-    "id": "g4_c6_21",
-    "grade": 4,
-    "chapter": 5,
-    "word": "help",
-    "meaning": "幫助",
-    "phonetic": "/hɛlp/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「h」，共 4 個字母！",
-    "acceptKeywords": [
-      "help"
-    ],
-    "backupOptions": [
-      "grandma",
-      "help",
-      "bathroom",
-      "zebra"
-    ]
-  },
-  {
-    "id": "g4_c6_22",
-    "grade": 4,
-    "chapter": 5,
-    "word": "strong",
-    "meaning": "強壯的",
-    "phonetic": "/strɔːŋ/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「s」，共 6 個字母！",
-    "acceptKeywords": [
-      "strong"
-    ],
-    "backupOptions": [
-      "cake",
-      "strong",
-      "message",
-      "solve"
-    ]
-  },
-  {
-    "id": "g4_c6_23",
-    "grade": 4,
-    "chapter": 5,
-    "word": "different",
-    "meaning": "不同的",
-    "phonetic": "/ˈdɪf.rənt/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「d」，共 9 個字母！",
-    "acceptKeywords": [
-      "different"
-    ],
-    "backupOptions": [
-      "delicious",
-      "answer",
-      "Chinese",
-      "different"
-    ]
-  },
-  {
-    "id": "g4_c6_24",
-    "grade": 4,
-    "chapter": 5,
-    "word": "computer",
-    "meaning": "電腦",
-    "phonetic": "/kəmˈpjuː.tər/",
-    "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「c」，共 8 個字母！",
-    "acceptKeywords": [
-      "computer"
-    ],
-    "backupOptions": [
-      "computer",
-      "dictionary",
-      "elephant",
-      "cap"
-    ]
-  },
-  {
-    "id": "g4_c6_25",
-    "grade": 4,
-    "chapter": 5,
-    "word": "join",
-    "meaning": "加入",
-    "phonetic": "/dʒɔɪn/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「j」，共 4 個字母！",
-    "acceptKeywords": [
-      "join"
-    ],
-    "backupOptions": [
-      "join",
-      "Japan",
-      "camping",
-      "basketball"
-    ]
-  },
-  {
-    "id": "g4_c6_26",
-    "grade": 4,
-    "chapter": 5,
-    "word": "explore",
-    "meaning": "探索",
-    "phonetic": "/ɪkˈsplɔːr/",
-    "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「e」，共 7 個字母！",
-    "acceptKeywords": [
-      "explore"
-    ],
-    "backupOptions": [
-      "explore",
-      "help",
-      "September",
-      "hat"
-    ]
-  },
-  {
-    "id": "g4_c6_27",
-    "grade": 4,
-    "chapter": 5,
-    "word": "careful",
-    "meaning": "仔細的",
-    "phonetic": "/ˈkɛr.fəl/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「c」，共 7 個字母！",
-    "acceptKeywords": [
-      "careful"
-    ],
-    "backupOptions": [
-      "January",
-      "careful",
-      "cup",
-      "post office"
-    ]
-  },
-  {
-    "id": "g4_c6_28",
-    "grade": 4,
-    "chapter": 5,
-    "word": "friendly",
-    "meaning": "友善的",
-    "phonetic": "/ˈfrɛnd.li/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「f」，共 8 個字母！",
-    "acceptKeywords": [
-      "friendly"
-    ],
-    "backupOptions": [
-      "friendly",
-      "brother",
-      "computer",
-      "chef"
     ]
   },
   {
     "id": "g4_c6_29",
     "grade": 4,
     "chapter": 5,
-    "word": "learn",
-    "meaning": "學習",
-    "phonetic": "/lɜːrn/",
+    "word": "school",
+    "meaning": "學校",
+    "phonetic": "/skuːl/",
     "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「l」，共 5 個字母！",
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「s」，共 6 個字母！",
     "acceptKeywords": [
-      "learn"
+      "school"
     ],
     "backupOptions": [
-      "video",
-      "December",
-      "honest",
-      "learn"
+      "bread",
+      "egg",
+      "school",
+      "desk"
     ]
   },
   {
     "id": "g4_c6_30",
     "grade": 4,
     "chapter": 5,
-    "word": "important",
-    "meaning": "重要的",
-    "phonetic": "/ɪmˈpɔːr.tənt/",
+    "word": "neighbor",
+    "meaning": "鄰居",
+    "phonetic": "/ˈneɪ.bər/",
     "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「i」，共 9 個字母！",
+    "topic": "人物",
+    "hint": "【人物】提示：字首是「n」，共 8 個字母！",
     "acceptKeywords": [
-      "important"
+      "neighbor"
     ],
     "backupOptions": [
-      "important",
-      "clever",
-      "panda",
-      "September"
+      "windy",
+      "five",
+      "skating",
+      "neighbor"
     ]
   },
   {
     "id": "g4_c6_31",
     "grade": 4,
     "chapter": 5,
-    "word": "hobby",
-    "meaning": "嗜好",
-    "phonetic": "/ˈhɑː.bi/",
+    "word": "bakery",
+    "meaning": "麵包店",
+    "phonetic": "/ˈbeɪ.kə.ri/",
     "difficulty": 3,
-    "topic": "生活",
-    "hint": "【生活】提示：字首是「h」，共 5 個字母！",
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「b」，共 6 個字母！",
     "acceptKeywords": [
-      "hobby"
+      "bakery"
     ],
     "backupOptions": [
-      "hobby",
-      "baby",
-      "smile",
-      "grandpa"
+      "bakery",
+      "father",
+      "frog",
+      "cow"
     ]
   },
   {
     "id": "g4_c6_32",
     "grade": 4,
     "chapter": 5,
-    "word": "magic",
-    "meaning": "魔法",
-    "phonetic": "/ˈmædʒ.ɪk/",
+    "word": "zoo",
+    "meaning": "動物園",
+    "phonetic": "/zuː/",
     "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「m」，共 5 個字母！",
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「z」，共 3 個字母！",
     "acceptKeywords": [
-      "magic"
+      "zoo"
     ],
     "backupOptions": [
-      "magic",
-      "kitchen",
-      "frog",
-      "cough"
+      "gray",
+      "zoo",
+      "key",
+      "teacher"
     ]
   },
   {
     "id": "g4_c6_33",
     "grade": 4,
     "chapter": 5,
-    "word": "keyboard",
-    "meaning": "鍵盤",
-    "phonetic": "/ˈkiː.bɔːrd/",
+    "word": "snack",
+    "meaning": "點心",
+    "phonetic": "/snæk/",
     "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「k」，共 8 個字母！",
+    "topic": "三餐",
+    "hint": "【三餐】提示：字首是「s」，共 5 個字母！",
     "acceptKeywords": [
-      "keyboard"
+      "snack"
     ],
     "backupOptions": [
-      "Australia",
-      "star",
-      "keyboard",
-      "dangerous"
+      "summer",
+      "ruler",
+      "snack",
+      "play"
     ]
   },
   {
     "id": "g4_c6_34",
     "grade": 4,
     "chapter": 5,
-    "word": "remember",
-    "meaning": "記得",
-    "phonetic": "/rɪˈmɛm.bər/",
+    "word": "post office",
+    "meaning": "郵局",
+    "phonetic": "/poʊst ˈɔː.fɪs/",
     "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「r」，共 8 個字母！",
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「p」，共 11 個字母！",
     "acceptKeywords": [
-      "remember"
+      "post office"
     ],
     "backupOptions": [
-      "remember",
-      "heavy",
-      "grass",
-      "balloon"
+      "fly",
+      "Tuesday",
+      "post office",
+      "student"
     ]
   },
   {
     "id": "g4_c6_35",
     "grade": 4,
     "chapter": 5,
-    "word": "favorite",
-    "meaning": "最喜歡的",
-    "phonetic": "/ˈfeɪ.vər.ɪt/",
+    "word": "teacher",
+    "meaning": "老師",
+    "phonetic": "/ˈtiː.tʃər/",
     "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「f」，共 8 個字母！",
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「t」，共 7 個字母！",
     "acceptKeywords": [
-      "favorite"
+      "teacher"
     ],
     "backupOptions": [
-      "mouth",
-      "favorite",
-      "explore",
-      "picnic"
+      "pencil",
+      "teacher",
+      "table",
+      "good"
     ]
   },
   {
     "id": "g4_c6_36",
     "grade": 4,
     "chapter": 5,
-    "word": "bridge",
-    "meaning": "橋樑",
-    "phonetic": "/brɪdʒ/",
+    "word": "hiking",
+    "meaning": "健行",
+    "phonetic": "/ˈhaɪ.kɪŋ/",
     "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「b」，共 6 個字母！",
+    "topic": "運動",
+    "hint": "【運動】提示：字首是「h」，共 6 個字母！",
     "acceptKeywords": [
-      "bridge"
+      "hiking"
     ],
     "backupOptions": [
-      "listen",
-      "dangerous",
-      "dictionary",
-      "bridge"
+      "bad",
+      "snowy",
+      "sister",
+      "hiking"
     ]
   },
   {
     "id": "g4_c6_37",
     "grade": 4,
     "chapter": 5,
-    "word": "light",
-    "meaning": "輕的／光芒",
-    "phonetic": "/laɪt/",
+    "word": "student",
+    "meaning": "學生",
+    "phonetic": "/ˈstuː.dənt/",
     "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「l」，共 5 個字母！",
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「s」，共 7 個字母！",
     "acceptKeywords": [
-      "light"
+      "student"
     ],
     "backupOptions": [
-      "star",
-      "jacket",
-      "plane",
-      "light"
+      "bread",
+      "student",
+      "turtle",
+      "cute"
     ]
   },
   {
     "id": "g4_c6_38",
     "grade": 4,
     "chapter": 5,
-    "word": "notebook",
-    "meaning": "筆記本",
-    "phonetic": "/ˈnoʊt.bʊk/",
+    "word": "park",
+    "meaning": "公園",
+    "phonetic": "/pɑːrk/",
     "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「n」，共 8 個字母！",
+    "topic": "地點",
+    "hint": "【地點】提示：字首是「p」，共 4 個字母！",
     "acceptKeywords": [
-      "notebook"
+      "park"
     ],
     "backupOptions": [
-      "old",
-      "sunny",
-      "drink",
-      "notebook"
+      "rainy",
+      "park",
+      "kitchen",
+      "fish"
     ]
   },
   {
     "id": "g4_c6_39",
     "grade": 4,
     "chapter": 5,
-    "word": "dictionary",
-    "meaning": "字典",
-    "phonetic": "/ˈdɪk.ʃə.nɛr.i/",
+    "word": "medicine",
+    "meaning": "藥物",
+    "phonetic": "/ˈmɛd.ə.sən/",
     "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「d」，共 10 個字母！",
+    "topic": "健康",
+    "hint": "【健康】提示：字首是「m」，共 8 個字母！",
     "acceptKeywords": [
-      "dictionary"
+      "medicine"
     ],
     "backupOptions": [
-      "leg",
-      "swim",
-      "river",
-      "dictionary"
+      "medicine",
+      "dining room",
+      "ear",
+      "baby"
     ]
   },
   {
     "id": "g4_c6_40",
     "grade": 4,
     "chapter": 5,
-    "word": "screen",
-    "meaning": "螢幕",
-    "phonetic": "/skriːn/",
+    "word": "metro",
+    "meaning": "捷運",
+    "phonetic": "/ˈmɛt.roʊ/",
     "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「s」，共 6 個字母！",
+    "topic": "交通",
+    "hint": "【交通】提示：字首是「m」，共 5 個字母！",
     "acceptKeywords": [
-      "screen"
+      "metro"
     ],
     "backupOptions": [
-      "cook",
-      "screen",
-      "treasure",
-      "join"
+      "window",
+      "grandpa",
+      "metro",
+      "tall"
     ]
   },
   {
     "id": "g4_c6_41",
     "grade": 4,
     "chapter": 5,
-    "word": "expensive",
-    "meaning": "昂貴的",
-    "phonetic": "/ɪkˈspɛn.sɪv/",
+    "word": "bus",
+    "meaning": "公車",
+    "phonetic": "/bʌs/",
     "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「e」，共 9 個字母！",
+    "topic": "交通",
+    "hint": "【交通】提示：字首是「b」，共 3 個字母！",
     "acceptKeywords": [
-      "expensive"
+      "bus"
     ],
     "backupOptions": [
-      "flower",
-      "expensive",
-      "Australia",
-      "Japan"
+      "bus",
+      "cake",
+      "warm",
+      "blue"
     ]
   },
   {
     "id": "g4_c6_42",
     "grade": 4,
     "chapter": 5,
-    "word": "concert",
-    "meaning": "音樂會",
-    "phonetic": "/ˈkɑːn.sərt/",
+    "word": "boat",
+    "meaning": "小船",
+    "phonetic": "/boʊt/",
     "difficulty": 3,
-    "topic": "生活",
-    "hint": "【生活】提示：字首是「c」，共 7 個字母！",
+    "topic": "交通",
+    "hint": "【交通】提示：字首是「b」，共 4 個字母！",
     "acceptKeywords": [
-      "concert"
+      "boat"
     ],
     "backupOptions": [
-      "Canada",
-      "dangerous",
-      "hiking",
-      "concert"
+      "key",
+      "boat",
+      "thirsty",
+      "book"
     ]
   },
   {
     "id": "g4_c6_43",
     "grade": 4,
     "chapter": 5,
-    "word": "build",
-    "meaning": "建造",
-    "phonetic": "/bɪld/",
+    "word": "doctor",
+    "meaning": "醫生",
+    "phonetic": "/ˈdɑːk.tər/",
     "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「b」，共 5 個字母！",
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「d」，共 6 個字母！",
     "acceptKeywords": [
-      "build"
+      "doctor"
     ],
     "backupOptions": [
-      "cookie",
-      "build",
-      "new",
-      "egg"
+      "doctor",
+      "book",
+      "socks",
+      "grape"
     ]
   },
   {
     "id": "g4_c6_44",
     "grade": 4,
     "chapter": 5,
-    "word": "picnic",
-    "meaning": "野餐",
-    "phonetic": "/ˈpɪk.nɪk/",
+    "word": "camping",
+    "meaning": "露營",
+    "phonetic": "/ˈkæm.pɪŋ/",
     "difficulty": 3,
-    "topic": "生活",
-    "hint": "【生活】提示：字首是「p」，共 6 個字母！",
+    "topic": "運動",
+    "hint": "【運動】提示：字首是「c」，共 7 個字母！",
     "acceptKeywords": [
-      "picnic"
+      "camping"
     ],
     "backupOptions": [
-      "eye",
-      "mountain",
-      "mouth",
-      "picnic"
+      "hair",
+      "five",
+      "camping",
+      "face"
     ]
   },
   {
     "id": "g4_c6_45",
     "grade": 4,
     "chapter": 5,
-    "word": "carry",
-    "meaning": "搬運",
-    "phonetic": "/ˈkær.i/",
+    "word": "baker",
+    "meaning": "麵包師",
+    "phonetic": "/ˈbeɪ.kər/",
     "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「c」，共 5 個字母！",
+    "topic": "職業",
+    "hint": "【職業】提示：字首是「b」，共 5 個字母！",
     "acceptKeywords": [
-      "carry"
+      "baker"
     ],
     "backupOptions": [
-      "tiger",
-      "carry",
-      "beautiful",
-      "police"
-    ]
-  },
-  {
-    "id": "g4_c6_46",
-    "grade": 4,
-    "chapter": 5,
-    "word": "quiet",
-    "meaning": "安靜的",
-    "phonetic": "/ˈkwaɪ.ət/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「q」，共 5 個字母！",
-    "acceptKeywords": [
-      "quiet"
-    ],
-    "backupOptions": [
-      "noodles",
-      "quiet",
-      "boat",
-      "birthday"
-    ]
-  },
-  {
-    "id": "g4_c6_47",
-    "grade": 4,
-    "chapter": 5,
-    "word": "interesting",
-    "meaning": "有趣的",
-    "phonetic": "/ˈɪn.trə.stɪŋ/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「i」，共 11 個字母！",
-    "acceptKeywords": [
-      "interesting"
-    ],
-    "backupOptions": [
-      "jogging",
-      "interesting",
-      "fever",
-      "water"
-    ]
-  },
-  {
-    "id": "g4_c6_48",
-    "grade": 4,
-    "chapter": 5,
-    "word": "homework",
-    "meaning": "家庭作業",
-    "phonetic": "/ˈhoʊm.wɜːrk/",
-    "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「h」，共 8 個字母！",
-    "acceptKeywords": [
-      "homework"
-    ],
-    "backupOptions": [
-      "tired",
-      "homework",
-      "mountain",
-      "cup"
-    ]
-  },
-  {
-    "id": "g4_c6_49",
-    "grade": 4,
-    "chapter": 5,
-    "word": "choose",
-    "meaning": "選擇",
-    "phonetic": "/tʃuːz/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「c」，共 6 個字母！",
-    "acceptKeywords": [
-      "choose"
-    ],
-    "backupOptions": [
-      "spoon",
-      "choose",
-      "today",
-      "restaurant"
-    ]
-  },
-  {
-    "id": "g4_c6_50",
-    "grade": 4,
-    "chapter": 5,
-    "word": "teamwork",
-    "meaning": "團隊合作",
-    "phonetic": "/ˈtiːm.wɜːrk/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「t」，共 8 個字母！",
-    "acceptKeywords": [
-      "teamwork"
-    ],
-    "backupOptions": [
-      "mountain",
-      "castle",
-      "teamwork",
-      "holiday"
-    ]
-  },
-  {
-    "id": "g4_c6_51",
-    "grade": 4,
-    "chapter": 5,
-    "word": "dangerous",
-    "meaning": "危險的",
-    "phonetic": "/ˈdeɪn.dʒə.rəs/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「d」，共 9 個字母！",
-    "acceptKeywords": [
-      "dangerous"
-    ],
-    "backupOptions": [
-      "think",
-      "dangerous",
-      "slow",
-      "jogging"
-    ]
-  },
-  {
-    "id": "g4_c6_52",
-    "grade": 4,
-    "chapter": 5,
-    "word": "wonderful",
-    "meaning": "美好的",
-    "phonetic": "/ˈwʌn.dər.fəl/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「w」，共 9 個字母！",
-    "acceptKeywords": [
-      "wonderful"
-    ],
-    "backupOptions": [
-      "evening",
-      "fishing",
-      "pants",
-      "wonderful"
-    ]
-  },
-  {
-    "id": "g4_c6_53",
-    "grade": 4,
-    "chapter": 5,
-    "word": "gentle",
-    "meaning": "溫柔的",
-    "phonetic": "/ˈdʒɛn.təl/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「g」，共 6 個字母！",
-    "acceptKeywords": [
-      "gentle"
-    ],
-    "backupOptions": [
-      "gentle",
-      "dirty",
-      "expensive",
+      "apple",
+      "baker",
+      "thirsty",
       "big"
-    ]
-  },
-  {
-    "id": "g4_c6_54",
-    "grade": 4,
-    "chapter": 5,
-    "word": "dirty",
-    "meaning": "髒的",
-    "phonetic": "/ˈdɜːr.ti/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「d」，共 5 個字母！",
-    "acceptKeywords": [
-      "dirty"
-    ],
-    "backupOptions": [
-      "train",
-      "rainy",
-      "listen",
-      "dirty"
-    ]
-  },
-  {
-    "id": "g4_c6_55",
-    "grade": 4,
-    "chapter": 5,
-    "word": "understand",
-    "meaning": "理解",
-    "phonetic": "/ˌʌn.dərˈstænd/",
-    "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「u」，共 10 個字母！",
-    "acceptKeywords": [
-      "understand"
-    ],
-    "backupOptions": [
-      "tea",
-      "lion",
-      "understand",
-      "mouth"
-    ]
-  },
-  {
-    "id": "g4_c6_56",
-    "grade": 4,
-    "chapter": 5,
-    "word": "recycle",
-    "meaning": "回收利用",
-    "phonetic": "/ˌriːˈsaɪ.kəl/",
-    "difficulty": 3,
-    "topic": "環保",
-    "hint": "【環保】提示：字首是「r」，共 7 個字母！",
-    "acceptKeywords": [
-      "recycle"
-    ],
-    "backupOptions": [
-      "recycle",
-      "Wednesday",
-      "guess",
-      "tea"
-    ]
-  },
-  {
-    "id": "g4_c6_57",
-    "grade": 4,
-    "chapter": 5,
-    "word": "treasure",
-    "meaning": "寶藏",
-    "phonetic": "/ˈtrɛʒ.ər/",
-    "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「t」，共 8 個字母！",
-    "acceptKeywords": [
-      "treasure"
-    ],
-    "backupOptions": [
-      "treasure",
-      "nervous",
-      "science",
-      "explore"
-    ]
-  },
-  {
-    "id": "g4_c6_58",
-    "grade": 4,
-    "chapter": 5,
-    "word": "internet",
-    "meaning": "網路",
-    "phonetic": "/ˈɪn.tər.nɛt/",
-    "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「i」，共 8 個字母！",
-    "acceptKeywords": [
-      "internet"
-    ],
-    "backupOptions": [
-      "explore",
-      "taxi",
-      "internet",
-      "fishing"
-    ]
-  },
-  {
-    "id": "g4_c6_59",
-    "grade": 4,
-    "chapter": 5,
-    "word": "surprised",
-    "meaning": "驚訝的",
-    "phonetic": "/sərˈpraɪzd/",
-    "difficulty": 3,
-    "topic": "情緒",
-    "hint": "【情緒】提示：字首是「s」，共 9 個字母！",
-    "acceptKeywords": [
-      "surprised"
-    ],
-    "backupOptions": [
-      "mirror",
-      "surprised",
-      "living room",
-      "jump"
-    ]
-  },
-  {
-    "id": "g4_c6_60",
-    "grade": 4,
-    "chapter": 5,
-    "word": "brave",
-    "meaning": "勇敢的",
-    "phonetic": "/breɪv/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「b」，共 5 個字母！",
-    "acceptKeywords": [
-      "brave"
-    ],
-    "backupOptions": [
-      "brave",
-      "sun",
-      "summer",
-      "snake"
-    ]
-  },
-  {
-    "id": "g4_c6_61",
-    "grade": 4,
-    "chapter": 5,
-    "word": "protect",
-    "meaning": "保護",
-    "phonetic": "/prəˈtɛkt/",
-    "difficulty": 3,
-    "topic": "環保",
-    "hint": "【環保】提示：字首是「p」，共 7 個字母！",
-    "acceptKeywords": [
-      "protect"
-    ],
-    "backupOptions": [
-      "fast",
-      "camping",
-      "market",
-      "protect"
-    ]
-  },
-  {
-    "id": "g4_c6_62",
-    "grade": 4,
-    "chapter": 5,
-    "word": "practice",
-    "meaning": "練習",
-    "phonetic": "/ˈpræk.tɪs/",
-    "difficulty": 3,
-    "topic": "學習",
-    "hint": "【學習】提示：字首是「p」，共 8 個字母！",
-    "acceptKeywords": [
-      "practice"
-    ],
-    "backupOptions": [
-      "scooter",
-      "rainy",
-      "hat",
-      "practice"
-    ]
-  },
-  {
-    "id": "g4_c6_63",
-    "grade": 4,
-    "chapter": 5,
-    "word": "nervous",
-    "meaning": "緊張的",
-    "phonetic": "/ˈnɜːr.vəs/",
-    "difficulty": 3,
-    "topic": "情緒",
-    "hint": "【情緒】提示：字首是「n」，共 7 個字母！",
-    "acceptKeywords": [
-      "nervous"
-    ],
-    "backupOptions": [
-      "cold",
-      "snow",
-      "nervous",
-      "family"
-    ]
-  },
-  {
-    "id": "g4_c6_64",
-    "grade": 4,
-    "chapter": 5,
-    "word": "enjoy",
-    "meaning": "享受",
-    "phonetic": "/ɪnˈdʒɔɪ/",
-    "difficulty": 3,
-    "topic": "動作",
-    "hint": "【動作】提示：字首是「e」，共 5 個字母！",
-    "acceptKeywords": [
-      "enjoy"
-    ],
-    "backupOptions": [
-      "recycle",
-      "shoes",
-      "enjoy",
-      "yard"
-    ]
-  },
-  {
-    "id": "g4_c6_65",
-    "grade": 4,
-    "chapter": 5,
-    "word": "kind",
-    "meaning": "善良的",
-    "phonetic": "/kaɪnd/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「k」，共 4 個字母！",
-    "acceptKeywords": [
-      "kind"
-    ],
-    "backupOptions": [
-      "festival",
-      "kind",
-      "tired",
-      "old"
-    ]
-  },
-  {
-    "id": "g4_c6_66",
-    "grade": 4,
-    "chapter": 5,
-    "word": "healthy",
-    "meaning": "健康的",
-    "phonetic": "/ˈhɛl.θi/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「h」，共 7 個字母！",
-    "acceptKeywords": [
-      "healthy"
-    ],
-    "backupOptions": [
-      "tennis",
-      "slow",
-      "pants",
-      "healthy"
-    ]
-  },
-  {
-    "id": "g4_c6_67",
-    "grade": 4,
-    "chapter": 5,
-    "word": "castle",
-    "meaning": "城堡",
-    "phonetic": "/ˈkæs.əl/",
-    "difficulty": 3,
-    "topic": "冒險",
-    "hint": "【冒險】提示：字首是「c」，共 6 個字母！",
-    "acceptKeywords": [
-      "castle"
-    ],
-    "backupOptions": [
-      "shield",
-      "father",
-      "shirt",
-      "castle"
-    ]
-  },
-  {
-    "id": "g4_c6_68",
-    "grade": 4,
-    "chapter": 5,
-    "word": "video",
-    "meaning": "影片",
-    "phonetic": "/ˈvɪd.i.oʊ/",
-    "difficulty": 3,
-    "topic": "科技",
-    "hint": "【科技】提示：字首是「v」，共 5 個字母！",
-    "acceptKeywords": [
-      "video"
-    ],
-    "backupOptions": [
-      "video",
-      "October",
-      "play",
-      "November"
-    ]
-  },
-  {
-    "id": "g4_c6_69",
-    "grade": 4,
-    "chapter": 5,
-    "word": "clever",
-    "meaning": "聰明的",
-    "phonetic": "/ˈklɛv.ər/",
-    "difficulty": 3,
-    "topic": "品格",
-    "hint": "【品格】提示：字首是「c」，共 6 個字母！",
-    "acceptKeywords": [
-      "clever"
-    ],
-    "backupOptions": [
-      "dictionary",
-      "dinner",
-      "clever",
-      "station"
-    ]
-  },
-  {
-    "id": "g4_c6_70",
-    "grade": 4,
-    "chapter": 5,
-    "word": "heavy",
-    "meaning": "重的",
-    "phonetic": "/ˈhɛv.i/",
-    "difficulty": 3,
-    "topic": "形容詞",
-    "hint": "【形容詞】提示：字首是「h」，共 5 個字母！",
-    "acceptKeywords": [
-      "heavy"
-    ],
-    "backupOptions": [
-      "station",
-      "bike",
-      "heavy",
-      "fishing"
     ]
   }
 ]
