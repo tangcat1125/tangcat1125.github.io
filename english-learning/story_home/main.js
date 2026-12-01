@@ -201,10 +201,16 @@ summonedMinions.forEach((m) => {
 
 // === 3. 3D 程式方塊主標《怪物的英文大作戰》 ===
 const titleVoxel = createVoxelTitleText('怪物的英文大作戰', { voxelSize: 0.058, depth: 0.22 });
+// 強化立體主標發光亮度，在手機與桌機藍天背景下更醒目立體！
+titleVoxel.traverse((obj) => {
+  if (obj.isMesh && obj.material && obj.material.emissiveIntensity !== undefined) {
+    obj.material.emissiveIntensity = Math.max(obj.material.emissiveIntensity, 0.42);
+  }
+});
 function updateTitlePortraitLayout() {
   if (isStoryPortrait()) {
-    titleVoxel.scale.setScalar(0.56);
-    titleVoxel.position.set(0, 7.7, -2.5);
+    titleVoxel.scale.setScalar(0.84);
+    titleVoxel.position.set(0, 9.2, -1.0);
   } else {
     titleVoxel.scale.setScalar(1.0);
     titleVoxel.position.set(0, 5.15, -2.5);
@@ -659,7 +665,7 @@ function animate() {
 
   const pMobFrame = isStoryPortrait();
   pond.waterSurface.position.y = 0.09 + Math.sin(totalT * 2.2) * 0.015;
-  titleVoxel.position.y = (pMobFrame ? 6.8 : 5.15) + Math.sin(totalT * 1.8) * 0.14;
+  titleVoxel.position.y = (pMobFrame ? 9.2 : 5.15) + Math.sin(totalT * 1.8) * 0.14;
   titleVoxel.rotation.y = Math.sin(totalT * 0.7) * 0.05;
 
   // 暗黑攻擊能量球動畫

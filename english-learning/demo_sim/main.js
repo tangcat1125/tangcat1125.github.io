@@ -14,9 +14,17 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 2.7, 7.6);
-camera.lookAt(0, 1.0, 0);
+const isDemoPortrait = () => window.innerWidth / window.innerHeight < 0.85;
+const camera = new THREE.PerspectiveCamera(isDemoPortrait() ? 58 : 50, window.innerWidth / window.innerHeight, 0.1, 120);
+function applyDemoCamera() {
+  const p = isDemoPortrait();
+  camera.fov = p ? 58 : 50;
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.position.set(0, p ? 4.3 : 2.7, p ? 14.2 : 7.6);
+  camera.lookAt(0, p ? 0.2 : 1.0, 0);
+  camera.updateProjectionMatrix();
+}
+applyDemoCamera();
 
 const lighting = setupNaturalLighting(scene, renderer);
 lighting.setMood('day');
@@ -199,8 +207,7 @@ function animate() {
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  applyDemoCamera();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
