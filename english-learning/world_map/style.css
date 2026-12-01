@@ -173,3 +173,16 @@ html, body {
   .sel-desc { font-size: 0.78rem; }
   .enter-btn { width: 100%; padding: 10px 14px; font-size: 0.92rem; }
 }
+
+
+/* === HUD 文字平衡雙排置中排版（避免單字孤行） === */
+.sel-title,
+.sel-desc,
+.map-badge {
+  text-wrap: balance;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 680px) {
+  .sel-title, .sel-desc { text-align: center; }
+}

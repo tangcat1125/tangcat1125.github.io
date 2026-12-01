@@ -346,7 +346,7 @@ function finishStoryNow() {
   });
 
   captionEl.classList.remove('dark-alert');
-  captionEl.textContent = '小朋友們，試著讓自己成為史萊姆勇者吧！我們把自己住的家鄉搶回來！';
+  captionEl.textContent = '小朋友們，試著讓自己成為史萊姆勇者吧！\n我們把自己住的家鄉搶回來！';
   homeMenuEl.classList.remove('hidden');
   btnSkip.classList.add('hidden');
   btnReplay.classList.remove('hidden');
@@ -807,8 +807,8 @@ function animate() {
 
       lighting.update(totalT, darkGroup.position, dt);
       captionEl.textContent = p < 0.45
-        ? '暗黑龍在空中啟動背後的巨大召喚陣，召喚出大批怪物湧向水池！'
-        : '紅史萊姆、蝙蝠、骷髏與殭屍追著善良的藍色史萊姆欺負，牠們只好痛苦地逃離家鄉…';
+        ? '暗黑龍在空中啟動背後的巨大召喚陣，\n召喚出大批怪物湧向水池！'
+        : '紅史萊姆、蝙蝠、骷髏與殭屍追著善良的藍色史萊姆，\n牠們只好痛苦地逃離家鄉…';
 
       // 鏡頭從暗黑龍背後高空緩緩滑轉，完整俯瞰背後召喚陣、吐息攻擊與下方怪物追趕藍史萊姆！
       const backAngle = THREE.MathUtils.lerp(Math.PI * 0.72, Math.PI * 1.28, p);

@@ -664,3 +664,17 @@ html, body {
   .ult-timer-banner { padding: 6px 10px; }
   .ult-timer-row { font-size: 0.78rem; }
 }
+
+
+/* === HUD 文字平衡雙排置中排版（避免單字孤行） === */
+.subtitle-box,
+.evo-dialog-text,
+.bath-line,
+.toast,
+.vt-desc {
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}

@@ -265,3 +265,17 @@ html, body {
   .v-action-sub { font-size: 0.74rem; }
   .v-modal-card { width: 96vw; padding: 14px; max-height: 88dvh; }
 }
+
+
+/* === HUD 文字平衡雙排置中排版（避免單字孤行） === */
+.v-banner,
+.elder-speech,
+.quiz-feedback,
+.v-action-sub,
+.v-toast {
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}

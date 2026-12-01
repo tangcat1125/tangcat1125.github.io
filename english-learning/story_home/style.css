@@ -375,3 +375,17 @@ html, body {
   .menu-btn { width: 100%; padding: 11px 14px; font-size: 0.94rem; }
   .modal-card { width: 96vw; padding: 14px; max-height: 90dvh; }
 }
+
+
+/* === HUD 文字平衡雙排置中排版（避免單字孤行） === */
+.story-caption {
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+.modal-desc {
+  text-wrap: balance;
+  line-height: 1.6;
+}
