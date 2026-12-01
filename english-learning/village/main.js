@@ -94,9 +94,9 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
 const isVillagePortrait = window.innerWidth / window.innerHeight < 0.85;
-const camera = new THREE.PerspectiveCamera(isVillagePortrait ? 62 : 48, window.innerWidth / window.innerHeight, 0.1, 160);
-camera.position.set(0, isVillagePortrait ? 7.4 : 5.2, isVillagePortrait ? 22.5 : 12.6);
-camera.lookAt(0, isVillagePortrait ? 0.4 : 1.6, -0.8);
+const camera = new THREE.PerspectiveCamera(isVillagePortrait ? 58 : 48, window.innerWidth / window.innerHeight, 0.1, 160);
+camera.position.set(0, isVillagePortrait ? 6.2 : 5.2, isVillagePortrait ? 18.2 : 12.6);
+camera.lookAt(0, isVillagePortrait ? 0.5 : 1.6, -1.0);
 
 const lighting = setupNaturalLighting(scene, renderer);
 lighting.setMood('day');
@@ -117,17 +117,18 @@ function vBox(w, h, d, color, pos, emissive = 0x000000, emInt = 0) {
 const villageTerrainOpts = { size: 140, segments: 56, flatRadius: 10.5, amplitude: 3.0 };
 scene.add(createRollingTerrain(villageTerrainOpts));
 
-// 2. 滿佈高高低低的濃密森林環繞村莊（避開村莊廣場與鏡頭走廊）
+// 2. 滿佈高高低低的濃密森林環繞村莊（徹底淨空南側鏡頭前景，樹木全數座落於村莊後方與左右山丘！）
 scene.add(createDenseVoxelForest({
-  count: 95,
-  minRadius: 11.2,
+  count: 90,
+  minRadius: 11.5,
   maxRadius: 48,
   seed: 777,
   terrainOpts: villageTerrainOpts,
   avoidPoints: [
-    { x: 0, z: 0, r: 11.0 },
-    { x: 0, z: 13.0, r: 8.5 },
-    { x: 0, z: 22.0, r: 10.5 },
+    { x: 0, z: 0, r: 11.5 },
+    { x: 0, z: 18.0, r: 24.0 },
+    { x: -12.0, z: 12.0, r: 13.0 },
+    { x: 12.0, z: 12.0, r: 13.0 },
   ],
 }));
 
@@ -139,22 +140,22 @@ const plaza = new THREE.Mesh(
 plaza.position.set(0, 0.02, 0.6); plaza.receiveShadow = true; scene.add(plaza);
 
 // 鋪設溫馨碎石路連通村長家與存檔商店
-[[-2.8, 0.2], [-3.8, -0.4], [2.8, 0.2], [3.8, -0.4], [0, -2.5], [0, -4.0]].forEach(([x, z]) => {
+[[-2.5, 0.2], [-3.4, -0.4], [2.5, 0.2], [3.4, -0.4], [0, -2.5], [0, -4.0]].forEach(([x, z]) => {
   scene.add(vBox(1.4, 0.07, 1.1, 0xd6c096, [x, 0.04, z]));
 });
 
-// 左側：精緻微體素村長木屋＋大隻善良藍史萊姆村長
+// 左側：精緻微體素村長木屋＋大隻善良藍史萊姆村長（緊湊構圖，手機直式左右完整入鏡！）
 scene.add(createDetailedVoxelHouse({
   roofColor: 0x0284c7,
   roofDarkColor: 0x0369a1,
   wallColor: 0xfef3c7,
-  pos: [-5.6, 0, -2.8],
-  rotY: 0.32,
+  pos: [-4.4, 0, -2.6],
+  rotY: 0.28,
 }));
 const elderSlime = createExpressiveSlime('elder_blue');
-elderSlime.root.position.set(-4.0, 0, 0.2);
-elderSlime.root.scale.setScalar(1.65);
-elderSlime.root.rotation.y = 0.55;
+elderSlime.root.position.set(-3.2, 0, 0.3);
+elderSlime.root.scale.setScalar(1.52);
+elderSlime.root.rotation.y = 0.50;
 scene.add(elderSlime.root);
 
 // 右側：精緻微體素綠色商店木屋＋綠色史萊姆店員
@@ -162,13 +163,13 @@ scene.add(createDetailedVoxelHouse({
   roofColor: 0x16a34a,
   roofDarkColor: 0x15803d,
   wallColor: 0xfefce8,
-  pos: [5.6, 0, -2.8],
-  rotY: -0.32,
+  pos: [4.4, 0, -2.6],
+  rotY: -0.28,
 }));
 const shopSlime = createExpressiveSlime('shop_green');
-shopSlime.root.position.set(4.0, 0, 0.2);
-shopSlime.root.scale.setScalar(1.22);
-shopSlime.root.rotation.y = -0.55;
+shopSlime.root.position.set(3.2, 0, 0.3);
+shopSlime.root.scale.setScalar(1.20);
+shopSlime.root.rotation.y = -0.50;
 scene.add(shopSlime.root);
 
 // === 村莊分塊高細節裝飾（主角靠近時晨霧散開揭露！） ===
@@ -571,10 +572,10 @@ function animate() {
 window.addEventListener('resize', () => {
   const aspect = window.innerWidth / window.innerHeight;
   const p = aspect < 0.85;
-  camera.fov = p ? 62 : 48;
+  camera.fov = p ? 58 : 48;
   camera.aspect = aspect;
-  camera.position.set(0, p ? 7.4 : 5.2, p ? 22.5 : 12.6);
-  camera.lookAt(0, p ? 0.4 : 1.6, -0.8);
+  camera.position.set(0, p ? 6.2 : 5.2, p ? 18.2 : 12.6);
+  camera.lookAt(0, p ? 0.5 : 1.6, -1.0);
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
