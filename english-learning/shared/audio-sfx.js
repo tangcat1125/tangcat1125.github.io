@@ -120,7 +120,7 @@ class SoundFX {
         this.bgmTimer = null;
       }
       const audio = this._ensureMainAudio();
-      audio.volume = theme === 'village' ? 0.18 : 0.42;
+      audio.volume = theme === 'village' ? 0.08 : 0.42;
       if (this.voiceLocks.size > 0) {
         try { audio.pause(); } catch {}
         return;
@@ -239,7 +239,7 @@ export function stopSpeaking() {
   sfx.resumeBGMForVoice('tts');
 }
 
-export function speakText(text, lang = 'en-US', rate = 0.78) {
+export function speakText(text, lang = 'en-US', rate = 0.68) {
   if (!('speechSynthesis' in window)) return;
   if (sfx._ttsSafetyTimer) {
     clearTimeout(sfx._ttsSafetyTimer);
