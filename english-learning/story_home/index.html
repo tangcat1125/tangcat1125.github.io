@@ -22,44 +22,54 @@
       很久很久以前，有一群史萊姆在水池畔過著快樂的日子…
     </div>
 
-    <!-- 學生身分設定（年級決定康軒/南一/翰林詞庫，採匿名英文名保護隱私） -->
-    <div id="profile-bar" class="profile-bar hidden">
-      <label>
-        <span>年級詞庫</span>
-        <select id="inp-grade">
-          <option value="3">國小三年級（330字）</option>
-          <option value="4">國小四年級（330字）</option>
-          <option value="5">國小五年級（330字）</option>
-          <option value="6">國小六年級（330字）</option>
-        </select>
-      </label>
-      <label>
-        <span>班級</span>
-        <input id="inp-class" type="text" maxlength="10" placeholder="如 301" value="301" />
-      </label>
-      <label>
-        <span>座號</span>
-        <input id="inp-seat" type="number" min="1" max="50" value="1" />
-      </label>
-      <label>
-        <span>作答模式</span>
-        <select id="inp-play-mode">
-          <option value="voice">🎤 口語辨識模式</option>
-          <option value="listening">🔊 聽音點選模式（隱藏單字）</option>
-        </select>
-      </label>
-      <label>
-        <span>匿名英文名</span>
-        <input id="inp-alias" type="text" maxlength="16" placeholder="如 Sunny" value="Sunny" />
-      </label>
-    </div>
-
     <div id="home-menu" class="home-menu hidden">
       <button id="btn-start-adventure" class="menu-btn btn-start" type="button">⚔️ START 開始冒險（進入世界地圖）</button>
       <a href="../demo_sim/index.html" class="menu-btn btn-demo">🎬 觀看玩法示範</a>
       <button id="btn-open-saves" class="menu-btn btn-saves" type="button">📂 呼喚存檔（存取檔續關）</button>
     </div>
   </div>
+
+  <!-- 點下 START 後才彈出的「冒險者出發設定」視窗（不擋住 3D 遊戲主畫面！） -->
+  <section id="start-setup-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="冒險者出發設定">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎒 冒險者出發設定</h2>
+        <button id="btn-close-setup" class="close-btn" type="button">✕</button>
+      </div>
+      <p class="modal-desc">請選擇年級詞庫、班級座號與作答模式，準備以「藍色史萊姆」從第一關出發！</p>
+      <div id="profile-bar" class="profile-bar" style="box-shadow:none; background:#f8fafc; border:2px solid #e2e8f0; margin-bottom:14px;">
+        <label>
+          <span>年級詞庫</span>
+          <select id="inp-grade">
+            <option value="3">國小三年級（330字）</option>
+            <option value="4">國小四年級（330字）</option>
+            <option value="5">國小五年級（330字）</option>
+            <option value="6">國小六年級（330字）</option>
+          </select>
+        </label>
+        <label>
+          <span>班級</span>
+          <input id="inp-class" type="text" maxlength="10" placeholder="如 301" value="301" />
+        </label>
+        <label>
+          <span>座號</span>
+          <input id="inp-seat" type="number" min="1" max="50" value="1" />
+        </label>
+        <label>
+          <span>作答模式</span>
+          <select id="inp-play-mode">
+            <option value="voice">🎤 口語辨識模式</option>
+            <option value="listening">🔊 聽音點選模式（隱藏單字）</option>
+          </select>
+        </label>
+        <label>
+          <span>匿名英文名</span>
+          <input id="inp-alias" type="text" maxlength="16" placeholder="如 Sunny" value="Sunny" />
+        </label>
+      </div>
+      <button id="btn-confirm-start" class="menu-btn btn-start" type="button" style="width:100%;">🚀 確認出發！（進入世界大地圖）</button>
+    </div>
+  </section>
 
   <!-- 學生呼喚存檔 Modal（匿名且隱藏排名與評估分析） -->
   <section id="save-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="呼喚存檔">

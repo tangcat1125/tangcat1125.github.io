@@ -62,7 +62,18 @@ function saveProfileFromInputs() {
 syncProfileInputsFromStorage();
 [inpGrade, inpClass, inpSeat, inpAlias, inpPlayMode].forEach((el) => el.addEventListener('change', saveProfileFromInputs));
 
+const startSetupModal = document.getElementById('start-setup-modal');
+
 document.getElementById('btn-start-adventure').addEventListener('click', () => {
+  syncProfileInputsFromStorage();
+  startSetupModal.classList.remove('hidden');
+});
+
+document.getElementById('btn-close-setup').addEventListener('click', () => {
+  startSetupModal.classList.add('hidden');
+});
+
+document.getElementById('btn-confirm-start').addEventListener('click', () => {
   saveProfileFromInputs();
   // 全新開始冒險：清空先前暫存進度，確保一律以「藍色史萊姆」初始狀態從第一關出發！（要續關請按「呼喚存檔」）
   try {
@@ -336,7 +347,6 @@ function finishStoryNow() {
 
   captionEl.classList.remove('dark-alert');
   captionEl.textContent = '小朋友們，試著讓自己成為史萊姆勇者吧！我們把自己住的家鄉搶回來！';
-  profileBarEl.classList.remove('hidden');
   homeMenuEl.classList.remove('hidden');
   btnSkip.classList.add('hidden');
   btnReplay.classList.remove('hidden');
@@ -349,7 +359,7 @@ function replayStory() {
   roarLightningFired = false;
   stormLightningFired = false;
   clearAttackBolts();
-  profileBarEl.classList.add('hidden');
+  startSetupModal.classList.add('hidden');
   homeMenuEl.classList.add('hidden');
   btnSkip.classList.remove('hidden');
   btnReplay.classList.add('hidden');
