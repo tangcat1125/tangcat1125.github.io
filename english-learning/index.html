@@ -171,7 +171,7 @@
       if (report.ok && !forceDiag) {
         // 檢測完全通過：直接在全螢幕內嵌框啟動 3D 完整版，網址列永遠維持乾淨的 .../english-learning/！
         document.getElementById('probe-status').textContent = '✅ 設備檢測通過，正在載入 3D 冒險世界…';
-        launchInsideShell('./story_home/index.html?v=20261201j');
+        launchInsideShell('./story_home/index.html?v=20261201m');
       } else {
         document.getElementById('redirect-msg').classList.add('hidden');
         document.getElementById('teacher-notice').classList.remove('hidden');
@@ -206,7 +206,7 @@
         });
         document.getElementById('btn-go-3d').addEventListener('click', () => {
           if (report.sttUnavailable) setPlayMode('listening');
-          launchInsideShell('./story_home/index.html?v=20261201j');
+          launchInsideShell('./story_home/index.html?v=20261201m');
         });
       }
     }
