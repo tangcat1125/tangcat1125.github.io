@@ -657,8 +657,9 @@ function animate() {
     }
   }
 
+  const pMobFrame = isStoryPortrait();
   pond.waterSurface.position.y = 0.09 + Math.sin(totalT * 2.2) * 0.015;
-  titleVoxel.position.y = 5.15 + Math.sin(totalT * 1.8) * 0.14;
+  titleVoxel.position.y = (pMobFrame ? 6.8 : 5.15) + Math.sin(totalT * 1.8) * 0.14;
   titleVoxel.rotation.y = Math.sin(totalT * 0.7) * 0.05;
 
   // 暗黑攻擊能量球動畫
@@ -689,8 +690,14 @@ function animate() {
       captionEl.classList.remove('dark-alert');
       captionEl.textContent = '很久很久以前，有一群史萊姆在水池畔過著快樂的日子…';
 
-      camera.position.set(Math.sin(totalT * 0.35) * 1.4, 3.6, 12.0);
-      camera.lookAt(0, 2.2, -1.0);
+      if (pMobFrame) {
+        // 手機直式遠景拉開：完整呈現整座水池、全部 5 隻可愛跳躍的藍色史萊姆與立體標題！
+        camera.position.set(Math.sin(totalT * 0.35) * 1.0, 6.8, 23.0);
+        camera.lookAt(0, 1.4, -1.2);
+      } else {
+        camera.position.set(Math.sin(totalT * 0.35) * 1.4, 3.6, 12.0);
+        camera.lookAt(0, 2.2, -1.0);
+      }
 
       slimes.forEach((s) => {
         s.obj.animate(totalT, dt, { phaseOffset: s.phase, hopSpeed: 4.2, hopHeight: 0.46 });
@@ -722,7 +729,7 @@ function animate() {
       }
       lighting.update(totalT, darkGroup.position, dt);
 
-      camera.position.set(Math.sin(p * 1.4) * 2.2, 3.2, dragonZ + 10.4);
+      camera.position.set(Math.sin(p * 1.4) * (pMobFrame ? 1.6 : 2.2), pMobFrame ? 3.8 : 3.2, dragonZ + (pMobFrame ? 15.8 : 10.4));
       camera.lookAt(0, dragonY + 1.35, dragonZ);
     } else if (storyTime < 12.0) {
       // 【分鏡 3】暗黑龍高飛空中（絕不沉進水裡！）臉部特寫低頭噴射 → 拉遠至手繪展翼剪影
@@ -812,10 +819,10 @@ function animate() {
 
       // 鏡頭從暗黑龍背後高空緩緩滑轉，完整俯瞰背後召喚陣、吐息攻擊與下方怪物追趕藍史萊姆！
       const backAngle = THREE.MathUtils.lerp(Math.PI * 0.72, Math.PI * 1.28, p);
-      const dist = THREE.MathUtils.lerp(11.5, 14.5, p);
+      const dist = THREE.MathUtils.lerp(11.5, 14.5, p) * (pMobFrame ? 1.42 : 1.0);
       camera.position.set(
         Math.sin(backAngle) * dist,
-        THREE.MathUtils.lerp(8.2, 9.8, p),
+        THREE.MathUtils.lerp(8.2, 9.8, p) + (pMobFrame ? 2.2 : 0),
         -2.6 + Math.cos(backAngle) * dist
       );
       camera.lookAt(0, 1.8, 2.2);
