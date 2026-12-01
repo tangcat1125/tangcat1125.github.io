@@ -417,3 +417,18 @@ html, body {
     font-size: 0.68rem;
   }
 }
+
+.co-dev-footer {
+  margin-top: 2px;
+  align-self: center;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(254, 240, 138, 0.75);
+  color: #fef08a;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
