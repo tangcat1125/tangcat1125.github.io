@@ -35,7 +35,7 @@ export async function loadGradeVocab(grade = 3) {
   let base = [];
   try {
     // 加上版本參數 ?v=330，確保 GitHub Pages 與瀏覽器立刻載入最新 330 字遞增詞庫，不讀到舊 60 字快取！
-    const res = await fetch(`../data/vocab/grade${g}.json?v=330`, { cache: 'no-cache' });
+    const res = await fetch(`../data/vocab/grade${g}.json?v=20261201f`, { cache: 'no-cache' });
     if (res.ok) base = await res.json();
   } catch {}
   if (!base.length) {
