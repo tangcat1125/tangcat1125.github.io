@@ -688,7 +688,7 @@ function animate() {
       darkGroup.visible = false;
       summonCircle.group.visible = false;
       captionEl.classList.remove('dark-alert');
-      captionEl.textContent = '很久很久以前，有一群史萊姆在水池畔過著快樂的日子…';
+      captionEl.textContent = '很久很久以前，\n有一群史萊姆在水池畔過著快樂的日子…';
 
       if (pMobFrame) {
         // 手機直式遠景拉開：完整呈現整座水池、全部 5 隻可愛跳躍的藍色史萊姆與立體標題！
@@ -715,7 +715,7 @@ function animate() {
       summonCircle.group.visible = false;
       breathBeamGroup.visible = false;
       captionEl.classList.add('dark-alert');
-      captionEl.textContent = '突然天空烏雲密布、閃電交加！暗黑龍從暴風中飛了過來…';
+      captionEl.textContent = '突然天空烏雲密布、閃電交加！\n暗黑龍從暴風中飛了過來…';
 
       // 暗黑龍由 z = -15 飛向 z = -3.8，鏡頭拉遠至 +10.2 並抬高注視點，確保龍頭與雙翼絕不裁切
       const dragonZ = THREE.MathUtils.lerp(-15, -3.8, p);
@@ -765,7 +765,7 @@ function animate() {
       breathBeamGroup.scale.set(pulse, 1.35, pulse);
 
       lighting.update(totalT, headWorldPos, dt);
-      captionEl.textContent = '暗黑龍在空中展開雙翼、低頭對著水池噴射強大的暗黑吐息！';
+      captionEl.textContent = '暗黑龍在空中展開雙翼，\n低頭對著水池噴射強大的暗黑吐息！';
 
       const ease = 1 - Math.pow(1 - p, 2);
       const camX = THREE.MathUtils.lerp(headWorldPos.x - 1.4, -5.2, ease);
