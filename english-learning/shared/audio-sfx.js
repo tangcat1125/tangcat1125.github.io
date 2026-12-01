@@ -113,13 +113,14 @@ class SoundFX {
     this.currentTheme = theme;
     if (this.muted) return;
 
-    // 1. 遊戲主頁、世界大地圖、村長和平村莊 → 播放專屬主音樂 MP3！
+    // 1. 遊戲主頁、世界大地圖、村長和平村莊 → 播放專屬主音樂 MP3（村長存檔點音量更輕柔）！
     if (MP3_THEMES.has(theme)) {
       if (this.bgmTimer) {
         clearInterval(this.bgmTimer);
         this.bgmTimer = null;
       }
       const audio = this._ensureMainAudio();
+      audio.volume = theme === 'village' ? 0.18 : 0.42;
       if (this.voiceLocks.size > 0) {
         try { audio.pause(); } catch {}
         return;
@@ -238,7 +239,7 @@ export function stopSpeaking() {
   sfx.resumeBGMForVoice('tts');
 }
 
-export function speakText(text, lang = 'en-US', rate = 0.92) {
+export function speakText(text, lang = 'en-US', rate = 0.78) {
   if (!('speechSynthesis' in window)) return;
   if (sfx._ttsSafetyTimer) {
     clearTimeout(sfx._ttsSafetyTimer);
