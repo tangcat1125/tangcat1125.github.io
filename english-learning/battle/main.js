@@ -951,7 +951,7 @@ function updateHUD() {
     stEl.classList.add('hidden');
   }
 
-  $('btn-toggle-mode').textContent = state.mode === 'voice' ? '👆 改用點選' : '🎤 切回語音';
+  $('btn-toggle-mode').textContent = state.mode === 'voice' ? '🔊 切聽音選字' : '🎤 切口語辨識';
   $('voice-dock').classList.toggle('hidden', state.mode !== 'voice');
   $('choice-dock').classList.toggle('hidden', state.mode !== 'choice');
 
@@ -1487,9 +1487,15 @@ $('btn-mic').addEventListener('click', () => {
   setMicUI(true);
   setSubtitle(`🔴 收音中…請唸出「${w.word}」`, 'listening');
 
+  const isMobileMic = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  const baseThresh = getChapter().speechThreshold ?? 0.70;
+  const effThresh = isMobileMic ? Math.max(0.60, baseThresh - 0.08) : baseThresh;
+  const acceptList = [w.word, ...(w.acceptKeywords || [])];
+
   voice.start({
     lang: 'en-US',
-    maxMs: 6000,
+    maxMs: 6500,
+    quickMatchFn: (alts) => checkAnswerMatch(alts, acceptList, effThresh),
     onInterim: (txt) => { if (txt) setSubtitle(`🎤 即時字幕：「${txt}」`, 'listening'); },
     onTick: (pct) => { $('mic-timer-bar').style.width = `${pct}%`; },
     onFinish: (t) => finishVoice(w, t),
@@ -1499,8 +1505,10 @@ $('btn-mic').addEventListener('click', () => {
 
 function finishVoice(w, transcripts) {
   setMicUI(false);
-  if (!transcripts.length) { setSubtitle('沒聽到聲音喔，請靠近麥克風再試一次！', 'miss'); return; }
-  const threshold = getChapter().speechThreshold ?? 0.70;
+  if (!transcripts.length) { setSubtitle('沒聽到聲音喔，請靠近麥克風再試一次，或點右上角「🔊 切聽音選字」！', 'miss'); return; }
+  const isMobileMic = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  const baseThresh = getChapter().speechThreshold ?? 0.70;
+  const threshold = isMobileMic ? Math.max(0.60, baseThresh - 0.08) : baseThresh;
   if (checkAnswerMatch(transcripts, [w.word, ...(w.acceptKeywords || [])], threshold)) {
     onAnswerCorrect(transcripts[0]);
   } else {
@@ -1512,7 +1520,25 @@ $('btn-hear-word').addEventListener('click', () => { if (state.currentWord) spea
 $('btn-hint').addEventListener('click', () => $('q-hint').classList.toggle('hidden'));
 $('btn-toggle-mode').addEventListener('click', () => {
   voice.stop(false); setMicUI(false);
-  state.mode = state.mode === 'voice' ? 'choice' : 'voice';
+  const toListening = state.mode === 'voice';
+  state.mode = toListening ? 'choice' : 'voice';
+  state.isListeningMode = toListening;
+  // 立即更新題目區顯示：切到聽音選字時隱藏英文拼字並重播發音！
+  if (state.currentWord) {
+    const w = state.currentWord;
+    if (state.isListeningMode) {
+      $('q-word').textContent = '🔊 聽音辨字';
+      $('q-meaning').textContent = `中文提示：${w.meaning}`;
+      $('q-phonetic').textContent = '';
+      setSubtitle('🔊 已切換為【聽音選字模式】！聽發音選出正確英文單字！');
+      speakText(w.word, 'en-US');
+    } else {
+      $('q-word').textContent = w.word;
+      $('q-meaning').textContent = w.meaning;
+      $('q-phonetic').textContent = w.phonetic || '';
+      setSubtitle('🎤 已切換為【口語辨識模式】！點擊麥克風大聲唸出單字！');
+    }
+  }
   updateHUD();
 });
 
@@ -1556,7 +1582,10 @@ function enterBattle(mode = 'voice', resumeObj = null) {
 
 $('btn-vt-hear').addEventListener('click', () => { if (vtData?.items?.[vtIdx]) speakText(vtData.items[vtIdx].word, 'en-US'); });
 $('btn-vt-skip-voice').addEventListener('click', () => enterBattle('voice'));
-$('btn-vt-choice').addEventListener('click', () => enterBattle('choice'));
+$('btn-vt-choice').addEventListener('click', () => {
+  state.isListeningMode = true;
+  enterBattle('choice');
+});
 
 $('btn-vt-mic').addEventListener('click', () => {
   if (!vtData?.items?.[vtIdx]) return;

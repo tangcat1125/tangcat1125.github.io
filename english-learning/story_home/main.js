@@ -184,7 +184,16 @@ summonedMinions.forEach((m) => {
 
 // === 3. 3D 程式方塊主標《怪物的英文大作戰》 ===
 const titleVoxel = createVoxelTitleText('怪物的英文大作戰', { voxelSize: 0.058, depth: 0.22 });
-titleVoxel.position.set(0, 5.15, -2.5);
+function updateTitlePortraitLayout() {
+  if (isStoryPortrait()) {
+    titleVoxel.scale.setScalar(0.56);
+    titleVoxel.position.set(0, 7.7, -2.5);
+  } else {
+    titleVoxel.scale.setScalar(1.0);
+    titleVoxel.position.set(0, 5.15, -2.5);
+  }
+}
+updateTitlePortraitLayout();
 scene.add(titleVoxel);
 
 // === 4. 暗黑龍＋召喚陣＋攻擊能量球 ===
@@ -824,12 +833,22 @@ function animate() {
     }
   } else {
     // 故事結束後待機首頁：左黑右藍漸層天空 ＋ 左側邪惡軍團 vs 右側善良藍色史萊姆對抗動作！
-    camera.position.set(Math.sin(totalT * 0.25) * 0.9, 3.8, 13.6);
-    camera.lookAt(0, 2.2, -0.5);
+    const pMob = isStoryPortrait();
+    if (pMob) {
+      // 手機直式拉遠視角並上移主標，完整呈現暗黑龍、怪物大軍、藍史萊姆與《怪物的英文大作戰》立體字！
+      camera.position.set(Math.sin(totalT * 0.25) * 0.5, 6.4, 24.5);
+      camera.lookAt(0, -0.4, 0.2);
+    } else {
+      camera.position.set(Math.sin(totalT * 0.25) * 0.9, 3.8, 13.6);
+      camera.lookAt(0, 2.2, -0.5);
+    }
+
+    const xScale = pMob ? 0.66 : 1.0;
 
     if (darkDragon) {
-      darkGroup.position.set(-5.6, 3.5 + Math.sin(totalT * 2.4) * 0.22, 0.2);
+      darkGroup.position.set((pMob ? -3.6 : -5.6), (pMob ? 4.4 : 3.5) + Math.sin(totalT * 2.4) * 0.22, 0.2);
       darkGroup.rotation.set(0.12, 0.65 + Math.sin(totalT * 0.8) * 0.1, 0);
+      darkGroup.scale.setScalar(pMob ? 0.80 : 1.0);
       darkDragon.setMode('fly');
       darkDragon.animate(totalT);
     }
@@ -837,7 +856,7 @@ function animate() {
     slimes.forEach((s, idx) => {
       const base = GOOD_STANDOFF_POS[idx];
       const lunge = Math.pow(Math.max(0, Math.sin(totalT * 2.6 + idx * 0.8)), 4) * 0.55;
-      s.obj.root.position.set(base.x - lunge, 0, base.z);
+      s.obj.root.position.set(base.x * xScale - lunge, 0, base.z);
       s.obj.root.rotation.y = -Math.PI * 0.45;
       s.obj.setExpression(lunge > 0.2 ? 'angry' : 'normal');
       s.obj.animate(totalT, dt, { phaseOffset: s.phase, hopSpeed: 5.2, hopHeight: 0.48 });
@@ -846,7 +865,7 @@ function animate() {
     summonedMinions.forEach((m, idx) => {
       const base = EVIL_STANDOFF_POS[idx];
       const lunge = Math.pow(Math.max(0, Math.sin(totalT * 2.6 + idx * 0.8 + 1.2)), 4) * 0.55;
-      m.obj.root.position.set(base.x + lunge, base.y, base.z);
+      m.obj.root.position.set(base.x * xScale + lunge, base.y, base.z);
       m.obj.root.rotation.y = Math.PI * 0.45;
       if (m.obj.animate) m.obj.animate(totalT + m.phase, dt, { hopSpeed: 5.5, hopHeight: 0.48 });
     });
@@ -854,8 +873,8 @@ function animate() {
     const clashT = (totalT * 0.65) % 1.0;
     vsClashOrbs[0].visible = true;
     vsClashOrbs[1].visible = true;
-    vsClashOrbs[0].position.set(THREE.MathUtils.lerp(4.2, 0.25, clashT), 1.6 + Math.sin(clashT * Math.PI) * 0.7, 3.8);
-    vsClashOrbs[1].position.set(THREE.MathUtils.lerp(-4.2, -0.25, clashT), 1.6 + Math.sin(clashT * Math.PI) * 0.7, 3.8);
+    vsClashOrbs[0].position.set(THREE.MathUtils.lerp(4.2 * xScale, 0.25, clashT), 1.6 + Math.sin(clashT * Math.PI) * 0.7, 3.8);
+    vsClashOrbs[1].position.set(THREE.MathUtils.lerp(-4.2 * xScale, -0.25, clashT), 1.6 + Math.sin(clashT * Math.PI) * 0.7, 3.8);
     vsClashOrbs[0].rotation.y = totalT * 8;
     vsClashOrbs[1].rotation.y = -totalT * 8;
   }
@@ -869,6 +888,7 @@ window.addEventListener('resize', () => {
   camera.aspect = aspect;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  updateTitlePortraitLayout();
 });
 
 // 遊戲主頁播放專屬主音樂 Across_the_Uncharted_Plains.mp3

@@ -6,9 +6,13 @@ const LS_ADMIN_PWD_KEY = 'monster_admin_password_v1';
 const LS_PLAY_MODE_KEY = 'monster_play_mode_v1';
 
 // 老師於首頁選擇的作答模式：'voice'（口語辨識） | 'listening'（聽音點選，不顯示英文單字）
+// 手機載具首次進入時預設為「聽音點選模式」（收音較穩且不需外接麥克風），仍可隨時切換口語辨識！
 export function getPlayMode() {
   const m = localStorage.getItem(LS_PLAY_MODE_KEY);
-  return m === 'listening' ? 'listening' : 'voice';
+  if (m === 'listening' || m === 'voice') return m;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ||
+    (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  return isMobile ? 'listening' : 'voice';
 }
 export function setPlayMode(mode) {
   const clean = mode === 'listening' ? 'listening' : 'voice';

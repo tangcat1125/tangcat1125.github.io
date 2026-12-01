@@ -1,7 +1,8 @@
-// === Web Speech API 寬鬆語音辨識引擎（支援 70%-80% 模糊相似度容錯；收音期間自動靜音所有音樂）(shared/speech-engine.js) ===
-import { sfx } from './audio-sfx.js';
+// === Web Speech API 寬鬆語音辨識引擎（支援 70%-80% 模糊相似度容錯＋手機即時搶答辨識＋收音期間自動靜音）(shared/speech-engine.js) ===
+import { sfx, stopSpeaking } from './audio-sfx.js';
 
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 
 export class VoiceController {
   constructor() {
@@ -17,18 +18,19 @@ export class VoiceController {
     return !!SpeechRecognitionAPI;
   }
 
-  start({ lang = 'en-US', maxMs = 6000, onInterim, onTick, onFinish, onError }) {
+  start({ lang = 'en-US', maxMs = 6000, onInterim, onTick, onFinish, onError, quickMatchFn = null }) {
     if (!this.supported) {
-      onError?.('此瀏覽器不支援語音辨識，建議使用 Chrome 或切換右上角「改用點選作答」。');
+      onError?.('此瀏覽器不支援語音辨識，建議點右上角切換「🔊 聽音選字模式」。');
       return;
     }
     this.stop(false);
+    stopSpeaking();
 
     const rec = new SpeechRecognitionAPI();
     rec.lang = lang;
     rec.interimResults = true;
     rec.continuous = false;
-    rec.maxAlternatives = 5;
+    rec.maxAlternatives = 6;
 
     this.recognition = rec;
     this.isRecording = true;
@@ -72,6 +74,14 @@ export class VoiceController {
       if (alts.length > 0) this.latestTranscripts = alts;
       onInterim?.(displayStr.trim());
 
+      // 手機／桌機即時搶答判定：一旦 interim 即時字幕已命中目標單字，不必傻等 6 秒，立刻判定成功！
+      if (!this.resolved && quickMatchFn && alts.length > 0 && quickMatchFn(alts)) {
+        this.resolved = true;
+        this._cleanup();
+        onFinish?.(alts);
+        return;
+      }
+
       if (isFinal && !this.resolved) {
         this.resolved = true;
         this._cleanup();
@@ -100,12 +110,18 @@ export class VoiceController {
       }
     };
 
-    try {
-      rec.start();
-    } catch {
-      this._cleanup();
-      onError?.('無法啟動麥克風，請稍後再試一次。');
-    }
+    const doStart = () => {
+      if (!this.isRecording || this.resolved) return;
+      try {
+        rec.start();
+      } catch {
+        this._cleanup();
+        onError?.('無法啟動麥克風，請確認權限或切換「🔊 聽音選字模式」。');
+      }
+    };
+    // 手機瀏覽器先等 130ms 讓 TTS 釋放音訊焦點，大幅提高 Android／iOS 麥克風收音成功率！
+    if (IS_MOBILE) setTimeout(doStart, 130);
+    else doStart();
   }
 
   stop(shouldEvaluate = false, onFinish = null) {
