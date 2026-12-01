@@ -15,7 +15,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
 const isDemoPortrait = () => window.innerWidth / window.innerHeight < 0.85;
-const camera = new THREE.PerspectiveCamera(isDemoPortrait() ? 58 : 50, window.innerWidth / window.innerHeight, 0.1, 120);
+const camera = new THREE.PerspectiveCamera(isDemoPortrait() ? 58 : 50, window.innerWidth / window.innerHeight, 0.1, 220);
 function applyDemoCamera() {
   const p = isDemoPortrait();
   camera.fov = p ? 58 : 50;
@@ -118,16 +118,16 @@ micBtn.addEventListener('click', () => {
           enemyKnock = 0.55;
           redSlime.setExpression('angry');
           updateBars();
-          subEl.textContent = '💥 命中！紅色史萊姆 HP 3 → 2（需要唸對 3 次才能打倒喔！）';
+          subEl.textContent = '💥 命中！紅色史萊姆 HP 3 → 2\n（需要唸對 3 次才能打倒喔！）';
 
           // 進入步驟 2：故意示範答錯被反擊
           setTimeout(() => {
             step = 2;
             wordEl.textContent = 'water';
             meaningEl.textContent = '水 /ˈwɔː.tər/';
-            stepGuide.textContent = '步驟 2 / 2：接下來示範「故意答錯」時，敵方會反擊扣血！';
+            stepGuide.textContent = '步驟 2 / 2：接下來示範「故意答錯」，\n看看敵方反擊扣血的效果！';
             subEl.className = 'demo-subtitle';
-            subEl.textContent = '點擊下方按鈕，看看唸錯單字時會發生什麼事…';
+            subEl.textContent = '點擊下方按鈕，\n看看唸錯單字時會發生什麼事…';
             micBtn.classList.add('danger');
             micLabel.textContent = '步驟2：模擬故意答錯（看看反擊！）';
             micBtn.disabled = false;
@@ -140,7 +140,7 @@ micBtn.addEventListener('click', () => {
     // 步驟 2：模擬故意唸錯 → 紅史萊姆生氣反擊致死 → 跳轉獨立結束動畫
     sfx.miss();
     subEl.className = 'demo-subtitle miss';
-    subEl.textContent = '❌ 辨識結果：「banana」（與 water 不符）！紅色史萊姆生氣反擊！';
+    subEl.textContent = '❌ 辨識結果：「banana」（與 water 不符）\n紅色史萊姆生氣反擊！';
     redSlime.setExpression('angry');
     blueSlime.setExpression('shy');
 
@@ -155,7 +155,7 @@ micBtn.addEventListener('click', () => {
           allyKnock = 0.7;
           blueSlime.setExpression('ko');
           updateBars();
-          subEl.textContent = '💥 藍色史萊姆 HP 歸零！即將進入「請再接再厲」結束動畫…';
+          subEl.textContent = '💥 藍色史萊姆 HP 歸零！\n即將進入「請再接再厲」結束動畫…';
 
           setTimeout(() => {
             window.location.href = '../gameover_anim/index.html?from=demo';

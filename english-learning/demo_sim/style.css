@@ -176,3 +176,26 @@ html, body {
   box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
 }
 .mic-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+
+/* === 示範頁雙排置中平衡文字排版＋手機直式優化 === */
+.step-guide,
+.demo-subtitle {
+  text-align: center;
+  text-wrap: balance;
+  white-space: pre-line;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.step-guide {
+  border-left: none;
+  border-top: 4px solid #38bdf8;
+}
+@media (max-width: 680px) {
+  .demo-panel { width: 95vw; padding: 12px 14px; gap: 8px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .step-guide, .demo-subtitle { font-size: 0.86rem; padding: 8px 10px; }
+  .hp-title { font-size: 0.78rem; }
+  .word-en { font-size: 1.45rem; }
+  .word-zh { font-size: 0.88rem; }
+  .mic-btn { width: 100%; font-size: 0.94rem; padding: 11px 14px; }
+}
