@@ -125,8 +125,9 @@ scene.add(createDenseVoxelForest({
   seed: 777,
   terrainOpts: villageTerrainOpts,
   avoidPoints: [
-    { x: 0, z: 0, r: 10.5 },
-    { x: 0, z: 12.5, r: 6.5 },
+    { x: 0, z: 0, r: 11.0 },
+    { x: 0, z: 13.0, r: 8.5 },
+    { x: 0, z: 22.0, r: 10.5 },
   ],
 }));
 
