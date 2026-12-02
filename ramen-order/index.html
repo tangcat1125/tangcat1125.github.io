@@ -650,7 +650,8 @@ html, body {
   padding-top: 6px;
 }
 
-  </style>
+  .free-order{display:grid;gap:.55rem}.free-order output{display:block;padding:.5rem;border-left:3px solid #df843e}.free-order label{display:grid;gap:.25rem}.free-order input,.free-order select,.free-order button{font:inherit;padding:.45rem;border-radius:.45rem}.free-controls{display:flex;gap:.5rem}.free-order select{width:100%;min-width:0}
+</style>
 </head>
 <body>
 <!-- 3D 第一人稱舞台 -->
@@ -2920,6 +2921,14 @@ const SHIBA_PREVIEW_WORDS = [
   { kana: 'なし',         zh: '不要',     say: 'なし' },
 ];
 
+const TOPPINGS = {
+  scallion:{kana:'ねぎ',zh:'蔥'}, garlic:{kana:'にんにく',zh:'蒜'}, sprouts:{kana:'もやし',zh:'豆芽'}
+};
+const PORTIONS = [
+  {id:'none',kana:'なし',zh:'不要',aliases:['ぬき','いりません']},
+  {id:'little',kana:'すこし',zh:'少量',aliases:['すくなめ']},
+  {id:'more',kana:'おおめ',zh:'多一點',aliases:['たっぷり']}
+];
 const STAGES = [
   // === 第 1 關：向女店員要菜單 ===
   {
@@ -3019,37 +3028,27 @@ const STAGES = [
     ],
   },
 
-  // === 第 5 關：柴犬店長問配料客製化（蔥、豆芽菜、大蒜、辣椒陷阱） ===
+  ...Object.entries(TOPPINGS).filter(([key]) => key !== 'sprouts').map(([key, topping]) => ({
+    id: 'ask-' + key, actTitle: '第 5 關｜' + topping.zh, location: 'inside',
+    speaker: '柴犬店長', speakerId: 'shiba', npcAnim: 'armsCrossed', npcPitch: .88,
+    npcKana: topping.kana + ' は どうしますか？', npcZh: topping.zh + '要多少？',
+    orderSlot: key, sampleAnswerKana: 'すこし', sampleAnswerZh: '少一點',
+    options: PORTIONS.map(p => ({kana:p.kana, zh:p.zh, correct:true, orderValue:p.id, orderLabel:p.kana})),
+    choiceMatchers: PORTIONS.map(p => ({value:p.id, label:p.kana, zh:p.zh, accept:[p.kana, topping.kana+p.kana, ...p.aliases]}))
+  })),
   {
-    id: 'shiba-toppings',
-    actTitle: '第 5 關｜配料客製化（小心辣椒陷阱！）',
-    location: 'inside',
-    type: 'shiba-order',
-    showPreview: true,
-    speaker: '柴犬頭店長',
-    speakerId: 'shiba',
-    npcAnim: 'armsCrossed',
-    npcKana: 'ねぎ と もやし と にんにく は おおめ に しますか？ それとも とうがらし たっぷり の げきから に しますか？',
-    npcZh: '蔥、豆芽菜和大蒜要多一點嗎？還是要加滿辣椒的超激辣呢？（注意別點到「げきから 超激辣」！）',
-    npcPitch: 0.85,
-    sampleAnswerKana: 'ねぎ と もやし おおめ、からい の は なし で',
-    sampleAnswerZh: '蔥和豆芽菜多一點，不要辣',
-    acceptSpeech: [
-      'ねぎともやしおおめからいのはなしで',
-      'ねぎおおめからいのはなし',
-      'にんにくありからいのはなし',
-      'ねぎともやしおおめおねがいします',
-      'からいのはなしで',
-      'ねぎおおめ',
-      'もやしおおめ',
-      'にんにくすこし',
-    ],
-    dangerSpeech: ['げきから', 'とうがらしおおめ', 'すごくからい', 'からいのおおめ'],
-    options: [
-      { kana: 'ねぎ と もやし おおめ、からい の は なし で', zh: '蔥跟豆芽菜多一點，不要辣', correct: true },
-      { kana: 'にんにく すこし、ねぎ おおめ で おねがいします', zh: '大蒜少一點，蔥多一點拜託了', correct: true },
-      { kana: 'とうがらし おおめ、げきから で！', zh: '辣椒加爆，來碗超激辣！', correct: false, isSpicyTrap: true },
-    ],
+    id:'ask-spice', actTitle:'第 5 關｜辣度', location:'inside', speaker:'柴犬店長', speakerId:'shiba',
+    npcKana:'からく しますか？', npcZh:'要辣嗎？', sampleAnswerKana:'からく しないで', sampleAnswerZh:'請不要加辣',
+    acceptSpeech:['からくしないで','からいのはなし','なしで'], dangerSpeech:['げきからで'],
+    options:[{kana:'からく しないで',zh:'不要辣',correct:true},{kana:'げきから で',zh:'超激辣',isSpicyTrap:true}]
+  },
+  {
+    id:'free-order', type:'free-order', actTitle:'自由點餐', location:'inside', speaker:'店員', speakerId:'girl',
+    npcKana:'ごちゅうもん は？', npcZh:'想點什麼？可以沿用剛才的餐點，也可以一句一句改單。'
+  },
+  {
+    id:'read-order', type:'read-order', actTitle:'店員確認餐點', location:'inside', speaker:'店員', speakerId:'girl',
+    npcKana:'{TICKET}。こちらで よろしいですか？', npcZh:'{TICKET_ZH}。這樣對嗎？'
   },
 
   // === 第 6 關：你點的拉麵＋餃子／小菜上桌！享用完走出店門 ===
@@ -3061,8 +3060,8 @@ const STAGES = [
     speaker: '柴犬頭店長',
     speakerId: 'shiba',
     npcAnim: 'welcome',
-    npcKana: 'おまたせ しました！ {BROTH} と {SIDE} です！ ゆっくり めしあがれ！',
-    npcZh: '久等了！你點的【{BROTH_ZH}】和【{SIDE_ZH}】上桌囉！請慢用！（看看吧台上你點的餐點，吃飽就走出店門吧！）',
+    npcKana: 'おまたせ しました！ {BROTH} です。どうぞ！',
+    npcZh: '久等了！{TICKET_ZH}。請慢用！',
     npcPitch: 0.88,
   },
 
@@ -3417,12 +3416,18 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   egg.scale.set(1, 0.5, 1.2);
   egg.position.set(0.08, 0.09, -0.02);
   propDelicious.add(egg);
-  // 蔥花裝飾
-  const scallionMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.55 });
-  for (const [sx, sz] of [[0, 0.05], [0.03, 0.08], [-0.03, -0.05], [0.02, -0.02]]) {
-    const sc = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.015, 0.025), scallionMat);
-    sc.position.set(sx, 0.09, sz);
-    propDelicious.add(sc);
+  const garnish = {};
+  for(const [key,color,cx,cz] of [['scallion',0x4ade80,-.09,-.07],['garlic',0xffe3a6,.025,.10],['sprouts',0xe7d8a2,.048,-.10]]){
+    const material=new THREE.MeshStandardMaterial({color});
+    const geometry=key==='scallion'?new THREE.TorusGeometry(.010,.003,5,10):new THREE.SphereGeometry(.01,8,6);
+    garnish[key]=[];
+    for(let i=0;i<12;i++){
+      const piece=new THREE.Mesh(geometry,material), angle=i*2.4, radius=.012*Math.sqrt(i);
+      piece.position.set(cx+radius*Math.cos(angle),.093+.003*(i%2),cz+radius*Math.sin(angle));
+      if(key==='scallion')piece.rotation.x=Math.PI/2;
+      if(key==='sprouts'){piece.scale.set(2.3,.45,.55);piece.rotation.y=angle;}
+      propDelicious.add(piece);garnish[key].push(piece);
+    }
   }
   for (const cz of [0.23, 0.27]) {
     const chop = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.014, 0.014), woodMat);
@@ -3767,6 +3772,10 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
     // 隱藏全部小菜，若為美味上菜則只顯示玩家真正點的那道餃子／小菜與對應湯頭顏色！
     Object.values(sideProps).forEach((sp) => { sp.visible = false; });
     if (kind === 'delicious' && order) {
+      for(const [key,pieces] of Object.entries(garnish)){
+        const count=order[key]==='more'?12:order[key]==='little'?4:0;
+        pieces.forEach((piece,i)=>{piece.visible=i<count;});
+      }
       const brothColors = { shoyu: 0x8a4218, miso: 0xc97324, tonkotsu: 0xf3e5c3 };
       soupMat.color.setHex(brothColors[order.broth] || 0xe6a135);
       if (order.side && sideProps[order.side]) {
@@ -3991,8 +4000,18 @@ function triggerFlash() {
   setTimeout(() => dom.damageFlash.classList.remove('show'), 450);
 }
 
+function ticketText(zh) {
+  const items = [zh ? game.order.brothZh : game.order.brothLabel, zh ? game.order.sideZh : game.order.sideLabel];
+  for (const [key, topping] of Object.entries(TOPPINGS)) {
+    const amount = PORTIONS.find(p => p.id === game.order[key]);
+    if (amount) items.push(zh ? topping.zh + '：' + amount.zh : topping.kana + ' ' + amount.kana);
+  }
+  return items.join(zh ? '、' : '、 ');
+}
+
 function resolveText(str = '') {
   return str
+    .replaceAll('{TICKET}', ticketText(false)).replaceAll('{TICKET_ZH}', ticketText(true))
     .replaceAll('{BROTH}',    game.order.brothLabel)
     .replaceAll('{BROTH_ZH}', game.order.brothZh)
     .replaceAll('{SIDE}',     game.order.sideLabel)
@@ -4000,6 +4019,10 @@ function resolveText(str = '') {
 }
 
 function recordOrder(slot, value) {
+  if (Object.hasOwn(TOPPINGS,slot)) { game.order[slot]=value; return; }
+  if (slot==='side' && value==='none') {
+    Object.assign(game.order,{side:'none',sideLabel:'サイドメニュー なし',sideZh:'不點小菜'}); return;
+  }
   const item = WALL_MENU_ITEMS.find((x) => x.id === value);
   if (!item) return;
   if (slot === 'broth') {
@@ -4092,6 +4115,54 @@ function renderPreviewStrip(show) {
   });
 }
 
+function buildOrderChoices() {
+  const choices = WALL_MENU_ITEMS.map(item => ({
+    slot:item.group==='ramen'?'broth':'side', value:item.id, kana:item.kana, zh:item.sub,
+    phrases:[item.kana,item.say,...item.accept]
+  }));
+  choices.push({slot:'side',value:'none',kana:'サイドなし',zh:'不點小菜',phrases:['さいどなし','さいどめにゅーなし']});
+  for(const [slot,topping] of Object.entries(TOPPINGS)) for(const portion of PORTIONS){
+    const words=[portion.kana,...portion.aliases];
+    choices.push({slot,value:portion.id,kana:topping.kana+' '+portion.kana,zh:topping.zh+'：'+portion.zh,
+      phrases:words.flatMap(word=>['','は','を'].map(p=>topping.kana+p+word))});
+  }
+  return choices;
+}
+function parseRequest(text,choices) {
+  const phrases=text.split(/[、，,。！!\n]+/).map(t=>t.trim()).filter(Boolean);
+  const result=[];
+  for(const phrase of phrases){
+    const norm=normalizeJapanese(phrase).replace(/(?:を?ください|で?おねがいします|にしてください|です)$/,'').replace(/で$/,'');
+    const choice=choices.find(c=>c.phrases.some(p=>normalizeJapanese(p)===norm));
+    if(!choice)return [];
+    result.push(choice);
+  }
+  return result;
+}
+function showFreeOrder(){
+  const token=game.phaseToken, choices=buildOrderChoices(), area=dom.actionArea;
+  area.innerHTML='<div class="free-order"><strong>我的餐單</strong><output aria-live="polite"></output><label>說或輸入一句日文，也可以用菜單改單。<input lang="ja" placeholder="例：にんにくなしで" maxlength="160"></label><div class="free-controls"><button type="button" data-mic>🎙 說一句</button><button type="button" data-apply>加入餐單</button></div><label>菜單<select></select></label><button type="button" data-pick>套用這一項</button><button type="button" class="big-red-btn" data-done>請店員確認</button></div>';
+  const select=area.querySelector('select'), input=area.querySelector('input');
+  for(const c of choices)select.add(new Option(c.kana+' · '+c.zh));
+  function refresh(){area.querySelector('output').textContent=ticketText(true);}
+  function apply(list){
+    if(!list.length){showFeedback('店員沒聽清楚。試試菜單上的短句，或點選一道餐點。餐單保留，可以再試。','info');return;}
+    list.forEach(c=>recordOrder(c.slot,c.value));refresh();
+    const reply=list.map(c=>c.kana).join('、');
+    speakJapanese(reply+' ですね。');showFeedback('店員：已記下「'+reply+'」。','ok');input.value='';
+  }
+  refresh();
+  area.querySelector('[data-apply]').onclick=()=>apply(parseRequest(input.value,choices));
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)area.querySelector('[data-apply]').click();};
+  area.querySelector('[data-pick]').onclick=()=>apply([choices[select.selectedIndex]]);
+  area.querySelector('[data-mic]').onclick=()=>{
+    stopSpeaking();showFeedback('請說一句日文，例如「みそラーメン」。','info');
+    startListening({onResult(alts){if(token!==game.phaseToken)return;
+      input.value=alts[0]||'';apply(alts.map(t=>parseRequest(t,choices)).find(list=>list.length)||[]);},
+      onError(msg){if(token===game.phaseToken)showFeedback(msg+'，也可以打字或用菜單。','info');}});
+  };
+  area.querySelector('[data-done]').onclick=()=>loadStage(game.stageIdx+1);
+}
 function showPlayerTurn(st) {
   dom.npcBox.classList.add('hidden');
   dom.playerBox.classList.remove('hidden');
@@ -4103,6 +4174,16 @@ function showPlayerTurn(st) {
   const isQA = !st.type || st.type === 'shiba-order';
   dom.voiceBar.classList.toggle('hidden', !isQA);
   dom.actionArea.innerHTML = '';
+
+  if (st.type === 'free-order') { showFreeOrder(); return; }
+  if (st.type === 'read-order') {
+    const edit=document.createElement('button'), serve=document.createElement('button');
+    edit.className='preview-chip'; edit.textContent='再改一下';
+    edit.onclick=()=>loadStage(game.stageIdx-1);
+    serve.className='big-red-btn'; serve.textContent='對，請上菜';
+    serve.onclick=()=>loadStage(game.stageIdx+1);
+    dom.actionArea.append(edit,serve); return;
+  }
 
   if (st.type === 'menu-study') {
     const buildVocabRow = (v) => {
@@ -4350,6 +4431,8 @@ function restartGame() {
   stopDanceMusic();
   stopListening();
   stopSpeaking();
+  recordOrder('broth','tonkotsu'); recordOrder('side','gyoza_s');
+  Object.assign(game.order,{scallion:'none',garlic:'none',sprouts:'none'});
   game.hp = game.maxHp;
   game.locked = false;
   renderHp();
