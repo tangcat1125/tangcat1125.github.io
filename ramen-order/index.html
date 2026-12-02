@@ -651,6 +651,7 @@ html, body {
 }
 
   .free-order{display:grid;gap:.55rem}.free-order output{display:block;padding:.5rem;border-left:3px solid #df843e}.free-order label{display:grid;gap:.25rem}.free-order input,.free-order select,.free-order button{font:inherit;padding:.45rem;border-radius:.45rem}.free-controls{display:flex;gap:.5rem}.free-order select{width:100%;min-width:0}
+.keyboard-answer{grid-column:1/-1;flex:1 0 100%;display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.keyboard-answer small{flex-basis:100%}.keyboard-answer input{flex:1 1 7rem;min-width:0;font:inherit;font-size:16px;padding:.45rem}.vocab-card details{grid-column:1/-1}.voice-bar{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -4105,7 +4106,7 @@ function parseRequest(text,choices) {
 }
 function showFreeOrder(){
   const token=game.phaseToken, choices=buildOrderChoices(), area=dom.actionArea;
-  area.innerHTML='<div class="free-order"><strong>我的餐單</strong><output aria-live="polite"></output><label>說或輸入一句日文，也可以用菜單改單。<input lang="ja" placeholder="例：にんにくなしで" maxlength="160"></label><div class="free-controls"><button type="button" data-mic>🎙 說一句</button><button type="button" data-apply>加入餐單</button></div><label>菜單<select></select></label><button type="button" data-pick>套用這一項</button><button type="button" class="big-red-btn" data-done>請店員確認</button></div>';
+  area.innerHTML='<div class="free-order"><strong>我的餐單</strong><output aria-live="polite"></output><label>點輸入框，切到日本語，再按手機鍵盤的麥克風。也可以用菜單改單。<input lang="ja" placeholder="例：にんにくなしで" maxlength="160"></label><div class="free-controls"><button type="button" data-mic>🎙 說一句</button><button type="button" data-apply>加入餐單</button></div><label>菜單<select></select></label><button type="button" data-pick>套用這一項</button><button type="button" class="big-red-btn" data-done>請店員確認</button></div>';
   const select=area.querySelector('select'), input=area.querySelector('input');
   for(const c of choices)select.add(new Option(c.kana+' · '+c.zh));
   function refresh(){area.querySelector('output').textContent=ticketText(true);}
@@ -4138,6 +4139,8 @@ function showPlayerTurn(st) {
   const isQA = !st.type || st.type === 'shiba-order';
   dom.voiceBar.classList.toggle('hidden', !isQA);
   dom.actionArea.innerHTML = '';
+  dom.voiceBar.querySelector('.keyboard-answer')?.remove();
+  if (isQA) dom.voiceBar.append(keyboardAnswer((answer, official) => gradeAnswer(st, [answer], official), true));
 
   if (st.type === 'free-order') { showFreeOrder(); return; }
   if (st.type === 'read-order') {
@@ -4179,6 +4182,14 @@ function showPlayerTurn(st) {
           onError(msg) { showFeedback(`⚠️ ${msg}`, 'info'); },
         });
       });
+      const typing = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = '鍵盤聽寫'; typing.append(title);
+      typing.append(keyboardAnswer(answer => {
+        const score = evaluateSpeech(answer, v.accept);
+        showFeedback('聽寫「' + answer + '」・符合度 ' + score.accuracy + '%', score.passed ? 'ok' : 'info');
+      }, false));
+      card.append(typing);
       return card;
     };
 
@@ -4312,6 +4323,87 @@ function loadStage(idx) {
   });
 }
 
+function gradeAnswer(st, alts, isOfficial) {
+  if (game.locked || st !== STAGES[game.stageIdx] || !alts.length) return;
+  if (isOfficial && st.dangerSpeech) {
+    const dangerHit = alts.some((a) => evaluateSpeech(a, st.dangerSpeech).accuracy >= 75);
+    if (dangerHit) {
+      triggerGameOver('spicy');
+      return;
+    }
+  }
+
+  // 若本關有「多種餐點選擇配對器」（湯頭／餃子小大／小菜），找出玩家實際點的是哪一道菜！
+  let best = { raw: alts[0] || '', accuracy: 0, passed: false, matchedChoice: null };
+  if (st.choiceMatchers) {
+    for (const ch of st.choiceMatchers) {
+      for (const a of alts) {
+        const ev = evaluateSpeech(a, ch.accept);
+        if (ev.accuracy > best.accuracy) {
+          best = { raw: a, ...ev, matchedChoice: ch };
+        }
+      }
+    }
+  } else {
+    const ranked = alts
+      .map((a) => ({ raw: a, ...evaluateSpeech(a, st.acceptSpeech) }))
+      .sort((a, b) => b.accuracy - a.accuracy);
+    if (ranked[0]) best = { ...ranked[0], matchedChoice: null };
+  }
+
+  if (!isOfficial) {
+    const extra = best.matchedChoice ? ` → 聽成【${best.matchedChoice.zh}】` : '';
+    showFeedback(
+      best.passed
+        ? `🌟 練習通過！辨識「${best.raw}」${extra}（正確率 ${best.accuracy}% ≥80%），現在可按「🔴 語音正式回答」！`
+        : `🎙️ 練習辨識「${best.raw}」— 正確率 ${best.accuracy}%（需達 80%），按「🎧 聆聽示範回答」再練一次！`,
+      best.passed ? 'ok' : 'info'
+    );
+    return;
+  }
+
+  if (best.passed) {
+    if (st.orderSlot && best.matchedChoice) {
+      recordOrder(st.orderSlot, best.matchedChoice.value);
+      advanceStage(
+        `語音點餐成功！「${best.raw}」→ 店長已記錄【${best.matchedChoice.zh}】（正確率 ${best.accuracy}%）`,
+        `${best.matchedChoice.label} ですね！ わかりました！`,
+        st.npcPitch || 0.86
+      );
+    } else {
+      advanceStage(`語音過關！「${best.raw}」（正確率 ${best.accuracy}%）`);
+    }
+  } else {
+    handleWrongAnswer(`語音辨識「${best.raw}」正確率 ${best.accuracy}%（需達 80% 以上）`);
+  }
+}
+
+function keyboardAnswer(onSubmit, allowPractice) {
+  const panel = document.createElement('div');
+  panel.className = 'keyboard-answer';
+  const input = document.createElement('input');
+  input.type = 'text'; input.lang = 'ja'; input.maxLength = 160;
+  input.setAttribute('aria-label', '日文回答，可用手機鍵盤聽寫');
+  input.placeholder = '日文回答';
+  const hint = document.createElement('small');
+  hint.textContent = '點輸入框，切到日本語，再按手機鍵盤上的麥克風。';
+  input.addEventListener('focus', () => { stopListening(); stopSpeaking(); });
+  panel.append(hint, input);
+  function button(label, official) {
+    const btn = document.createElement('button');
+    btn.className = 'voice-btn'; btn.type = 'button'; btn.textContent = label;
+    btn.onclick = () => {
+      const answer = input.value.trim();
+      if (!answer) { input.focus(); return; }
+      onSubmit(answer, official);
+    };
+    panel.append(btn);
+  }
+  if (allowPractice) button('練習比對', false);
+  button(allowPractice ? '送出回答' : '比對這個詞', allowPractice);
+  return panel;
+}
+
 function runMic(isOfficial) {
   const st = STAGES[game.stageIdx];
   if (!st || (!st.acceptSpeech && !st.choiceMatchers) || game.locked) return;
@@ -4329,57 +4421,7 @@ function runMic(isOfficial) {
     onResult(alts) {
       btn.classList.remove('listening');
 
-      if (isOfficial && st.dangerSpeech) {
-        const dangerHit = alts.some((a) => evaluateSpeech(a, st.dangerSpeech).accuracy >= 75);
-        if (dangerHit) {
-          triggerGameOver('spicy');
-          return;
-        }
-      }
-
-      // 若本關有「多種餐點選擇配對器」（湯頭／餃子小大／小菜），找出玩家實際點的是哪一道菜！
-      let best = { raw: alts[0] || '', accuracy: 0, passed: false, matchedChoice: null };
-      if (st.choiceMatchers) {
-        for (const ch of st.choiceMatchers) {
-          for (const a of alts) {
-            const ev = evaluateSpeech(a, ch.accept);
-            if (ev.accuracy > best.accuracy) {
-              best = { raw: a, ...ev, matchedChoice: ch };
-            }
-          }
-        }
-      } else {
-        const ranked = alts
-          .map((a) => ({ raw: a, ...evaluateSpeech(a, st.acceptSpeech) }))
-          .sort((a, b) => b.accuracy - a.accuracy);
-        if (ranked[0]) best = { ...ranked[0], matchedChoice: null };
-      }
-
-      if (!isOfficial) {
-        const extra = best.matchedChoice ? ` → 聽成【${best.matchedChoice.zh}】` : '';
-        showFeedback(
-          best.passed
-            ? `🌟 練習通過！辨識「${best.raw}」${extra}（正確率 ${best.accuracy}% ≥80%），現在可按「🔴 語音正式回答」！`
-            : `🎙️ 練習辨識「${best.raw}」— 正確率 ${best.accuracy}%（需達 80%），按「🎧 聆聽示範回答」再練一次！`,
-          best.passed ? 'ok' : 'info'
-        );
-        return;
-      }
-
-      if (best.passed) {
-        if (st.orderSlot && best.matchedChoice) {
-          recordOrder(st.orderSlot, best.matchedChoice.value);
-          advanceStage(
-            `語音點餐成功！「${best.raw}」→ 店長已記錄【${best.matchedChoice.zh}】（正確率 ${best.accuracy}%）`,
-            `${best.matchedChoice.label} ですね！ わかりました！`,
-            st.npcPitch || 0.86
-          );
-        } else {
-          advanceStage(`語音過關！「${best.raw}」（正確率 ${best.accuracy}%）`);
-        }
-      } else {
-        handleWrongAnswer(`語音辨識「${best.raw}」正確率 ${best.accuracy}%（需達 80% 以上）`);
-      }
+      gradeAnswer(st, alts, isOfficial);
     },
     onError(msg) {
       btn.classList.remove('listening');
