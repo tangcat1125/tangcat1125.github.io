@@ -120,7 +120,7 @@ class SoundFX {
         this.bgmTimer = null;
       }
       const audio = this._ensureMainAudio();
-      audio.volume = theme === 'village' ? 0.08 : 0.42;
+      audio.volume = theme === 'village' ? 0.02 : 0.42;
       if (this.voiceLocks.size > 0) {
         try { audio.pause(); } catch {}
         return;
