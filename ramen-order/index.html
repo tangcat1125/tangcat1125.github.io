@@ -2690,103 +2690,67 @@ function stopSpeaking() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-// === 單次授權常駐麥克風與複用 SpeechRecognition 實例 ===
-let heldMicStream = null;
-let micPermissionGranted = false;
-let sharedRec = null;
-let isRecRunning = false;
-let currentHandlers = { onResult: null, onError: null, onEnd: null };
-
-/**
- * 在進店時一次性請求並保持麥克風串流，避免每次語音回答都重複彈出授權視窗
- */
-export async function initMicPermissionOnce() {
-  if (micPermissionGranted && heldMicStream) return true;
-  if (!navigator.mediaDevices?.getUserMedia) return false;
-  try {
-    heldMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    micPermissionGranted = true;
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function getSharedRecognition() {
-  if (sharedRec) return sharedRec;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return null;
-
-  const rec = new SR();
-  rec.lang = 'ja-JP';
-  rec.interimResults = false;
-  rec.maxAlternatives = 3;
-
-  let handled = false;
-  rec.onstart = () => {
-    isRecRunning = true;
-    handled = false;
-  };
-  rec.onresult = (e) => {
-    handled = true;
-    const alts = [];
-    const res = e.results?.[0];
-    if (res) {
-      for (let i = 0; i < res.length; i++) alts.push(res[i].transcript);
-    }
-    currentHandlers.onResult?.(alts);
-  };
-  rec.onerror = (e) => {
-    handled = true;
-    isRecRunning = false;
-    if (e.error === 'aborted') return;
-    const msg =
-      e.error === 'not-allowed' ? '未允許麥克風權限，請允許一次後即可全程使用，或直接點平片假名作答。' :
-      e.error === 'no-speech'   ? '沒有聽到聲音，請再按一次麥克風大聲唸出來！' :
-      `語音辨識錯誤 (${e.error})`;
-    currentHandlers.onError?.(msg);
-  };
-  rec.onend = () => {
-    isRecRunning = false;
-    if (!handled) currentHandlers.onError?.('沒有收到語音內容，請再試一次。');
-    currentHandlers.onEnd?.();
-  };
-
-  sharedRec = rec;
-  return sharedRec;
-}
-
-export async function startListening({ onResult, onError, onEnd }) {
-  const rec = getSharedRecognition();
-  if (!rec) {
-    onError?.('瀏覽器不支援語音辨識（建議使用 Chrome / Edge），可直接點選平片假名按鈕過關！');
-    return null;
-  }
-  stopSpeaking();
-  if (!micPermissionGranted) {
-    await initMicPermissionOnce();
-  }
-  if (isRecRunning) {
-    try { rec.stop(); } catch {}
-    await new Promise((r) => setTimeout(r, 120));
-  }
-
-  currentHandlers = { onResult, onError, onEnd };
-  try {
-    rec.start();
-  } catch {
-    onError?.('麥克風忙碌中，請稍等半秒再按一次。');
-  }
-  return rec;
-}
+let activeMic = null;
 
 function stopListening() {
-  if (sharedRec && isRecRunning) {
-    try { sharedRec.stop(); } catch {}
-    isRecRunning = false;
-  }
+  const session = activeMic;
+  if (!session) return;
+  activeMic = null;
+  try { session.rec.abort(); } catch {}
+  session.onEnd?.();
 }
 
+function startListening({ onResult, onError, onEnd }) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const errors = {
+    'not-allowed': '麥克風權限遭拒。請檢查手機系統和此網站的麥克風權限，再按一次。',
+    'service-not-allowed': '瀏覽器未允許語音辨識服務。請用手機的完整瀏覽器開啟遊戲。',
+    'audio-capture': '無法取得麥克風。請檢查系統權限，以及是否有其他 App 正在收音。',
+    'network': '連不上語音辨識服務。請檢查網路後再試。',
+    'language-not-supported': '目前的語音服務不支援日文辨識。',
+    'no-speech': '沒有聽到日文，請再按一次麥克風。',
+    'aborted': '收音已中斷，請再按一次。'
+  };
+  function fail(message) { onError?.(message); onEnd?.(); }
+  if (!window.isSecureContext) { fail('請用 HTTPS 遊戲網址開啟，再按麥克風。'); return; }
+  if (!Recognition) { fail('此瀏覽器未提供語音辨識。請用手機的完整瀏覽器開啟；也可點選回答。'); return; }
+  if (activeMic) { onEnd?.(); onError?.('目前正在收音，請直接說日文。'); return; }
+
+  stopSpeaking();
+  let session;
+  try {
+    const rec = new Recognition();
+    session = { rec, onEnd };
+    activeMic = session;
+    rec.lang = 'ja-JP';
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    let handled = false;
+    rec.onresult = event => {
+      if (activeMic !== session || handled) return;
+      const result = event.results?.[event.resultIndex || 0];
+      const alternatives = Array.from(result || [], item => item.transcript.trim()).filter(Boolean);
+      handled = true;
+      if (alternatives.length) onResult?.(alternatives);
+      else onError?.(errors['no-speech']);
+    };
+    rec.onerror = event => {
+      if (activeMic !== session || handled) return;
+      handled = true; onError?.(errors[event.error] || '語音辨識失敗（' + event.error + '）。');
+    };
+    rec.onend = () => {
+      if (activeMic !== session) return;
+      activeMic = null;
+      if (!handled) onError?.(errors['no-speech']);
+      onEnd?.();
+    };
+    rec.start();
+  } catch (error) {
+    activeMic = null;
+    fail(error.name === 'NotAllowedError' ? errors['not-allowed'] : '無法啟動收音（' + error.name + '），請再按一次。');
+  }
+}
+window.addEventListener('pagehide', stopListening);
 
 // === Audio SFX & Festival BGM ===
 /**
@@ -4442,7 +4406,6 @@ function restartGame() {
 }
 
 dom.btnStartGame.addEventListener('click', () => {
-  initMicPermissionOnce();
   dom.startOverlay.classList.add('hidden');
   dom.topHud.classList.remove('hidden');
   restartGame();
