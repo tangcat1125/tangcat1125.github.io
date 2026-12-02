@@ -1,0 +1,4416 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>點餐吧！翻臉拉麵店！</title>
+  <meta name="description" content="走進柴犬店長的拉麵店，聽懂日文、開口點餐，看看店長會端出哪一碗拉麵。">
+  <style>
+:root {
+  --bg: #120d10;
+  --washi: rgba(28, 20, 22, 0.9);
+  --washi-light: rgba(255, 248, 235, 0.06);
+  --border: rgba(251, 191, 36, 0.32);
+  --border-soft: rgba(255, 236, 199, 0.14);
+  --text: #fff9eb;
+  --muted: #d6c3af;
+  --gold: #f59e0b;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Yu Gothic UI", "Microsoft JhengHei", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+.hidden { display: none !important; }
+
+.world-wrap { position: fixed; inset: 0; }
+.world-wrap canvas { display: block; width: 100%; height: 100%; }
+
+.damage-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 35%, rgba(220, 38, 38, 0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  z-index: 25;
+}
+.damage-flash.show { opacity: 1; }
+
+/* ===== 開場與結算彈窗 ===== */
+.center-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+}
+
+.title-card, .result-card {
+  width: min(520px, 100%);
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(38, 22, 24, 0.96), rgba(18, 12, 16, 0.97));
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+.title-icon, .result-icon { font-size: 48px; margin-bottom: 6px; }
+.title-card h1, .result-card h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #fde68a;
+}
+.title-sub {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.title-rules {
+  text-align: left;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #f5e6d3;
+}
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rule-item span { font-size: 16px; line-height: 1.4; }
+.result-card p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #fecaca;
+  margin: 10px 0 22px;
+}
+
+.big-red-btn {
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 1.5px solid #fca5a5;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.big-red-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.65);
+}
+
+/* ===== 頂部極簡 HUD ===== */
+.top-hud {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 20;
+  pointer-events: none;
+}
+.hud-left, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+.stage-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--washi);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fde68a;
+  backdrop-filter: blur(12px);
+}
+.hp-hearts {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--washi);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+  font-size: 15px;
+  letter-spacing: 3px;
+  backdrop-filter: blur(12px);
+}
+.speed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--washi);
+  border: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+  backdrop-filter: blur(12px);
+}
+.speed-pill input[type="range"] { width: 62px; accent-color: var(--gold); }
+.speed-pill em { font-style: normal; color: #fde68a; min-width: 34px; }
+
+.hud-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--washi);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+.hud-btn.active { border-color: var(--gold); background: rgba(245, 158, 11, 0.22); }
+
+/* ===== 階段 A：NPC 專屬和風對話氣泡框 ===== */
+.npc-box {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 32px));
+  padding: 20px 26px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(32, 20, 22, 0.94), rgba(20, 13, 16, 0.94));
+  border: 1.5px solid var(--border);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  z-index: 22;
+  animation: fadeSlideUp 0.28s ease-out;
+}
+.npc-box-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.npc-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.npc-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid var(--gold);
+}
+.speaker-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0.5px;
+}
+
+/* 說話音波動畫 */
+.speaking-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+  margin-left: 4px;
+}
+.speaking-wave i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 99px;
+  background: #fbbf24;
+  animation: waveBar 0.7s infinite ease-in-out;
+}
+.speaking-wave i:nth-child(2) { animation-delay: 0.15s; }
+.speaking-wave i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes waveBar {
+  0%, 100% { height: 5px; opacity: 0.5; }
+  50% { height: 14px; opacity: 1; }
+}
+
+.skip-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.skip-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.15); }
+
+.npc-kana {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: 0.6px;
+  color: #fffbeb;
+}
+.npc-zh {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ===== 階段 B：我方專屬回應面板（NPC 說完才浮現） ===== */
+.player-box {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, calc(100vw - 28px));
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: 16px 22px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(16, 20, 34, 0.93), rgba(11, 14, 24, 0.95));
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  z-index: 22;
+  animation: fadeSlideUp 0.28s ease-out;
+}
+.player-box::-webkit-scrollbar { width: 6px; }
+.player-box::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.recap-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 248, 235, 0.05);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 12px;
+}
+.recap-listen {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.recap-listen:hover { background: rgba(245, 158, 11, 0.32); }
+.recap-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.recap-who {
+  color: #fde68a;
+  font-weight: 700;
+  margin-right: 6px;
+}
+.recap-kana { color: #f8fafc; }
+
+/* 柴犬預習詞卡 */
+.preview-strip {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px dashed rgba(245, 158, 11, 0.35);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preview-label { font-size: 12px; color: #fde68a; font-weight: 600; margin-right: 4px; }
+.preview-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.preview-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background: rgba(0, 0, 0, 0.32);
+  color: #fef3c7;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.preview-chip:hover { background: rgba(245, 158, 11, 0.25); }
+.preview-chip small { color: #fcd34d; margin-left: 4px; }
+
+/* 回饋條 */
+.feedback-bar {
+  margin-bottom: 12px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+.feedback-bar.ok {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.55);
+  color: #dcfce7;
+}
+.feedback-bar.bad {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fee2e2;
+}
+
+/* 選項區（寬敞單欄橫排，絕不斷字） */
+.action-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.14s, border-color 0.14s, background 0.14s;
+}
+.option-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(255, 255, 255, 0.09);
+}
+.opt-listen {
+  width: 48px;
+  align-self: stretch;
+  border: none;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.opt-listen:hover { background: rgba(245, 158, 11, 0.3); }
+.opt-pick {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  padding: 11px 16px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.opt-kana { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap; }
+.opt-zh { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* 日式雙欄菜單練習區（左：湯頭 / 右：配料，整齊單行絕不斷字） */
+.menu-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.menu-col {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 248, 235, 0.035);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.menu-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0.6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.vocab-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 199, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.14s, border-color 0.14s;
+}
+.vocab-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.vocab-listen {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+.vocab-listen strong {
+  font-size: 14.5px;
+  color: #fffbeb;
+  white-space: nowrap;
+}
+.vocab-listen span {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.vocab-mic {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #bae6fd;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.vocab-mic:hover { background: rgba(56, 189, 248, 0.3); }
+
+@media (max-width: 780px) {
+  .menu-columns { grid-template-columns: 1fr; gap: 10px; }
+  .opt-pick { flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; }
+  .opt-kana { white-space: normal; font-size: 14.5px; }
+  .opt-zh { white-space: normal; font-size: 11.5px; }
+}
+
+/* ===== 手機直螢幕專屬最佳化 (<= 560px) ===== */
+@media (max-width: 560px) {
+  .top-hud {
+    top: max(8px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+  .stage-pill { padding: 5px 10px; font-size: 12px; }
+  .hp-hearts { padding: 4px 9px; font-size: 13px; letter-spacing: 2px; }
+  .speed-pill { padding: 4px 8px; font-size: 11px; }
+  .speed-pill span { display: none; }
+  .speed-pill input[type="range"] { width: 48px; }
+  .hud-btn { padding: 5px 9px; font-size: 11.5px; }
+
+  .title-card, .result-card { padding: 20px 18px; }
+  .title-card h1 { font-size: 21px; }
+  .title-rules { font-size: 12.5px; padding: 12px; }
+
+  .npc-box {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    padding: 15px 16px 17px;
+    border-radius: 16px;
+  }
+  .npc-kana { font-size: 17px; line-height: 1.65; }
+  .npc-zh { font-size: 12.5px; }
+
+  .player-box {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100vw - 18px);
+    max-height: 58dvh;
+    padding: 12px 13px 14px;
+    border-radius: 16px;
+  }
+  .recap-bar { padding: 6px 9px; margin-bottom: 9px; }
+  .recap-text { font-size: 12px; }
+
+  .vocab-card { padding: 7px 9px; }
+  .vocab-listen { flex-direction: column; gap: 1px; }
+  .vocab-listen strong { font-size: 13.5px; }
+  .vocab-listen span { font-size: 11px; }
+  .vocab-mic { padding: 7px 11px; font-size: 12px; }
+
+  /* 手機底部口說工具列：兩個練習鍵並排，紅色語音正式回答獨佔滿寬一整條，拇指最好按 */
+  .voice-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .voice-btn {
+    padding: 10px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .red-mic-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14.5px;
+  }
+  .big-red-btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 14.5px;
+  }
+}
+
+/* 底部我方口說工具列 */
+.voice-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.voice-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.voice-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.practice-btn { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; }
+.practice-btn.listening {
+  background: rgba(56, 189, 248, 0.35);
+  animation: pulse 0.9s infinite;
+}
+
+.red-mic-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #fca5a5;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45);
+}
+.red-mic-btn.listening {
+  background: #ff1e1e;
+  box-shadow: 0 0 24px rgba(255, 40, 40, 0.9);
+  animation: pulse 0.8s infinite;
+}
+@keyframes pulse { 50% { transform: scale(1.04); } }
+
+.cta-center {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+  </style>
+</head>
+<body>
+<!-- 3D 第一人稱舞台 -->
+  <div id="worldWrap" class="world-wrap"></div>
+
+  <!-- 辣爆／受傷紅光濾鏡 -->
+  <div id="damageFlash" class="damage-flash"></div>
+
+  <!-- 開場封面 -->
+  <div id="startOverlay" class="center-overlay">
+    <div class="title-card">
+      <div class="title-icon">🍜🐕</div>
+      <h1 style="font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.2">點餐吧！<wbr>翻臉拉麵店！</h1>
+      <p class="title-sub">日文點餐大冒險・第一人稱 3D 聽說互動</p>
+      <div class="title-rules">
+        <div class="rule-item"><span>🎧</span><div><strong>先聽 NPC 說日文</strong>：等 NPC 說完後，才會出現我方回應框。</div></div>
+        <div class="rule-item"><span>🔴</span><div><strong>語音點餐 20% 容錯</strong>：唸出相似度達 <strong>80%</strong> 就過關，也能點平片假名先聽再答。</div></div>
+        <div class="rule-item"><span>🌶️</span><div><strong>小心陷阱</strong>：答錯太多次店長會給<strong>空碗筷</strong>；點錯激辣會辣到歸零！</div></div>
+        <div class="rule-item"><span>🐱</span><div><strong>店外彩蛋</strong>：吃飽遇見貓頭番長，告訴他你來自台灣、想找傻瓜城主！</div></div>
+      </div>
+      <button id="btnStartGame" class="big-red-btn" type="button">🚪 拉開暖簾進店！</button>
+      <p><a href="../#projects" style="color:inherit">回貓老師作品首頁</a></p>
+    </div>
+  </div>
+
+  <!-- 頂部極簡 HUD -->
+  <header id="topHud" class="top-hud hidden">
+    <div class="hud-left">
+      <span id="stageTitle" class="stage-pill">第 1 關</span>
+      <div id="hpHearts" class="hp-hearts" title="生命值">❤️❤️❤️</div>
+    </div>
+    <div class="hud-right">
+      <label class="speed-pill" title="調整 NPC 日文語速">
+        <span>🐢 語速</span>
+        <input id="rateSlider" type="range" min="0.55" max="0.95" step="0.05" value="0.72" />
+        <em id="rateVal">0.72x</em>
+      </label>
+      <button id="btnToggleZh" class="hud-btn active" type="button">中譯：開</button>
+      <button id="btnMute" class="hud-btn" type="button">🔊 音效</button>
+    </div>
+  </header>
+
+  <!-- 階段 A：NPC 專屬對話框（NPC 說話中顯示，說完自動切換到我方回應框） -->
+  <section id="npcBox" class="npc-box hidden">
+    <div class="npc-box-top">
+      <div class="npc-identity">
+        <span id="npcAvatar" class="npc-avatar">👧</span>
+        <span id="speakerBadge" class="speaker-name">女店員 小花</span>
+        <span class="speaking-wave"><i></i><i></i><i></i></span>
+      </div>
+      <button id="btnSkipNpc" class="skip-btn" type="button">直接回應 ▸</button>
+    </div>
+    <p id="npcKana" class="npc-kana"></p>
+    <p id="npcZh" class="npc-zh"></p>
+  </section>
+
+  <!-- 階段 B：我方專屬回應與練習框（等 NPC 說完才優雅浮現！） -->
+  <section id="playerBox" class="player-box hidden">
+    <!-- 精簡上一句回顧條 -->
+    <div class="recap-bar">
+      <button id="btnReplayNpc" class="recap-listen" type="button" title="再聽一次 NPC 說話">🔊</button>
+      <div class="recap-text">
+        <span id="recapSpeaker" class="recap-who"></span>
+        <span id="recapKana" class="recap-kana"></span>
+      </div>
+    </div>
+
+    <!-- 柴犬店長預習詞卡（僅第 3、4 關出現） -->
+    <div id="previewStrip" class="preview-strip hidden">
+      <span class="preview-label">📖 預習詞彙（點詞聽音）</span>
+      <div id="previewChips" class="preview-chips"></div>
+    </div>
+
+    <!-- 語音練習／辨識回饋條 -->
+    <div id="feedbackBar" class="feedback-bar hidden"></div>
+
+    <!-- 平片假名選項 / 菜單卡片 / 過關按鈕 -->
+    <div id="actionArea" class="action-area"></div>
+
+    <!-- 底部我方口說工具列 -->
+    <div id="voiceBar" class="voice-bar">
+      <button id="btnListenSample" class="voice-btn" type="button">🎧 聆聽示範回答</button>
+      <button id="btnPracticeMic" class="voice-btn practice-btn" type="button">🎙️ 練習唸唸看（看正確率）</button>
+      <button id="btnSubmitMic" class="red-mic-btn" type="button">🔴 語音正式回答</button>
+    </div>
+  </section>
+
+  <!-- Game Over 彈窗 -->
+  <div id="gameOverOverlay" class="center-overlay hidden">
+    <div class="result-card">
+      <div id="gameOverIcon" class="result-icon">🔥🍜</div>
+      <h2 id="gameOverTitle">挑戰失敗！</h2>
+      <p id="gameOverDesc"></p>
+      <button id="btnRetry" class="big-red-btn" type="button">🔄 重新進店挑戰</button>
+    </div>
+  </div>
+
+  <script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+// === 4 個微體素日系角色模型 ===
+window.__GAME_MODELS__ = {};
+
+window.__GAME_MODELS__['ramenGirl'] = (() => {
+/**
+ * 日本女孩拉麵店店員（Q版微體素方陣版）— Chibi Micro-Voxel Ramen Shop Girl
+ * 100% 細緻微體素方陣雕刻（無平滑球體/圓柱），具備 19 關節可動骨架、關節活動留白與紅骨架 X-Ray 透視
+ */
+const S = 0.024; // 微體素方陣單位 (2.4cm)
+
+class VoxelGrid {
+  constructor() { this.map = new Map(); }
+  set(x, y, z, hex) {
+    this.map.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, hex);
+  }
+  del(x, y, z) {
+    this.map.delete(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`);
+  }
+  has(x, y, z) {
+    return this.map.has(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`);
+  }
+  box(x0, y0, z0, x1, y1, z1, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.round(x0); x <= Math.round(x1); x++)
+      for (let y = Math.round(y0); y <= Math.round(y1); y++)
+        for (let z = Math.round(z0); z <= Math.round(z1); z++) {
+          const c = fn(x, y, z);
+          if (c !== null && c !== undefined) this.set(x, y, z, c);
+        }
+  }
+  ellipsoid(cx, cy, cz, rx, ry, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2;
+          if (d <= 1.0) {
+            const c = fn(x, y, z, d);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  cylY(cx, y0, y1, cz, rx, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let y = Math.round(y0); y <= Math.round(y1); y++)
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          if (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1.0) {
+            const c = fn(x, y, z);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  buildMesh(material, scale = S) {
+    const pos = [], nrm = [], col = [], idx = [];
+    const c = new THREE.Color();
+    const faces = [
+      { d: [ 1, 0, 0], n: [ 1, 0, 0], v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]], s: 0.94 },
+      { d: [-1, 0, 0], n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], s: 0.90 },
+      { d: [ 0, 1, 0], n: [ 0, 1, 0], v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]], s: 1.04 },
+      { d: [ 0,-1, 0], n: [ 0,-1, 0], v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]], s: 0.78 },
+      { d: [ 0, 0, 1], n: [ 0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], s: 0.98 },
+      { d: [ 0, 0,-1], n: [ 0, 0,-1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], s: 0.86 },
+    ];
+    let vi = 0;
+    for (const [k, hex] of this.map.entries()) {
+      const [x, y, z] = k.split(',').map(Number);
+      c.setHex(hex);
+      for (const f of faces) {
+        if (this.has(x + f.d[0], y + f.d[1], z + f.d[2])) continue;
+        for (const q of f.v) {
+          pos.push((x + q[0] - 0.5) * scale, (y + q[1] - 0.5) * scale, (z + q[2] - 0.5) * scale);
+          nrm.push(f.n[0], f.n[1], f.n[2]);
+          col.push(Math.min(1, c.r * f.s), Math.min(1, c.g * f.s), Math.min(1, c.b * f.s));
+        }
+        idx.push(vi, vi + 1, vi + 2, vi, vi + 2, vi + 3);
+        vi += 4;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+}
+
+function createRamenGirl() {
+  const root = new THREE.Group();
+  root.name = 'ChibiRamenGirlVoxel';
+
+  const C = {
+    skin: 0xffdfd0, skinShade: 0xf4c4b0, blush: 0xff8da1,
+    hair: 0x3b2217, hairHi: 0x5c3726,
+    eyeDark: 0x1c1212, eyeIris: 0x7c3824, white: 0xf8fafc,
+    navy: 0x1d2e52, navyDark: 0x13203b,
+    red: 0xd9383a, redDark: 0xa62628,
+    wood: 0xb6814c, bowlBlk: 0x1e1c24,
+    soup: 0xe6a135, noodle: 0xfde07e, chashu: 0xa4573c, green: 0x4caf50,
+  };
+
+  const voxMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.04 });
+
+  // === 1. 骨架階層 ===
+  const joints = {};
+  const bonePairs = [];
+  function addBone(name, parent, x, y, z) {
+    const b = new THREE.Bone();
+    b.name = name;
+    b.position.set(x, y, z);
+    parent.add(b);
+    joints[name] = b;
+    if (parent.isBone) bonePairs.push([parent, b]);
+    return b;
+  }
+
+  const hips      = addBone('Hips',      root,  0, 0.56, 0);
+  const lumbar1   = addBone('Lumbar1',   hips,  0, 0.10, 0); // 下腰椎
+  const lumbar2   = addBone('Lumbar2',   lumbar1, 0, 0.12, 0); // 上腰椎
+  const chest     = addBone('Chest',     lumbar2, 0, 0.16, 0);
+  const neck      = addBone('Neck',      chest, 0, 0.16, 0);
+  const head      = addBone('Head',      neck,  0, 0.06, 0);
+
+  const lShoulder = addBone('LShoulder', chest,  0.27, 0.08, 0);
+  const lElbow    = addBone('LElbow',    lShoulder, 0.19, 0, 0);
+  const lWrist    = addBone('LWrist',    lElbow, 0.18, 0, 0);
+
+  const rShoulder = addBone('RShoulder', chest, -0.27, 0.08, 0);
+  const rElbow    = addBone('RElbow',    rShoulder, -0.19, 0, 0);
+  const rWrist    = addBone('RWrist',    rElbow, -0.18, 0, 0);
+
+  const lHip      = addBone('LHip',      hips,  0.11, -0.05, 0);
+  const lKnee     = addBone('LKnee',     lHip,  0, -0.23, 0);
+  const lAnkle    = addBone('LAnkle',    lKnee, 0, -0.21, 0);
+
+  const rHip      = addBone('RHip',      hips, -0.11, -0.05, 0);
+  const rKnee     = addBone('RKnee',     rHip,  0, -0.23, 0);
+  const rAnkle    = addBone('RAnkle',    rKnee, 0, -0.21, 0);
+
+  const ribbonL   = addBone('RibbonL',   head,  0.10, 0.34, -0.34);
+  const ribbonR   = addBone('RibbonR',   head, -0.10, 0.34, -0.34);
+
+  // === 2. 臀部＋圍裙下襬 ===
+  {
+    const g = new VoxelGrid();
+    for (let y = -5; y <= 3; y++) {
+      const r = 7.4 - y * 0.32;
+      g.cylY(0, y, y, 0, r, r * 0.85, (x, yy, z) => {
+        if (z >= 1) {
+          if (yy === -2 && Math.abs(x) <= 3 && z >= r * 0.72) return C.white;
+          if (yy === -4 && Math.abs(x) <= 2 && z >= r * 0.72) return C.white;
+          return (x + yy) % 4 === 0 ? C.redDark : C.red;
+        }
+        return C.navy;
+      });
+    }
+    hips.add(g.buildMesh(voxMat));
+  }
+
+  // === 3. 下腰椎與上腰椎（分段可動腰部＋蝴蝶結） ===
+  {
+    const g1 = new VoxelGrid();
+    g1.cylY(0, -1, 4, 0, 6.7, 5.5, (x, y, z) => {
+      if (y <= 2) return C.red; // 圍裙腰帶
+      if (z >= 3 && Math.abs(x) <= 4) return C.red;
+      return C.navy;
+    });
+    // 背後紅蝴蝶結
+    g1.box(-5, 0, -7, -2, 3, -6, C.red);
+    g1.box( 2, 0, -7,  5, 3, -6, C.red);
+    g1.box(-1, 1, -7,  1, 2, -6, C.redDark);
+    lumbar1.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.cylY(0, -1, 5, 0, 6.6, 5.4, (x, y, z) => (z >= 3 && Math.abs(x) <= 4 ? C.red : C.navy));
+    lumbar2.add(g2.buildMesh(voxMat));
+  }
+
+  // === 4. 胸部法被與白色 V 領 ===
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 7, 0, 7.2, 5.6, (x, y, z) => {
+      if (z >= 4 && Math.abs(x) <= 4 && y <= 4) return C.red;
+      if (z >= 4 && Math.abs(Math.abs(x) - (y - 2)) <= 1 && y >= 3) return C.white;
+      return C.navy;
+    });
+    chest.add(g.buildMesh(voxMat));
+  }
+
+  // 脖子（短巧自然 Q 版頸部）
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 2, 0, 2.5, 2.5, C.skinShade);
+    neck.add(g.buildMesh(voxMat));
+  }
+
+  // === 5. Q版微體素大頭＋大眼＋雙丸子頭＋鉢卷 ===
+  {
+    const g = new VoxelGrid();
+    // 圓潤 Q 版臉型
+    g.ellipsoid(0, 12, 0, 13.5, 12.8, 12.2, (x, y, z) => {
+      if (y > 16 || z < -2) return (x + y) % 5 === 0 ? C.hairHi : C.hair;
+      if (y < 4 && z > 6) return C.skinShade;
+      return C.skin;
+    });
+    // 兩側小耳
+    g.ellipsoid( 13.5, 11, -1, 2.2, 2.8, 1.8, C.skin);
+    g.ellipsoid(-13.5, 11, -1, 2.2, 2.8, 1.8, C.skin);
+    // 頭髮齊瀏海＋兩側長鬢角
+    for (let x = -11; x <= 11; x++) {
+      const len = (Math.abs(x) % 3 === 0) ? 16 : 17;
+      g.box(x, len, 9, x, 22, 12, (Math.abs(x) % 4 === 0) ? C.hairHi : C.hair);
+    }
+    g.box( 10, 2, 4,  13, 16, 8, C.hair);
+    g.box(-13, 2, 4, -10, 16, 8, C.hair);
+
+    // 雙丸子頭＋紅繩束帶
+    for (const s of [-1, 1]) {
+      g.ellipsoid(s * 12.5, 22, -2, 5.2, 5.2, 4.8, (x, y) => (y % 3 === 0 ? C.hairHi : C.hair));
+      g.ellipsoid(s * 10.2, 20.5, -1.5, 3.6, 3.6, 3.6, C.red);
+    }
+
+    // 額頭紅白鉢卷頭巾（扭結感交錯格紋）
+    for (let a = 0; a < 96; a++) {
+      const ang = (a / 96) * Math.PI * 2;
+      const rx = Math.round(Math.cos(ang) * 13.8);
+      const rz = Math.round(Math.sin(ang) * 12.6);
+      const isRed = (a % 8) < 3;
+      g.box(rx, 18, rz, rx, 20, rz, (x, y) => ((y === 19 && isRed) || (y === 18 && !isRed) ? C.red : C.white));
+    }
+
+    // 精細像素大眼＋白色雙高光＋粉紅腮紅＋微笑小嘴
+    for (const s of [-1, 1]) {
+      // 眼白底
+      g.box(s * 3, 9, 12, s * 7, 14, 12, C.white);
+      // 瞳孔
+      g.box(s * 4, 9, 12, s * 6, 13, 12, C.eyeIris);
+      g.box(s * 5, 10, 12, s * 5, 12, 12, C.eyeDark);
+      // 上睫毛
+      g.box(s * 3, 14, 12, s * 7, 14, 12, C.eyeDark);
+      // 雙高光
+      g.set(s * 4, 13, 12, C.white);
+      g.set(s * 6, 10, 12, C.white);
+      // 腮紅
+      g.box(s * 7, 7, 11, s * 9, 8, 12, C.blush);
+      // 眉毛
+      g.box(s * 3, 16, 12, s * 7, 16, 12, C.hair);
+    }
+    // 微笑小嘴
+    g.box(-2, 6, 12, 2, 6, 12, C.red);
+    g.set(-2, 7, 12, C.blush);
+    g.set( 2, 7, 12, C.blush);
+
+    head.add(g.buildMesh(voxMat));
+  }
+
+  // 頭巾背後飄帶
+  {
+    const gl = new VoxelGrid();
+    gl.box(-1, -10, -1, 1, 0, 0, (x, y) => (y % 2 === 0 ? C.white : C.red));
+    ribbonL.add(gl.buildMesh(voxMat));
+    const gr = new VoxelGrid();
+    gr.box(-1, -10, -1, 1, 0, 0, (x, y) => (y % 2 === 0 ? C.red : C.white));
+    ribbonR.add(gr.buildMesh(voxMat));
+  }
+
+  // === 6. 手臂（留足關節球樞紐空間）與腿部 ===
+  function buildArm(shoulder, elbow, wrist, s) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 2.8, 2.8, 2.8, C.navyDark); // 肩關節樞紐
+    g1.box(s * 1, -2, -2, s * 6, 2, 2, C.navy);       // 法被短袖
+    g1.box(s * 6, -2, -2, s * 6, 2, 2, C.white);      // 袖口白邊
+    shoulder.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 2.1, 2.1, 2.1, C.skinShade); // 肘關節樞紐
+    g2.box(s * 1, -1.5, -1.5, s * 6, 1.5, 1.5, C.skin);
+    elbow.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.ellipsoid(s * 1.5, 0, 0, 2.4, 2.2, 2.2, C.skin);
+    wrist.add(g3.buildMesh(voxMat));
+  }
+  buildArm(lShoulder, lElbow, lWrist,  1);
+  buildArm(rShoulder, rElbow, rWrist, -1);
+
+  function buildLeg(hip, knee, ankle) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 2.6, 2.6, 2.6, C.skinShade);
+    g1.cylY(0, -8, -1, 0, 2.5, 2.5, C.skin);
+    hip.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 2.4, 2.4, 2.4, C.white);
+    g2.cylY(0, -8, -1, 0, 2.3, 2.3, C.white);
+    knee.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.box(-2, -3, -2, 2, -1, 4, C.wood); // 木屐
+    g3.box(-2, -1, 1, 2, 0, 2, C.red);    // 木屐紅帶
+    ankle.add(g3.buildMesh(voxMat));
+  }
+  buildLeg(lHip, lKnee, lAnkle);
+  buildLeg(rHip, rKnee, rAnkle);
+
+  // === 7. 左手立體微體素拉麵碗 ===
+  const ramenBowl = new THREE.Group();
+  ramenBowl.position.set(0.08, 0.04, 0.08);
+  lWrist.add(ramenBowl);
+  {
+    const g = new VoxelGrid();
+    for (let y = 0; y <= 5; y++) {
+      const r = 4.2 + y * 0.72;
+      g.cylY(0, y, y, 0, r, r, (x, yy, z) => {
+        const d = Math.hypot(x, z);
+        if (yy === 5 && d >= r - 1.1) return C.red;
+        if (yy >= 4 && d < r - 1.1) return C.soup;
+        return C.bowlBlk;
+      });
+    }
+    // 麵條、叉燒、鳴門卷魚板、蔥花
+    g.ellipsoid(0, 5.2, 0, 4.5, 1.4, 4.5, C.noodle);
+    g.cylY(-2.5, 6, 6, 1, 2.2, 2.2, C.chashu);
+    g.cylY( 2.5, 6, 6, -1, 1.8, 1.8, (x, y, z) => (Math.hypot(x - 2.5, z + 1) < 0.8 ? C.blush : C.white));
+    g.set(0, 6, 2, C.green); g.set(1, 6, 2, C.green); g.set(-1, 6, -2, C.green); g.set(1, 6, 0, C.green);
+    ramenBowl.add(g.buildMesh(voxMat, 0.022));
+  }
+  // 方塊熱氣
+  const steamGeo = new THREE.BoxGeometry(0.035, 0.035, 0.035);
+  const steamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 });
+  const steams = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(steamGeo, steamMat);
+    ramenBowl.add(m);
+    return m;
+  });
+
+  // === 8. 內建紅骨架 X-Ray ===
+  const skelGroup = new THREE.Group();
+  skelGroup.name = 'RedSkeletonOverlay';
+  skelGroup.visible = false;
+  root.add(skelGroup);
+
+  const jointGeo = new THREE.SphereGeometry(0.028, 10, 8);
+  const jointMat = new THREE.MeshBasicMaterial({ color: 0xff2a5f, depthTest: false, transparent: true, opacity: 0.96 });
+  const rodGeo   = new THREE.CylinderGeometry(0.011, 0.011, 1, 8);
+  const rodMat   = new THREE.MeshBasicMaterial({ color: 0xff5a7a, depthTest: false, transparent: true, opacity: 0.9 });
+
+  const jointSpheres = Object.values(joints).map((b) => {
+    const s = new THREE.Mesh(jointGeo, jointMat); s.renderOrder = 999; skelGroup.add(s);
+    return { bone: b, mesh: s };
+  });
+  const boneRods = bonePairs.map(([a, b]) => {
+    const r = new THREE.Mesh(rodGeo, rodMat); r.renderOrder = 998; skelGroup.add(r);
+    return { a, b, mesh: r };
+  });
+
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _mid = new THREE.Vector3(), _dir = new THREE.Vector3();
+  const _up = new THREE.Vector3(0, 1, 0), _inv = new THREE.Matrix4();
+
+  function syncSkeleton() {
+    if (!skelGroup.visible) return;
+    root.updateMatrixWorld(true);
+    _inv.copy(root.matrixWorld).invert();
+    for (const j of jointSpheres) {
+      j.bone.getWorldPosition(_vA).applyMatrix4(_inv);
+      j.mesh.position.copy(_vA);
+    }
+    for (const r of boneRods) {
+      r.a.getWorldPosition(_vA).applyMatrix4(_inv);
+      r.b.getWorldPosition(_vB).applyMatrix4(_inv);
+      const len = _vA.distanceTo(_vB);
+      if (len < 0.001) { r.mesh.visible = false; continue; }
+      r.mesh.visible = true;
+      _mid.addVectors(_vA, _vB).multiplyScalar(0.5);
+      _dir.subVectors(_vB, _vA).normalize();
+      r.mesh.position.copy(_mid);
+      r.mesh.scale.set(1, len, 1);
+      r.mesh.quaternion.setFromUnitVectors(_up, _dir);
+    }
+  }
+
+  function setSkeletonXRay(on, opacity = 0.2) {
+    skelGroup.visible = Boolean(on);
+    voxMat.transparent = Boolean(on && opacity < 0.99);
+    voxMat.opacity = on ? opacity : 1.0;
+    voxMat.depthWrite = !on || opacity > 0.7;
+    voxMat.needsUpdate = true;
+    if (on) syncSkeleton();
+  }
+
+  function resetPose() {
+    Object.values(joints).forEach((b) => b.rotation.set(0, 0, 0));
+    hips.position.set(0, 0.56, 0);
+  }
+
+  // === 9. 大幅度關節動態動畫 ===
+  function animate(t, mode = 'welcome') {
+    resetPose();
+
+    steams.forEach((st, i) => {
+      const p = (t * 0.9 + i * 0.33) % 1;
+      st.position.set((i - 1) * 0.045 + Math.sin(t * 3 + i) * 0.015, 0.16 + p * 0.16, 0);
+      st.rotation.set(t * 2, t * 2.5, 0);
+      st.scale.setScalar(0.4 + Math.sin(p * Math.PI) * 0.8);
+    });
+    ribbonL.rotation.x = 0.18 + Math.sin(t * 4.8) * 0.24;
+    ribbonR.rotation.x = 0.18 + Math.cos(t * 4.8) * 0.24;
+
+    if (mode === 'tpose') {
+      syncSkeleton();
+      return;
+    }
+
+    if (mode === 'welcome') {
+      const b = Math.sin(t * 5.2);
+      const wave = Math.sin(t * 8.0);
+      hips.position.y = 0.56 + Math.abs(b) * 0.055;
+      lumbar1.rotation.z = Math.sin(t * 2.6) * 0.05;
+      lumbar2.rotation.z = Math.sin(t * 2.6) * 0.05;
+      chest.rotation.y = Math.sin(t * 2.6) * 0.1;
+      head.rotation.z = -Math.sin(t * 2.6) * 0.1;
+      head.rotation.y = Math.sin(t * 1.8) * 0.14;
+      // 左手向前平托拉麵碗（lShoulder.y < 0 向前伸出，遠離軀幹）
+      lShoulder.rotation.set(0, -0.82, -0.52);
+      lElbow.rotation.set(0, -0.45, 0.22);
+      lWrist.rotation.set(0, 0, 0.30);
+      // 右手往外上方揮手招呼（不超過頭側，絕不撞頭！）
+      rShoulder.rotation.set(0, 0.32, -0.62);
+      rElbow.rotation.set(0, 0.22, -0.45 + wave * 0.32);
+      rWrist.rotation.z = wave * 0.25;
+      lHip.rotation.x = Math.max(0, -b) * -0.18;
+      lKnee.rotation.x = Math.max(0, -b) * 0.38;
+      rHip.rotation.x = Math.max(0, b) * -0.18;
+      rKnee.rotation.x = Math.max(0, b) * 0.38;
+    } else if (mode === 'serve') {
+      const bow = (Math.sin(t * 2.4) * 0.5 + 0.5) * 0.34;
+      lumbar1.rotation.x = 0.05 + bow * 0.35;
+      lumbar2.rotation.x = 0.06 + bow * 0.35;
+      chest.rotation.x = bow * 0.25;
+      head.rotation.x = -bow * 0.35;
+      // 雙手向前奉上拉麵碗（在身體前方，不穿胸）
+      lShoulder.rotation.set(0, -1.05, -0.42);
+      lElbow.rotation.set(0, -0.35, 0.25);
+      lWrist.rotation.set(0, 0, 0.18);
+      rShoulder.rotation.set(0, 1.05, 0.42);
+      rElbow.rotation.set(0, 0.35, -0.25);
+    } else if (mode === 'happy') {
+      const j = Math.abs(Math.sin(t * 6.5));
+      hips.position.y = 0.56 + j * 0.18;
+      lumbar1.rotation.z = Math.sin(t * 6.5) * 0.05;
+      lumbar2.rotation.z = Math.sin(t * 6.5) * 0.05;
+      head.rotation.z = Math.sin(t * 6.5) * 0.12;
+      // 雙手向外斜上高舉（與大頭保持寬裕距離）
+      lShoulder.rotation.set(0, -0.25, 0.58 + j * 0.18);
+      lElbow.rotation.set(0, -0.15, 0.22);
+      rShoulder.rotation.set(0, 0.25, -0.58 - j * 0.18);
+      rElbow.rotation.set(0, 0.15, -0.22);
+      lHip.rotation.x = -j * 0.35;
+      lKnee.rotation.x = j * 0.75;
+      rHip.rotation.x = -j * 0.35;
+      rKnee.rotation.x = j * 0.75;
+    } else {
+      const s = Math.sin(t * 2.4);
+      hips.position.y = 0.56 + s * 0.02;
+      lumbar1.rotation.y = s * 0.04;
+      lumbar2.rotation.y = s * 0.04;
+      head.rotation.y = Math.sin(t * 1.1) * 0.16;
+      // 左手向前輕托碗，右手自然垂於身側
+      lShoulder.rotation.set(0, -0.78, -0.55);
+      lElbow.rotation.set(0, -0.42, 0.28);
+      lWrist.rotation.set(0, 0, 0.25);
+      rShoulder.rotation.set(0, 0.12, 0.92 + s * 0.06);
+      rElbow.rotation.set(0, 0.18, 0.15);
+    }
+
+    syncSkeleton();
+  }
+
+  animate(0, 'welcome');
+  return { root, joints, animate, setSkeletonXRay };
+}
+
+  return createRamenGirl;
+})();
+
+window.__GAME_MODELS__['shibaManager'] = (() => {
+/**
+ * 柴犬頭店長（微體素方陣版）— Micro-Voxel Shiba Inu Ramen Shop Manager
+ * 100% 細緻微體素方陣雕刻（無平滑球體/圓柱），具備 21 關節雙足＋捲尾可動骨架與紅骨架 X-Ray 透視
+ */
+const S = 0.025;
+
+class VoxelGrid {
+  constructor() { this.map = new Map(); }
+  set(x, y, z, hex) { this.map.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, hex); }
+  has(x, y, z) { return this.map.has(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`); }
+  box(x0, y0, z0, x1, y1, z1, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.round(x0); x <= Math.round(x1); x++)
+      for (let y = Math.round(y0); y <= Math.round(y1); y++)
+        for (let z = Math.round(z0); z <= Math.round(z1); z++) {
+          const c = fn(x, y, z);
+          if (c !== null && c !== undefined) this.set(x, y, z, c);
+        }
+  }
+  ellipsoid(cx, cy, cz, rx, ry, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2;
+          if (d <= 1.0) {
+            const c = fn(x, y, z, d);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  cylY(cx, y0, y1, cz, rx, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let y = Math.round(y0); y <= Math.round(y1); y++)
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          if (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1.0) {
+            const c = fn(x, y, z);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  buildMesh(material, scale = S) {
+    const pos = [], nrm = [], col = [], idx = [];
+    const c = new THREE.Color();
+    const faces = [
+      { d: [ 1, 0, 0], n: [ 1, 0, 0], v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]], s: 0.94 },
+      { d: [-1, 0, 0], n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], s: 0.90 },
+      { d: [ 0, 1, 0], n: [ 0, 1, 0], v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]], s: 1.04 },
+      { d: [ 0,-1, 0], n: [ 0,-1, 0], v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]], s: 0.78 },
+      { d: [ 0, 0, 1], n: [ 0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], s: 0.98 },
+      { d: [ 0, 0,-1], n: [ 0, 0,-1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], s: 0.86 },
+    ];
+    let vi = 0;
+    for (const [k, hex] of this.map.entries()) {
+      const [x, y, z] = k.split(',').map(Number);
+      c.setHex(hex);
+      for (const f of faces) {
+        if (this.has(x + f.d[0], y + f.d[1], z + f.d[2])) continue;
+        for (const q of f.v) {
+          pos.push((x + q[0] - 0.5) * scale, (y + q[1] - 0.5) * scale, (z + q[2] - 0.5) * scale);
+          nrm.push(f.n[0], f.n[1], f.n[2]);
+          col.push(Math.min(1, c.r * f.s), Math.min(1, c.g * f.s), Math.min(1, c.b * f.s));
+        }
+        idx.push(vi, vi + 1, vi + 2, vi, vi + 2, vi + 3);
+        vi += 4;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+}
+
+function createShibaManager() {
+  const root = new THREE.Group();
+  root.name = 'ShibaManagerVoxel';
+
+  const C = {
+    fur: 0xd98636, furDark: 0xbd6e24, cream: 0xf7ecd8, earIn: 0xe6a18c,
+    nose: 0x1b1716, tongue: 0xf2798f, white: 0xf8fafc,
+    black: 0x1d2028, blackHi: 0x2d3240,
+    red: 0xb91c1c, redDark: 0x8c1414, gold: 0xeab308,
+    wood: 0xb88652, metal: 0xcbd5e1, metalDk: 0x94a3b8,
+  };
+
+  const voxMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65, metalness: 0.06 });
+
+  const joints = {};
+  const bonePairs = [];
+  function addBone(name, parent, x, y, z) {
+    const b = new THREE.Bone();
+    b.name = name;
+    b.position.set(x, y, z);
+    parent.add(b);
+    joints[name] = b;
+    if (parent.isBone) bonePairs.push([parent, b]);
+    return b;
+  }
+
+  // === 1. 骨架階層 ===
+  const hips      = addBone('Hips',      root,  0, 0.68, 0);
+  const lumbar1   = addBone('Lumbar1',   hips,  0, 0.13, 0); // 下腰椎
+  const lumbar2   = addBone('Lumbar2',   lumbar1, 0, 0.16, 0); // 上腰椎
+  const chest     = addBone('Chest',     lumbar2, 0, 0.21, 0);
+  const neck      = addBone('Neck',      chest, 0, 0.21, 0);
+  const head      = addBone('Head',      neck,  0, 0.07, 0.02);
+
+  const lShoulder = addBone('LShoulder', chest,  0.34, 0.10, 0);
+  const lElbow    = addBone('LElbow',    lShoulder, 0.24, 0, 0);
+  const lWrist    = addBone('LWrist',    lElbow, 0.22, 0, 0);
+
+  const rShoulder = addBone('RShoulder', chest, -0.34, 0.10, 0);
+  const rElbow    = addBone('RElbow',    rShoulder, -0.24, 0, 0);
+  const rWrist    = addBone('RWrist',    rElbow, -0.22, 0, 0);
+
+  const lHip      = addBone('LHip',      hips,  0.14, -0.06, 0);
+  const lKnee     = addBone('LKnee',     lHip,  0, -0.28, 0);
+  const lAnkle    = addBone('LAnkle',    lKnee, 0, -0.26, 0);
+
+  const rHip      = addBone('RHip',      hips, -0.14, -0.06, 0);
+  const rKnee     = addBone('RKnee',     rHip,  0, -0.28, 0);
+  const rAnkle    = addBone('RAnkle',    rKnee, 0, -0.26, 0);
+
+  const tail1     = addBone('Tail1',     hips,  0, 0.04, -0.24);
+  const tail2     = addBone('Tail2',     tail1, 0, 0.12, -0.12);
+
+  // === 2. 軀幹（職人黑法被＋暗紅圍裙＋金色徽章） ===
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -6, 4, 0, 9.5, 8.2, (x, y, z) => {
+      if (z >= 0) {
+        if (Math.abs(x) <= 2 && y >= -4 && y <= -1 && z >= 7) return C.gold;
+        return (x + y) % 5 === 0 ? C.redDark : C.red;
+      }
+      return C.black;
+    });
+    hips.add(g.buildMesh(voxMat));
+  }
+  {
+    const g1 = new VoxelGrid();
+    g1.cylY(0, -1, 5, 0, 9.6, 8.0, (x, y) => (y <= 2 ? C.white : C.black));
+    lumbar1.add(g1.buildMesh(voxMat));
+    const g2 = new VoxelGrid();
+    g2.cylY(0, -1, 7, 0, 9.8, 8.0, C.black);
+    lumbar2.add(g2.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 9, 0, 10.6, 8.2, (x, y, z) => {
+      if (z >= 6 && Math.abs(Math.abs(x) - Math.round((y + 1) * 0.7)) <= 1) return C.white;
+      return (x + y) % 6 === 0 ? C.blackHi : C.black;
+    });
+    chest.add(g.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 2, 0, 3.8, 3.8, C.cream);
+    neck.add(g.buildMesh(voxMat));
+  }
+
+  // 捲捲赤柴尾
+  {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 2, -2, 3.2, 3.2, 4.2, C.fur);
+    tail1.add(g1.buildMesh(voxMat));
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 3, 1, 3.0, 3.8, 3.0, (x, y) => (y > 3 ? C.cream : C.fur));
+    tail2.add(g2.buildMesh(voxMat));
+  }
+
+  // === 3. 細緻微體素柴犬頭（麻糬臉頰＋豆豆眉＋尖立耳＋白鉢卷） ===
+  {
+    const g = new VoxelGrid();
+    // 赤柴主頭顱
+    g.ellipsoid(0, 11, 0, 13.5, 11.8, 12.2, (x, y, z) => {
+      // 下半臉＋麻糬臉頰呈奶油白
+      if (z > 2 && y <= 8 && (Math.abs(x) >= 3 || y <= 5)) return C.cream;
+      return (x + y) % 6 === 0 ? C.furDark : C.fur;
+    });
+    // 左右蓬鬆白麻糬臉頰加厚
+    g.ellipsoid( 8.2, 6.5, 5.5, 6.2, 4.8, 5.5, C.cream);
+    g.ellipsoid(-8.2, 6.5, 5.5, 6.2, 4.8, 5.5, C.cream);
+    // 立體口鼻吻部
+    g.ellipsoid(0, 7.5, 11.5, 5.2, 4.2, 5.8, C.cream);
+    // 黑亮鼻頭
+    g.box(-2, 8, 16, 2, 10, 17, C.nose);
+    g.set(0, 10, 17, C.blackHi);
+    // 微笑嘴＋吐小舌頭
+    g.box(-3, 5, 15, 3, 5, 16, C.nose);
+    g.box(-1, 3, 15, 1, 4, 16, C.tongue);
+
+    // 柴犬招牌黑亮小眼＋白色豆豆眉
+    for (const s of [-1, 1]) {
+      g.box(s * 4, 11, 11, s * 6, 13, 12, C.nose);
+      g.set(s * 5, 13, 12, C.white);
+      // 白色豆豆眉！
+      g.box(s * 3, 15, 11, s * 6, 16, 12, C.cream);
+      // 三角形尖立耳（逐層收尖微體素）
+      for (let h = 0; h <= 9; h++) {
+        const w = Math.max(0, Math.round(3.6 - h * 0.38));
+        const cx = s * (8 + Math.round(h * 0.28));
+        g.box(cx - w, 20 + h, -2, cx + w, 20 + h, 1, (x, y, z) => (z === 1 && Math.abs(x - cx) < w && h < 7 ? C.earIn : C.fur));
+      }
+    }
+
+    // 純白職人扭結鉢卷頭巾＋右側繩結
+    for (let a = 0; a < 96; a++) {
+      const ang = (a / 96) * Math.PI * 2;
+      const rx = Math.round(Math.cos(ang) * 13.8);
+      const rz = Math.round(Math.sin(ang) * 12.6);
+      g.box(rx, 17, rz, rx, 19, rz, (x, y) => ((a % 6 === 0 && y === 18) ? C.cream : C.white));
+    }
+    g.ellipsoid(13.5, 18, 4, 2.2, 2.2, 2.2, C.white);
+    g.box(14, 15, 4, 16, 17, 5, C.white);
+
+    head.add(g.buildMesh(voxMat));
+  }
+
+  // === 4. 手臂（留足關節樞紐）與腿 ===
+  function buildArm(shoulder, elbow, wrist, s) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 3.6, 3.6, 3.6, C.blackHi);
+    g1.box(s * 1, -3, -3, s * 8, 3, 3, C.black);
+    g1.box(s * 8, -3, -3, s * 8, 3, 3, C.white);
+    shoulder.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 2.6, 2.6, 2.6, C.furDark);
+    g2.box(s * 1, -2, -2, s * 7, 2, 2, C.fur);
+    elbow.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.ellipsoid(s * 2, 0, 0, 2.8, 2.6, 2.6, C.cream);
+    wrist.add(g3.buildMesh(voxMat));
+  }
+  buildArm(lShoulder, lElbow, lWrist,  1);
+  buildArm(rShoulder, rElbow, rWrist, -1);
+
+  function buildLeg(hip, knee, ankle) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 3.6, 3.6, 3.6, C.blackHi);
+    g1.cylY(0, -10, -1, 0, 3.5, 3.5, C.black);
+    hip.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 3.2, 3.2, 3.2, C.blackHi);
+    g2.cylY(0, -10, -1, 0, 3.1, 3.1, C.black);
+    knee.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.box(-3, -3, -2, 3, -1, 5, C.wood);
+    g3.box(-3, -1, 1, 3, 0, 3, C.white);
+    ankle.add(g3.buildMesh(voxMat));
+  }
+  buildLeg(lHip, lKnee, lAnkle);
+  buildLeg(rHip, rKnee, rAnkle);
+
+  // === 5. 右手微體素煮麵網勺（湯切りざる） ===
+  const strainer = new THREE.Group();
+  strainer.position.set(-0.08, 0.02, 0.06);
+  strainer.rotation.x = Math.PI * 0.45;
+  rWrist.add(strainer);
+  {
+    const g = new VoxelGrid();
+    g.box(-1, 0, -1, 1, 14, 1, C.wood);
+    // 金屬網筒（鏤空方格感）
+    for (let y = 13; y <= 21; y++) {
+      for (let a = 0; a < 32; a++) {
+        const ang = (a / 32) * Math.PI * 2;
+        const rx = Math.round(Math.cos(ang) * 4.2);
+        const rz = Math.round(Math.sin(ang) * 4.2) + 3;
+        if (y === 13 || y === 21 || (y + a) % 2 === 0) {
+          g.set(rx, y, rz, y === 21 ? C.metal : C.metalDk);
+        }
+      }
+    }
+    g.cylY(0, 13, 13, 3, 4.0, 4.0, C.metalDk);
+    strainer.add(g.buildMesh(voxMat, 0.022));
+  }
+
+  // === 6. 內建紅骨架 X-Ray ===
+  const skelGroup = new THREE.Group();
+  skelGroup.name = 'RedSkeletonOverlay';
+  skelGroup.visible = false;
+  root.add(skelGroup);
+
+  const jointGeo = new THREE.SphereGeometry(0.032, 10, 8);
+  const jointMat = new THREE.MeshBasicMaterial({ color: 0xff2a5f, depthTest: false, transparent: true, opacity: 0.96 });
+  const rodGeo   = new THREE.CylinderGeometry(0.013, 0.013, 1, 8);
+  const rodMat   = new THREE.MeshBasicMaterial({ color: 0xff5a7a, depthTest: false, transparent: true, opacity: 0.9 });
+
+  const jointSpheres = Object.values(joints).map((b) => {
+    const s = new THREE.Mesh(jointGeo, jointMat); s.renderOrder = 999; skelGroup.add(s);
+    return { bone: b, mesh: s };
+  });
+  const boneRods = bonePairs.map(([a, b]) => {
+    const r = new THREE.Mesh(rodGeo, rodMat); r.renderOrder = 998; skelGroup.add(r);
+    return { a, b, mesh: r };
+  });
+
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _mid = new THREE.Vector3(), _dir = new THREE.Vector3();
+  const _up = new THREE.Vector3(0, 1, 0), _inv = new THREE.Matrix4();
+
+  function syncSkeleton() {
+    if (!skelGroup.visible) return;
+    root.updateMatrixWorld(true);
+    _inv.copy(root.matrixWorld).invert();
+    for (const j of jointSpheres) {
+      j.bone.getWorldPosition(_vA).applyMatrix4(_inv);
+      j.mesh.position.copy(_vA);
+    }
+    for (const r of boneRods) {
+      r.a.getWorldPosition(_vA).applyMatrix4(_inv);
+      r.b.getWorldPosition(_vB).applyMatrix4(_inv);
+      const len = _vA.distanceTo(_vB);
+      if (len < 0.001) { r.mesh.visible = false; continue; }
+      r.mesh.visible = true;
+      _mid.addVectors(_vA, _vB).multiplyScalar(0.5);
+      _dir.subVectors(_vB, _vA).normalize();
+      r.mesh.position.copy(_mid);
+      r.mesh.scale.set(1, len, 1);
+      r.mesh.quaternion.setFromUnitVectors(_up, _dir);
+    }
+  }
+
+  function setSkeletonXRay(on, opacity = 0.2) {
+    skelGroup.visible = Boolean(on);
+    voxMat.transparent = Boolean(on && opacity < 0.99);
+    voxMat.opacity = on ? opacity : 1.0;
+    voxMat.depthWrite = !on || opacity > 0.7;
+    voxMat.needsUpdate = true;
+    if (on) syncSkeleton();
+  }
+
+  function resetPose() {
+    Object.values(joints).forEach((b) => b.rotation.set(0, 0, 0));
+    hips.position.set(0, 0.68, 0);
+  }
+
+  function animate(t, mode = 'shake') {
+    resetPose();
+    tail1.rotation.y = Math.sin(t * 7.5) * 0.42;
+    tail2.rotation.z = Math.sin(t * 7.5) * 0.28;
+
+    if (mode === 'tpose') {
+      syncSkeleton();
+      return;
+    }
+
+    if (mode === 'shake') {
+      const s = Math.sin(t * 9.0);
+      hips.position.y = 0.61 + s * 0.035;
+      lumbar1.rotation.x = 0.07 + s * 0.03;
+      lumbar2.rotation.x = 0.08 + s * 0.03;
+      chest.rotation.y = -0.14 + s * 0.1;
+      head.rotation.x = -0.1 + s * 0.07;
+      lHip.rotation.set(-0.26, 0, 0.18);
+      lKnee.rotation.x = 0.45;
+      rHip.rotation.set(-0.26, 0, -0.18);
+      rKnee.rotation.x = 0.45;
+      // 左手自然叉腰於體側（不穿身體）
+      lShoulder.rotation.set(0, -0.18, -0.58);
+      lElbow.rotation.set(0, -0.35, -0.95);
+      // 右手向前伸出上下霸氣甩麵網勺（在身前 +Z，完全不撞頭不穿胸）
+      rShoulder.rotation.set(0, 1.05, 0.25 - s * 0.38);
+      rElbow.rotation.set(0, 0.35, -0.35 - s * 0.28);
+      rWrist.rotation.z = -s * 0.45;
+    } else if (mode === 'armsCrossed') {
+      const b = Math.sin(t * 2.2);
+      lumbar2.rotation.x = -0.03;
+      chest.rotation.x = -0.04 + b * 0.03;
+      head.rotation.x = Math.sin(t * 1.4) * 0.06;
+      head.rotation.y = Math.sin(t * 0.9) * 0.18;
+      // 雙手在胸前交叉抱胸（先向前 +Z 伸出再向內彎，留足胸前間距）
+      lShoulder.rotation.set(0, -0.92, -0.52);
+      lElbow.rotation.set(0, -1.18, 0.08);
+      rShoulder.rotation.set(0, 0.98, 0.58);
+      rElbow.rotation.set(0, 1.18, -0.08);
+    } else if (mode === 'welcome') {
+      const w = Math.sin(t * 6.5);
+      hips.position.y = 0.68 + Math.abs(w) * 0.045;
+      lumbar1.rotation.z = w * 0.03;
+      lumbar2.rotation.z = w * 0.03;
+      head.rotation.z = w * 0.08;
+      // 左手垂於身側、右手向外斜舉網勺招呼（與頭保持寬裕距離）
+      lShoulder.rotation.set(0, -0.12, -0.95);
+      lElbow.rotation.set(0, -0.2, 0.1);
+      rShoulder.rotation.set(0, 0.35, -0.55);
+      rElbow.rotation.set(0, 0.2, -0.35 + w * 0.32);
+    } else {
+      const s = Math.sin(t * 2.2);
+      hips.position.y = 0.68 + s * 0.02;
+      head.rotation.y = Math.sin(t * 0.9) * 0.16;
+      lShoulder.rotation.set(0, -0.12, -0.98 + s * 0.04);
+      lElbow.rotation.set(0, -0.2, 0.1);
+      rShoulder.rotation.set(0, 0.65, 0.62 - s * 0.04);
+      rElbow.rotation.set(0, 0.45, -0.2);
+    }
+
+    syncSkeleton();
+  }
+
+  animate(0, 'shake');
+  return { root, joints, animate, setSkeletonXRay };
+}
+
+  return createShibaManager;
+})();
+
+window.__GAME_MODELS__['catBancho'] = (() => {
+/**
+ * 貓頭番長（微體素方陣版）— Micro-Voxel Cat-Head Delinquent Bancho
+ * 100% 細緻微體素方陣雕刻（無平滑球體/圓柱），具備 22 關節雙足＋長尾＋披肩外套可動骨架與紅骨架 X-Ray 透視
+ */
+const S = 0.025;
+
+class VoxelGrid {
+  constructor() { this.map = new Map(); }
+  set(x, y, z, hex) { this.map.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, hex); }
+  has(x, y, z) { return this.map.has(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`); }
+  box(x0, y0, z0, x1, y1, z1, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.round(x0); x <= Math.round(x1); x++)
+      for (let y = Math.round(y0); y <= Math.round(y1); y++)
+        for (let z = Math.round(z0); z <= Math.round(z1); z++) {
+          const c = fn(x, y, z);
+          if (c !== null && c !== undefined) this.set(x, y, z, c);
+        }
+  }
+  ellipsoid(cx, cy, cz, rx, ry, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2;
+          if (d <= 1.0) {
+            const c = fn(x, y, z, d);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  cylY(cx, y0, y1, cz, rx, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let y = Math.round(y0); y <= Math.round(y1); y++)
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          if (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1.0) {
+            const c = fn(x, y, z);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  buildMesh(material, scale = S) {
+    const pos = [], nrm = [], col = [], idx = [];
+    const c = new THREE.Color();
+    const faces = [
+      { d: [ 1, 0, 0], n: [ 1, 0, 0], v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]], s: 0.94 },
+      { d: [-1, 0, 0], n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], s: 0.90 },
+      { d: [ 0, 1, 0], n: [ 0, 1, 0], v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]], s: 1.04 },
+      { d: [ 0,-1, 0], n: [ 0,-1, 0], v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]], s: 0.78 },
+      { d: [ 0, 0, 1], n: [ 0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], s: 0.98 },
+      { d: [ 0, 0,-1], n: [ 0, 0,-1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], s: 0.86 },
+    ];
+    let vi = 0;
+    for (const [k, hex] of this.map.entries()) {
+      const [x, y, z] = k.split(',').map(Number);
+      c.setHex(hex);
+      for (const f of faces) {
+        if (this.has(x + f.d[0], y + f.d[1], z + f.d[2])) continue;
+        for (const q of f.v) {
+          pos.push((x + q[0] - 0.5) * scale, (y + q[1] - 0.5) * scale, (z + q[2] - 0.5) * scale);
+          nrm.push(f.n[0], f.n[1], f.n[2]);
+          col.push(Math.min(1, c.r * f.s), Math.min(1, c.g * f.s), Math.min(1, c.b * f.s));
+        }
+        idx.push(vi, vi + 1, vi + 2, vi, vi + 2, vi + 3);
+        vi += 4;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+}
+
+function createCatBancho() {
+  const root = new THREE.Group();
+  root.name = 'CatBanchoVoxel';
+
+  const C = {
+    fur: 0x434c5e, stripe: 0x1e232e, furW: 0xf1f5f9, earIn: 0xd68c94,
+    eyeGold: 0xfbbf24, pupil: 0x0f172a, bandaid: 0xfde6c4,
+    gakuran: 0x141720, gakuranHi: 0x252a38, red: 0xb91c1c,
+    gold: 0xfacc15, white: 0xf8fafc, wood: 0x9a6b3e,
+  };
+
+  const voxMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.08 });
+
+  const joints = {};
+  const bonePairs = [];
+  function addBone(name, parent, x, y, z) {
+    const b = new THREE.Bone();
+    b.name = name;
+    b.position.set(x, y, z);
+    parent.add(b);
+    joints[name] = b;
+    if (parent.isBone) bonePairs.push([parent, b]);
+    return b;
+  }
+
+  // === 1. 骨架階層 ===
+  const hips      = addBone('Hips',      root,  0, 0.78, 0);
+  const lumbar1   = addBone('Lumbar1',   hips,  0, 0.14, 0); // 下腰椎
+  const lumbar2   = addBone('Lumbar2',   lumbar1, 0, 0.18, 0); // 上腰椎
+  const chest     = addBone('Chest',     lumbar2, 0, 0.22, 0);
+  const neck      = addBone('Neck',      chest, 0, 0.24, 0);
+  const head      = addBone('Head',      neck,  0, 0.08, 0.02);
+
+  const lShoulder = addBone('LShoulder', chest,  0.32, 0.10, 0);
+  const lElbow    = addBone('LElbow',    lShoulder, 0.24, 0, 0);
+  const lWrist    = addBone('LWrist',    lElbow, 0.22, 0, 0);
+
+  const rShoulder = addBone('RShoulder', chest, -0.32, 0.10, 0);
+  const rElbow    = addBone('RElbow',    rShoulder, -0.24, 0, 0);
+  const rWrist    = addBone('RWrist',    rElbow, -0.22, 0, 0);
+
+  const lHip      = addBone('LHip',      hips,  0.14, -0.05, 0);
+  const lKnee     = addBone('LKnee',     lHip,  0, -0.34, 0);
+  const lAnkle    = addBone('LAnkle',    lKnee, 0, -0.33, 0);
+
+  const rHip      = addBone('RHip',      hips, -0.14, -0.05, 0);
+  const rKnee     = addBone('RKnee',     rHip,  0, -0.34, 0);
+  const rAnkle    = addBone('RAnkle',    rKnee, 0, -0.33, 0);
+
+  const tail1     = addBone('Tail1',     hips,  0, 0.02, -0.22);
+  const tail2     = addBone('Tail2',     tail1, 0, -0.03, -0.24);
+  const tail3     = addBone('Tail3',     tail2, 0,  0.07, -0.22);
+
+  const capePivot = addBone('CapePivot', chest, 0, 0.14, -0.17);
+
+  // === 2. 軀幹（立領學蘭制服＋金扣＋紅裡襯披肩特攻外套） ===
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -5, 4, 0, 8.2, 6.8, C.gakuran);
+    hips.add(g.buildMesh(voxMat));
+  }
+  {
+    const g1 = new VoxelGrid();
+    g1.cylY(0, -1, 6, 0, 8.0, 6.6, (x, y, z) => {
+      if (y <= 2 && Math.abs(x) <= 2 && z >= 6) return C.gold; // 腰帶金扣
+      if (y <= 2) return C.stripe;
+      if (x === 0 && z >= 6 && y === 5) return C.gold;
+      return C.gakuran;
+    });
+    lumbar1.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.cylY(0, -1, 7, 0, 8.2, 6.7, (x, y, z) => (x === 0 && z >= 6 && y === 3 ? C.gold : C.gakuran));
+    lumbar2.add(g2.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 10, 0, 9.6, 7.2, (x, y, z) => {
+      if (x === 0 && z >= 7 && (y === 1 || y === 5 || y === 8)) return C.gold;
+      return (x + y) % 6 === 0 ? C.gakuranHi : C.gakuran;
+    });
+    // 學蘭高立領＋白內領
+    g.cylY(0, 10, 13, 0, 4.6, 4.6, (x, y, z) => (y === 13 ? C.white : C.gakuran));
+    chest.add(g.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 3, 0, 3.2, 3.2, C.fur);
+    neck.add(g.buildMesh(voxMat));
+  }
+
+  // 披肩特攻外套（黑外紅內＋兩條空袖子）
+  {
+    const g = new VoxelGrid();
+    g.box(-12, -32, -3, 12, 0, -2, (x, y, z) => (z === -2 && Math.abs(x) <= 10 ? C.red : C.gakuran));
+    g.box(-14, -18, -2, -12, -1, 1, C.gakuranHi);
+    g.box( 12, -18, -2,  14, -1, 1, C.gakuranHi);
+    capePivot.add(g.buildMesh(voxMat));
+  }
+
+  // 三節微體素貓尾
+  {
+    const g1 = new VoxelGrid();
+    g1.box(-2, -2, -9, 2, 1, 0, (x, y, z) => (z % 3 === 0 ? C.stripe : C.fur));
+    tail1.add(g1.buildMesh(voxMat));
+    const g2 = new VoxelGrid();
+    g2.box(-2, -1, -9, 2, 2, 0, (x, y, z) => (z % 3 === 0 ? C.stripe : C.fur));
+    tail2.add(g2.buildMesh(voxMat));
+    const g3 = new VoxelGrid();
+    g3.box(-2, 0, -6, 2, 3, 0, (x, y, z) => (z <= -4 ? C.furW : C.fur));
+    tail3.add(g3.buildMesh(voxMat));
+  }
+
+  // === 3. 虎斑貓頭＋琥珀金瞳＋創可貼＋竹籤＋斜戴學生帽 ===
+  {
+    const g = new VoxelGrid();
+    g.ellipsoid(0, 10, 0, 12.2, 10.8, 11.2, (x, y, z) => {
+      if (z > 6 && y <= 8 && Math.abs(x) <= 6) return C.furW; // 白嘴套
+      if (z > 6 && y >= 15 && Math.abs(x) % 3 === 0 && Math.abs(x) <= 6) return C.stripe; // 額頭虎斑紋
+      if (Math.abs(x) >= 9 && (y === 9 || y === 12)) return C.stripe;
+      return C.fur;
+    });
+    // 貓鼻
+    g.box(-1, 8, 11, 1, 9, 12, C.earIn);
+    // 鼻樑 X 型創可貼！
+    g.set(2, 10, 12, C.bandaid); g.set(3, 11, 12, C.bandaid); g.set(4, 12, 12, C.bandaid);
+    g.set(4, 10, 12, C.bandaid); g.set(2, 12, 12, C.bandaid);
+    // 嘴角竹籤
+    for (let i = 0; i < 6; i++) g.set(-3 - i, 6, 12 + Math.floor(i / 2), C.bandaid);
+
+    // 銳利琥珀金瞳＋斜挑濃眉＋尖貓耳＋鬍鬚
+    for (const s of [-1, 1]) {
+      g.box(s * 3, 11, 11, s * 6, 12, 11, C.eyeGold);
+      g.box(s * 4, 11, 11, s * 4, 12, 11, C.pupil);
+      // 斜挑濃眉
+      g.set(s * 3, 13, 12, C.stripe);
+      g.set(s * 4, 14, 12, C.stripe);
+      g.set(s * 5, 14, 12, C.stripe);
+      g.set(s * 6, 15, 12, C.stripe);
+      // 貓鬍鬚
+      g.box(s * 9, 7, 9, s * 13, 7, 9, C.furW);
+      g.box(s * 9, 5, 9, s * 12, 5, 9, C.furW);
+      // 尖貓耳
+      for (let h = 0; h <= 8; h++) {
+        const w = Math.max(0, Math.round(3.2 - h * 0.38));
+        const cx = s * (8 + Math.round(h * 0.25));
+        g.box(cx - w, 19 + h, -2, cx + w, 19 + h, 1, (x, y, z) => (z === 1 && Math.abs(x - cx) < w && h < 6 ? C.earIn : C.fur));
+      }
+    }
+
+    // 黑色日本學生帽（硬帽簷＋金帽帶＋金帽徽）
+    g.cylY(0, 19, 23, 0, 9.5, 9.5, (x, y) => (y === 19 ? C.gold : C.gakuran));
+    g.box(-8, 18, 6, 8, 19, 13, C.stripe); // 硬帽簷
+    g.box(-1, 20, 9, 1, 22, 10, C.gold);   // 金帽徽
+
+    head.add(g.buildMesh(voxMat));
+  }
+
+  // === 4. 手臂與寬鬆學生褲腿（球狀體素關節樞紐） ===
+  function buildArm(shoulder, elbow, wrist, s) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 3.2, 3.2, 3.2, C.gakuranHi);
+    g1.box(s * 1, -3, -3, s * 8, 3, 3, C.gakuran);
+    shoulder.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 2.8, 2.8, 2.8, C.gakuranHi);
+    g2.box(s * 1, -2.5, -2.5, s * 8, 2.5, 2.5, C.gakuran);
+    elbow.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.ellipsoid(s * 2, 0, 0, 2.6, 2.5, 2.5, C.fur);
+    wrist.add(g3.buildMesh(voxMat));
+  }
+  buildArm(lShoulder, lElbow, lWrist,  1);
+  buildArm(rShoulder, rElbow, rWrist, -1);
+
+  function buildLeg(hip, knee, ankle) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 3.8, 3.8, 3.8, C.gakuranHi);
+    g1.cylY(0, -12, -1, 0, 4.0, 4.0, C.gakuran);
+    hip.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 3.8, 3.8, 3.8, C.gakuranHi);
+    g2.cylY(0, -12, -1, 0, 3.6, 3.6, C.gakuran);
+    knee.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.box(-3, -3, -2, 3, -1, 5, C.wood);
+    g3.box(-3, -1, 1, 3, 0, 3, C.red);
+    ankle.add(g3.buildMesh(voxMat));
+  }
+  buildLeg(lHip, lKnee, lAnkle);
+  buildLeg(rHip, rKnee, rAnkle);
+
+  // === 5. 內建紅骨架 X-Ray ===
+  const skelGroup = new THREE.Group();
+  skelGroup.name = 'RedSkeletonOverlay';
+  skelGroup.visible = false;
+  root.add(skelGroup);
+
+  const jointGeo = new THREE.SphereGeometry(0.032, 10, 8);
+  const jointMat = new THREE.MeshBasicMaterial({ color: 0xff2a5f, depthTest: false, transparent: true, opacity: 0.96 });
+  const rodGeo   = new THREE.CylinderGeometry(0.013, 0.013, 1, 8);
+  const rodMat   = new THREE.MeshBasicMaterial({ color: 0xff5a7a, depthTest: false, transparent: true, opacity: 0.9 });
+
+  const jointSpheres = Object.values(joints).map((b) => {
+    const s = new THREE.Mesh(jointGeo, jointMat); s.renderOrder = 999; skelGroup.add(s);
+    return { bone: b, mesh: s };
+  });
+  const boneRods = bonePairs.map(([a, b]) => {
+    const r = new THREE.Mesh(rodGeo, rodMat); r.renderOrder = 998; skelGroup.add(r);
+    return { a, b, mesh: r };
+  });
+
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _mid = new THREE.Vector3(), _dir = new THREE.Vector3();
+  const _up = new THREE.Vector3(0, 1, 0), _inv = new THREE.Matrix4();
+
+  function syncSkeleton() {
+    if (!skelGroup.visible) return;
+    root.updateMatrixWorld(true);
+    _inv.copy(root.matrixWorld).invert();
+    for (const j of jointSpheres) {
+      j.bone.getWorldPosition(_vA).applyMatrix4(_inv);
+      j.mesh.position.copy(_vA);
+    }
+    for (const r of boneRods) {
+      r.a.getWorldPosition(_vA).applyMatrix4(_inv);
+      r.b.getWorldPosition(_vB).applyMatrix4(_inv);
+      const len = _vA.distanceTo(_vB);
+      if (len < 0.001) { r.mesh.visible = false; continue; }
+      r.mesh.visible = true;
+      _mid.addVectors(_vA, _vB).multiplyScalar(0.5);
+      _dir.subVectors(_vB, _vA).normalize();
+      r.mesh.position.copy(_mid);
+      r.mesh.scale.set(1, len, 1);
+      r.mesh.quaternion.setFromUnitVectors(_up, _dir);
+    }
+  }
+
+  function setSkeletonXRay(on, opacity = 0.2) {
+    skelGroup.visible = Boolean(on);
+    voxMat.transparent = Boolean(on && opacity < 0.99);
+    voxMat.opacity = on ? opacity : 1.0;
+    voxMat.depthWrite = !on || opacity > 0.7;
+    voxMat.needsUpdate = true;
+    if (on) syncSkeleton();
+  }
+
+  function resetPose() {
+    Object.values(joints).forEach((b) => b.rotation.set(0, 0, 0));
+    hips.position.set(0, 0.78, 0);
+  }
+
+  function animate(t, mode = 'swagger') {
+    resetPose();
+    tail1.rotation.y = Math.sin(t * 3.0) * 0.42;
+    tail2.rotation.y = Math.sin(t * 3.0 - 0.8) * 0.52;
+    tail3.rotation.y = Math.sin(t * 3.0 - 1.5) * 0.55;
+    capePivot.rotation.x = 0.14 + Math.sin(t * 3.4) * 0.12;
+
+    if (mode === 'tpose') {
+      syncSkeleton();
+      return;
+    }
+
+    if (mode === 'swagger') {
+      const s = Math.sin(t * 2.5);
+      hips.position.y = 0.75 + Math.abs(s) * 0.03;
+      lumbar1.rotation.x = -0.05;
+      lumbar2.rotation.x = -0.06;
+      lumbar1.rotation.y = s * 0.08;
+      lumbar2.rotation.y = s * 0.08;
+      head.rotation.x = 0.10;
+      head.rotation.y = -s * 0.14;
+      // 雙手自然叉腰（向外展再彎回腰側，完全不穿插軀幹與披風）
+      lShoulder.rotation.set(0, -0.18, -0.58);
+      lElbow.rotation.set(0, -0.32, -0.92);
+      rShoulder.rotation.set(0, 0.18, 0.58);
+      rElbow.rotation.set(0, 0.32, 0.92);
+      lHip.rotation.set(-0.14, 0.14, 0.14);
+      lKnee.rotation.x = 0.18;
+      rHip.rotation.set(0.12, -0.14, -0.14);
+    } else if (mode === 'point') {
+      const p = Math.sin(t * 5.0);
+      lumbar1.rotation.y = 0.18;
+      lumbar2.rotation.y = 0.18;
+      lumbar1.rotation.x = 0.06;
+      lumbar2.rotation.x = 0.06;
+      head.rotation.y = -0.30;
+      // 右手向前直指（rShoulder.y > 0 指向 +Z 前方！）
+      rShoulder.rotation.set(0, 1.38, -0.08 + p * 0.06);
+      rElbow.rotation.set(0, 0.08, 0);
+      // 左手叉腰於體側
+      lShoulder.rotation.set(0, -0.18, -0.58);
+      lElbow.rotation.set(0, -0.32, -0.92);
+      capePivot.rotation.x = 0.30 + Math.sin(t * 6) * 0.12;
+    } else if (mode === 'armsCrossed') {
+      const b = Math.sin(t * 2.2);
+      lumbar2.rotation.x = -0.04;
+      chest.rotation.x = -0.05 + b * 0.03;
+      head.rotation.x = 0.08;
+      head.rotation.y = Math.sin(t * 0.9) * 0.2;
+      // 胸前酷帥抱胸（雙臂先向前 +Z 伸出再向內交錯，不穿胸不互撞）
+      lShoulder.rotation.set(0, -0.95, -0.48);
+      lElbow.rotation.set(0, -1.20, 0.08);
+      rShoulder.rotation.set(0, 1.02, 0.54);
+      rElbow.rotation.set(0, 1.20, -0.08);
+    } else if (mode === 'punch') {
+      const c = Math.sin(t * 8.0);
+      hips.position.y = 0.72;
+      lumbar1.rotation.y = c * 0.22;
+      lumbar2.rotation.y = c * 0.24;
+      chest.rotation.y = c * 0.25;
+      head.rotation.y = -c * 0.48;
+      lHip.rotation.set(-0.2, 0, 0.15);
+      lKnee.rotation.x = 0.35;
+      rHip.rotation.set(0.2, 0, -0.15);
+      rKnee.rotation.x = 0.2;
+      // 左右向前交替出直拳（lShoulder.y < 0、rShoulder.y > 0 皆朝 +Z 前方出拳！）
+      const lExt = Math.max(0, c);
+      const rExt = Math.max(0, -c);
+      lShoulder.rotation.set(0, -0.85 - lExt * 0.55, -0.25 + lExt * 0.2);
+      lElbow.rotation.set(0, -1.15 + lExt * 1.05, 0);
+      rShoulder.rotation.set(0, 0.85 + rExt * 0.55, 0.25 - rExt * 0.2);
+      rElbow.rotation.set(0, 1.15 - rExt * 1.05, 0);
+      capePivot.rotation.x = 0.35 + Math.abs(c) * 0.18;
+    }
+
+    syncSkeleton();
+  }
+
+  animate(0, 'swagger');
+  return { root, joints, animate, setSkeletonXRay };
+}
+
+  return createCatBancho;
+})();
+
+window.__GAME_MODELS__['baldLord'] = (() => {
+/**
+ * 禿子搞笑表情的日本城主（微體素方陣版）— Micro-Voxel Funny Bald Japanese Lord
+ * 100% 細緻微體素方陣雕刻（無平滑球體/圓柱），具備 21 關節雙足＋可動下巴／左右濃眉／歪斜髮髻骨架與紅骨架 X-Ray 透視
+ */
+const S = 0.025;
+
+class VoxelGrid {
+  constructor() { this.map = new Map(); }
+  set(x, y, z, hex) { this.map.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, hex); }
+  has(x, y, z) { return this.map.has(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`); }
+  box(x0, y0, z0, x1, y1, z1, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.round(x0); x <= Math.round(x1); x++)
+      for (let y = Math.round(y0); y <= Math.round(y1); y++)
+        for (let z = Math.round(z0); z <= Math.round(z1); z++) {
+          const c = fn(x, y, z);
+          if (c !== null && c !== undefined) this.set(x, y, z, c);
+        }
+  }
+  ellipsoid(cx, cy, cz, rx, ry, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + ((z - cz) / rz) ** 2;
+          if (d <= 1.0) {
+            const c = fn(x, y, z, d);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  cylY(cx, y0, y1, cz, rx, rz, hex) {
+    const fn = typeof hex === 'function' ? hex : () => hex;
+    for (let y = Math.round(y0); y <= Math.round(y1); y++)
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+        for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          if (((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2 <= 1.0) {
+            const c = fn(x, y, z);
+            if (c !== null && c !== undefined) this.set(x, y, z, c);
+          }
+        }
+  }
+  buildMesh(material, scale = S) {
+    const pos = [], nrm = [], col = [], idx = [];
+    const c = new THREE.Color();
+    const faces = [
+      { d: [ 1, 0, 0], n: [ 1, 0, 0], v: [[1,0,1],[1,0,0],[1,1,0],[1,1,1]], s: 0.94 },
+      { d: [-1, 0, 0], n: [-1, 0, 0], v: [[0,0,0],[0,0,1],[0,1,1],[0,1,0]], s: 0.90 },
+      { d: [ 0, 1, 0], n: [ 0, 1, 0], v: [[0,1,1],[1,1,1],[1,1,0],[0,1,0]], s: 1.04 },
+      { d: [ 0,-1, 0], n: [ 0,-1, 0], v: [[0,0,0],[1,0,0],[1,0,1],[0,0,1]], s: 0.78 },
+      { d: [ 0, 0, 1], n: [ 0, 0, 1], v: [[0,0,1],[1,0,1],[1,1,1],[0,1,1]], s: 0.98 },
+      { d: [ 0, 0,-1], n: [ 0, 0,-1], v: [[1,0,0],[0,0,0],[0,1,0],[1,1,0]], s: 0.86 },
+    ];
+    let vi = 0;
+    for (const [k, hex] of this.map.entries()) {
+      const [x, y, z] = k.split(',').map(Number);
+      c.setHex(hex);
+      for (const f of faces) {
+        if (this.has(x + f.d[0], y + f.d[1], z + f.d[2])) continue;
+        for (const q of f.v) {
+          pos.push((x + q[0] - 0.5) * scale, (y + q[1] - 0.5) * scale, (z + q[2] - 0.5) * scale);
+          nrm.push(f.n[0], f.n[1], f.n[2]);
+          col.push(Math.min(1, c.r * f.s), Math.min(1, c.g * f.s), Math.min(1, c.b * f.s));
+        }
+        idx.push(vi, vi + 1, vi + 2, vi, vi + 2, vi + 3);
+        vi += 4;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+}
+
+function createBaldLord() {
+  const root = new THREE.Group();
+  root.name = 'FunnyBaldLordVoxel';
+
+  const C = {
+    skin: 0xffd5b8, skinShade: 0xf0b896, shine: 0xffffff,
+    redNose: 0xf26464, hairGrey: 0x4b5563, black: 0x18181b,
+    white: 0xf8fafc, mouthDk: 0x5c1122, tongue: 0xf46080,
+    purple: 0x4c1d95, purpleHi: 0x6d28d9, gold: 0xf59e0b,
+    hakama: 0x7f1d1d, hakamaDk: 0x591212, sunRed: 0xdc2626,
+  };
+
+  const voxMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.1 });
+
+  const joints = {};
+  const bonePairs = [];
+  function addBone(name, parent, x, y, z) {
+    const b = new THREE.Bone();
+    b.name = name;
+    b.position.set(x, y, z);
+    parent.add(b);
+    joints[name] = b;
+    if (parent.isBone) bonePairs.push([parent, b]);
+    return b;
+  }
+
+  // === 1. 骨架階層 ===
+  const hips      = addBone('Hips',      root,  0, 0.66, 0);
+  const lumbar1   = addBone('Lumbar1',   hips,  0, 0.13, 0); // 下腰椎
+  const lumbar2   = addBone('Lumbar2',   lumbar1, 0, 0.16, 0); // 上腰椎
+  const chest     = addBone('Chest',     lumbar2, 0, 0.21, 0);
+  const neck      = addBone('Neck',      chest, 0, 0.21, 0);
+  const head      = addBone('Head',      neck,  0, 0.07, 0.02);
+
+  // 搞笑表情專用骨架（可動下巴、高低濃眉、歪斜小髮髻）
+  const jaw       = addBone('Jaw',       head,  0, 0.12, 0.24);
+  const browL     = addBone('BrowL',     head,  0.12, 0.44, 0.30);
+  const browR     = addBone('BrowR',     head, -0.12, 0.44, 0.30);
+  const topknot   = addBone('Topknot',   head,  0, 0.62, -0.16);
+
+  const lShoulder = addBone('LShoulder', chest,  0.44, 0.04, 0);
+  const lElbow    = addBone('LElbow',    lShoulder, 0.22, 0, 0);
+  const lWrist    = addBone('LWrist',    lElbow, 0.20, 0, 0);
+
+  const rShoulder = addBone('RShoulder', chest, -0.44, 0.04, 0);
+  const rElbow    = addBone('RElbow',    rShoulder, -0.22, 0, 0);
+  const rWrist    = addBone('RWrist',    rElbow, -0.20, 0, 0);
+
+  const lHip      = addBone('LHip',      hips,  0.15, -0.06, 0);
+  const lKnee     = addBone('LKnee',     lHip,  0, -0.27, 0);
+  const lAnkle    = addBone('LAnkle',    lKnee, 0, -0.25, 0);
+
+  const rHip      = addBone('RHip',      hips, -0.15, -0.06, 0);
+  const rKnee     = addBone('RKnee',     rHip,  0, -0.27, 0);
+  const rAnkle    = addBone('RAnkle',    rKnee, 0, -0.25, 0);
+
+  // === 2. 寬大袴＋得意大肚子＋戰國城主寬肩金紋「裃」 ===
+  {
+    const g = new VoxelGrid();
+    for (let y = -8; y <= 3; y++) {
+      const r = 11.2 - y * 0.28;
+      g.cylY(0, y, y, 0, r, r * 0.85, (x) => (Math.abs(x) % 3 === 0 ? C.hakamaDk : C.hakama));
+    }
+    hips.add(g.buildMesh(voxMat));
+  }
+  {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 3, 2.5, 11.8, 6.2, 10.5, (x, y) => (y <= 1 ? C.gold : C.purple));
+    lumbar1.add(g1.buildMesh(voxMat));
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 3, 1.8, 11.2, 6.0, 9.6, C.purple);
+    lumbar2.add(g2.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 9, 0, 10.6, 8.6, (x, y, z) => {
+      if (z >= 7 && Math.abs(Math.abs(x) - Math.round((y + 1) * 0.7)) <= 1) return C.white;
+      if (z >= 7 && Math.abs(Math.abs(x) - 6) <= 1 && Math.abs(y - 5) <= 1) return C.gold; // 金家紋
+      return (x + y) % 5 === 0 ? C.purpleHi : C.purple;
+    });
+    // 經典戰國城主三角形寬大硬挺肩衣（裃 Kamishimo）
+    g.box(-17, 7, -6, 17, 9, 6, (x, y) => (y === 9 || Math.abs(x) >= 15 ? C.gold : C.purple));
+    chest.add(g.buildMesh(voxMat));
+  }
+  {
+    const g = new VoxelGrid();
+    g.cylY(0, -1, 2, 0, 4.0, 4.0, C.skinShade);
+    neck.add(g.buildMesh(voxMat));
+  }
+
+  // === 3. 亮晶晶微體素大光頭＋搞笑高低鬥雞眼＋大紅鼻＋八字鬍 ===
+  {
+    const g = new VoxelGrid();
+    g.ellipsoid(0, 13, 0, 12.8, 13.8, 11.8, (x, y, z) => {
+      // 頭頂漫畫亮白反光方塊！
+      if (x >= 3 && x <= 7 && y >= 22 && y <= 25 && z >= 3 && z <= 7) return C.shine;
+      if (y < 4 && z > 5) return C.skinShade;
+      return C.skin;
+    });
+    // 兩側大福耳＋翹起來的灰白鬢毛
+    for (const s of [-1, 1]) {
+      g.ellipsoid(s * 13, 11, -1, 2.5, 3.8, 2.0, C.skinShade);
+      g.box(s * 11, 14, -4, s * 14, 16, 1, C.hairGrey);
+      g.box(s * 13, 16, -4, s * 15, 17, -1, C.hairGrey);
+    }
+    // 一大一小誇張鬥雞眼！
+    // 左眼（超大圓眼＋偏內黑眼珠）
+    g.box(3, 12, 11, 7, 16, 11, C.white);
+    g.box(3, 13, 11, 4, 15, 11, C.black);
+    g.set(4, 15, 11, C.shine);
+    // 右眼（眯成喜感小眼＋偏內黑眼珠）
+    g.box(-7, 13, 11, -3, 15, 11, C.white);
+    g.box(-4, 13, 11, -3, 14, 11, C.black);
+    // 紅通通酒糟大蒜鼻
+    g.ellipsoid(0, 10, 12, 2.8, 2.4, 2.4, C.redNose);
+    // 兩撇上翹八字鬍
+    g.box(2, 8, 12, 5, 9, 12, C.black); g.set(6, 9, 12, C.black); g.set(7, 10, 12, C.black);
+    g.box(-5, 8, 12, -2, 9, 12, C.black); g.set(-6, 9, 12, C.black); g.set(-7, 10, 12, C.black);
+
+    head.add(g.buildMesh(voxMat));
+  }
+
+  // 可動高低海苔濃眉（綁在 BrowL / BrowR）
+  {
+    const gl = new VoxelGrid();
+    gl.box(-2, 0, -1, 3, 1, 1, C.black);
+    browL.add(gl.buildMesh(voxMat));
+    const gr = new VoxelGrid();
+    gr.box(-3, -1, -1, 2, 0, 1, C.black);
+    browR.add(gr.buildMesh(voxMat));
+  }
+  // 可動後腦歪斜小髮髻（丁髷）
+  {
+    const g = new VoxelGrid();
+    g.box(-1, 0, -1, 1, 3, 1, C.hairGrey);
+    g.box(-1, 1, -1, 1, 1, 1, C.white);
+    g.box(-2, 3, 0, 2, 4, 4, C.hairGrey);
+    topknot.add(g.buildMesh(voxMat));
+  }
+  // 可動超大爆笑張嘴下巴（白牙＋大舌頭＋胖雙下巴）
+  {
+    const g = new VoxelGrid();
+    g.box(-5, -3, 0, 5, 1, 3, C.mouthDk);
+    g.box(-4, 0, 3, 4, 1, 3, C.white);   // 整排白牙
+    g.box(-3, -3, 3, 3, -1, 3, C.tongue); // 粉紅大舌頭
+    g.ellipsoid(0, -4.5, 0, 5.5, 2.0, 3.2, C.skinShade); // 雙下巴
+    jaw.add(g.buildMesh(voxMat));
+  }
+
+  // === 4. 手臂與腿 ===
+  function buildArm(shoulder, elbow, wrist, s) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 3.6, 3.6, 3.6, C.purpleHi);
+    g1.box(s * 1, -3, -3, s * 7, 3, 3, C.purple);
+    shoulder.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 3.2, 3.2, 3.2, C.purpleHi);
+    g2.box(s * 1, -3, -3, s * 6, 3, 3, C.purple);
+    elbow.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.ellipsoid(s * 2, 0, 0, 2.6, 2.5, 2.5, C.skin);
+    wrist.add(g3.buildMesh(voxMat));
+  }
+  buildArm(lShoulder, lElbow, lWrist,  1);
+  buildArm(rShoulder, rElbow, rWrist, -1);
+
+  function buildLeg(hip, knee, ankle) {
+    const g1 = new VoxelGrid();
+    g1.ellipsoid(0, 0, 0, 4.0, 4.0, 4.0, C.hakamaDk);
+    g1.cylY(0, -10, -1, 0, 4.2, 4.2, C.hakama);
+    hip.add(g1.buildMesh(voxMat));
+
+    const g2 = new VoxelGrid();
+    g2.ellipsoid(0, 0, 0, 3.6, 3.6, 3.6, C.hakamaDk);
+    g2.cylY(0, -9, -1, 0, 3.6, 3.6, C.hakama);
+    knee.add(g2.buildMesh(voxMat));
+
+    const g3 = new VoxelGrid();
+    g3.box(-3, -3, -2, 3, -1, 5, C.white); // 白足袋
+    ankle.add(g3.buildMesh(voxMat));
+  }
+  buildLeg(lHip, lKnee, lAnkle);
+  buildLeg(rHip, rKnee, rAnkle);
+
+  // === 5. 右手微體素金色紅日摺扇 ===
+  const fan = new THREE.Group();
+  fan.position.set(-0.08, 0.04, 0.06);
+  rWrist.add(fan);
+  {
+    const g = new VoxelGrid();
+    for (let y = 0; y <= 10; y++) {
+      const halfW = Math.round(1 + y * 0.85);
+      for (let x = -halfW; x <= halfW; x++) {
+        const dSun = Math.hypot(x, y - 6.5);
+        g.set(x, y, 0, dSun <= 2.6 ? C.sunRed : C.gold);
+      }
+    }
+    fan.add(g.buildMesh(voxMat, 0.022));
+  }
+
+  // === 6. 內建紅骨架 X-Ray ===
+  const skelGroup = new THREE.Group();
+  skelGroup.name = 'RedSkeletonOverlay';
+  skelGroup.visible = false;
+  root.add(skelGroup);
+
+  const jointGeo = new THREE.SphereGeometry(0.032, 10, 8);
+  const jointMat = new THREE.MeshBasicMaterial({ color: 0xff2a5f, depthTest: false, transparent: true, opacity: 0.96 });
+  const rodGeo   = new THREE.CylinderGeometry(0.013, 0.013, 1, 8);
+  const rodMat   = new THREE.MeshBasicMaterial({ color: 0xff5a7a, depthTest: false, transparent: true, opacity: 0.9 });
+
+  const jointSpheres = Object.values(joints).map((b) => {
+    const s = new THREE.Mesh(jointGeo, jointMat); s.renderOrder = 999; skelGroup.add(s);
+    return { bone: b, mesh: s };
+  });
+  const boneRods = bonePairs.map(([a, b]) => {
+    const r = new THREE.Mesh(rodGeo, rodMat); r.renderOrder = 998; skelGroup.add(r);
+    return { a, b, mesh: r };
+  });
+
+  const _vA = new THREE.Vector3(), _vB = new THREE.Vector3(), _mid = new THREE.Vector3(), _dir = new THREE.Vector3();
+  const _up = new THREE.Vector3(0, 1, 0), _inv = new THREE.Matrix4();
+
+  function syncSkeleton() {
+    if (!skelGroup.visible) return;
+    root.updateMatrixWorld(true);
+    _inv.copy(root.matrixWorld).invert();
+    for (const j of jointSpheres) {
+      j.bone.getWorldPosition(_vA).applyMatrix4(_inv);
+      j.mesh.position.copy(_vA);
+    }
+    for (const r of boneRods) {
+      r.a.getWorldPosition(_vA).applyMatrix4(_inv);
+      r.b.getWorldPosition(_vB).applyMatrix4(_inv);
+      const len = _vA.distanceTo(_vB);
+      if (len < 0.001) { r.mesh.visible = false; continue; }
+      r.mesh.visible = true;
+      _mid.addVectors(_vA, _vB).multiplyScalar(0.5);
+      _dir.subVectors(_vB, _vA).normalize();
+      r.mesh.position.copy(_mid);
+      r.mesh.scale.set(1, len, 1);
+      r.mesh.quaternion.setFromUnitVectors(_up, _dir);
+    }
+  }
+
+  function setSkeletonXRay(on, opacity = 0.2) {
+    skelGroup.visible = Boolean(on);
+    voxMat.transparent = Boolean(on && opacity < 0.99);
+    voxMat.opacity = on ? opacity : 1.0;
+    voxMat.depthWrite = !on || opacity > 0.7;
+    voxMat.needsUpdate = true;
+    if (on) syncSkeleton();
+  }
+
+  function resetPose() {
+    Object.values(joints).forEach((b) => b.rotation.set(0, 0, 0));
+    hips.position.set(0, 0.66, 0);
+    browL.position.set(0.12, 0.44, 0.30);
+    browR.position.set(-0.12, 0.44, 0.30);
+    jaw.position.set(0, 0.12, 0.24);
+  }
+
+  function animate(t, mode = 'laugh') {
+    resetPose();
+
+    if (mode === 'tpose') {
+      syncSkeleton();
+      return;
+    }
+
+    if (mode === 'laugh') {
+      const h = Math.sin(t * 10.5);
+      hips.position.y = 0.66 + Math.abs(h) * 0.045;
+      lumbar1.rotation.x = -0.09 + h * 0.04;
+      lumbar2.rotation.x = -0.09 + h * 0.04;
+      head.rotation.x = -0.18 + h * 0.1;
+      head.rotation.z = Math.sin(t * 5.2) * 0.08;
+      jaw.position.y = 0.10 - Math.abs(h) * 0.035;
+      browL.position.y = 0.47 + h * 0.028;
+      browR.position.y = 0.42 - h * 0.028;
+      topknot.rotation.z = h * 0.4;
+      // 左手叉腰於寬大肚子側邊（不穿肚子）、右手向外上方高舉金扇大笑（絕不撞光頭與肩翼！）
+      lShoulder.rotation.set(0, -0.22, -0.55);
+      lElbow.rotation.set(0, -0.38, -0.82);
+      rShoulder.rotation.set(0, 0.42, -0.45);
+      rElbow.rotation.set(0, 0.25, -0.32 + h * 0.28);
+      rWrist.rotation.z = h * 0.42;
+    } else if (mode === 'fan') {
+      const w = Math.sin(t * 5.0);
+      lumbar2.rotation.y = Math.cos(t * 1.7) * 0.08;
+      head.rotation.z = Math.sin(t * 2.4) * 0.14;
+      head.rotation.y = Math.cos(t * 1.7) * 0.2;
+      browL.position.y = 0.47;
+      browR.position.y = 0.42;
+      // 左手叉腰、右手向前伸出優雅搖扇（在圓肚前方 +Z，完全不穿肚）
+      lShoulder.rotation.set(0, -0.22, -0.58);
+      lElbow.rotation.set(0, -0.38, -0.82);
+      rShoulder.rotation.set(0, 0.92, 0.28);
+      rElbow.rotation.set(0, 0.58, -0.22);
+      rWrist.rotation.y = w * 0.65;
+    } else if (mode === 'shock') {
+      const j = Math.abs(Math.sin(t * 9.0));
+      const sh = Math.sin(t * 28.0);
+      hips.position.y = 0.66 + j * 0.22;
+      lumbar1.rotation.z = sh * 0.035;
+      lumbar2.rotation.z = sh * 0.035;
+      head.rotation.z = sh * 0.09;
+      jaw.position.y = 0.065;
+      browL.position.y = 0.49;
+      browR.position.y = 0.49;
+      topknot.rotation.x = -0.6 + sh * 0.3;
+      // 雙手向外斜上舉起驚嚇（留足空間絕不撞頭與肩翼！）
+      lShoulder.rotation.set(0, -0.32, 0.45);
+      lElbow.rotation.set(0, -0.2, 0.35);
+      rShoulder.rotation.set(0, 0.32, -0.45);
+      rElbow.rotation.set(0, 0.2, -0.35);
+      lHip.rotation.x = -j * 0.32;
+      lKnee.rotation.x = j * 0.68;
+      rHip.rotation.x = -j * 0.32;
+      rKnee.rotation.x = j * 0.68;
+    } else {
+      const s = Math.sin(t * 2.4);
+      hips.position.y = 0.66 + s * 0.02;
+      head.rotation.y = Math.sin(t * 1.1) * 0.14;
+      lShoulder.rotation.set(0, -0.15, -0.92 + s * 0.04);
+      lElbow.rotation.set(0, -0.2, 0.1);
+      rShoulder.rotation.set(0, 0.78, 0.42);
+      rElbow.rotation.set(0, 0.48, -0.18);
+      rWrist.rotation.y = Math.sin(t * 3.8) * 0.38;
+    }
+
+    syncSkeleton();
+  }
+
+  animate(0, 'laugh');
+  return { root, joints, animate, setSkeletonXRay };
+}
+
+  return createBaldLord;
+})();
+
+// === Speech Engine ===
+/**
+ * 日語慢速朗讀 (TTS) + 單次授權常駐麥克風語音辨識 (ASR) + 20% 容錯率比對引擎
+ */
+
+const KANJI_TO_KANA = [
+  ['メニューをください', 'めにゅーをください'],
+  ['メニュー', 'めにゅー'],
+  ['ラーメン', 'らーめん'],
+  ['しょうゆ', 'しょうゆ'],
+  ['醤油', 'しょうゆ'],
+  ['所有', 'しょうゆ'],
+  ['領有', 'しょうゆ'],
+  ['味噌', 'みそ'],
+  ['豚骨', 'とんこつ'],
+  ['ネギ', 'ねぎ'],
+  ['葱', 'ねぎ'],
+  ['大盛り', 'おおめ'],
+  ['多め', 'おおめ'],
+  ['辛く', 'からく'],
+  ['辛い', 'からい'],
+  ['激辛', 'げきから'],
+  ['唐辛子', 'とうがらし'],
+  ['ニンニク', 'にんにく'],
+  ['大蒜', 'にんにく'],
+  ['モヤシ', 'もやし'],
+  ['大丈夫', 'だいじょうぶ'],
+  ['お願い', 'おねがい'],
+  ['下さい', 'ください'],
+  ['台湾', 'たいわん'],
+  ['来ました', 'きました'],
+  ['来まし', 'きまし'],
+  ['馬鹿', 'ばか'],
+  ['バカ', 'ばか'],
+  ['殿様', 'とのさま'],
+  ['城主', 'とのさま'],
+  ['会いたい', 'あいたい'],
+  ['会い', 'あい'],
+  ['少し', 'すこし'],
+  ['普通', 'ふつう'],
+  ['抜き', 'ぬき'],
+  ['なし', 'なし'],
+  ['無し', 'なし'],
+  ['入れ', 'いれ'],
+  ['食べ', 'たべ'],
+  ['好き', 'すき'],
+  ['はい', 'はい'],
+  ['いいえ', 'いいえ'],
+  ['餃子', 'ぎょうざ'],
+  ['ギョウザ', 'ぎょうざ'],
+  ['小盛り', 'しょう'],
+  ['小', 'しょう'],
+  ['大', 'だい'],
+  ['唐揚げ', 'からあげ'],
+  ['から揚げ', 'からあげ'],
+  ['味玉', 'あじたま'],
+  ['煮玉子', 'あじたま'],
+  ['チャーシュー丼', 'ちゃーしゅーどん'],
+  ['叉焼丼', 'ちゃーしゅーどん'],
+  ['枝豆', 'えだまめ'],
+];
+
+function normalizeJapanese(raw = '') {
+  let s = String(raw).trim();
+  for (const [k, v] of KANJI_TO_KANA) {
+    s = s.split(k).join(v);
+  }
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if (code >= 0x30a1 && code <= 0x30f6) {
+      out += String.fromCharCode(code - 0x60);
+    } else if (code === 0x30fc) {
+      out += 'ー';
+    } else if (
+      (code >= 0x3041 && code <= 0x3096) ||
+      (code < 0x3000 && /[a-z0-9]/i.test(s[i]))
+    ) {
+      out += s[i].toLowerCase();
+    }
+  }
+  return out;
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function evaluateSpeech(spokenText, acceptedList = []) {
+  const normSpoken = normalizeJapanese(spokenText);
+  if (!normSpoken) return { accuracy: 0, passed: false, matched: '', normSpoken: '' };
+
+  let bestAcc = 0;
+  let bestTarget = '';
+  for (const target of acceptedList) {
+    const normT = normalizeJapanese(target);
+    if (!normT) continue;
+    const dist = levenshtein(normSpoken, normT);
+    const maxLen = Math.max(normSpoken.length, normT.length);
+    let acc = Math.max(0, Math.round((1 - dist / maxLen) * 100));
+    if (normSpoken.includes(normT)) acc = Math.max(acc, 92);
+    if (acc > bestAcc) {
+      bestAcc = acc;
+      bestTarget = target;
+    }
+  }
+  return { accuracy: bestAcc, passed: bestAcc >= 80, matched: bestTarget, normSpoken };
+}
+
+let jaVoice = null;
+function pickJapaneseVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  jaVoice =
+    voices.find((v) => /ja[-_]?JP/i.test(v.lang) && /Google|Nanami|Haruka|Kyoko|Ayumi/i.test(v.name)) ||
+    voices.find((v) => /ja/i.test(v.lang)) ||
+    null;
+  return jaVoice;
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = pickJapaneseVoice;
+  pickJapaneseVoice();
+}
+
+let currentRate = 0.72;
+function setSpeechRate(r) { currentRate = Math.max(0.5, Math.min(1.1, Number(r) || 0.72)); }
+function getSpeechRate() { return currentRate; }
+
+let speakFallbackTimer = null;
+
+/**
+ * 慢速朗讀日文，並在唸完後保證觸發 onEnd（附逾時保底，絕不卡住對話切換）
+ */
+function speakJapanese(text, opts = {}) {
+  clearTimeout(speakFallbackTimer);
+  const doneOnce = (() => {
+    let fired = false;
+    return () => {
+      if (fired) return;
+      fired = true;
+      clearTimeout(speakFallbackTimer);
+      opts.onEnd?.();
+    };
+  })();
+
+  if (!('speechSynthesis' in window)) {
+    speakFallbackTimer = setTimeout(doneOnce, 1800);
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = opts.rate ?? currentRate;
+    u.pitch = opts.pitch ?? 1.0;
+    const v = jaVoice || pickJapaneseVoice();
+    if (v) u.voice = v;
+    u.onend = doneOnce;
+    u.onerror = doneOnce;
+    window.speechSynthesis.speak(u);
+
+    // 依字數與語速估算保底時間（避免少數系統沒送出 onend 事件）
+    const estMs = Math.max(2400, Math.round((text.length * 165) / (u.rate || 0.72)) + 1600);
+    speakFallbackTimer = setTimeout(doneOnce, estMs);
+  } catch (err) {
+    console.warn('TTS unavailable:', err);
+    speakFallbackTimer = setTimeout(doneOnce, 1600);
+  }
+}
+
+function stopSpeaking() {
+  clearTimeout(speakFallbackTimer);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+// === 單次授權常駐麥克風與複用 SpeechRecognition 實例 ===
+let heldMicStream = null;
+let micPermissionGranted = false;
+let sharedRec = null;
+let isRecRunning = false;
+let currentHandlers = { onResult: null, onError: null, onEnd: null };
+
+/**
+ * 在進店時一次性請求並保持麥克風串流，避免每次語音回答都重複彈出授權視窗
+ */
+export async function initMicPermissionOnce() {
+  if (micPermissionGranted && heldMicStream) return true;
+  if (!navigator.mediaDevices?.getUserMedia) return false;
+  try {
+    heldMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micPermissionGranted = true;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function getSharedRecognition() {
+  if (sharedRec) return sharedRec;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+
+  const rec = new SR();
+  rec.lang = 'ja-JP';
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+
+  let handled = false;
+  rec.onstart = () => {
+    isRecRunning = true;
+    handled = false;
+  };
+  rec.onresult = (e) => {
+    handled = true;
+    const alts = [];
+    const res = e.results?.[0];
+    if (res) {
+      for (let i = 0; i < res.length; i++) alts.push(res[i].transcript);
+    }
+    currentHandlers.onResult?.(alts);
+  };
+  rec.onerror = (e) => {
+    handled = true;
+    isRecRunning = false;
+    if (e.error === 'aborted') return;
+    const msg =
+      e.error === 'not-allowed' ? '未允許麥克風權限，請允許一次後即可全程使用，或直接點平片假名作答。' :
+      e.error === 'no-speech'   ? '沒有聽到聲音，請再按一次麥克風大聲唸出來！' :
+      `語音辨識錯誤 (${e.error})`;
+    currentHandlers.onError?.(msg);
+  };
+  rec.onend = () => {
+    isRecRunning = false;
+    if (!handled) currentHandlers.onError?.('沒有收到語音內容，請再試一次。');
+    currentHandlers.onEnd?.();
+  };
+
+  sharedRec = rec;
+  return sharedRec;
+}
+
+export async function startListening({ onResult, onError, onEnd }) {
+  const rec = getSharedRecognition();
+  if (!rec) {
+    onError?.('瀏覽器不支援語音辨識（建議使用 Chrome / Edge），可直接點選平片假名按鈕過關！');
+    return null;
+  }
+  stopSpeaking();
+  if (!micPermissionGranted) {
+    await initMicPermissionOnce();
+  }
+  if (isRecRunning) {
+    try { rec.stop(); } catch {}
+    await new Promise((r) => setTimeout(r, 120));
+  }
+
+  currentHandlers = { onResult, onError, onEnd };
+  try {
+    rec.start();
+  } catch {
+    onError?.('麥克風忙碌中，請稍等半秒再按一次。');
+  }
+  return rec;
+}
+
+function stopListening() {
+  if (sharedRec && isRecRunning) {
+    try { sharedRec.stop(); } catch {}
+    isRecRunning = false;
+  }
+}
+
+
+// === Audio SFX & Festival BGM ===
+/**
+ * 零素材 Web Audio API 音效與日式祭典「傻瓜舞」BGM 合成器 (audio.js)
+ */
+
+let ctx = null;
+let muted = false;
+let danceTimer = null;
+
+function ensureCtx() {
+  if (muted) return null;
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) ctx = new AC();
+  }
+  if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  return ctx;
+}
+
+function setMuted(flag) {
+  muted = Boolean(flag);
+  if (muted) stopDanceMusic();
+}
+function isMuted() { return muted; }
+
+function playTone(freq, dur, type = 'sine', vol = 0.16, delay = 0) {
+  const c = ensureCtx();
+  if (!c) return;
+  const now = c.currentTime + delay;
+  const osc = c.createOscillator();
+  const gain = c.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain);
+  gain.connect(c.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+
+/** 進店門鈴 チリンチリン */
+function playDoorBell() {
+  playTone(1318, 0.25, 'triangle', 0.14, 0);
+  playTone(1760, 0.35, 'triangle', 0.14, 0.12);
+}
+
+/** 答對清脆音效 */
+function playSuccess() {
+  playTone(587.3, 0.14, 'triangle', 0.16, 0);
+  playTone(783.9, 0.14, 'triangle', 0.16, 0.09);
+  playTone(1046.5, 0.26, 'triangle', 0.18, 0.18);
+}
+
+/** 答錯低沉咚聲 */
+function playWrong() {
+  playTone(210, 0.22, 'sawtooth', 0.14, 0);
+  playTone(155, 0.32, 'sawtooth', 0.14, 0.14);
+}
+
+/** 柴犬店長生氣拍桌空碗筷 */
+function playAngrySlam() {
+  playTone(120, 0.25, 'square', 0.22, 0);
+  playTone(82, 0.45, 'sawtooth', 0.2, 0.08);
+  playTone(620, 0.18, 'triangle', 0.1, 0.25); // 碗筷聲
+}
+
+/** 超恐怖地獄辣拉麵警報 */
+function playSpicyAlarm() {
+  for (let i = 0; i < 4; i++) {
+    playTone(i % 2 === 0 ? 440 : 311, 0.18, 'sawtooth', 0.16, i * 0.16);
+  }
+}
+
+/** 過關！日式祭典五聲音階歡樂「傻瓜舞」BGM */
+function startDanceMusic() {
+  stopDanceMusic();
+  if (muted) return;
+  // 日本祭典五聲音階 (Yo scale: D, E, G, A, B, D5)
+  const melody = [587.3, 659.3, 784.0, 880.0, 784.0, 659.3, 587.3, 880.0, 987.8, 880.0, 784.0, 659.3, 587.3, 587.3, 784.0, 1174.7];
+  let step = 0;
+  danceTimer = setInterval(() => {
+    if (muted) return;
+    const f = melody[step % melody.length];
+    playTone(f, 0.2, 'triangle', 0.14, 0);
+    // 太鼓節奏（逢雙拍低音咚）
+    if (step % 2 === 0) playTone(110, 0.16, 'sine', 0.22, 0);
+    else playTone(220, 0.08, 'square', 0.05, 0);
+    step++;
+  }, 240);
+}
+
+function stopDanceMusic() {
+  if (danceTimer) {
+    clearInterval(danceTimer);
+    danceTimer = null;
+  }
+}
+
+
+// === Dialogue Script ===
+/**
+ * 日文拉麵點餐大冒險 — 完整菜單（含拉麵、餃子小/大份、拉麵店小菜）與動態劇本 (script.js)
+ */
+
+// 掛在 3D 拉麵店牆上的 9 塊日式直式木札菜單（可直接在 3D 牆面點擊聽日文，也同步顯示在菜單練習區！）
+const WALL_MENU_ITEMS = [
+  // 湯頭拉麵 (3)
+  { id: 'shoyu',     group: 'ramen', kana: 'しょうゆ ラーメン', vertical: 'しょうゆ', sub: '醬油拉麵',   price: '¥850', say: 'しょうゆらーめん', accept: ['しょうゆらーめん', 'しょうゆ'] },
+  { id: 'miso',      group: 'ramen', kana: 'みそ ラーメン',     vertical: 'みそ',     sub: '味噌拉麵',   price: '¥900', say: 'みそらーめん',     accept: ['みそらーめん', 'みそ'] },
+  { id: 'tonkotsu',  group: 'ramen', kana: 'とんこつ ラーメン', vertical: 'とんこつ', sub: '豚骨拉麵',   price: '¥920', say: 'とんこつらーめん', accept: ['とんこつらーめん', 'とんこつ'] },
+  // 餃子小份／大份 (2)
+  { id: 'gyoza_s',   group: 'side',  kana: 'ぎょうざ しょう',   vertical: 'ぎょうざ小', sub: '餃子小份(3顆)', price: '¥300', say: 'ぎょうざ しょう', accept: ['ぎょうざしょう', 'ぎょうざしょうをください', 'ぎょうざこ'] },
+  { id: 'gyoza_l',   group: 'side',  kana: 'ぎょうざ だい',     vertical: 'ぎょうざ大', sub: '餃子大份(6顆)', price: '¥520', say: 'ぎょうざ だい',   accept: ['ぎょうざだい', 'ぎょうざだいをください', 'ぎょうざおお'] },
+  // 拉麵店常見小菜 (4)
+  { id: 'karaage',   group: 'side',  kana: 'からあげ',         vertical: 'からあげ',   sub: '唐揚炸雞',     price: '¥450', say: 'からあげ',         accept: ['からあげ', 'からあげをください'] },
+  { id: 'ajitama',   group: 'side',  kana: 'あじたま',         vertical: 'あじたま',   sub: '溏心滷蛋',     price: '¥150', say: 'あじたま',         accept: ['あじたま', 'あじたまをください'] },
+  { id: 'chashudon', group: 'side',  kana: 'ちゃーしゅーどん', vertical: 'チャーシュー丼', sub: '叉燒飯',   price: '¥420', say: 'ちゃーしゅーどん', accept: ['ちゃーしゅーどん', 'ちゃーしゅーどんをください'] },
+  { id: 'edamame',   group: 'side',  kana: 'えだまめ',         vertical: 'えだまめ',   sub: '鹽味毛豆',     price: '¥280', say: 'えだまめ',         accept: ['えだまめ', 'えだまめをください'] },
+];
+
+const SHIBA_PREVIEW_WORDS = [
+  { kana: 'スープ',       zh: '湯頭',     say: 'すーぷ' },
+  { kana: 'ねぎ',         zh: '蔥',       say: 'ねぎ' },
+  { kana: 'とうがらし',   zh: '辣椒',     say: 'とうがらし' },
+  { kana: 'にんにく',     zh: '大蒜',     say: 'にんにく' },
+  { kana: 'もやし',       zh: '豆芽菜',   say: 'もやし' },
+  { kana: 'おおめ',       zh: '多一點',   say: 'おおめ' },
+  { kana: 'すこし',       zh: '少一點',   say: 'すこし' },
+  { kana: 'なし',         zh: '不要',     say: 'なし' },
+];
+
+const STAGES = [
+  // === 第 1 關：向女店員要菜單 ===
+  {
+    id: 'ask-menu',
+    actTitle: '第 1 關｜向女店員要菜單',
+    location: 'inside',
+    speaker: '女店員 小花',
+    speakerId: 'girl',
+    npcAnim: 'welcome',
+    npcKana: 'いらっしゃいませ！ なんめいさま ですか？ まず なに が ひつよう ですか？',
+    npcZh: '歡迎光臨！請問幾位呢？首先你需要什麼呢？（請向她要「菜單」！）',
+    npcPitch: 1.18,
+    sampleAnswerKana: 'メニュー を ください',
+    sampleAnswerZh: '請給我菜單',
+    acceptSpeech: ['メニューをください', 'めにゅーください', 'めにゅーおねがいします'],
+    options: [
+      { kana: 'メニュー を ください', zh: '請給我菜單', correct: true },
+      { kana: 'おかいけい を ください', zh: '請幫我結帳', correct: false, wrongMsg: '還沒點餐怎麼就要結帳啦！再試一次！' },
+      { kana: 'トイレ は どこ ですか', zh: '廁所在哪裡', correct: false, wrongMsg: '先要菜單點碗熱騰騰的拉麵吧！' },
+    ],
+  },
+
+  // === 第 2 關：女店員介紹牆上木札菜單（可直接點牆上木牌或下方清單聽發音＆複誦） ===
+  {
+    id: 'menu-practice',
+    actTitle: '第 2 關｜牆上菜單介紹與發音練習',
+    location: 'inside',
+    type: 'menu-study',
+    speaker: '女店員 小花',
+    speakerId: 'girl',
+    npcAnim: 'serve',
+    npcKana: 'うえ の メニュー を みて ください！ ラーメン と ぎょうざ の しょう・だい、からあげ や あじたま も あります よ！',
+    npcZh: '請看牆上的木牌菜單！有拉麵、餃子小份／大份，還有唐揚炸雞、溏心蛋、叉燒飯跟毛豆喔！（可以直接點 3D 牆上木牌或下方菜單聽發音與複誦！）',
+    npcPitch: 1.18,
+  },
+
+  // === 第 3 關：柴犬店長確認拉麵湯頭（會真的記住你點的湯頭！） ===
+  {
+    id: 'shiba-broth',
+    actTitle: '第 3 關｜柴犬店長點餐：選擇拉麵湯頭',
+    location: 'inside',
+    type: 'shiba-order',
+    orderSlot: 'broth',
+    showPreview: true,
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'shake',
+    npcKana: 'へい らっしゃい！ ラーメン の スープ は しょうゆ、みそ、とんこつ、どれ に しますか？',
+    npcZh: '歡迎光臨！拉麵湯頭要醬油、味噌、還是豚骨呢？（店長會記住你點的湯頭喔！）',
+    npcPitch: 0.85,
+    sampleAnswerKana: 'とんこつ ラーメン を ください',
+    sampleAnswerZh: '請給我豚骨拉麵（也可用 しょうゆ / みそ）',
+    choiceMatchers: [
+      { value: 'shoyu',    label: 'しょうゆ ラーメン', zh: '醬油拉麵', accept: ['しょうゆらーめんをください', 'しょうゆらーめんください', 'しょうゆをください', 'しょうゆらーめん', 'しょうゆ'] },
+      { value: 'miso',     label: 'みそ ラーメン',     zh: '味噌拉麵', accept: ['みそらーめんをください', 'みそらーめんください', 'みそをください', 'みそらーめん', 'みそ'] },
+      { value: 'tonkotsu', label: 'とんこつ ラーメン', zh: '豚骨拉麵', accept: ['とんこつらーめんをください', 'とんこつらーめんください', 'とんこつをください', 'とんこつらーめん', 'とんこつ'] },
+    ],
+    options: [
+      { kana: 'しょうゆ ラーメン を ください', zh: '請給我醬油拉麵', correct: true, orderValue: 'shoyu',    orderLabel: 'しょうゆ ラーメン' },
+      { kana: 'みそ ラーメン を ください',     zh: '請給我味噌拉麵', correct: true, orderValue: 'miso',     orderLabel: 'みそ ラーメン' },
+      { kana: 'とんこつ ラーメン を ください', zh: '請給我豚骨拉麵', correct: true, orderValue: 'tonkotsu', orderLabel: 'とんこつ ラーメン' },
+      { kana: 'みず だけ を ください',         zh: '只要冰水就好',   correct: false, wrongMsg: '柴犬店長皺眉：「來拉麵店只點水！？好好點一碗麵吧！」' },
+    ],
+  },
+
+  // === 第 4 關：柴犬店長問要不要加點餃子（小／大份）或拉麵店小菜（會真的出這道菜！） ===
+  {
+    id: 'shiba-side',
+    actTitle: '第 4 關｜加點餃子（小／大份）或小菜',
+    location: 'inside',
+    type: 'shiba-order',
+    orderSlot: 'side',
+    showPreview: false,
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'welcome',
+    npcKana: 'ぎょうざ の しょう・だい や、からあげ・あじたま・ちゃーしゅーどん・えだまめ も おすすめ だよ！ なに を つける？',
+    npcZh: '餃子小份／大份，還有唐揚炸雞、溏心蛋、叉燒飯、毛豆都很推薦喔！要加點哪一道？（店長聽懂後等一下真的會端上桌！）',
+    npcPitch: 0.85,
+    sampleAnswerKana: 'ぎょうざ だい を ください',
+    sampleAnswerZh: '請給我餃子大份（也可唸 ぎょうざ しょう / からあげ / あじたま / ちゃーしゅーどん / えだまめ）',
+    choiceMatchers: [
+      { value: 'gyoza_s',   label: 'ぎょうざ しょう', zh: '餃子小份(3顆)', accept: ['ぎょうざしょうをください', 'ぎょうざしょうください', 'ぎょうざしょう'] },
+      { value: 'gyoza_l',   label: 'ぎょうざ だい',   zh: '餃子大份(6顆)', accept: ['ぎょうざだいをください', 'ぎょうざだいください', 'ぎょうざだい'] },
+      { value: 'karaage',   label: 'からあげ',       zh: '唐揚炸雞',     accept: ['からあげをください', 'からあげください', 'からあげ'] },
+      { value: 'ajitama',   label: 'あじたま',       zh: '溏心滷蛋',     accept: ['あじたまをください', 'あじたまください', 'あじたま'] },
+      { value: 'chashudon', label: 'ちゃーしゅーどん', zh: '叉燒飯',     accept: ['ちゃーしゅーどんをください', 'ちゃーしゅーどんください', 'ちゃーしゅーどん'] },
+      { value: 'edamame',   label: 'えだまめ',       zh: '鹽味毛豆',     accept: ['えだまめをください', 'えだまめください', 'えだまめ'] },
+    ],
+    options: [
+      { kana: 'ぎょうざ しょう を ください',   zh: '請給我餃子（小份 3 顆）', correct: true, orderValue: 'gyoza_s',   orderLabel: 'ぎょうざ しょう' },
+      { kana: 'ぎょうざ だい を ください',     zh: '請給我餃子（大份 6 顆）', correct: true, orderValue: 'gyoza_l',   orderLabel: 'ぎょうざ だい' },
+      { kana: 'からあげ を ください',         zh: '請給我唐揚炸雞',          correct: true, orderValue: 'karaage',   orderLabel: 'からあげ' },
+      { kana: 'あじたま を ください',         zh: '請給我溏心滷蛋',          correct: true, orderValue: 'ajitama',   orderLabel: 'あじたま' },
+      { kana: 'ちゃーしゅーどん を ください', zh: '請給我叉燒飯',            correct: true, orderValue: 'chashudon', orderLabel: 'ちゃーしゅーどん' },
+      { kana: 'えだまめ を ください',         zh: '請給我鹽味毛豆',          correct: true, orderValue: 'edamame',   orderLabel: 'えだまめ' },
+    ],
+  },
+
+  // === 第 5 關：柴犬店長問配料客製化（蔥、豆芽菜、大蒜、辣椒陷阱） ===
+  {
+    id: 'shiba-toppings',
+    actTitle: '第 5 關｜配料客製化（小心辣椒陷阱！）',
+    location: 'inside',
+    type: 'shiba-order',
+    showPreview: true,
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'armsCrossed',
+    npcKana: 'ねぎ と もやし と にんにく は おおめ に しますか？ それとも とうがらし たっぷり の げきから に しますか？',
+    npcZh: '蔥、豆芽菜和大蒜要多一點嗎？還是要加滿辣椒的超激辣呢？（注意別點到「げきから 超激辣」！）',
+    npcPitch: 0.85,
+    sampleAnswerKana: 'ねぎ と もやし おおめ、からい の は なし で',
+    sampleAnswerZh: '蔥和豆芽菜多一點，不要辣',
+    acceptSpeech: [
+      'ねぎともやしおおめからいのはなしで',
+      'ねぎおおめからいのはなし',
+      'にんにくありからいのはなし',
+      'ねぎともやしおおめおねがいします',
+      'からいのはなしで',
+      'ねぎおおめ',
+      'もやしおおめ',
+      'にんにくすこし',
+    ],
+    dangerSpeech: ['げきから', 'とうがらしおおめ', 'すごくからい', 'からいのおおめ'],
+    options: [
+      { kana: 'ねぎ と もやし おおめ、からい の は なし で', zh: '蔥跟豆芽菜多一點，不要辣', correct: true },
+      { kana: 'にんにく すこし、ねぎ おおめ で おねがいします', zh: '大蒜少一點，蔥多一點拜託了', correct: true },
+      { kana: 'とうがらし おおめ、げきから で！', zh: '辣椒加爆，來碗超激辣！', correct: false, isSpicyTrap: true },
+    ],
+  },
+
+  // === 第 6 關：你點的拉麵＋餃子／小菜上桌！享用完走出店門 ===
+  {
+    id: 'enjoy-ramen',
+    actTitle: '第 6 關｜熱騰騰上菜！享用完走出店門',
+    location: 'inside',
+    type: 'eat-clear',
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'welcome',
+    npcKana: 'おまたせ しました！ {BROTH} と {SIDE} です！ ゆっくり めしあがれ！',
+    npcZh: '久等了！你點的【{BROTH_ZH}】和【{SIDE_ZH}】上桌囉！請慢用！（看看吧台上你點的餐點，吃飽就走出店門吧！）',
+    npcPitch: 0.88,
+  },
+
+  // === 第 7 關：店外遇見貓頭番長（無俚頭對話 1：來自台灣） ===
+  {
+    id: 'bancho-taiwan',
+    actTitle: '第 7 關｜店門外遇見貓頭番長（1/2）',
+    location: 'outside',
+    speaker: '貓頭番長',
+    speakerId: 'bancho',
+    npcAnim: 'point',
+    npcKana: 'おい！ そこの おまえ！ ポケット に にぼし を かくしてる だろ！？ にゃー！ いったい どこ から きたんだ！？',
+    npcZh: '喂！那邊的傢伙！你口袋裡偷藏了小魚乾對吧！？喵！你到底是從哪裡來的！？（告訴他你「來自台灣」！）',
+    npcPitch: 0.78,
+    sampleAnswerKana: 'たいわん から きました',
+    sampleAnswerZh: '我來自台灣',
+    acceptSpeech: ['たいわんからきました', 'わたしはたいわんからきました', 'たいわんです'],
+    options: [
+      { kana: 'たいわん から きました', zh: '我來自台灣', correct: true },
+      { kana: 'にぼし の ほし から きました', zh: '我來自小魚乾星球', correct: false, wrongMsg: '貓頭番長愣住：「少唬爛！認真回答我你從哪裡來的！」' },
+      { kana: 'ラーメン が すき です', zh: '我喜歡拉麵', correct: false, wrongMsg: '貓頭番長：「我又沒問你喜不喜歡拉麵！問你從哪裡來啦！」' },
+    ],
+  },
+
+  // === 第 8 關：貓頭番長（無俚頭對話 2：想去找傻瓜城主） ===
+  {
+    id: 'bancho-lord',
+    actTitle: '第 8 關｜店門外遇見貓頭番長（2/2）',
+    location: 'outside',
+    speaker: '貓頭番長',
+    speakerId: 'bancho',
+    npcAnim: 'swagger',
+    npcKana: 'なに！？ たいわん から！？ すごい な！ じゃあ なんで こんな ところ に いるんだ？ だれ に あいたい んだ？',
+    npcZh: '什麼！？從台灣來的！？好厲害啊！那你為什麼在這裡？你想見誰啊？（告訴他你「想見傻瓜城主」！）',
+    npcPitch: 0.8,
+    sampleAnswerKana: 'ばか とのさま に あいたい です',
+    sampleAnswerZh: '我想見傻瓜城主',
+    acceptSpeech: ['ばかとのさまにあいたいです', 'ばかとのさまにあいたい', 'とのさまにあいたいです'],
+    options: [
+      { kana: 'ばか とのさま に あいたい です', zh: '我想見傻瓜城主', correct: true },
+      { kana: 'ねこ に なりたい です', zh: '我想變成一隻貓', correct: false, wrongMsg: '貓頭番長：「想變貓要排隊啦！說出你要找誰！」' },
+      { kana: 'もう いっぱい たべたい です', zh: '我想再吃一碗', correct: false, wrongMsg: '貓頭番長：「你剛才不是才吃飽出來嗎！你要去找誰啦！」' },
+    ],
+  },
+
+  // === 第 9 關：任務成功！全員店門口跳「傻瓜舞」！ ===
+  {
+    id: 'finale-dance',
+    actTitle: '🎉 任務成功｜全員店門口大跳傻瓜舞！',
+    location: 'finale',
+    type: 'finale',
+    speaker: '搞笑禿頭城主 ＆ 全體夥伴',
+    speakerId: 'lord',
+    npcAnim: 'laugh',
+    npcKana: 'わっはっは！ たいわん から ようこそ！ みんな で バカおどり だー！ おめでとう！',
+    npcZh: '哇哈哈哈哈！歡迎從台灣遠道而來！大家一起跳傻瓜舞啦！恭喜過關！！',
+    npcPitch: 0.95,
+  },
+];
+
+
+// === 3D First-Person Ramen World ===
+/**
+ * 3D 第一人稱拉麵店場景、店外街道、料理道具與全員「傻瓜舞」引擎 (scene.js)
+ */
+/** 製作簡易 Canvas 日文字牌貼圖（暖簾／菜單／招牌） */
+function makeSignTexture(lines, bgHex, fgHex, borderHex = '#f59e0b') {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = bgHex;
+  g.fillRect(0, 0, c.width, c.height);
+  g.strokeStyle = borderHex;
+  g.lineWidth = 10;
+  g.strokeRect(12, 12, c.width - 24, c.height - 24);
+  g.fillStyle = fgHex;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  lines.forEach((txt, i) => {
+    g.font = i === 0 ? 'bold 74px "Microsoft JhengHei", sans-serif' : 'bold 42px "Microsoft JhengHei", sans-serif';
+    g.fillText(txt, c.width / 2, (c.height / (lines.length + 1)) * (i + 1));
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/** 製作日式拉麵店「直式木札菜單牌 (木札メニュー)」高解析貼圖 */
+function makeWoodenPlaqueTexture(item) {
+  const c = document.createElement('canvas');
+  c.width = 180;
+  c.height = 512;
+  const g = c.getContext('2d');
+
+  // 檜木暖底色＋淡木紋
+  const grad = g.createLinearGradient(0, 0, c.width, c.height);
+  grad.addColorStop(0, '#f3d5a5');
+  grad.addColorStop(0.5, '#e6be82');
+  grad.addColorStop(1, '#d8a966');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, c.width, c.height);
+
+  g.strokeStyle = 'rgba(120, 70, 28, 0.14)';
+  g.lineWidth = 2;
+  for (let x = 14; x < c.width; x += 18) {
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 4, c.height); g.stroke();
+  }
+
+  // 外框與頂部紅印標籤
+  g.strokeStyle = '#5c3416';
+  g.lineWidth = 10;
+  g.strokeRect(8, 8, c.width - 16, c.height - 16);
+
+  // 頂部分類小圓印（麵 / 品）
+  g.fillStyle = item.group === 'ramen' ? '#b91c1c' : '#1d4ed8';
+  g.beginPath(); g.arc(c.width / 2, 46, 22, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fffbeb';
+  g.font = 'bold 24px "Microsoft JhengHei", sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(item.group === 'ramen' ? '麺' : '品', c.width / 2, 47);
+
+  // 直書日文假名
+  const chars = Array.from(item.vertical);
+  const startY = 96;
+  const availH = 295;
+  const step = Math.min(46, availH / Math.max(chars.length, 1));
+  g.fillStyle = '#1f1208';
+  g.font = `bold ${chars.length > 5 ? 36 : 42}px "Yu Gothic", "Microsoft JhengHei", sans-serif`;
+  chars.forEach((ch, idx) => {
+    const y = startY + idx * step + step * 0.45;
+    if (ch === 'ー') {
+      g.save();
+      g.translate(c.width / 2, y);
+      g.rotate(Math.PI / 2);
+      g.fillText('ー', 0, 0);
+      g.restore();
+    } else {
+      g.fillText(ch, c.width / 2, y);
+    }
+  });
+
+  // 底部中文副標＋日幣價錢
+  g.fillStyle = '#7c2d12';
+  g.font = 'bold 21px "Microsoft JhengHei", sans-serif';
+  g.fillText(item.sub, c.width / 2, 428);
+
+  g.fillStyle = '#991b1b';
+  g.font = 'bold 24px "Segoe UI", sans-serif';
+  g.fillText(item.price, c.width / 2, 468);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenuClick = null) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.38;
+  containerEl.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x28202c);
+  scene.fog = new THREE.FogExp2(0x28202c, 0.016);
+
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.08, 90);
+
+  // === 明亮溫暖的日式拉麵屋與夜市燈籠燈光 ===
+  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x6e5544, 1.55));
+
+  const shopLight = new THREE.PointLight(0xffcb7d, 8.2, 18, 1.2);
+  shopLight.position.set(0, 3.3, 0.9);
+  shopLight.castShadow = true;
+  scene.add(shopLight);
+
+  const frontFill = new THREE.PointLight(0xfff0d8, 4.0, 12, 1.3);
+  frontFill.position.set(0, 2.2, 2.3);
+  scene.add(frontFill);
+
+  const counterKey = new THREE.DirectionalLight(0xfff6e8, 2.1);
+  counterKey.position.set(2.8, 5.2, 4.0);
+  scene.add(counterKey);
+
+  const streetLight = new THREE.PointLight(0xffba66, 8.8, 22, 1.2);
+  streetLight.position.set(0, 4.0, 7.8);
+  scene.add(streetLight);
+
+  const partyLight = new THREE.PointLight(0xf472b6, 0, 20, 1.1);
+  partyLight.position.set(0, 4.4, 8.4);
+  scene.add(partyLight);
+
+  const spicyLight = new THREE.PointLight(0xff1e00, 0, 6, 1.4);
+  spicyLight.position.set(0, 1.45, 1.15);
+  scene.add(spicyLight);
+
+  // === 1. 明亮溫暖木質拉麵店內部場景 (z: -2.2 ~ 3.5) ===
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0xc89056, roughness: 0.65 });
+  const darkWood = new THREE.MeshStandardMaterial({ color: 0x6b4428, roughness: 0.72 });
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x9e846a, roughness: 0.82 });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x52453d, roughness: 0.82 });
+  const redCloth = new THREE.MeshStandardMaterial({ color: 0xd12626, roughness: 0.72 });
+  const lanternMat = new THREE.MeshStandardMaterial({ color: 0xffe29e, emissive: 0xff942e, emissiveIntensity: 1.0, roughness: 0.35 });
+
+  // 地面（貫穿店內與店外街道）
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 28), floorMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(0, 0, 5);
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // 店內背牆與左右牆
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.4, 4.2, 0.25), wallMat);
+  backWall.position.set(0, 2.1, -2.0);
+  scene.add(backWall);
+
+  for (const s of [-1, 1]) {
+    const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.2, 5.8), wallMat);
+    sideWall.position.set(s * 4.1, 2.1, 0.8);
+    scene.add(sideWall);
+  }
+
+  // 拉麵吧台木桌（玩家坐在 z=2.35 看向吧台 z=0.95）
+  const counterTop = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.12, 0.92), woodMat);
+  counterTop.position.set(0, 0.94, 0.95);
+  counterTop.castShadow = true;
+  counterTop.receiveShadow = true;
+  scene.add(counterTop);
+
+  const counterBase = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.9, 0.75), darkWood);
+  counterBase.position.set(0, 0.45, 0.92);
+  scene.add(counterBase);
+
+  // === 真正的日式拉麵店牆上「直式木札菜單排」（9 塊可點擊聽日文發音！） ===
+  const menuRail = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 0.14), darkWood);
+  menuRail.position.set(0, 2.95, -1.84);
+  scene.add(menuRail);
+
+  const plaqueMeshes = [];
+  const plaqueCount = wallMenuItems.length;
+  const plaqueSpacing = 0.54;
+  const startX = -((plaqueCount - 1) * plaqueSpacing) / 2;
+
+  wallMenuItems.forEach((item, idx) => {
+    const tex = makeWoodenPlaqueTexture(item);
+    const pMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.22, 0.05), pMat);
+    plaque.position.set(startX + idx * plaqueSpacing, 2.38, -1.82);
+    plaque.userData = { menuItem: item, baseZ: -1.82, baseY: 2.38, pop: 0 };
+    scene.add(plaque);
+    plaqueMeshes.push(plaque);
+  });
+
+  // 店內紅暖簾（懸掛在更上方，絕不遮擋牆上木札菜單）
+  for (let i = -2; i <= 2; i++) {
+    const noren = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.45, 0.04), redCloth);
+    noren.position.set(i * 1.05, 3.35, 0.7);
+    scene.add(noren);
+  }
+
+  // 店內暖光燈籠（掛在兩側不擋菜單）
+  for (const lx of [-2.85, 2.85]) {
+    const lant = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.55, 14), lanternMat);
+    lant.position.set(lx, 2.85, 0.4);
+    scene.add(lant);
+  }
+
+  // === 2. 拉麵店門面與夜晚街道 (z: 3.6 ~ 14) ===
+  const facadeGroup = new THREE.Group();
+  facadeGroup.position.set(0, 0, 3.9);
+  scene.add(facadeGroup);
+
+  const facadeWall = new THREE.Mesh(new THREE.BoxGeometry(8.4, 4.2, 0.3), darkWood);
+  facadeWall.position.set(0, 2.1, 0);
+  facadeGroup.add(facadeWall);
+
+  // 店門暖光玻璃窗
+  const doorGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.8, 2.3),
+    new THREE.MeshBasicMaterial({ color: 0xffc777 })
+  );
+  doorGlow.position.set(0, 1.25, 0.16);
+  facadeGroup.add(doorGlow);
+
+  // 店門口大招牌「柴犬拉麵屋」
+  const signTex = makeSignTexture(['🐕 柴犬ラーメン屋', 'らっしゃいませ！'], '#7f1d1d', '#fef08a', '#facc15');
+  const shopSign = new THREE.Mesh(
+    new THREE.BoxGeometry(4.2, 1.1, 0.16),
+    new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.45 })
+  );
+  shopSign.position.set(0, 3.35, 0.28);
+  facadeGroup.add(shopSign);
+
+  // 店外門口大紅暖簾與成對紅燈籠
+  for (let i = -1; i <= 1; i++) {
+    const outNoren = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.75, 0.05), redCloth);
+    outNoren.position.set(i * 0.94, 2.35, 0.3);
+    facadeGroup.add(outNoren);
+  }
+  for (const sx of [-2.4, 2.4]) {
+    const outLant = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 14), lanternMat);
+    outLant.position.set(sx, 2.55, 0.45);
+    facadeGroup.add(outLant);
+  }
+
+  // 夜晚星空微光點
+  const starPos = [];
+  for (let i = 0; i < 120; i++) {
+    starPos.push((Math.random() - 0.5) * 28, 4.5 + Math.random() * 8, 2 + Math.random() * 14);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff7d6, size: 0.08 })));
+
+  // === 3. 吧台動態道具（菜單、美味拉麵、超恐怖地獄辣拉麵、生氣空碗筷） ===
+  const propsGroup = new THREE.Group();
+  propsGroup.position.set(0, 1.0, 1.05);
+  scene.add(propsGroup);
+
+  // 道具 A：桌上小菜單立牌
+  const propMenu = new THREE.Group();
+  const smallMenuTex = makeSignTexture(['お品書き', 'ラーメン・ぎょうざ・小菜'], '#3b2112', '#fde68a', '#d97706');
+  const menuCard = new THREE.Mesh(
+    new THREE.BoxGeometry(0.44, 0.3, 0.03),
+    new THREE.MeshStandardMaterial({ map: smallMenuTex, roughness: 0.5 })
+  );
+  menuCard.position.set(-0.55, 0.15, 0);
+  menuCard.rotation.x = -0.22;
+  propMenu.add(menuCard);
+  propMenu.visible = false;
+  propsGroup.add(propMenu);
+
+  // 道具 B：美味特製拉麵（湯頭顏色會隨你點的 醬油 / 味噌 / 豚骨 改變！）
+  const propDelicious = new THREE.Group();
+  const bowlMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.3 });
+  const redRim = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+  const whitePlateMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
+  const soupMat = new THREE.MeshStandardMaterial({ color: 0xe6a135, roughness: 0.25 });
+
+  propDelicious.add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.12, 0.16, 20), bowlMat));
+  const soupDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 20), soupMat);
+  soupDisk.position.y = 0.07;
+  propDelicious.add(soupDisk);
+  const chashu = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 14), new THREE.MeshStandardMaterial({ color: 0xa4573c }));
+  chashu.position.set(-0.07, 0.09, 0.02);
+  propDelicious.add(chashu);
+  const egg = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardMaterial({ color: 0xfef08a }));
+  egg.scale.set(1, 0.5, 1.2);
+  egg.position.set(0.08, 0.09, -0.02);
+  propDelicious.add(egg);
+  // 蔥花裝飾
+  const scallionMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.55 });
+  for (const [sx, sz] of [[0, 0.05], [0.03, 0.08], [-0.03, -0.05], [0.02, -0.02]]) {
+    const sc = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.015, 0.025), scallionMat);
+    sc.position.set(sx, 0.09, sz);
+    propDelicious.add(sc);
+  }
+  for (const cz of [0.23, 0.27]) {
+    const chop = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.014, 0.014), woodMat);
+    chop.position.set(0, 0.01, cz);
+    propDelicious.add(chop);
+  }
+  propDelicious.position.set(-0.22, 0.08, 0);
+  propDelicious.visible = false;
+  propsGroup.add(propDelicious);
+
+  // === 客製上菜：6 種 3D 餃子(小/大)與小菜道具（放在拉麵旁邊 x = +0.34） ===
+  const sideDishContainer = new THREE.Group();
+  sideDishContainer.position.set(0.34, 0.01, 0.02);
+  propsGroup.add(sideDishContainer);
+
+  const gyozaMat = new THREE.MeshStandardMaterial({ color: 0xf3d08b, roughness: 0.55 });
+  const gyozaSear = new THREE.MeshStandardMaterial({ color: 0xa45724, roughness: 0.65 });
+  const soyDipMat = new THREE.MeshStandardMaterial({ color: 0x2a1208, roughness: 0.2 });
+
+  function makeGyozaPlate(count) {
+    const g = new THREE.Group();
+    const plateW = count > 3 ? 0.44 : 0.34;
+    const plateD = count > 3 ? 0.26 : 0.18;
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(plateW, 0.025, plateD), whitePlateMat);
+    plate.position.y = 0.012;
+    g.add(plate);
+    const cols = count > 3 ? 3 : count;
+    const rows = count > 3 ? 2 : 1;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const dum = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), gyozaMat);
+        dum.scale.set(1.25, 0.72, 0.68);
+        const x = (c - (cols - 1) / 2) * 0.12;
+        const z = (r - (rows - 1) / 2) * 0.09;
+        dum.position.set(x, 0.05, z);
+        g.add(dum);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.01, 0.04), gyozaSear);
+        top.position.set(x, 0.082, z);
+        g.add(top);
+      }
+    }
+    // 沾醬小碟
+    const dip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.022, 14), whitePlateMat);
+    dip.position.set(plateW / 2 + 0.07, 0.011, 0.02);
+    g.add(dip);
+    const soy = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.008, 14), soyDipMat);
+    soy.position.set(plateW / 2 + 0.07, 0.022, 0.02);
+    g.add(soy);
+    g.visible = false;
+    return g;
+  }
+
+  const sideProps = {
+    gyoza_s: makeGyozaPlate(3),
+    gyoza_l: makeGyozaPlate(6),
+    karaage: (() => {
+      const g = new THREE.Group();
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.022, 18), whitePlateMat);
+      plate.position.y = 0.011;
+      g.add(plate);
+      const fryMat = new THREE.MeshStandardMaterial({ color: 0xc27129, roughness: 0.78 });
+      const lemonMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
+      for (const [x, y, z] of [[-0.06, 0.06, 0.03], [0.06, 0.06, 0.04], [-0.04, 0.06, -0.06], [0.04, 0.10, -0.02]]) {
+        const k = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 0), fryMat);
+        k.scale.set(1.1, 0.8, 1.0);
+        k.position.set(x, y, z);
+        g.add(k);
+      }
+      const lemon = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 10, 1, false, 0, Math.PI), lemonMat);
+      lemon.position.set(0.10, 0.04, -0.05);
+      lemon.rotation.z = 0.4;
+      g.add(lemon);
+      g.visible = false;
+      return g;
+    })(),
+    ajitama: (() => {
+      const g = new THREE.Group();
+      const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.10, 0.022, 16), bowlMat);
+      saucer.position.y = 0.011;
+      g.add(saucer);
+      const yolkMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x7c2d12, emissiveIntensity: 0.25, roughness: 0.3 });
+      for (const sx of [-0.05, 0.05]) {
+        const half = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 10), whitePlateMat);
+        half.scale.set(0.95, 0.55, 1.25);
+        half.position.set(sx, 0.04, 0);
+        g.add(half);
+        const yolk = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), yolkMat);
+        yolk.scale.set(1, 0.5, 1.1);
+        yolk.position.set(sx, 0.062, 0);
+        g.add(yolk);
+      }
+      g.visible = false;
+      return g;
+    })(),
+    chashudon: (() => {
+      const g = new THREE.Group();
+      const donBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.08, 0.12, 16), redRim);
+      donBowl.position.y = 0.06;
+      g.add(donBowl);
+      const rice = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 10), whitePlateMat);
+      rice.scale.set(1, 0.45, 1);
+      rice.position.y = 0.11;
+      g.add(rice);
+      const meatMat = new THREE.MeshStandardMaterial({ color: 0x9a4a2e, roughness: 0.55 });
+      for (const [x, z, r] of [[-0.05, 0.02, 0.25], [0.05, 0.03, -0.25], [0, -0.05, 0.1]]) {
+        const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.015, 12), meatMat);
+        sl.position.set(x, 0.155, z);
+        sl.rotation.z = r;
+        g.add(sl);
+      }
+      g.visible = false;
+      return g;
+    })(),
+    edamame: (() => {
+      const g = new THREE.Group();
+      const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.06, 16), bowlMat);
+      dish.position.y = 0.03;
+      g.add(dish);
+      const podMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.5 });
+      for (let i = 0; i < 11; i++) {
+        const a = (i / 11) * Math.PI * 2;
+        const pod = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.055, 4, 8), podMat);
+        pod.position.set(Math.cos(a) * 0.06, 0.065 + (i % 3) * 0.016, Math.sin(a) * 0.06);
+        pod.rotation.set(0.7, a, 0.9);
+        g.add(pod);
+      }
+      g.visible = false;
+      return g;
+    })(),
+  };
+  Object.values(sideProps).forEach((sp) => sideDishContainer.add(sp));
+
+  // 道具 C：超恐怖地獄辣拉麵（發光岩漿湯＋尖刺紅辣椒＋毒煙方塊）
+  const propSpicy = new THREE.Group();
+  propSpicy.add(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.13, 0.18, 20), redRim));
+  const lavaSoup = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.22, 0.03, 20),
+    new THREE.MeshStandardMaterial({ color: 0xff1100, emissive: 0xff2200, emissiveIntensity: 1.4, roughness: 0.2 })
+  );
+  lavaSoup.position.y = 0.08;
+  propSpicy.add(lavaSoup);
+  const chiliMat = new THREE.MeshStandardMaterial({ color: 0xff0000, emissive: 0x990000, emissiveIntensity: 0.8 });
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2;
+    const ch = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.18, 6), chiliMat);
+    ch.position.set(Math.cos(a) * 0.11, 0.15, Math.sin(a) * 0.11);
+    ch.rotation.z = Math.cos(a) * 0.5;
+    ch.rotation.x = Math.sin(a) * 0.5;
+    propSpicy.add(ch);
+  }
+  const spicySmoke = [];
+  const smokeMat = new THREE.MeshBasicMaterial({ color: 0xff3b1f, transparent: true, opacity: 0.65 });
+  for (let i = 0; i < 6; i++) {
+    const sm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), smokeMat);
+    propSpicy.add(sm);
+    spicySmoke.push(sm);
+  }
+  propSpicy.position.y = 0.09;
+  propSpicy.visible = false;
+  propsGroup.add(propSpicy);
+
+  // 道具 D：生氣空碗筷（空空如也的碗＋斜插的筷子）
+  const propEmpty = new THREE.Group();
+  const emptyOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.11, 0.15, 20, 1, true), bowlMat);
+  const emptyBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 20), bowlMat);
+  emptyBottom.position.y = -0.065;
+  propEmpty.add(emptyOuter, emptyBottom);
+  for (const rot of [0.22, -0.18]) {
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.015, 0.015), woodMat);
+    ch.position.set(0.02, 0.09, 0);
+    ch.rotation.y = rot;
+    propEmpty.add(ch);
+  }
+  propEmpty.position.y = 0.08;
+  propEmpty.visible = false;
+  propsGroup.add(propEmpty);
+
+  // === 4. 載入 4 個微體素骨架角色 ===
+  const girl   = factories.ramenGirl();
+  const shiba  = factories.shibaManager();
+  const bancho = factories.catBancho();
+  const lord   = factories.baldLord();
+
+  scene.add(girl.root, shiba.root, bancho.root, lord.root);
+
+  // 預設站位：店內（女店員＋柴犬店長），店外（貓頭番長），城主待命
+  function placeForLocation(loc) {
+    if (loc === 'inside') {
+      girl.root.visible = true;
+      shiba.root.visible = true;
+      bancho.root.visible = false;
+      lord.root.visible = false;
+
+      girl.root.position.set(-1.12, 0, -0.25);
+      girl.root.rotation.set(0, 0.25, 0);
+      shiba.root.position.set(0.55, 0, -0.35);
+      shiba.root.rotation.set(0, -0.18, 0);
+    } else if (loc === 'outside') {
+      girl.root.visible = false;
+      shiba.root.visible = false;
+      bancho.root.visible = true;
+      lord.root.visible = false;
+
+      bancho.root.position.set(0, 0, 5.45);
+      bancho.root.rotation.set(0, 0, 0);
+    } else if (loc === 'finale') {
+      girl.root.visible = true;
+      shiba.root.visible = true;
+      bancho.root.visible = true;
+      lord.root.visible = true;
+
+      girl.root.position.set(-1.95, 0, 5.65);
+      girl.root.rotation.set(0, 0.2, 0);
+      shiba.root.position.set(-0.68, 0, 5.45);
+      shiba.root.rotation.set(0, 0.06, 0);
+      lord.root.position.set(0.68, 0, 5.45);
+      lord.root.rotation.set(0, -0.06, 0);
+      bancho.root.position.set(1.95, 0, 5.65);
+      bancho.root.rotation.set(0, -0.2, 0);
+    }
+  }
+
+  // === 5. 慶祝過關五彩紙花 ===
+  const confettiCount = 120;
+  const confettiMeshes = [];
+  const confettiColors = [0xff5ca8, 0xfacc15, 0x38bdf8, 0x4ade80, 0xf97316, 0xc084fc];
+  const confGeo = new THREE.BoxGeometry(0.08, 0.08, 0.015);
+  const confettiGroup = new THREE.Group();
+  confettiGroup.visible = false;
+  for (let i = 0; i < confettiCount; i++) {
+    const m = new THREE.Mesh(
+      confGeo,
+      new THREE.MeshBasicMaterial({ color: confettiColors[i % confettiColors.length] })
+    );
+    m.position.set((Math.random() - 0.5) * 6.5, 1.0 + Math.random() * 4.5, 4.5 + Math.random() * 3.5);
+    m.userData = { vy: 0.7 + Math.random() * 0.9, rx: Math.random() * 5, ry: Math.random() * 5 };
+    confettiGroup.add(m);
+    confettiMeshes.push(m);
+  }
+  scene.add(confettiGroup);
+
+  // === 6. 攝影機與狀態控制 ===
+  const camTarget = { pos: new THREE.Vector3(0, 1.62, 2.55), look: new THREE.Vector3(0, 1.32, -0.2) };
+  camera.position.copy(camTarget.pos);
+  const curLook = camTarget.look.clone();
+
+  let curLocation = 'inside';
+  let curSpeaker = 'girl';
+  let curProp = 'none';
+  let shakeTime = 0;
+  let pointerX = 0, pointerY = 0;
+  const animState = { girl: 'welcome', shiba: 'idle', bancho: 'swagger', lord: 'laugh' };
+
+  // === 牆上木札菜單 3D Raycaster 點擊互動 ===
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let hoveredPlaque = null;
+
+  function pickPlaque(clientX, clientY) {
+    if (curLocation !== 'inside' || plaqueMeshes.length === 0) return null;
+    const rect = renderer.domElement.getBoundingClientRect();
+    ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(plaqueMeshes, false);
+    return hits.length > 0 ? hits[0].object : null;
+  }
+
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hoveredPlaque = pickPlaque(e.clientX, e.clientY);
+    renderer.domElement.style.cursor = hoveredPlaque ? 'pointer' : 'default';
+  });
+
+  renderer.domElement.addEventListener('pointerdown', (e) => {
+    const hit = pickPlaque(e.clientX, e.clientY);
+    if (hit && hit.userData?.menuItem) {
+      hit.userData.pop = 1.0;
+      onWallMenuClick?.(hit.userData.menuItem);
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    // 僅滑鼠移動做輕微視角視差，避免手機觸控點按鈕時畫面亂晃
+    if (e.pointerType !== 'mouse') return;
+    pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  function updateCameraFraming() {
+    const isPortrait = camera.aspect < 0.92;
+    camera.fov = isPortrait ? 58 : 46;
+    camera.updateProjectionMatrix();
+
+    if (curLocation === 'inside') {
+      const zPull = isPortrait ? 1.05 : 0;
+      const yShift = isPortrait ? -0.28 : 0;
+      if (curSpeaker === 'menu') {
+        // 介紹菜單時稍微拉遠並微仰，讓一整排 9 塊日式直式木札菜單清楚入鏡可點擊！
+        camTarget.pos.set(0, 1.82, 3.35 + zPull);
+        camTarget.look.set(0, 2.05 + yShift, -1.8);
+      } else if (curSpeaker === 'girl') {
+        camTarget.pos.set(-0.22, 1.62, 2.75 + zPull);
+        camTarget.look.set(-0.52, 1.48 + yShift, -0.4);
+      } else if (curSpeaker === 'shiba') {
+        camTarget.pos.set(0.18, 1.66, 2.75 + zPull);
+        camTarget.look.set(0.25, 1.52 + yShift, -0.45);
+      } else {
+        camTarget.pos.set(0, 1.66, 2.85 + zPull);
+        camTarget.look.set(0, 1.45 + yShift, -0.4);
+      }
+    } else if (curLocation === 'outside') {
+      const zPull = isPortrait ? 1.5 : 0;
+      const yShift = isPortrait ? -0.35 : 0;
+      camTarget.pos.set(0, 1.68, 8.75 + zPull);
+      camTarget.look.set(0, 1.32 + yShift, 5.45);
+    } else if (curLocation === 'finale') {
+      const zPull = isPortrait ? 3.1 : 0;
+      const yShift = isPortrait ? -0.32 : 0;
+      camTarget.pos.set(0, 1.85, 10.65 + zPull);
+      camTarget.look.set(0, 1.25 + yShift, 5.45);
+    }
+  }
+
+  function setLocation(loc, focusSpeaker = null) {
+    curLocation = loc;
+    curSpeaker = focusSpeaker;
+    placeForLocation(loc);
+    confettiGroup.visible = (loc === 'finale');
+    partyLight.intensity = (loc === 'finale') ? 5.5 : 0;
+    updateCameraFraming();
+  }
+
+  function setProp(kind, order = null) {
+    curProp = kind;
+    propMenu.visible      = (kind === 'menu');
+    propDelicious.visible = (kind === 'delicious');
+    propSpicy.visible     = (kind === 'spicy');
+    propEmpty.visible     = (kind === 'empty');
+    spicyLight.intensity  = (kind === 'spicy') ? 6.5 : 0;
+
+    // 隱藏全部小菜，若為美味上菜則只顯示玩家真正點的那道餃子／小菜與對應湯頭顏色！
+    Object.values(sideProps).forEach((sp) => { sp.visible = false; });
+    if (kind === 'delicious' && order) {
+      const brothColors = { shoyu: 0x8a4218, miso: 0xc97324, tonkotsu: 0xf3e5c3 };
+      soupMat.color.setHex(brothColors[order.broth] || 0xe6a135);
+      if (order.side && sideProps[order.side]) {
+        sideProps[order.side].visible = true;
+      }
+    }
+    if (kind === 'spicy' || kind === 'empty') shakeTime = 0.85;
+  }
+
+  function setNpcAnim(who, mode) {
+    if (animState[who] !== undefined) animState[who] = mode;
+  }
+
+  /**
+   * 過關專屬：全員在拉麵店門口跳「傻瓜舞 (バカ踊り)」！
+   */
+  function applyFoolishDance(charObj, t, phaseOffset, baseY) {
+    const j = charObj.joints;
+    if (!j) return;
+    const w = t * 7.2 + phaseOffset;
+    const bounce = Math.abs(Math.sin(w));
+    const sway = Math.sin(w * 0.5);
+
+    if (j.Hips) {
+      j.Hips.position.y = baseY + bounce * 0.16;
+      j.Hips.rotation.set(0, sway * 0.35, sway * 0.16);
+    }
+    if (j.Lumbar1) j.Lumbar1.rotation.set(0.08 * bounce, -sway * 0.2, sway * 0.14);
+    if (j.Lumbar2) j.Lumbar2.rotation.set(-0.08 * bounce, sway * 0.25, -sway * 0.16);
+    if (j.Head)    j.Head.rotation.set(Math.sin(w) * 0.18, sway * 0.35, -sway * 0.28);
+
+    // 搞笑不對稱舉手搖擺（左高右低交替＋外展絕不撞頭）
+    if (j.LShoulder) j.LShoulder.rotation.set(0, -0.25, 0.35 + sway * 0.45);
+    if (j.LElbow)    j.LElbow.rotation.set(0, -0.2, 0.35 + Math.cos(w) * 0.35);
+    if (j.RShoulder) j.RShoulder.rotation.set(0, 0.25, -0.35 + sway * 0.45);
+    if (j.RElbow)    j.RElbow.rotation.set(0, 0.2, -0.35 + Math.cos(w) * 0.35);
+
+    // 搞笑外八跳步
+    if (j.LHip)  j.LHip.rotation.set(-bounce * 0.32, 0, 0.18);
+    if (j.LKnee) j.LKnee.rotation.x = bounce * 0.65;
+    if (j.RHip)  j.RHip.rotation.set(-bounce * 0.32, 0, -0.18);
+    if (j.RKnee) j.RKnee.rotation.x = bounce * 0.65;
+  }
+
+  function resize() {
+    const w = containerEl.clientWidth || window.innerWidth;
+    const h = containerEl.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    updateCameraFraming();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  placeForLocation('inside');
+  setLocation('inside', 'girl');
+
+  // === 主渲染迴圈 ===
+  let simTime = 0;
+  let last = performance.now();
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    simTime += dt;
+
+    // 攝影機平滑移動＋第一人稱輕微呼吸與滑鼠視角微調
+    const damp = 1 - Math.exp(-5.5 * dt);
+    const breathY = Math.sin(simTime * 1.8) * 0.02;
+    const goalPos = camTarget.pos.clone();
+    goalPos.x += pointerX * 0.14;
+    goalPos.y += breathY - pointerY * 0.08;
+    camera.position.lerp(goalPos, damp);
+
+    const goalLook = camTarget.look.clone();
+    goalLook.x += pointerX * 0.18;
+    goalLook.y -= pointerY * 0.12;
+    curLook.lerp(goalLook, damp);
+
+    if (shakeTime > 0) {
+      shakeTime = Math.max(0, shakeTime - dt);
+      const amp = shakeTime * 0.14;
+      camera.position.x += (Math.random() - 0.5) * amp;
+      camera.position.y += (Math.random() - 0.5) * amp;
+    }
+    camera.lookAt(curLook);
+
+    // 角色動畫
+    if (curLocation === 'finale') {
+      girl.animate(simTime, 'happy');
+      shiba.animate(simTime, 'welcome');
+      bancho.animate(simTime, 'swagger');
+      lord.animate(simTime, 'laugh');
+      applyFoolishDance(girl,   simTime, 0.0, 0.56);
+      applyFoolishDance(shiba,  simTime, 1.5, 0.68);
+      applyFoolishDance(lord,   simTime, 3.0, 0.66);
+      applyFoolishDance(bancho, simTime, 4.5, 0.78);
+
+      partyLight.color.setHSL((simTime * 0.25) % 1, 0.85, 0.6);
+
+      // 五彩紙花飄落
+      for (const m of confettiMeshes) {
+        m.position.y -= m.userData.vy * dt;
+        m.rotation.x += m.userData.rx * dt;
+        m.rotation.y += m.userData.ry * dt;
+        if (m.position.y < 0.05) m.position.y = 4.6 + Math.random() * 1.5;
+      }
+    } else {
+      if (girl.root.visible)   girl.animate(simTime, animState.girl);
+      if (shiba.root.visible)  shiba.animate(simTime, animState.shiba);
+      if (bancho.root.visible) bancho.animate(simTime, animState.bancho);
+      if (lord.root.visible)   lord.animate(simTime, animState.lord);
+    }
+
+    // 牆上木札菜單懸停微浮與點擊彈跳回饋
+    for (const p of plaqueMeshes) {
+      const hoverBoost = (p === hoveredPlaque) ? 0.08 : 0;
+      p.userData.pop = Math.max(0, p.userData.pop - dt * 3.5);
+      const targetZ = p.userData.baseZ + hoverBoost + p.userData.pop * 0.14;
+      p.position.z += (targetZ - p.position.z) * Math.min(1, dt * 14);
+    }
+
+    // 超恐怖地獄辣拉麵毒氣動態
+    if (curProp === 'spicy') {
+      spicySmoke.forEach((sm, i) => {
+        const p = (simTime * 1.2 + i * 0.17) % 1;
+        sm.position.set(Math.sin(simTime * 4 + i * 2) * 0.12, 0.14 + p * 0.42, Math.cos(simTime * 3 + i) * 0.12);
+        sm.rotation.set(simTime * 3, simTime * 2, 0);
+        sm.scale.setScalar(0.5 + Math.sin(p * Math.PI) * 1.1);
+      });
+    }
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(tick);
+
+  return { setLocation, setProp, setNpcAnim };
+}
+
+
+// === Game Controller ===
+/**
+ * 柴犬拉麵屋：日文點餐大冒險 — 遊戲主控狀態機 (game.js)
+ * 支援：3D 牆上木札菜單點擊發音、店員／柴犬店長聽懂點餐內容（湯頭＋餃子大小份／小菜）並 3D 實體出菜！
+ */
+const AVATARS = { girl: '👧', shiba: '🐕', bancho: '🐱', lord: '🏯' };
+
+const dom = {
+  worldWrap:       document.getElementById('worldWrap'),
+  damageFlash:     document.getElementById('damageFlash'),
+  startOverlay:    document.getElementById('startOverlay'),
+  btnStartGame:    document.getElementById('btnStartGame'),
+  topHud:          document.getElementById('topHud'),
+  stageTitle:      document.getElementById('stageTitle'),
+  hpHearts:        document.getElementById('hpHearts'),
+  rateSlider:      document.getElementById('rateSlider'),
+  rateVal:         document.getElementById('rateVal'),
+  btnToggleZh:     document.getElementById('btnToggleZh'),
+  btnMute:         document.getElementById('btnMute'),
+  npcBox:          document.getElementById('npcBox'),
+  npcAvatar:       document.getElementById('npcAvatar'),
+  speakerBadge:    document.getElementById('speakerBadge'),
+  btnSkipNpc:      document.getElementById('btnSkipNpc'),
+  npcKana:         document.getElementById('npcKana'),
+  npcZh:           document.getElementById('npcZh'),
+  playerBox:       document.getElementById('playerBox'),
+  btnReplayNpc:    document.getElementById('btnReplayNpc'),
+  recapSpeaker:    document.getElementById('recapSpeaker'),
+  recapKana:       document.getElementById('recapKana'),
+  previewStrip:    document.getElementById('previewStrip'),
+  previewChips:    document.getElementById('previewChips'),
+  feedbackBar:     document.getElementById('feedbackBar'),
+  actionArea:      document.getElementById('actionArea'),
+  voiceBar:        document.getElementById('voiceBar'),
+  btnListenSample: document.getElementById('btnListenSample'),
+  btnPracticeMic:  document.getElementById('btnPracticeMic'),
+  btnSubmitMic:    document.getElementById('btnSubmitMic'),
+  gameOverOverlay: document.getElementById('gameOverOverlay'),
+  gameOverIcon:    document.getElementById('gameOverIcon'),
+  gameOverTitle:   document.getElementById('gameOverTitle'),
+  gameOverDesc:    document.getElementById('gameOverDesc'),
+  btnRetry:        document.getElementById('btnRetry'),
+};
+
+const game = {
+  stageIdx: 0,
+  hp: 3,
+  maxHp: 3,
+  showZh: true,
+  locked: false,
+  phaseToken: 0,
+  order: {
+    broth: 'tonkotsu', brothLabel: 'とんこつ ラーメン', brothZh: '豚骨拉麵',
+    side: 'gyoza_s',   sideLabel: 'ぎょうざ しょう',     sideZh: '餃子小份(3顆)',
+  },
+};
+
+function showFeedback(text, kind = 'info') {
+  dom.feedbackBar.textContent = text;
+  dom.feedbackBar.className = `feedback-bar ${kind}`;
+  dom.feedbackBar.classList.remove('hidden');
+}
+
+function hideFeedback() {
+  dom.feedbackBar.classList.add('hidden');
+}
+
+// 點擊 3D 拉麵店牆上的任一塊木札菜單：立刻慢速朗讀發音並提示！
+const world = createRamenWorld(dom.worldWrap, window.__GAME_MODELS__, WALL_MENU_ITEMS, (item) => {
+  speakJapanese(item.say);
+  if (!dom.playerBox.classList.contains('hidden')) {
+    showFeedback(`🪵 牆上木札菜單：${item.kana}（${item.sub}・${item.price}）`, 'info');
+  }
+});
+
+function renderHp() {
+  dom.hpHearts.textContent = '❤️'.repeat(game.hp) + '🖤'.repeat(Math.max(0, game.maxHp - game.hp));
+}
+
+function triggerFlash() {
+  dom.damageFlash.classList.add('show');
+  setTimeout(() => dom.damageFlash.classList.remove('show'), 450);
+}
+
+function resolveText(str = '') {
+  return str
+    .replaceAll('{BROTH}',    game.order.brothLabel)
+    .replaceAll('{BROTH_ZH}', game.order.brothZh)
+    .replaceAll('{SIDE}',     game.order.sideLabel)
+    .replaceAll('{SIDE_ZH}',  game.order.sideZh);
+}
+
+function recordOrder(slot, value) {
+  const item = WALL_MENU_ITEMS.find((x) => x.id === value);
+  if (!item) return;
+  if (slot === 'broth') {
+    game.order.broth = item.id;
+    game.order.brothLabel = item.kana;
+    game.order.brothZh = item.sub;
+  } else if (slot === 'side') {
+    game.order.side = item.id;
+    game.order.sideLabel = item.kana;
+    game.order.sideZh = item.sub;
+  }
+}
+
+function triggerGameOver(reason) {
+  game.locked = true;
+  game.phaseToken++;
+  stopListening();
+  stopSpeaking();
+  stopDanceMusic();
+  dom.npcBox.classList.add('hidden');
+  dom.playerBox.classList.add('hidden');
+
+  if (reason === 'spicy') {
+    game.hp = 0;
+    renderHp();
+    world.setProp('spicy');
+    world.setNpcAnim('shiba', 'welcome');
+    playSpicyAlarm();
+    triggerFlash();
+    speakJapanese('げきから ラーメン です！ すごい からい よ！', { pitch: 0.85 });
+    dom.gameOverIcon.textContent = '🌶️🔥💀';
+    dom.gameOverTitle.textContent = '超恐怖地獄辣拉麵！辣到生命值歸零！';
+    dom.gameOverDesc.textContent = '你點到了滿滿辣椒的超激辣拉麵，整碗冒出紅黑毒氣，一口下去辣到 HP 瞬間歸零！下次記得說「からい の は なし（不要辣）」！';
+  } else {
+    game.hp = 0;
+    renderHp();
+    world.setProp('empty');
+    world.setNpcAnim('shiba', 'shake');
+    playAngrySlam();
+    triggerFlash();
+    speakJapanese('もう いい！ から の どんぶり だ！', { pitch: 0.78 });
+    dom.gameOverIcon.textContent = '😠🥣🥢';
+    dom.gameOverTitle.textContent = '柴犬店長生氣了！給你一副空碗筷！';
+    dom.gameOverDesc.textContent = '答錯太多次，柴犬店長氣到砰一聲把空碗筷拍在吧台上！先多按幾次「🔊 聽發音」與「🎙️ 練習唸唸看」再來挑戰吧！';
+  }
+
+  setTimeout(() => dom.gameOverOverlay.classList.remove('hidden'), 1100);
+}
+
+function handleWrongAnswer(msg, isSpicyTrap = false) {
+  if (isSpicyTrap) {
+    triggerGameOver('spicy');
+    return;
+  }
+  game.hp = Math.max(0, game.hp - 1);
+  renderHp();
+  playWrong();
+  triggerFlash();
+  showFeedback(`❌ ${msg || '不太對喔！先聽一次示範回答再試試看！'}（剩餘生命 ${game.hp}）`, 'bad');
+
+  if (game.hp <= 0) {
+    triggerGameOver('empty');
+  }
+}
+
+function advanceStage(successText, npcConfirmKana = null, npcPitch = 0.88) {
+  game.locked = true;
+  playSuccess();
+  showFeedback(`✅ ${successText}`, 'ok');
+  if (npcConfirmKana) {
+    speakJapanese(npcConfirmKana, { pitch: npcPitch });
+  }
+  setTimeout(() => {
+    game.locked = false;
+    loadStage(game.stageIdx + 1);
+  }, npcConfirmKana ? 1850 : 1150);
+}
+
+function renderPreviewStrip(show) {
+  dom.previewStrip.classList.toggle('hidden', !show);
+  if (!show) return;
+  dom.previewChips.innerHTML = SHIBA_PREVIEW_WORDS.map((w, i) =>
+    `<button class="preview-chip" data-idx="${i}" type="button">🔊 ${w.kana}<small>${w.zh}</small></button>`
+  ).join('');
+  dom.previewChips.querySelectorAll('.preview-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const w = SHIBA_PREVIEW_WORDS[Number(btn.dataset.idx)];
+      speakJapanese(w.say);
+    });
+  });
+}
+
+function showPlayerTurn(st) {
+  dom.npcBox.classList.add('hidden');
+  dom.playerBox.classList.remove('hidden');
+
+  dom.recapSpeaker.textContent = `${st.speaker}：`;
+  dom.recapKana.textContent = resolveText(st.npcKana);
+  renderPreviewStrip(Boolean(st.showPreview));
+
+  const isQA = !st.type || st.type === 'shiba-order';
+  dom.voiceBar.classList.toggle('hidden', !isQA);
+  dom.actionArea.innerHTML = '';
+
+  if (st.type === 'menu-study') {
+    const buildVocabRow = (v) => {
+      const card = document.createElement('div');
+      card.className = 'vocab-card';
+      card.innerHTML = `
+        <button class="vocab-listen" type="button" title="點我聽慢速日文發音">
+          <strong>🔊 ${v.kana}</strong>
+          <span>${v.sub}・${v.price}</span>
+        </button>
+        <button class="vocab-mic" type="button" title="複誦練習看正確率">🎙️ 複誦</button>
+      `;
+      card.querySelector('.vocab-listen').addEventListener('click', () => {
+        speakJapanese(v.say);
+        showFeedback(`🎧 聆聽練習：${v.kana}（${v.sub} ${v.price}）— 也可以直接點上方 3D 牆面木牌！`, 'info');
+      });
+      card.querySelector('.vocab-mic').addEventListener('click', () => {
+        showFeedback(`🎙️ 請跟著唸出：「${v.kana}」...`, 'info');
+        startListening({
+          onResult(alts) {
+            const best = alts.map((a) => ({ raw: a, ...evaluateSpeech(a, v.accept) })).sort((a, b) => b.accuracy - a.accuracy)[0];
+            if (best.passed) {
+              playSuccess();
+              showFeedback(`🎉 複誦過關！你唸了「${best.raw}」— 正確率 ${best.accuracy}%（≥80%）`, 'ok');
+            } else {
+              showFeedback(`🎙️ 你唸了「${best.raw}」— 正確率 ${best.accuracy}%，再按一次 🔊 聽清楚試試看！`, 'info');
+            }
+          },
+          onError(msg) { showFeedback(`⚠️ ${msg}`, 'info'); },
+        });
+      });
+      return card;
+    };
+
+    const cols = document.createElement('div');
+    cols.className = 'menu-columns';
+
+    const colRamen = document.createElement('div');
+    colRamen.className = 'menu-col';
+    colRamen.innerHTML = `<div class="menu-col-title">🍜 拉麵湯頭（也可直接點牆上木牌）</div>`;
+    WALL_MENU_ITEMS.filter((x) => x.group === 'ramen').forEach((v) => colRamen.appendChild(buildVocabRow(v)));
+
+    const colSide = document.createElement('div');
+    colSide.className = 'menu-col';
+    colSide.innerHTML = `<div class="menu-col-title">🥟 餃子（小／大）＆ 拉麵店小菜</div>`;
+    WALL_MENU_ITEMS.filter((x) => x.group === 'side').forEach((v) => colSide.appendChild(buildVocabRow(v)));
+
+    cols.append(colRamen, colSide);
+    dom.actionArea.appendChild(cols);
+
+    const cta = document.createElement('div');
+    cta.className = 'cta-center';
+    cta.innerHTML = `<button id="btnReadyOrder" class="big-red-btn" type="button">🔴 練習完畢！按下紅色按鍵開始點餐</button>`;
+    cta.querySelector('#btnReadyOrder').addEventListener('click', () => {
+      playSuccess();
+      loadStage(game.stageIdx + 1);
+    });
+    dom.actionArea.appendChild(cta);
+    return;
+  }
+
+  if (st.type === 'eat-clear') {
+    const cta = document.createElement('div');
+    cta.className = 'cta-center';
+    cta.innerHTML = `<button id="btnGoOut" class="big-red-btn" type="button">😋 吃飽了！拉開門走出拉麵店</button>`;
+    cta.querySelector('#btnGoOut').addEventListener('click', () => {
+      playDoorBell();
+      loadStage(game.stageIdx + 1);
+    });
+    dom.actionArea.appendChild(cta);
+    return;
+  }
+
+  if (st.type === 'finale') {
+    const cta = document.createElement('div');
+    cta.className = 'cta-center';
+    cta.innerHTML = `<button id="btnPlayAgain" class="big-red-btn" type="button">🎉 恭喜過關！再玩一次</button>`;
+    cta.querySelector('#btnPlayAgain').addEventListener('click', restartGame);
+    dom.actionArea.appendChild(cta);
+    return;
+  }
+
+  // 一般問答 / 柴犬店長點餐
+  const grid = document.createElement('div');
+  grid.className = 'option-grid';
+  (st.options || []).forEach((opt) => {
+    const row = document.createElement('div');
+    row.className = 'option-row';
+    row.innerHTML = `
+      <button class="opt-listen" type="button" title="先聽這句日文怎麼唸">🔊</button>
+      <button class="opt-pick" type="button">
+        <span class="opt-kana">${opt.kana}</span>
+        <span class="opt-zh ${game.showZh ? '' : 'hidden'}">${opt.zh}</span>
+      </button>
+    `;
+    row.querySelector('.opt-listen').addEventListener('click', () => speakJapanese(opt.kana));
+    row.querySelector('.opt-pick').addEventListener('click', () => {
+      if (game.locked) return;
+      if (opt.correct) {
+        if (st.orderSlot && opt.orderValue) {
+          recordOrder(st.orderSlot, opt.orderValue);
+          advanceStage(
+            `店長聽懂了！已記錄【${opt.zh}】`,
+            `${opt.orderLabel} ですね！ わかりました！`,
+            st.npcPitch || 0.86
+          );
+        } else {
+          speakJapanese(opt.kana);
+          advanceStage(`答對了！「${opt.kana}」`);
+        }
+      } else {
+        speakJapanese(opt.kana);
+        handleWrongAnswer(opt.wrongMsg, Boolean(opt.isSpicyTrap));
+      }
+    });
+    grid.appendChild(row);
+  });
+  dom.actionArea.appendChild(grid);
+}
+
+function loadStage(idx) {
+  stopListening();
+  stopSpeaking();
+  hideFeedback();
+
+  const token = ++game.phaseToken;
+  game.stageIdx = idx;
+  const st = STAGES[idx];
+  if (!st) return;
+
+  dom.stageTitle.textContent = st.actTitle;
+  const camFocus = st.id === 'menu-practice' ? 'menu' : st.speakerId;
+  world.setLocation(st.location, camFocus);
+  if (st.speakerId && st.npcAnim) world.setNpcAnim(st.speakerId, st.npcAnim);
+
+  if (st.id === 'ask-menu') world.setProp('none');
+  else if (st.id === 'menu-practice') world.setProp('menu');
+  else if (st.id === 'enjoy-ramen') world.setProp('delicious', game.order);
+  else if (st.location !== 'inside') world.setProp('none');
+
+  if (st.type === 'finale') startDanceMusic();
+
+  const spokenKana = resolveText(st.npcKana);
+  const spokenZh = resolveText(st.npcZh);
+
+  dom.playerBox.classList.add('hidden');
+  dom.npcBox.classList.remove('hidden');
+  dom.npcAvatar.textContent = AVATARS[st.speakerId] || '💬';
+  dom.speakerBadge.textContent = st.speaker;
+  dom.npcKana.textContent = spokenKana;
+  dom.npcZh.textContent = spokenZh;
+  dom.npcZh.classList.toggle('hidden', !game.showZh);
+
+  speakJapanese(spokenKana, {
+    pitch: st.npcPitch || 1.0,
+    onEnd() {
+      if (token !== game.phaseToken) return;
+      setTimeout(() => {
+        if (token === game.phaseToken) showPlayerTurn(st);
+      }, 450);
+    },
+  });
+}
+
+function runMic(isOfficial) {
+  const st = STAGES[game.stageIdx];
+  if (!st || (!st.acceptSpeech && !st.choiceMatchers) || game.locked) return;
+
+  const btn = isOfficial ? dom.btnSubmitMic : dom.btnPracticeMic;
+  btn.classList.add('listening');
+  showFeedback(
+    isOfficial
+      ? `🔴 正式收音中！請大聲唸出日文（參考：${st.sampleAnswerKana}）...`
+      : `🎙️ 練習收音中（不扣血）！請唸出：${st.sampleAnswerKana}...`,
+    'info'
+  );
+
+  startListening({
+    onResult(alts) {
+      btn.classList.remove('listening');
+
+      if (isOfficial && st.dangerSpeech) {
+        const dangerHit = alts.some((a) => evaluateSpeech(a, st.dangerSpeech).accuracy >= 75);
+        if (dangerHit) {
+          triggerGameOver('spicy');
+          return;
+        }
+      }
+
+      // 若本關有「多種餐點選擇配對器」（湯頭／餃子小大／小菜），找出玩家實際點的是哪一道菜！
+      let best = { raw: alts[0] || '', accuracy: 0, passed: false, matchedChoice: null };
+      if (st.choiceMatchers) {
+        for (const ch of st.choiceMatchers) {
+          for (const a of alts) {
+            const ev = evaluateSpeech(a, ch.accept);
+            if (ev.accuracy > best.accuracy) {
+              best = { raw: a, ...ev, matchedChoice: ch };
+            }
+          }
+        }
+      } else {
+        const ranked = alts
+          .map((a) => ({ raw: a, ...evaluateSpeech(a, st.acceptSpeech) }))
+          .sort((a, b) => b.accuracy - a.accuracy);
+        if (ranked[0]) best = { ...ranked[0], matchedChoice: null };
+      }
+
+      if (!isOfficial) {
+        const extra = best.matchedChoice ? ` → 聽成【${best.matchedChoice.zh}】` : '';
+        showFeedback(
+          best.passed
+            ? `🌟 練習通過！辨識「${best.raw}」${extra}（正確率 ${best.accuracy}% ≥80%），現在可按「🔴 語音正式回答」！`
+            : `🎙️ 練習辨識「${best.raw}」— 正確率 ${best.accuracy}%（需達 80%），按「🎧 聆聽示範回答」再練一次！`,
+          best.passed ? 'ok' : 'info'
+        );
+        return;
+      }
+
+      if (best.passed) {
+        if (st.orderSlot && best.matchedChoice) {
+          recordOrder(st.orderSlot, best.matchedChoice.value);
+          advanceStage(
+            `語音點餐成功！「${best.raw}」→ 店長已記錄【${best.matchedChoice.zh}】（正確率 ${best.accuracy}%）`,
+            `${best.matchedChoice.label} ですね！ わかりました！`,
+            st.npcPitch || 0.86
+          );
+        } else {
+          advanceStage(`語音過關！「${best.raw}」（正確率 ${best.accuracy}%）`);
+        }
+      } else {
+        handleWrongAnswer(`語音辨識「${best.raw}」正確率 ${best.accuracy}%（需達 80% 以上）`);
+      }
+    },
+    onError(msg) {
+      btn.classList.remove('listening');
+      showFeedback(`⚠️ ${msg}`, 'info');
+    },
+    onEnd() {
+      btn.classList.remove('listening');
+    },
+  });
+}
+
+function restartGame() {
+  stopDanceMusic();
+  stopListening();
+  stopSpeaking();
+  game.hp = game.maxHp;
+  game.locked = false;
+  renderHp();
+  dom.gameOverOverlay.classList.add('hidden');
+  playDoorBell();
+  loadStage(0);
+}
+
+dom.btnStartGame.addEventListener('click', () => {
+  initMicPermissionOnce();
+  dom.startOverlay.classList.add('hidden');
+  dom.topHud.classList.remove('hidden');
+  restartGame();
+});
+
+dom.btnSkipNpc.addEventListener('click', () => {
+  const st = STAGES[game.stageIdx];
+  if (!st) return;
+  game.phaseToken++;
+  stopSpeaking();
+  showPlayerTurn(st);
+});
+
+dom.btnRetry.addEventListener('click', restartGame);
+
+dom.btnReplayNpc.addEventListener('click', () => {
+  const st = STAGES[game.stageIdx];
+  if (st) speakJapanese(resolveText(st.npcKana), { pitch: st.npcPitch || 1.0 });
+});
+
+dom.btnListenSample.addEventListener('click', () => {
+  const st = STAGES[game.stageIdx];
+  if (st?.sampleAnswerKana) {
+    speakJapanese(st.sampleAnswerKana);
+    showFeedback(`🎧 示範回答：${st.sampleAnswerKana}（${st.sampleAnswerZh}）`, 'info');
+  }
+});
+
+dom.btnPracticeMic.addEventListener('click', () => runMic(false));
+dom.btnSubmitMic.addEventListener('click', () => runMic(true));
+
+dom.rateSlider.addEventListener('input', () => {
+  const r = Number(dom.rateSlider.value);
+  setSpeechRate(r);
+  dom.rateVal.textContent = `${r.toFixed(2)}x`;
+});
+
+dom.btnToggleZh.addEventListener('click', () => {
+  game.showZh = !game.showZh;
+  dom.btnToggleZh.classList.toggle('active', game.showZh);
+  dom.btnToggleZh.textContent = game.showZh ? '中譯：開' : '中譯：關';
+  dom.npcZh.classList.toggle('hidden', !game.showZh);
+  document.querySelectorAll('.opt-zh').forEach((el) => el.classList.toggle('hidden', !game.showZh));
+});
+
+dom.btnMute.addEventListener('click', () => {
+  const next = !isMuted();
+  setMuted(next);
+  dom.btnMute.textContent = next ? '🔇 靜音' : '🔊 音效';
+});
+
+  </script>
+</body>
+</html>
