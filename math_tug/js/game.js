@@ -307,7 +307,22 @@
   }
 
   /* ---------- 流程 ---------- */
+  var matchMusic = null;
+
+  function playMatchMusic(restart) {
+    if (!matchMusic) {
+      matchMusic = new Audio('audio/Slime_Kingdom_Victory_Lap.mp3');
+      matchMusic.loop = true;
+      matchMusic.volume = 0.22;
+    }
+    if (restart) matchMusic.currentTime = 0;
+    var playing = matchMusic.play();
+    if (playing) playing.catch(function () { /* Audio may be blocked by the browser. */ });
+  }
+
   function setPhase(p) {
+    if (p === 'positioning') playMatchMusic(true);
+    if ((p === 'courtesy' || p === 'over' || p === 'title' || p === 'setup') && matchMusic) matchMusic.pause();
     S.phase = p; S.phaseT = 0;
     S.flowLog.push({ phase: p, t: +S.clock.toFixed(2) });
   }
@@ -490,6 +505,8 @@
   function togglePause() {
     if (S.phase !== 'play') return;
     S.paused = !S.paused;
+    if (S.paused && matchMusic) matchMusic.pause();
+    else if (!S.paused) playMatchMusic(false);
     UI.showPause(S.paused);
   }
 
