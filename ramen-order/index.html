@@ -3038,22 +3038,26 @@ function playSpicyAlarm() {
   }
 }
 
-/** 過關！日式祭典五聲音階歡樂「傻瓜舞」BGM */
+// 兩小節一問一答：方波短笛、三角波低音和反拍的小鼓點。
 function startDanceMusic() {
   stopDanceMusic();
-  if (muted) return;
-  // 日本祭典五聲音階 (Yo scale: D, E, G, A, B, D5)
-  const melody = [587.3, 659.3, 784.0, 880.0, 784.0, 659.3, 587.3, 880.0, 987.8, 880.0, 784.0, 659.3, 587.3, 587.3, 784.0, 1174.7];
+  if (!ensureCtx()) return;
+  const notes = [
+    74, 0, 78, 81, 0, 78, 74, 0, 76, 79, 0, 83, 81, 0, 69, 0,
+    74, 78, 81, 0, 86, 0, 85, 86, 81, 0, 78, 76, 74, 0, 0, 0,
+  ];
+  const bass = [50, 57, 55, 57, 50, 54, 57, 50];
+  const hz = note => 440 * 2 ** ((note - 69) / 12);
   let step = 0;
-  danceTimer = setInterval(() => {
-    if (muted) return;
-    const f = melody[step % melody.length];
-    playTone(f, 0.2, 'triangle', 0.14, 0);
-    // 太鼓節奏（逢雙拍低音咚）
-    if (step % 2 === 0) playTone(110, 0.16, 'sine', 0.22, 0);
-    else playTone(220, 0.08, 'square', 0.05, 0);
-    step++;
-  }, 240);
+  function playStep() {
+    if (notes[step]) playTone(hz(notes[step]), 0.105, 'square', 0.038);
+    if (step % 4 === 0) playTone(hz(bass[step / 4]), 0.20, 'triangle', 0.13);
+    if (step % 4 === 2) playTone(150, 0.055, 'square', 0.032);
+    if (step === 15 || step === 30) playTone(988, 0.046, 'square', 0.024);
+    step = (step + 1) % notes.length;
+  }
+  playStep();
+  danceTimer = setInterval(playStep, 125);
 }
 
 function stopDanceMusic() {
@@ -3195,36 +3199,51 @@ const STAGES = [
     ],
   },
 
-  // === 第 5 關：柴犬店長問配料客製化（蔥、豆芽菜、大蒜、辣椒陷阱） ===
-  {
-    id: 'shiba-toppings',
-    actTitle: '第 5 關｜配料客製化（小心辣椒陷阱！）',
+  // 每次只問一種配料，玩家答完才進到下一題。
+  ...[
+    ['negi', 'ねぎ', '蔥'],
+    ['moyashi', 'もやし', '豆芽菜'],
+    ['ninniku', 'にんにく', '大蒜'],
+  ].map(([id, kana, zh]) => ({
+    id: 'shiba-' + id,
+    actTitle: '第 5 關｜要加' + zh + '嗎？',
     location: 'inside',
     type: 'shiba-order',
-    showPreview: true,
     speaker: '柴犬頭店長',
     speakerId: 'shiba',
     npcAnim: 'armsCrossed',
-    npcKana: 'ねぎ と もやし と にんにく は おおめ に しますか？ それとも とうがらし たっぷり の げきから に しますか？',
-    npcZh: '蔥、豆芽菜和大蒜要多一點嗎？還是要加滿辣椒的超激辣呢？（注意別點到「げきから 超激辣」！）',
     npcPitch: 0.85,
-    sampleAnswerKana: 'ねぎ と もやし おおめ、からい の は なし で',
-    sampleAnswerZh: '蔥和豆芽菜多一點，不要辣',
-    acceptSpeech: [
-      'ねぎともやしおおめからいのはなしで',
-      'ねぎおおめからいのはなし',
-      'にんにくありからいのはなし',
-      'ねぎともやしおおめおねがいします',
-      'からいのはなしで',
-      'ねぎおおめ',
-      'もやしおおめ',
-      'にんにくすこし',
+    npcKana: kana + ' は いれますか？',
+    npcZh: '要加' + zh + '嗎？',
+    sampleAnswerKana: 'はい',
+    sampleAnswerZh: '要',
+    acceptSpeech: ['はい', 'いいえ', 'おねがいします', 'いりません', 'おおめで', 'すこし', 'なしで'],
+    options: [
+      { kana: 'はい', zh: '要', correct: true },
+      { kana: 'いいえ', zh: '不要', correct: true },
+      { kana: 'すこし', zh: '一點點', correct: true },
+      { kana: 'おおめ で', zh: '多一點', correct: true },
     ],
+  })),
+  {
+    id: 'shiba-spice',
+    actTitle: '第 5 關｜要加辣嗎？',
+    location: 'inside',
+    type: 'shiba-order',
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'armsCrossed',
+    npcPitch: 0.85,
+    npcKana: 'からさ は どうしますか？',
+    npcZh: '辣度要怎麼調？（小心超激辣！）',
+    sampleAnswerKana: 'なし で',
+    sampleAnswerZh: '不要辣',
+    acceptSpeech: ['なしで', 'なし', 'すこし', 'すこしだけ'],
     dangerSpeech: ['げきから', 'とうがらしおおめ', 'すごくからい', 'からいのおおめ'],
     options: [
-      { kana: 'ねぎ と もやし おおめ、からい の は なし で', zh: '蔥跟豆芽菜多一點，不要辣', correct: true },
-      { kana: 'にんにく すこし、ねぎ おおめ で おねがいします', zh: '大蒜少一點，蔥多一點拜託了', correct: true },
-      { kana: 'とうがらし おおめ、げきから で！', zh: '辣椒加爆，來碗超激辣！', correct: false, isSpicyTrap: true },
+      { kana: 'なし で', zh: '不要辣', correct: true },
+      { kana: 'すこし', zh: '一點辣', correct: true },
+      { kana: 'げきから', zh: '超激辣', correct: false, isSpicyTrap: true },
     ],
   },
 
@@ -3250,16 +3269,16 @@ const STAGES = [
     speaker: '貓頭番長',
     speakerId: 'bancho',
     npcAnim: 'point',
-    npcKana: 'おい！ そこの おまえ！ ポケット に にぼし を かくしてる だろ！？ にゃー！ いったい どこ から きたんだ！？',
-    npcZh: '喂！那邊的傢伙！你口袋裡偷藏了小魚乾對吧！？喵！你到底是從哪裡來的！？（告訴他你「來自台灣」！）',
+    npcKana: 'おい、どこ から きた？',
+    npcZh: '喂，你從哪裡來？',
     npcPitch: 0.78,
-    sampleAnswerKana: 'たいわん から きました',
-    sampleAnswerZh: '我來自台灣',
-    acceptSpeech: ['たいわんからきました', 'わたしはたいわんからきました', 'たいわんです'],
+    sampleAnswerKana: 'たいわん です',
+    sampleAnswerZh: '台灣',
+    acceptSpeech: ['たいわんからきました', 'わたしはたいわんからきました', 'たいわんです', 'たいわん', '台湾', '台湾です'],
     options: [
-      { kana: 'たいわん から きました', zh: '我來自台灣', correct: true },
-      { kana: 'にぼし の ほし から きました', zh: '我來自小魚乾星球', correct: false, wrongMsg: '貓頭番長愣住：「少唬爛！認真回答我你從哪裡來的！」' },
-      { kana: 'ラーメン が すき です', zh: '我喜歡拉麵', correct: false, wrongMsg: '貓頭番長：「我又沒問你喜不喜歡拉麵！問你從哪裡來啦！」' },
+      { kana: 'たいわん です', zh: '台灣', correct: true },
+      { kana: 'ねこぼし です', zh: '貓星球', correct: false, wrongMsg: '貓頭番長愣住：「少唬爛！認真回答我你從哪裡來的！」' },
+      { kana: 'ラーメン です', zh: '拉麵', correct: false, wrongMsg: '貓頭番長：「拉麵是食物啦！你從哪裡來？」' },
     ],
   },
 
@@ -3271,16 +3290,16 @@ const STAGES = [
     speaker: '貓頭番長',
     speakerId: 'bancho',
     npcAnim: 'swagger',
-    npcKana: 'なに！？ たいわん から！？ すごい な！ じゃあ なんで こんな ところ に いるんだ？ だれ に あいたい んだ？',
-    npcZh: '什麼！？從台灣來的！？好厲害啊！那你為什麼在這裡？你想見誰啊？（告訴他你「想見傻瓜城主」！）',
+    npcKana: 'にゃっ！ だれ に あいたい？',
+    npcZh: '喵！你想見誰？',
     npcPitch: 0.8,
-    sampleAnswerKana: 'ばか とのさま に あいたい です',
-    sampleAnswerZh: '我想見傻瓜城主',
-    acceptSpeech: ['ばかとのさまにあいたいです', 'ばかとのさまにあいたい', 'とのさまにあいたいです'],
+    sampleAnswerKana: 'とのさま です',
+    sampleAnswerZh: '城主',
+    acceptSpeech: ['ばかとのさまにあいたいです', 'ばかとのさまにあいたい', 'とのさまにあいたいです', 'とのさまです', 'とのさま', '殿様', '殿様です'],
     options: [
-      { kana: 'ばか とのさま に あいたい です', zh: '我想見傻瓜城主', correct: true },
-      { kana: 'ねこ に なりたい です', zh: '我想變成一隻貓', correct: false, wrongMsg: '貓頭番長：「想變貓要排隊啦！說出你要找誰！」' },
-      { kana: 'もう いっぱい たべたい です', zh: '我想再吃一碗', correct: false, wrongMsg: '貓頭番長：「你剛才不是才吃飽出來嗎！你要去找誰啦！」' },
+      { kana: 'とのさま です', zh: '城主', correct: true },
+      { kana: 'ねこ です', zh: '貓', correct: false, wrongMsg: '貓頭番長：「想變貓要排隊啦！說出你要找誰！」' },
+      { kana: 'しばいぬ です', zh: '柴犬', correct: false, wrongMsg: '貓頭番長：「柴犬店長在店裡。你接下來要找誰？」' },
     ],
   },
 
@@ -3293,8 +3312,8 @@ const STAGES = [
     speaker: '搞笑禿頭城主 ＆ 全體夥伴',
     speakerId: 'lord',
     npcAnim: 'laugh',
-    npcKana: 'わっはっは！ たいわん から ようこそ！ みんな で バカおどり だー！ おめでとう！',
-    npcZh: '哇哈哈哈哈！歡迎從台灣遠道而來！大家一起跳傻瓜舞啦！恭喜過關！！',
+    npcKana: 'わっはっは！ みんな、おどろう！',
+    npcZh: '哇哈哈！大家一起跳傻瓜舞！',
     npcPitch: 0.95,
   },
 ];
@@ -3950,8 +3969,10 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
       camTarget.pos.set(0, 1.7, 11.05 + zPull);
       camTarget.look.set(0, 1.28, 7.75);
     } else if (curLocation === 'finale') {
-      const zPull = isPortrait ? 3.2 : 0;
-      camTarget.pos.set(0, 1.85, 13.0 + zPull);
+      // 為最外側兩人的手臂留白，手機轉向時重新計算合照距離。
+      const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+      const distance = Math.max(5.25, 3.05 / (Math.tan(halfFov) * camera.aspect));
+      camTarget.pos.set(0, 1.85, 7.95 + distance);
       camTarget.look.set(0, 1.22, 7.75);
     }
   }
@@ -4000,7 +4021,7 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   function applyFoolishDance(charObj, t, phaseOffset, baseY) {
     const j = charObj.joints;
     if (!j) return;
-    const w = t * 7.2 + phaseOffset;
+    const w = t * Math.PI * 2 + phaseOffset;
     const bounce = Math.abs(Math.sin(w));
     const sway = Math.sin(w * 0.5);
 
@@ -4360,6 +4381,10 @@ function renderPreviewStrip(show) {
 
 function setSheetOpen(open) {
   dom.playerBox.classList.toggle('sheet-collapsed', !open);
+  if (STAGES[game.stageIdx]?.type === 'finale') {
+    dom.handleHint.textContent = open ? '收合成績，看大家跳舞' : '查看成績・再玩一次';
+    return;
+  }
   dom.handleHint.textContent = open
     ? '👇 下滑或點此收合，欣賞店內與吧台'
     : '👆 上滑或點此呼喚，開始練習與回答';
@@ -4483,7 +4508,7 @@ function showPlayerTurn(st) {
     cta.innerHTML = `<button id="btnPlayAgain" class="big-red-btn" type="button">🎉 恭喜過關！再玩一次</button>`;
     cta.querySelector('#btnPlayAgain').addEventListener('click', restartGame);
     dom.actionArea.appendChild(cta);
-    setSheetOpen(true);
+    setSheetOpen(false);
     return;
   }
 
@@ -4555,8 +4580,8 @@ function loadStage(idx) {
   let spokenKana = resolveText(st.npcKana);
   let spokenZh = resolveText(st.npcZh);
   if (st.type === 'finale' && game.score >= REWARD_TARGET_SCORE) {
-    spokenKana = `わっはっは！ ${game.score} てん！？ すばらしい！ ごほうび に おうごん コイン と バカおどり だー！`;
-    spokenZh = `哇哈哈哈哈！竟然拿了 ${game.score} 分！？太棒了！額外賞賜你「3D 黃金金幣雨」跟全員傻瓜舞！！`;
+    spokenKana = `こばん だ！ みんな、おどろう！`;
+    spokenZh = `金幣雨來啦！大家一起跳！`;
   }
 
   dom.playerBox.classList.add('hidden');
@@ -4793,6 +4818,7 @@ dom.btnToggleZh.addEventListener('click', () => {
 dom.btnMute.addEventListener('click', () => {
   const next = !isMuted();
   setMuted(next);
+  if (!next && STAGES[game.stageIdx]?.type === 'finale') startDanceMusic();
   dom.btnMute.textContent = next ? '🔇 靜音' : '🔊 音效';
 });
 
