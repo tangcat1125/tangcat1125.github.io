@@ -80,6 +80,37 @@ class SoundEngine {
     src.stop(now + duration + 0.02);
   }
 
+  resetBattleMusic() {
+    this.musicStep = 0;
+    this.nextMusicTime = 0;
+  }
+
+  updateBattleMusic(danger) {
+    const ctx = this.ctx;
+    if (this.muted || document.hidden || !ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    if (this.nextMusicTime < now) this.nextMusicTime = now;
+    if (this.nextMusicTime > now + 0.08) return;
+
+    // An eight-note pulse in D minor, with extra percussion as the snow rises.
+    const eighth = 30 / (116 + 56 * danger);
+    const step = this.musicStep % 8;
+    const root = [146.83, 116.54, 130.81, 110][Math.floor(this.musicStep / 8)];
+    const motif = [1, 1.5, 2, 1.5, 1.2, 1.5, 2.25, 2];
+    const delay = this.nextMusicTime - now;
+    const pitch = root * 2 * motif[step];
+    this._tone(pitch, pitch, eighth * 0.64, 'triangle', 0.042, delay);
+    if (step % 2 === 0) {
+      const bass = root * (step === 6 ? 0.75 : 0.5);
+      this._tone(bass, bass, eighth * 1.25, 'sine', 0.085, delay);
+    }
+    if (step === 0 || step === 4) this._tone(115, 48, 0.09, 'sine', 0.095, delay);
+    if (step === 2 || step === 6) this._noise(0.055, 1900, 0.055, delay);
+    if (danger > 0.6 && step % 2 === 1) this._noise(0.035, 4400, 0.045, delay);
+    this.musicStep = (this.musicStep + 1) % 32;
+    this.nextMusicTime += eighth;
+  }
+
   playClick() {
     this._tone(660, 880, 0.08, 'triangle', 0.1);
   }

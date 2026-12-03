@@ -699,6 +699,17 @@ function openRecordsModal() {
 // --- Main Update Loop ---
 let prevTime = performance.now();
 
+function teamDanger(chars) {
+  let peak = 0;
+  let total = 0;
+  for (const ch of chars) {
+    const depth = ch.awakened ? 0 : Math.min(1, ch.currentSnowHeight / ch.burySnowHeight);
+    peak = Math.max(peak, depth);
+    total += depth;
+  }
+  return 0.4 * peak + 0.6 * total / chars.length;
+}
+
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - prevTime) / 1000);
@@ -727,6 +738,7 @@ function animate(now) {
     }
     if (saluteTimer <= 0) {
       for (const c of [...leftChars, ...rightChars]) c.saluteAmount = 0;
+      sound.resetBattleMusic();
       gameState = 'BATTLE';
       const startNow = performance.now();
       teamState.left.questionShownAt = startNow;
@@ -758,6 +770,8 @@ function animate(now) {
         }
       }
     }
+
+    sound.updateBattleMusic(Math.max(teamDanger(leftChars), teamDanger(rightChars)));
 
     // Update AI Proxy if Right Team is AI
     if (teamState.right.isAI) {

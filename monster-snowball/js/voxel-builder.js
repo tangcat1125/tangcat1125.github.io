@@ -95,7 +95,9 @@
       this.canvas.style.width = this.width + 'px';
       this.canvas.style.height = this.height + 'px';
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.fovScale = Math.min(this.width, this.height) * 1.12;
+      const phoneView = window.matchMedia('(max-width: 780px), (max-height: 520px) and (pointer: coarse)').matches;
+      const scale = phoneView ? (this.width < this.height ? 0.64 : 0.91) : 1.12;
+      this.fovScale = Math.min(this.width, this.height) * scale;
     }
 
     setCamera(pos, target) {

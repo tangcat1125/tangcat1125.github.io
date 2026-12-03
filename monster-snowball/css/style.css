@@ -1435,3 +1435,33 @@ html, body {
 }
 
 #btn-intro-music { left: 16px; right: auto; }
+
+@media (max-width: 780px), (max-height: 520px) and (pointer: coarse) {
+  .hud { padding: 5px 6px max(5px, env(safe-area-inset-bottom)); }
+  .hud-top { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 4px; }
+  .team-hud-card, .center-clock-card, .quiz-panel, .ai-status-panel { min-width: 0; border-radius: 12px; padding: 4px 6px; }
+  .team-hud-head { flex-wrap: wrap; gap: 2px 4px; }
+  .team-title { font-size: .8rem; overflow-wrap: anywhere; }
+  .streak-badge { font-size: .65rem; padding: 1px 4px; }
+  .hud .members-line, .hud .char-chips { display: none; }
+  .snow-bar-wrap { margin-top: 2px; }
+  .snow-bar-label, .hud-grade-pill { font-size: .68rem; }
+  .snow-bar { height: 5px; }
+  .hud-timer { font-size: 1.1rem; }
+  .hud-mini-controls { gap: 2px; margin-top: 1px; }
+  .btn-mini { padding: 4px; min-width: 26px; }
+  .quiz-dock { gap: 4px; width: 100%; margin: 0; }
+  .quiz-panel-header { font-size: .75rem; }
+  .quiz-expression { gap: 8px; margin: 2px 0; min-height: 28px; }
+  .q-num, .math-whole { font-size: 1.3rem; }
+  .math-frac { font-size: .95rem; }
+  .q-op { width: 30px; height: 30px; font-size: 1.1rem; }
+  .ans-btn { min-height: 44px; flex-direction: row; justify-content: center; gap: 4px; padding: 3px; }
+  .ans-btn .sym { font-size: 1.25rem; }
+  .ai-status-panel { flex-direction: row; flex-wrap: wrap; gap: 2px 6px; }
+  .ai-status-panel > * { font-size: .74rem; margin: 0; }
+  .battle-banner { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); animation: none; width: max-content; max-width: 95%; font-size: .82rem; padding: 4px 8px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .quiz-dock.single-mode, .quiz-dock.dual-mode { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
