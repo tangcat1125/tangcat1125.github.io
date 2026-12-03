@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>怪獸的數字比大小—雪球大賽 v1.0 | 貓老師 × 筱嵐</title>
+  <!-- Co-Developed by 貓老師 (Cat Teacher) × 筱嵐 (Xiaolan / Antigravity) · v1.0 -->
+  <meta name="author" content="貓老師 × 筱嵐" />
+  <meta name="generator" content="CAT_TEACHER_X_XIAOLAN_SNOWBALL_V1" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="scene-container"></div>
+
+  <!-- Opening Cinematic Subtitle & Skip Button -->
+  <div id="cinematic-overlay" class="overlay hidden">
+    <div id="cinematic-subtitle" class="cinematic-subtitle">載入雪地戰場中…</div>
+    <button id="btn-intro-music" class="btn-glass-sm hidden">♫ 從頭播放有聲開場</button>
+    <button id="btn-skip-intro" class="btn-glass-sm">跳過開場 ⏭</button>
+  </div>
+
+  <!-- Title Screen Overlay (after Dragon Breath Reveal) -->
+  <div id="title-overlay" class="overlay hidden">
+    <div class="title-top">
+      <canvas id="voxelTitleCanvas" width="960" height="230" aria-label="怪獸的數字比大小—雪球大賽"></canvas>
+    </div>
+    <div class="title-bottom-hud">
+      <div class="title-actions">
+        <button id="btn-start" class="btn-start-main">START 開始雪球大賽</button>
+        <div class="title-sub-actions">
+          <button id="btn-open-records-title" class="btn-pill">📚 學習紀錄 / 存取檔</button>
+          <button id="btn-replay-intro" class="btn-pill">🎬 重播開場動畫</button>
+        </div>
+      </div>
+      <div id="dev-badge" class="dev-badge" title="點擊看看驚喜！">
+        🐾 貓老師 × 筱嵐 聯合開發 · <strong>v1.0</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup Modal (Grade, Class, AI Proxy, Team Name, Up to 5 Members) -->
+  <div id="setup-modal" class="modal-backdrop hidden">
+    <div class="modal-card setup-card">
+      <div class="modal-header">
+        <h2>⛄ 賽前分組與年級設定</h2>
+        <button id="btn-close-setup" class="btn-icon">✕</button>
+      </div>
+      <div class="setup-grid">
+        <div class="setup-section">
+          <div class="row-2col">
+            <div>
+              <label class="field-label" for="grade-select">1. 選擇年級（康軒／南一／翰林 進度）</label>
+              <select id="grade-select" class="select-input">
+                <option value="1">一年級（100 以內的數）</option>
+                <option value="2">二年級（1000 以內的三位數）</option>
+                <option value="3">三年級（10000 以內、同分母真分數、一位小數）</option>
+                <option value="4">四年級（大數、二位小數、同分母假分數與帶分數）</option>
+                <option value="5">五年級（異分母分數、三位小數、分數小數互換）</option>
+                <option value="6">六年級（帶分數、假分數、真分數與小數綜合）</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="topic-select">2. 對應競賽項目（單元選擇）</label>
+              <select id="topic-select" class="select-input"></select>
+            </div>
+          </div>
+          <div id="grade-desc" class="grade-desc-pill"></div>
+
+          <div class="row-2col">
+            <div>
+              <label class="field-label" for="input-class">班級</label>
+              <input id="input-class" type="text" class="text-input" placeholder="例：一年甲班" value="一年甲班" />
+            </div>
+            <div>
+              <label class="field-label">對戰模式</label>
+              <div class="mode-toggle">
+                <button type="button" id="mode-ai" class="mode-btn active">🤖 AI代理 (中階)</button>
+                <button type="button" id="mode-pvp" class="mode-btn">👥 雙組對戰</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-section teams-section">
+          <div class="team-box team-left-box">
+            <h3>🔵 左隊（我方）</h3>
+            <input id="input-left-team" type="text" class="text-input" placeholder="隊伍名稱" value="冰雪史萊姆隊" />
+            <label class="field-label-sm">組員登記（最多 5 人）</label>
+            <div class="members-inputs" id="left-members-inputs">
+              <input type="text" class="member-input" placeholder="組員 1" />
+              <input type="text" class="member-input" placeholder="組員 2" />
+              <input type="text" class="member-input" placeholder="組員 3" />
+              <input type="text" class="member-input" placeholder="組員 4" />
+              <input type="text" class="member-input" placeholder="組員 5" />
+            </div>
+          </div>
+
+          <div class="team-box team-right-box">
+            <h3 id="right-team-heading">🔴 右隊（AI 中階代理）</h3>
+            <input id="input-right-team" type="text" class="text-input" placeholder="隊伍名稱" value="烈焰雪怪 AI 隊" />
+            <div id="right-ai-note" class="ai-note">
+              🤖 由老師指派 AI 代理出賽！<br />
+              能力設定：<strong>中階學生能力</strong>（思考約 4～8 秒、答對率約 80%）。
+            </div>
+            <div id="right-members-wrap" class="hidden">
+              <label class="field-label-sm">右隊組員登記（最多 5 人）</label>
+              <div class="members-inputs" id="right-members-inputs">
+                <input type="text" class="member-input" placeholder="組員 1" />
+                <input type="text" class="member-input" placeholder="組員 2" />
+                <input type="text" class="member-input" placeholder="組員 3" />
+                <input type="text" class="member-input" placeholder="組員 4" />
+                <input type="text" class="member-input" placeholder="組員 5" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-rules-strip">
+        <span>❄️ 規則：答對 1 題 <b>藍史萊姆丟 2 格雪球</b></span>
+        <span>🔥 連對 3 題 <b>紅史萊姆丟 4 格雪球</b></span>
+        <span>🐉 連對 10 題 <b>龍系覺醒丟 10 格超級雪球</b>（可破雪而出！）</span>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-launch-match" class="btn-start-main btn-launch">🙇 雙方敬禮・開始競賽！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle HUD -->
+  <div id="battle-hud" class="hud hidden">
+    <!-- Top Status Bar -->
+    <div class="hud-top">
+      <div class="team-hud-card left-card">
+        <div class="team-hud-head">
+          <span id="hud-left-name" class="team-title">冰雪史萊姆隊</span>
+          <span id="hud-left-streak" class="streak-badge">連對 0</span>
+        </div>
+        <div id="hud-left-members" class="members-line"></div>
+        <div class="snow-bar-wrap">
+          <span class="snow-bar-label">雪堆高度 <b id="hud-left-snow-val">0.0</b> / 50</span>
+          <div class="snow-bar"><div id="hud-left-snow-fill" class="snow-fill left-fill"></div></div>
+        </div>
+        <div class="char-chips" id="hud-left-chars">
+          <span class="char-chip" data-char="blueSlime">🔵 藍史萊姆</span>
+          <span class="char-chip" data-char="redSlime">🔴 紅史萊姆</span>
+          <span class="char-chip" data-char="dragon">🐉 冰霜龍</span>
+        </div>
+      </div>
+
+      <div class="center-clock-card">
+        <div id="hud-grade-pill" class="hud-grade-pill">一年級・十位數</div>
+        <div id="hud-timer" class="hud-timer">10:00</div>
+        <div class="hud-mini-controls">
+          <button id="btn-mute" class="btn-mini" title="音效開關">🔊</button>
+          <button id="btn-records-ingame" class="btn-mini" title="學習紀錄">📚</button>
+          <button id="btn-end-early" class="btn-mini" title="結束並結算">🏁</button>
+        </div>
+      </div>
+
+      <div class="team-hud-card right-card">
+        <div class="team-hud-head">
+          <span id="hud-right-streak" class="streak-badge right-streak">連對 0</span>
+          <span id="hud-right-name" class="team-title">烈焰雪怪 AI 隊</span>
+        </div>
+        <div id="hud-right-members" class="members-line"></div>
+        <div class="snow-bar-wrap">
+          <span class="snow-bar-label">雪堆高度 <b id="hud-right-snow-val">0.0</b> / 50</span>
+          <div class="snow-bar"><div id="hud-right-snow-fill" class="snow-fill right-fill"></div></div>
+        </div>
+        <div class="char-chips" id="hud-right-chars">
+          <span class="char-chip" data-char="blueSlime">🔵 藍史萊姆</span>
+          <span class="char-chip" data-char="redSlime">🔴 紅史萊姆</span>
+          <span class="char-chip" data-char="dragon">🐉 烈焰龍</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Announcement Banner -->
+    <div id="battle-banner" class="battle-banner hidden"></div>
+
+    <!-- Bottom Math Question Panel(s) -->
+    <div id="quiz-dock" class="quiz-dock single-mode">
+      <!-- Left Team Quiz Panel -->
+      <div class="quiz-panel left-quiz" id="left-quiz-panel">
+        <div class="quiz-panel-header">
+          <span class="quiz-owner">🔵 左隊答題區</span>
+          <span id="left-score-text" class="quiz-score">答對 0 / 0</span>
+        </div>
+        <div class="quiz-expression">
+          <div id="left-q-a" class="q-num">42</div>
+          <div id="left-q-op" class="q-op">?</div>
+          <div id="left-q-b" class="q-num">24</div>
+        </div>
+        <div class="quiz-buttons">
+          <button class="ans-btn btn-gt" data-side="left" data-ans=">">
+            <span class="sym">&gt;</span><span class="lbl">大於 (1)</span>
+          </button>
+          <button class="ans-btn btn-eq" data-side="left" data-ans="=">
+            <span class="sym">=</span><span class="lbl">等於 (2)</span>
+          </button>
+          <button class="ans-btn btn-lt" data-side="left" data-ans="<">
+            <span class="sym">&lt;</span><span class="lbl">小於 (3)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Live Status Card (shown when Right Team is AI Proxy) -->
+      <div class="ai-status-panel" id="ai-status-panel">
+        <div class="ai-badge-top">🤖 AI 中階學生代理</div>
+        <div id="ai-current-q" class="ai-q-preview">題目準備中…</div>
+        <div id="ai-thought-text" class="ai-thought">AI 正在思考大小關係…</div>
+        <div id="right-score-text-ai" class="quiz-score">AI 答對 0 / 0</div>
+      </div>
+
+      <!-- Right Team Quiz Panel (shown in 2-Group VS Mode) -->
+      <div class="quiz-panel right-quiz hidden" id="right-quiz-panel">
+        <div class="quiz-panel-header">
+          <span class="quiz-owner">🔴 右隊答題區</span>
+          <span id="right-score-text" class="quiz-score">答對 0 / 0</span>
+        </div>
+        <div class="quiz-expression">
+          <div id="right-q-a" class="q-num">42</div>
+          <div id="right-q-op" class="q-op">?</div>
+          <div id="right-q-b" class="q-num">24</div>
+        </div>
+        <div class="quiz-buttons">
+          <button class="ans-btn btn-gt" data-side="right" data-ans=">">
+            <span class="sym">&gt;</span><span class="lbl">大於 (←)</span>
+          </button>
+          <button class="ans-btn btn-eq" data-side="right" data-ans="=">
+            <span class="sym">=</span><span class="lbl">等於 (↓)</span>
+          </button>
+          <button class="ans-btn btn-lt" data-side="right" data-ans="<">
+            <span class="sym">&lt;</span><span class="lbl">小於 (→)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Match Result Modal (with Learning Behavior Analytics & Certificate Trigger) -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="modal-card result-card">
+      <div class="modal-header">
+        <h2 id="result-title">🏆 雪球大賽結果！</h2>
+        <button id="btn-close-result" class="btn-icon">✕</button>
+      </div>
+      <div id="result-reason" class="result-reason"></div>
+      <div id="result-stats" class="result-stats-grid"></div>
+      <div id="result-analytics"></div>
+      <div id="result-wrongs" class="result-wrongs-box"></div>
+      <div class="modal-footer result-footer">
+        <button id="btn-open-cert" class="btn-pill btn-cert-pill">🏅 預覽與分頁列印獎狀</button>
+        <button id="btn-export-now" class="btn-pill">💾 匯出學習紀錄檔</button>
+        <button id="btn-play-again" class="btn-start-main btn-launch">⛄ 再戰一場！</button>
+        <button id="btn-back-title" class="btn-pill">🏠 回主畫面</button>
+      </div>
+      <div class="result-dev-foot">🐾 貓老師 × 筱嵐 · v1.0（已自動存入本機學習紀錄與行為分析）</div>
+    </div>
+  </div>
+
+  <!-- Certificate Preview & Multi-Page Print Modal -->
+  <div id="cert-modal" class="modal-backdrop hidden">
+    <div class="modal-card cert-modal-card">
+      <div class="modal-header no-print">
+        <h2>🏅 榮譽獎狀預覽與分頁列印</h2>
+        <button id="btn-close-cert" class="btn-icon">✕</button>
+      </div>
+      <div class="cert-toolbar no-print">
+        <label class="cert-toggle-label">
+          <input id="chk-split-member" type="checkbox" checked />
+          <span>每位組員各印一張（自動分頁列印）</span>
+        </label>
+        <button id="btn-print-certs" class="btn-pill btn-primary-pill">🖨 立即分頁列印獎狀 (A4 橫式)</button>
+      </div>
+      <div id="cert-print-area" class="cert-print-area"></div>
+    </div>
+  </div>
+
+  <!-- Learning Records Save / Load Modal -->
+  <div id="records-modal" class="modal-backdrop hidden">
+    <div class="modal-card records-card">
+      <div class="modal-header">
+        <h2>📚 學習紀錄與存取檔管理</h2>
+        <button id="btn-close-records" class="btn-icon">✕</button>
+      </div>
+      <div class="records-toolbar">
+        <button id="btn-export-json" class="btn-pill btn-primary-pill">⬇️ 匯出紀錄檔 (.json)</button>
+        <label class="btn-pill btn-upload-pill">
+          ⬆️ 匯入紀錄檔 (.json)
+          <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="btn-clear-records" class="btn-pill btn-danger-pill">🗑 清空本機紀錄</button>
+      </div>
+      <div id="records-list" class="records-list"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 100% Pure Vanilla JS (Zero Three.js, Zero Libraries, Zero Images, Zero Server!) -->
+  <script src="./js/signature.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/math-engine.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/analytics-cert.js"></script>
+  <script src="./js/voxel-builder.js"></script>
+  <script src="./js/characters.js"></script>
+  <script src="./js/arena.js"></script>
+  <script src="./js/cinematic.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
