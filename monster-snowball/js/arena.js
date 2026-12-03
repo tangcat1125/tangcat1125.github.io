@@ -221,15 +221,17 @@
         const s = this.snowballs[i];
         s.t += dt / s.flightTime;
         if (s.t >= 1) {
-          const base = s.targetSide === 'left' ? this.leftBase : this.rightBase;
-          const snowAddMap = { 1: 0.16, 2: 0.85, 4: 1.95, 10: 5.2 };
-          const radMap = { 1: 1.2, 2: 2.0, 4: 3.0, 10: 5.2 };
-          base.addSnowAtWorld(
-            s.target.x,
-            s.target.z,
-            snowAddMap[s.blockSize] || 0.2,
-            radMap[s.blockSize] || 1.4
-          );
+          if (s.targetSide) {
+            const base = s.targetSide === 'left' ? this.leftBase : this.rightBase;
+            const snowAddMap = { 1: 0.16, 2: 0.85, 4: 1.95, 10: 5.2 };
+            const radMap = { 1: 1.2, 2: 2.0, 4: 3.0, 10: 5.2 };
+            base.addSnowAtWorld(
+              s.target.x,
+              s.target.z,
+              snowAddMap[s.blockSize] || 0.2,
+              radMap[s.blockSize] || 1.4
+            );
+          }
           this.spawnSnowBurst(
             s.target,
             s.blockSize >= 10 ? 28 : s.blockSize >= 4 ? 16 : 8,

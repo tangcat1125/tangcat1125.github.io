@@ -160,7 +160,29 @@ function updateResultCountdown(now) {
   }
 }
 
+let demoThrowDelay = 0;
+let demoTurn = 0;
+
+function updateTitleRally(dt) {
+  demoThrowDelay -= dt;
+  if (demoThrowDelay > 0) return;
+  const leftThrows = demoTurn % 2 === 0;
+  const attackers = leftThrows ? leftChars : rightChars;
+  const defenders = leftThrows ? rightChars : leftChars;
+  const thrower = attackers[Math.floor(demoTurn / 2) % attackers.length];
+  const target = defenders[Math.floor(Math.random() * defenders.length)];
+  thrower.triggerThrow();
+  const size = thrower.type === 'dragon' ? 4 : 2;
+  arena.spawnSnowball(thrower.getMouthWorldPosition(), target.getMouthWorldPosition(), null, size);
+  demoTurn++;
+  demoThrowDelay = 0.85 + Math.random() * 0.4;
+}
+
 function enterTitleScreen() {
+  arena.resetSnow();
+  resetCharacterStates();
+  demoTurn = 0;
+  demoThrowDelay = 0.35;
   openingMusic.pause();
   gameState = 'TITLE';
   elCinematicOverlay.classList.add('hidden');
@@ -747,7 +769,9 @@ function animate(now) {
     for (const c of [...leftChars, ...rightChars]) c.update(dt, elapsedSec, false);
   } else if (gameState === 'TITLE' || gameState === 'SETUP') {
     cinematic.setTitleOrbit(elapsedSec);
-    for (const c of [...leftChars, ...rightChars]) c.update(dt, elapsedSec, false);
+    const rally = gameState === 'TITLE';
+    for (const c of [...leftChars, ...rightChars]) c.update(dt, elapsedSec, rally);
+    if (rally) updateTitleRally(dt);
   } else if (gameState === 'SALUTE') {
     cinematic.setBattleView(0.07);
     saluteTimer -= dt;
@@ -884,8 +908,7 @@ document.getElementById('btn-start').addEventListener('click', () => {
 
 document.getElementById('btn-close-setup').addEventListener('click', () => {
   sound.playClick();
-  elSetupModal.classList.add('hidden');
-  gameState = 'TITLE';
+  enterTitleScreen();
 });
 
 document.getElementById('grade-select').addEventListener('change', (e) => {
