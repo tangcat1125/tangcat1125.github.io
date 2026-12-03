@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>怪獸接力大賽—美式慢動作結尾動畫 | 貓老師 × 筱嵐</title>
+  <!-- Co-Developed by 貓老師 (Cat Teacher) × 筱嵐 (Xiaolan / Antigravity) · v1.0 -->
+  <meta name="author" content="貓老師 × 筱嵐" />
+  <meta name="date" content="2026-12-03" />
+  <link rel="stylesheet" href="./css/style.css?v=7" />
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+
+  <!-- Dedicated Ending Cinema Overlay -->
+  <div id="intro-overlay" class="overlay">
+    <div id="intro-subtitle" class="cinematic-subtitle">🏁 美式慢動作衝線準備中…</div>
+    <button id="btn-skip-ending" class="btn-pill" style="pointer-events:auto;position:fixed;top:16px;right:20px;">跳過結尾回首頁 ⏭</button>
+  </div>
+
+  <!-- 結尾動畫專用超輕量腳本（獨立分頁釋放競賽記憶體，60 FPS 絕不卡頓！） -->
+  <script src="./lib/three.min.js?v=7"></script>
+  <script src="./js/original-models-pack.js?v=7"></script>
+  <script src="./js/signature.js?v=7"></script>
+  <script src="./js/audio.js?v=7"></script>
+  <script src="./js/roster-models.js?v=22"></script>
+  <script src="./js/track-stage.js?v=17"></script>
+  <script src="./js/ending-cinema.js?v=7"></script>
+  <script src="./js/ending-main.js?v=7"></script>
+</body>
+</html>

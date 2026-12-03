@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>怪獸接力大賽—競賽跑道頁 | 貓老師 × 筱嵐</title>
+  <!-- Co-Developed by 貓老師 (Cat Teacher) × 筱嵐 (Xiaolan / Antigravity) · v1.0 -->
+  <meta name="author" content="貓老師 × 筱嵐" />
+  <meta name="date" content="2026-12-03" />
+  <link rel="stylesheet" href="./css/style.css?v=12" />
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+
+  <!-- Setup + Roster Showcase + 60-Second Lineup Countdown Modal -->
+  <div id="setup-modal" class="modal-backdrop">
+    <div class="modal-card setup-card">
+      <div class="modal-header">
+        <h2>🏃 賽前設定・角色能力示範與 60 秒排棒次</h2>
+        <div class="countdown-pill" id="lineup-countdown">⏱ 排棒倒數：01:00</div>
+      </div>
+
+      <div class="setup-2col">
+        <!-- Left: Grade, Class, Mode, Teams -->
+        <div class="setup-col">
+          <div class="row-2col">
+            <div>
+              <label class="field-label" for="grade-select">1. 年級（三大版本進度）</label>
+              <select id="grade-select" class="select-input">
+                <option value="3" selected>三年級（紙鈔與硬幣兌換主力）</option>
+                <option value="4">四年級（長度／重量／容量）</option>
+                <option value="5">五年級（公噸／大面積／小數）</option>
+                <option value="6">六年級（體積容積／分數小數）</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="topic-select">2. 單元選擇</label>
+              <select id="topic-select" class="select-input"></select>
+            </div>
+          </div>
+          <div id="grade-desc" class="grade-desc-pill"></div>
+
+          <div class="row-2col">
+            <div>
+              <label class="field-label" for="input-class">班級（自動連動）</label>
+              <input id="input-class" type="text" class="text-input" value="三年甲班" />
+            </div>
+            <div>
+              <label class="field-label">對戰模式</label>
+              <div class="mode-toggle">
+                <button type="button" id="mode-pvp" class="mode-btn">👥 雙組對戰</button>
+                <button type="button" id="mode-ai" class="mode-btn active">🤖 右隊 AI 代理</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-box team-left-box">
+            <h3>🔵 左隊（我方）</h3>
+            <input id="input-left-team" type="text" class="text-input" value="閃電怪獸隊" />
+            <div class="members-inputs" id="left-members-inputs">
+              <input type="text" class="member-input" placeholder="組員1" />
+              <input type="text" class="member-input" placeholder="組員2" />
+              <input type="text" class="member-input" placeholder="組員3" />
+              <input type="text" class="member-input" placeholder="組員4" />
+              <input type="text" class="member-input" placeholder="組員5" />
+            </div>
+          </div>
+
+          <div class="team-box team-right-box">
+            <h3 id="right-team-heading">🔴 右隊（AI 中階代理）</h3>
+            <input id="input-right-team" type="text" class="text-input" value="烈焰怪獸 AI 隊" />
+            <div id="right-members-wrap" class="hidden">
+              <div class="members-inputs" id="right-members-inputs">
+                <input type="text" class="member-input" placeholder="組員1" />
+                <input type="text" class="member-input" placeholder="組員2" />
+                <input type="text" class="member-input" placeholder="組員3" />
+                <input type="text" class="member-input" placeholder="組員4" />
+                <input type="text" class="member-input" placeholder="組員5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Character Ability Guide + Dragon 1-of-2 + 7-Leg Order -->
+        <div class="setup-col">
+          <div class="roster-guide-box" id="roster-guide-box">
+            <div class="guide-head">
+              <strong id="guide-name">🔵 藍史萊姆</strong>
+              <span id="guide-quirk" class="quirk-tag">小巧穩健型</span>
+            </div>
+            <div class="guide-stats" id="guide-stats">身高 75 cm｜體重 12 kg｜速度 ★★★☆☆</div>
+            <div class="guide-desc" id="guide-desc">點下方任一選手可看 3D 實景與特技說明！「會飛得不見得快，會跑得不見得厲害！」</div>
+          </div>
+
+          <div class="dragon-pick-row">
+            <span>🐉 龍系（只能選一種）：</span>
+            <button type="button" id="pick-dragon-ice" class="dragon-btn active">❄️ 冰龍</button>
+            <button type="button" id="pick-dragon-flame" class="dragon-btn">🔥 火焰龍</button>
+            <button type="button" id="btn-shuffle-order" class="btn-mini-light">🎲 隨機排棒</button>
+          </div>
+
+          <div id="lineup-list" class="lineup-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-cancel-setup" class="btn-pill">← 回首頁</button>
+        <button id="btn-demo-baton" class="btn-pill">🔥 預覽 5 秒電影接棒</button>
+        <button id="btn-launch-race" class="btn-start-main btn-launch">🏁 排好棒次！鳴槍起跑（每棒 200 公尺）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Second Cinematic Baton Pass Subtitle Overlay -->
+  <div id="baton-overlay" class="overlay hidden">
+    <div id="baton-subtitle" class="cinematic-subtitle">🔥 竭盡心力衝刺！準備交棒！</div>
+  </div>
+
+  <!-- Battle HUD -->
+  <div id="battle-hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="top-chip left-chip">
+        <span id="hud-left-name" class="chip-name">閃電怪獸隊</span>
+        <span id="hud-left-leg" class="chip-form">第 1/7 棒・🔵 藍史萊姆</span>
+        <span id="hud-left-dist" class="chip-lead">0 / 200m（總 0m）</span>
+      </div>
+
+      <div class="top-center-bar">
+        <div id="hud-grade-pill" class="hud-grade-pill">三年級・三年甲班</div>
+        <div class="top-center-row">
+          <span id="hud-goal-pill" class="sec-pill">🏟️ 目標 1400m（7×200m）</span>
+          <button id="btn-cam-mode" class="btn-mini" title="切換鏡頭（前方追蹤／400m全景）">📷 前方</button>
+          <button id="btn-pause" class="btn-mini" title="暫停／繼續">⏸</button>
+          <button id="btn-mute" class="btn-mini" title="音效開關">🔊</button>
+          <button id="btn-end-early" class="btn-mini" title="提前結算並播放結尾動畫">🏁 結算</button>
+          <button id="btn-back-home-hud" class="btn-mini" title="回首頁">🏠</button>
+        </div>
+      </div>
+
+      <div class="top-chip right-chip">
+        <span id="hud-right-dist" class="chip-lead">0 / 200m（總 0m）</span>
+        <span id="hud-right-leg" class="chip-form">第 1/7 棒・🔵 藍史萊姆</span>
+        <span id="hud-right-name" class="chip-name">烈焰怪獸 AI 隊</span>
+      </div>
+    </div>
+
+    <div id="battle-banner" class="battle-banner hidden"></div>
+
+    <div class="dual-quiz-dock">
+      <!-- LEFT QUIZ -->
+      <div class="quiz-card left-quiz-card">
+        <div class="quiz-card-top">
+          <span class="team-dot">🔵 左隊加速答題</span>
+          <span id="left-skill-pill" class="exp-badge">💧 Q彈連跳</span>
+        </div>
+        <div id="left-prompt" class="quiz-prompt">1 張 100 元紙鈔可以換成幾個 10 元？</div>
+        <div class="hint-row">
+          <div id="left-hint" class="quiz-hint">💡 小指引</div>
+          <button type="button" id="left-btn-help" class="btn-help-calc">🧮 算式幫手</button>
+        </div>
+        <div id="left-formula" class="quiz-formula hidden"></div>
+        <div class="options-grid" id="left-options"></div>
+      </div>
+
+      <!-- RIGHT QUIZ -->
+      <div class="quiz-card right-quiz-card">
+        <div class="quiz-card-top">
+          <span class="team-dot" id="right-owner-tag">🤖 右隊 AI 代理</span>
+          <span id="right-skill-pill" class="exp-badge right-exp">💧 Q彈連跳</span>
+        </div>
+        <div id="right-prompt" class="quiz-prompt">1 個 50 元硬幣可以換成幾個 10 元？</div>
+        <div class="hint-row">
+          <div id="right-hint" class="quiz-hint">💡 小指引</div>
+          <button type="button" id="right-btn-help" class="btn-help-calc">🧮 算式幫手</button>
+        </div>
+        <div id="right-formula" class="quiz-formula hidden"></div>
+        <div class="options-grid" id="right-options"></div>
+        <div id="right-ai-overlay" class="ai-live-strip hidden">🤖 AI 中階代理衝刺中…</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 競賽頁專用腳本（不載入開場／結尾大型動畫模型，維持極速流暢！） -->
+  <script src="./lib/three.min.js?v=7"></script>
+  <script src="./js/original-models-pack.js?v=7"></script>
+  <script src="./js/signature.js?v=7"></script>
+  <script src="./js/audio.js?v=7"></script>
+  <script src="./js/storage.js?v=7"></script>
+  <script src="./js/math-engine.js?v=7"></script>
+  <script src="./js/analytics-cert.js?v=7"></script>
+  <script src="./js/roster-models.js?v=22"></script>
+  <script src="./js/track-stage.js?v=17"></script>
+  <script src="./js/race-main.js?v=14"></script>
+</body>
+</html>

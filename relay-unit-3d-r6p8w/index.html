@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>怪獸接力大賽—單位換算極速跑道 v1.0 | 貓老師 × 筱嵐</title>
+  <!-- Co-Developed by 貓老師 (Cat Teacher) × 筱嵐 (Xiaolan / Antigravity) · v1.0 -->
+  <meta name="author" content="貓老師 × 筱嵐" />
+  <meta name="date" content="2026-12-03" />
+  <link rel="stylesheet" href="./css/style.css?v=7" />
+</head>
+<body>
+  <canvas id="stage-canvas"></canvas>
+
+  <!-- Opening Story Cinema Overlay -->
+  <div id="intro-overlay" class="overlay hidden">
+    <div id="intro-subtitle" class="cinematic-subtitle">又到了每年的怪獸運動會了…</div>
+    <button id="btn-skip-intro" class="btn-pill" style="pointer-events:auto;position:fixed;top:16px;right:20px;">跳過開場 ⏭</button>
+  </div>
+
+  <!-- Title Screen Overlay (Start Line Team Huddle + Dragon Captains Briefing!) -->
+  <div id="title-overlay" class="overlay hidden">
+    <div class="title-header">
+      <div class="title-pill-sub">🏟️ 400 公尺標準操場・7 棒接力（每棒至少跑 200 公尺）</div>
+      <h1 class="game-main-title">怪獸接力大賽<span>— 單位換算極速跑道 —</span></h1>
+    </div>
+    <div class="title-bottom-hud">
+      <button id="btn-start" class="btn-start-main">START 開始排棒次</button>
+      <div class="title-sub-actions">
+        <button id="btn-last-analysis" class="btn-pill btn-cert-pill hidden">📊 查看最新學習分析與獎狀</button>
+        <button id="btn-open-records-title" class="btn-pill">📚 存檔管理 / 學習分析與獎狀</button>
+        <button id="btn-replay-intro" class="btn-pill">🎬 重播開場故事動畫</button>
+        <button id="btn-demo-ending" class="btn-pill">🌅 預覽結尾動畫</button>
+      </div>
+      <div id="dev-badge" class="dev-badge" title="點我看開發者彩蛋！">
+        🐾 貓老師 × 筱嵐 聯合開發 · <strong>v1.0</strong> · 2026-12-03
+      </div>
+    </div>
+  </div>
+
+  <!-- Result & Analytics Modal -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="modal-card result-card">
+      <div class="modal-header">
+        <h2 id="result-title">🏆 怪獸接力大賽學習分析！</h2>
+        <button id="btn-close-result" class="btn-icon">✕</button>
+      </div>
+      <div id="result-reason" class="result-reason"></div>
+      <div id="result-stats" class="result-stats-grid"></div>
+      <div id="result-analytics"></div>
+      <div class="modal-footer">
+        <button id="btn-open-cert-left" class="btn-pill btn-cert-pill">🏅 列印左隊獎狀 (貓腳印)</button>
+        <button id="btn-open-cert-right" class="btn-pill btn-cert-pill hidden">🏅 列印右隊獎狀 (貓腳印)</button>
+        <button id="btn-export-now" class="btn-pill">💾 匯出學習紀錄</button>
+        <button id="btn-play-again" class="btn-start-main btn-launch">🏃 前往競賽頁再跑一場！</button>
+        <button id="btn-back-title" class="btn-pill">🏠 關閉</button>
+      </div>
+      <div class="result-dev-foot">🐾 貓老師 × 筱嵐 · v1.0（已自動存入本機學習紀錄與行為分析）</div>
+    </div>
+  </div>
+
+  <!-- Certificate Print Modal -->
+  <div id="cert-modal" class="modal-backdrop hidden">
+    <div class="modal-card cert-modal-card">
+      <div class="modal-header no-print">
+        <h2>🏅 榮譽獎狀預覽與 A4 橫式分頁列印</h2>
+        <button id="btn-close-cert" class="btn-icon">✕</button>
+      </div>
+      <div class="cert-toolbar no-print">
+        <label class="cert-toggle-label"><input id="chk-split-member" type="checkbox" checked /><span>每位組員各印一張（分頁列印）</span></label>
+        <button id="btn-print-certs" class="btn-pill btn-primary-pill">🖨 立即分頁列印獎狀 (A4 橫式)</button>
+      </div>
+      <div id="cert-print-area" class="cert-print-area"></div>
+    </div>
+  </div>
+
+  <!-- Records Modal -->
+  <div id="records-modal" class="modal-backdrop hidden">
+    <div class="modal-card records-card">
+      <div class="modal-header">
+        <h2>📚 學習紀錄與存取檔管理</h2>
+        <button id="btn-close-records" class="btn-icon">✕</button>
+      </div>
+      <div class="records-toolbar">
+        <button id="btn-export-json" class="btn-pill btn-primary-pill">⬇️ 匯出紀錄檔 (.json)</button>
+        <label class="btn-pill" style="cursor:pointer;">⬆️ 匯入紀錄檔 (.json)<input id="input-import-json" type="file" accept=".json,application/json" hidden /></label>
+        <button id="btn-clear-records" class="btn-pill btn-danger-pill">🗑 清空紀錄</button>
+      </div>
+      <div id="records-list" class="records-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 首頁專用輕量腳本（不載入競賽引擎與結尾動畫模型，絕不卡頓！） -->
+  <script src="./lib/three.min.js?v=7"></script>
+  <script src="./js/original-models-pack.js?v=7"></script>
+  <script src="./js/signature.js?v=7"></script>
+  <script src="./js/audio.js?v=7"></script>
+  <script src="./js/storage.js?v=7"></script>
+  <script src="./js/analytics-cert.js?v=7"></script>
+  <script src="./js/roster-models.js?v=24"></script>
+  <script src="./js/track-stage.js?v=17"></script>
+  <script src="./js/intro-cinema.js?v=23"></script>
+  <script src="./js/title-main.js?v=23"></script>
+</body>
+</html>
