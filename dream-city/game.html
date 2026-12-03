@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 遊戲中 — 有夢最美，夢幻的美好城</title>
+  <link rel="stylesheet" href="styles/main.css?v=20261203g">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- Top HUD -->
+<div id="hud">
+  <div class="hud-card">
+    <div class="stat" style="min-width:138px;">
+      <div style="display:flex;justify-content:space-between;">
+        <span class="lbl">城市安全指數</span>
+        <span id="harmony-pct" style="font-size:12px;font-weight:900;color:#16a34a;">84%</span>
+      </div>
+      <div class="bar-bg"><div id="harmony-bar" class="bar-fill"></div></div>
+    </div>
+    <div class="stat"><span class="lbl">惡劣指數</span><span id="chaos-val" class="val" style="color:#16a34a;">16%</span></div>
+    <div class="stat"><span class="lbl">神聖積分</span><span id="score-val" class="val">0</span></div>
+    <div class="stat"><span class="lbl">市民/網軍/車</span><span id="pop-val" class="val">0/0/0</span></div>
+  </div>
+
+  <!-- Chunky Minecraft City-Block 10:00 Survival Countdown Timer! -->
+  <div id="voxel-clock" title="10 分鐘內維持安全指數進入好結局；惡劣指數破表則撒旦召喚龍群毀滅城市！">
+    <div class="vc-label">🏙️ 夢幻城 10 分鐘安全倒數</div>
+    <div class="vc-digits" id="time-val">10:00</div>
+  </div>
+
+  <div class="hud-card">
+    <button id="btn-home" class="hud-btn" title="犬安公園 (Home)">🐕 犬安公園</button>
+    <button id="btn-101" class="hud-btn" title="飛往台杯無窗超巨塔">🏢 無窗超巨塔</button>
+    <button id="btn-eye" class="hud-btn active" title="神之眼 (E)">👁️ 神之眼</button>
+    <button id="btn-pause" class="hud-btn" title="暫停 (Space)">⏸️ 暫停</button>
+    <button id="btn-mute" class="hud-btn" title="靜音 (M)">🔊 音效</button>
+    <button id="btn-back-title" class="hud-btn" title="回主標題頁">🏠 主頁</button>
+  </div>
+</div>
+
+<!-- Minimap + Rotation & Zoom Controls -->
+<div id="minimap-wrap">
+  <div id="minimap-title">
+    <span>🗺️ 台北麥塊城 (斜65°)</span>
+    <span id="zoom-lbl" style="color:var(--muted);">100%</span>
+  </div>
+  <canvas id="minimap" width="176" height="132"></canvas>
+  <div class="cam-bar">
+    <button id="btn-rot-l" title="快捷鍵 Q：左轉 90°">⟲ 左轉 (Q)</button>
+    <button id="btn-rot-r" title="快捷鍵 R：右轉 90°">⟳ 右轉 (R)</button>
+    <button id="btn-zoom-in" title="放大 (+)">＋</button>
+    <button id="btn-zoom-out" title="縮小 (-)">－</button>
+  </div>
+</div>
+
+<!-- Pikmin-Style Pinch & Lift Inspector -->
+<div id="pinch-panel">
+  <div class="pinch-top">
+    <canvas id="pinch-canvas" width="112" height="132"></canvas>
+    <div class="pinch-info">
+      <div class="pinch-head">
+        <span id="pinch-name" class="pinch-name">方塊人</span>
+        <span id="pinch-tier" class="badge" style="background:#16a34a;">良好市民</span>
+      </div>
+      <div id="pinch-bubble" class="pinch-bubble">「咦呀——！不要揪我起來啦！」</div>
+      <div id="pinch-history" class="pinch-history"></div>
+    </div>
+  </div>
+  <div class="pinch-actions">
+    <button id="pinch-judge" class="p-judge">📖 查他幹了啥</button>
+    <button id="pinch-curse" class="p-curse">🌧️ 扣運加厄運</button>
+    <button id="pinch-bless" class="p-bless">✨ 賜予好運</button>
+    <button id="pinch-dome" class="p-dome">🔇 活橋斷網罩</button>
+    <button id="pinch-del" class="p-del">🔥 爆了叫撒旦</button>
+    <button id="pinch-drop">🤲 輕輕放回</button>
+  </div>
+</div>
+
+<!-- Satan Incoming Call -->
+<div id="satan-call">
+  <div class="call-head">
+    <span>📞 撒旦主動來電！</span>
+    <span id="call-timer" style="color:#fde047;">11s</span>
+  </div>
+  <div id="call-desc" class="call-desc">撒旦要求與上帝召開緊急會議……</div>
+  <div class="call-btns">
+    <button id="btn-call-accept" class="btn-accept">接聽開會</button>
+    <button id="btn-call-ignore" class="btn-ignore">稍後再說</button>
+  </div>
+</div>
+
+<div id="alert-strip"></div>
+
+<!-- Hover Tip -->
+<div id="hover-tip">
+  <div class="tip-head">
+    <span id="tip-name" class="tip-name">方塊人</span>
+    <span id="tip-tier" class="badge" style="background:#16a34a;">良好市民</span>
+  </div>
+  <div id="tip-grid" class="tip-grid"></div>
+</div>
+
+<!-- God's iPhone 17 Pro (夢幻城脆 · Threads) -->
+<div id="threads-phone">
+  <div class="phone-screen">
+    <div id="phone-island" class="phone-island"></div>
+    <div class="phone-header">
+      <div class="phone-brand"><span class="at">@</span> 夢幻城脆</div>
+      <span id="threads-unread">0 則特別</span>
+      <button id="btn-phone-min">🔽 收合</button>
+    </div>
+    <div id="threads-list"></div>
+    <div id="threads-detail"></div>
+    <div class="phone-homebar"></div>
+  </div>
+</div>
+
+<!-- Camera Controls Quick Hint -->
+<div id="cam-hint">🖱️ 左鍵按住：拖拉地圖（神力模式可拉圓範圍施放） ｜ 右鍵按住：360° 旋轉鏡頭 ｜ 滾輪：縮放</div>
+
+<!-- Bottom God Power Dock -->
+<div id="dock">
+  <button class="tool-btn active" data-tool="inspect"><span class="key">1</span><span class="ico">🤏</span><span class="name">揪起 / 天使</span></button>
+  <button class="tool-btn" data-tool="bless"><span class="key">2</span><span class="ico">✨</span><span class="name">賜予好運</span></button>
+  <button class="tool-btn" data-tool="curse"><span class="key">3</span><span class="ico">🌧️</span><span class="name">扣運加厄運</span></button>
+  <button class="tool-btn" data-tool="dome"><span class="key">4</span><span class="ico">🔇</span><span class="name">活橋斷網罩</span></button>
+  <button class="tool-btn" data-tool="smite"><span class="key">5</span><span class="ico">⚡</span><span class="name">神雷驅霧</span></button>
+  <button class="tool-btn satan" id="btn-summon-satan"><span class="key">Tab</span><span class="ico">🍷</span><span class="name">招喚撒旦開會</span></button>
+</div>
+
+<!-- Citizen Deed & Luck/Misfortune Inspector Modal -->
+<div id="modal-judge" class="modal-backdrop">
+  <div class="card devil">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:10px;margin-bottom:12px;">
+      <div id="j-title" style="font-size:19px;font-weight:900;color:#fde68a;">📖 《上帝事件簿》— 這傢伙在街頭幹了什麼？</div>
+      <button id="btn-judge-close" class="close-x">✕ 關閉 (Esc)</button>
+    </div>
+    <div class="dm-body">
+      <div class="satan-pane" id="j-left-pane">
+        <div id="j-avatar-slot"></div>
+        <div id="j-advisor-name" style="text-align:center;font-weight:900;font-size:13px;color:#e9d5ff;">地獄執行長・撒旦</div>
+        <div id="j-quote" class="satan-quote"></div>
+        <div id="j-status-box" style="font-size:12px;background:rgba(255,255,255,0.08);padding:9px;border-radius:10px;line-height:1.5;"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span id="j-name" style="font-size:19px;font-weight:900;color:#fde68a;"></span>
+            <span id="j-role" style="font-size:12px;color:#cbd5e1;margin-left:6px;"></span>
+          </div>
+          <span id="j-explode-badge" class="badge" style="font-size:12px;padding:4px 10px;"></span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;">
+          <div class="m-card">
+            <div class="k" style="color:#86efac;font-weight:800;">🍀 幸運值</div>
+            <div id="j-luck-val" class="v" style="color:#4ade80;font-size:15px;">★★★☆☆</div>
+            <div class="bar-bg" style="width:100%;margin-top:4px;"><div id="j-luck-bar" class="bar-fill" style="background:#22c55e;width:50%;"></div></div>
+          </div>
+          <div class="m-card">
+            <div class="k" style="color:#fda4af;font-weight:800;">💀 厄運累積（滿 3 層即爆炸！）</div>
+            <div id="j-doom-val" class="v" style="color:#fb7185;font-size:15px;">0 / 3 層</div>
+            <div class="bar-bg" style="width:100%;margin-top:4px;"><div id="j-doom-bar" class="bar-fill" style="background:#e11d48;width:0%;"></div></div>
+          </div>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:900;color:#bae6fd;margin-bottom:5px;">📊 神之眼參考指數（幫你判斷該賞還是該罰）：</div>
+        <div id="j-ref-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;"></div>
+
+        <div style="font-size:12.5px;font-weight:900;color:#fde68a;margin-bottom:6px;">🕵️ 街頭目擊事蹟（這傢伙幹了什麼）：</div>
+        <div id="j-deeds" class="proposal-list" style="margin-top:0;"></div>
+
+        <div id="j-recent-talk" style="font-size:11.5px;color:#cbd5e1;margin-top:8px;background:rgba(255,255,255,0.05);padding:8px 10px;border-radius:9px;line-height:1.5;"></div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button id="j-act-bless" class="act-btn bless"><b>✨ 賜予好運 (+幸運)</b><small>獎勵好市民，淨化厄運並觸發好事</small></button>
+      <button id="j-act-curse" class="act-btn curse"><b>🌧️ 扣幸運・累加厄運</b><small>踩狗屎 → 被狗追 → 滿 3 層爆炸！</small></button>
+      <button id="j-act-dome" class="act-btn dome"><b>🔇 罩上隔音斷網罩</b><small>保護「很吵但大家靠他聯絡」的活橋</small></button>
+      <button id="j-act-del" class="act-btn del"><b>🔥 召開撒旦會議移交地獄</b><small>需「真的爆炸」或紅線/網軍才可移交！</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- Satan Roundtable Modal -->
+<div id="modal-satan" class="modal-backdrop">
+  <div class="card devil">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:10px;margin-bottom:12px;">
+      <div id="sm-title" style="font-size:19px;font-weight:900;color:#f3e8ff;">🍷 《神魔圓桌會議》— 西裝撒旦登場</div>
+      <button id="btn-satan-close" class="close-x">✕ 散會 (Esc)</button>
+    </div>
+    <div class="dm-body">
+      <div class="satan-pane">
+        <div id="sm-portrait-slot"></div>
+        <div style="text-align:center;font-weight:900;font-size:13.5px;color:#fde68a;">地獄執行長・撒旦</div>
+        <div id="sm-quote" class="satan-quote"></div>
+        <div id="sm-city-stats" style="font-size:11.5px;color:#e2e8f0;line-height:1.6;background:rgba(0,0,0,0.3);padding:8px;border-radius:9px;"></div>
+      </div>
+      <div>
+        <div id="sm-subtitle" style="font-size:14px;font-weight:800;color:#fde68a;margin-bottom:6px;"></div>
+        <div id="sm-content"></div>
+        <div id="sm-actions" class="act-row"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>window.DREAMCITY_PAGE = 'game';</script>
+<script src="formula/friend_cleanup_v33.js?v=20261203g"></script>
+<script src="engine/audio.js?v=20261203g"></script>
+<script src="engine/satan_portrait.js?v=20261203g"></script>
+<script src="engine/voxel_engine.js?v=20261203g"></script>
+<script src="game/npc_phrases.js?v=20261203g"></script>
+<script src="game/threads_phone.js?v=20261203g"></script>
+<script src="game/city_events.js?v=20261203g"></script>
+<script src="game/apocalypse_monsters.js?v=20261203g"></script>
+<script src="game/intro_cinema.js?v=20261203g"></script>
+<script src="game/ending_cinema.js?v=20261203g"></script>
+<script src="game/main.js?v=20261203i"></script>
+</body>
+</html>

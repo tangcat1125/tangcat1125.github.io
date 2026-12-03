@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☁️ 好結局 — 有夢最美，夢幻的美好城</title>
+  <link rel="stylesheet" href="styles/main.css?v=20261203g">
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #38bdf8; }
+    #end-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+    .end-top-bar {
+      position: fixed; top: 14px; right: 16px; z-index: 90;
+      display: flex; gap: 8px;
+    }
+    .end-top-btn {
+      background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 99px;
+      padding: 6px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .end-top-btn:hover { background: rgba(2, 132, 199, 0.9); }
+  </style>
+</head>
+<body>
+
+<canvas id="end-canvas"></canvas>
+
+<div class="end-top-bar">
+  <button id="btn-mute" class="end-top-btn">🔊 配樂</button>
+  <button id="btn-home" class="end-top-btn">🏠 回主畫面</button>
+</div>
+
+<div id="ending-overlay" style="display:flex;">
+  <div id="ending-sub">毀滅指數根本沒到——上帝蓋好雲朵棉被，安心繼續睡大頭覺……</div>
+  <div id="ending-card">
+    <h2 id="end-title"></h2>
+    <p id="end-desc"></p>
+    <div id="end-stats"></div>
+    <div class="end-btns">
+      <button id="btn-end-continue" class="end-btn cont">▶ 繼續觀察（無盡模式）</button>
+      <button id="btn-end-restart" class="end-btn restart">🏠 回到遊戲主頁</button>
+    </div>
+    <div id="end-auto-hint" style="margin-top:9px;font-size:12px;color:#94a3b8;"></div>
+  </div>
+</div>
+
+<script src="engine/audio.js?v=20261203h"></script>
+<script src="engine/voxel_engine.js?v=20261203h"></script>
+<script src="game/ending_cinema.js?v=20261203h"></script>
+<script>
+(function () {
+  'use strict';
+  const canvas = document.getElementById('end-canvas');
+  const ctx = canvas.getContext('2d');
+  const sfx = window.DreamCity.sfx;
+  const V = window.DreamCity.Voxel;
+  let W = window.innerWidth, H = window.innerHeight;
+  function resize() { W = window.innerWidth; H = window.innerHeight; canvas.width = W; canvas.height = H; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Build our ACTUAL 3D 65° Minecraft Voxel Metropolis for Good Ending Act 2!
+  V.buildVoxelAtlas();
+  const realWorld = V.buildTaipeiWorld();
+
+  let stats = { elapsed: 600, score: 0 };
+  try {
+    const raw = sessionStorage.getItem('dreamcity_last_stats');
+    if (raw) stats = JSON.parse(raw);
+  } catch (e) {}
+
+  const ending = new window.DreamCity.EndingCinema({ realWorld, V });
+  ending.start('good', stats);
+
+  const unlock = () => {
+    sfx.init();
+    if (!sfx.muted && sfx.bgmMode !== 'ending_good') sfx.playEndingMusic('good');
+  };
+  window.addEventListener('pointerdown', unlock, { once: true });
+  window.addEventListener('keydown', unlock, { once: true });
+
+  document.getElementById('btn-mute').addEventListener('click', () => {
+    sfx.setMuted(!sfx.muted);
+    document.getElementById('btn-mute').textContent = sfx.muted ? '🔇 靜音' : '🔊 配樂';
+  });
+  document.getElementById('btn-home').addEventListener('click', () => {
+    window.location.href = 'index.html?title=1';
+  });
+  document.getElementById('btn-end-continue').addEventListener('click', () => {
+    window.location.href = 'game.html?endless=1';
+  });
+  document.getElementById('btn-end-restart').addEventListener('click', () => {
+    window.location.href = 'index.html?title=1';
+  });
+
+  let lastTs = performance.now();
+  let autoReturnLeft = 8.0; // Auto-return to main title page 8s after end card appears!
+  let redirected = false;
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    ending.update(dt);
+    if (ending.doneCardShown && !redirected) {
+      autoReturnLeft -= dt;
+      const hint = document.getElementById('end-auto-hint');
+      if (hint) hint.textContent = `⏳ ${Math.max(1, Math.ceil(autoReturnLeft))} 秒後自動回到遊戲主頁…`;
+      if (autoReturnLeft <= 0) {
+        redirected = true;
+        window.location.href = 'index.html?title=1';
+        return;
+      }
+    }
+    ctx.clearRect(0, 0, W, H);
+    ending.render(ctx, W, H);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

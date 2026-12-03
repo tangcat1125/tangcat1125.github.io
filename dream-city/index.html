@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>有夢最美，夢幻的美好城 — 開場動畫與主畫面</title>
+  <link rel="stylesheet" href="styles/main.css?v=20261203g">
+</head>
+<body>
+<audio id="intro-bgm" src="music/A_Very_Serious_Tiptoe.mp3" loop preload="auto" autoplay></audio>
+
+<canvas id="game"></canvas>
+
+<!-- Scene 5 Cloud God & Satan Canvas Stage -->
+<canvas id="cloud-stage"></canvas>
+
+<!-- Scenes 1~5 Cinematic Letterbox & Subtitles -->
+<div id="cinema-overlay">
+  <div class="cinema-bar-top">
+    <div></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="btn-cinema-audio" class="cinema-top-btn">🔊 配樂</button>
+      <button id="btn-skip-cinema" class="cinema-top-btn">⏭ 跳過動畫</button>
+    </div>
+  </div>
+  <div class="cinema-bar-bottom">
+    <div id="cinema-subtitle">這是一個充滿夢幻的城市，<br>對，<strong>有夢最美，希望最真！</strong></div>
+  </div>
+</div>
+
+<!-- Scene 6: Living City Main Title Screen -->
+<div id="title-overlay">
+  <div class="title-hero">
+    <div class="title-eyebrow">DREAM CITY · 上帝與撒旦的城市物語</div>
+    <h1 class="title-logo">有夢最美，夢幻的美好城</h1>
+    <p class="title-tagline">左鍵拖拉地圖 ・ 右鍵旋轉視角 ・ 滾輪縮放 ・ 點擊小人偶揪起</p>
+  </div>
+  <div class="title-footer">
+    <button id="btn-start-game">▶ START</button>
+    <div class="credits-bar">開發團隊：<span>曾咘咘</span> · <span>唐貓貓</span> · <span>antigravity neon</span></div>
+    <button id="btn-replay-cinema" class="replay-link">🎬 重看開場電影動畫</button>
+  </div>
+</div>
+
+<script>window.DREAMCITY_PAGE = 'intro';</script>
+<script src="formula/friend_cleanup_v33.js?v=20261203g"></script>
+<script src="engine/audio.js?v=20261203g"></script>
+<script src="engine/satan_portrait.js?v=20261203g"></script>
+<script src="engine/voxel_engine.js?v=20261203g"></script>
+<script src="game/npc_phrases.js?v=20261203g"></script>
+<script src="game/threads_phone.js?v=20261203g"></script>
+<script src="game/city_events.js?v=20261203g"></script>
+<script src="game/apocalypse_monsters.js?v=20261203g"></script>
+<script src="game/intro_cinema.js?v=20261203g"></script>
+<script src="game/ending_cinema.js?v=20261203g"></script>
+<script src="game/main.js?v=20261203i"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔥 壞結局 — 有夢最美，夢幻的美好城</title>
+  <link rel="stylesheet" href="styles/main.css?v=20261203g">
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #040208; }
+    #end-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+    .end-top-bar {
+      position: fixed; top: 14px; right: 16px; z-index: 90;
+      display: flex; gap: 8px;
+    }
+    .end-top-btn {
+      background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 99px;
+      padding: 6px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .end-top-btn:hover { background: rgba(225, 29, 72, 0.85); }
+  </style>
+</head>
+<body>
+
+<canvas id="end-canvas"></canvas>
+
+<div class="end-top-bar">
+  <button id="btn-mute" class="end-top-btn">🔊 配樂</button>
+  <button id="btn-skip" class="end-top-btn">⏭ 回主畫面</button>
+</div>
+
+<div id="ending-overlay" style="display:flex;">
+  <div id="ending-sub">撒旦在黑暗夜空畫下巨大的金色召喚陣……</div>
+  <div id="ending-card"></div>
+</div>
+
+<script src="engine/audio.js?v=20261203g"></script>
+<script src="game/ending_cinema.js?v=20261203g"></script>
+<script>
+(function () {
+  'use strict';
+  const canvas = document.getElementById('end-canvas');
+  const ctx = canvas.getContext('2d');
+  const sfx = window.DreamCity.sfx;
+  let W = window.innerWidth, H = window.innerHeight;
+  function resize() { W = window.innerWidth; H = window.innerHeight; canvas.width = W; canvas.height = H; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let stats = {};
+  try { stats = JSON.parse(sessionStorage.getItem('dreamcity_last_stats') || '{}'); } catch (e) {}
+
+  const ending = new window.DreamCity.EndingCinema({
+    onBadEndingComplete: () => {
+      window.location.href = 'index.html?title=1';
+    },
+  });
+
+  // Start Bad Ending immediately with original composed Requiem soundtrack!
+  ending.start('bad', stats);
+
+  // Unlock Web Audio if browser paused autoplay on page navigation
+  const unlock = () => {
+    sfx.init();
+    if (!sfx.muted && sfx.bgmMode !== 'ending_bad') sfx.playEndingMusic('bad');
+  };
+  window.addEventListener('pointerdown', unlock, { once: true });
+  window.addEventListener('keydown', unlock, { once: true });
+
+  document.getElementById('btn-mute').addEventListener('click', () => {
+    sfx.setMuted(!sfx.muted);
+    document.getElementById('btn-mute').textContent = sfx.muted ? '🔇 靜音' : '🔊 配樂';
+  });
+  document.getElementById('btn-skip').addEventListener('click', () => {
+    window.location.href = 'index.html?title=1';
+  });
+
+  let lastTs = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    ending.update(dt);
+    ctx.clearRect(0, 0, W, H);
+    ending.render(ctx, W, H);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
