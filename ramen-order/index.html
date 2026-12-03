@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>點餐吧！翻臉拉麵店！</title>
-  <meta name="description" content="走進柴犬店長的拉麵店，聽懂日文、開口點餐，看看店長會端出哪一碗拉麵。">
+  <title>柴犬拉麵屋 — 日文點餐大冒險</title>
   <style>
 :root {
   --bg: #120d10;
@@ -165,6 +164,95 @@ html, body {
   letter-spacing: 3px;
   backdrop-filter: blur(12px);
 }
+.score-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--washi);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  color: #fde047;
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.score-pill small { font-size: 11px; color: var(--muted); }
+.score-pill.unlocked {
+  border-color: #facc15;
+  background: rgba(234, 179, 8, 0.28);
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.5);
+}
+.score-pill.unlocked small { color: #fef08a; font-weight: 700; }
+.score-pill.bump { transform: scale(1.12); }
+
+/* 牆上 3D 木札點擊即時練習浮動小卡 */
+.wall-toast {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(500px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(28, 19, 16, 0.94);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  z-index: 26;
+}
+.wall-toast-info strong { display: block; font-size: 15px; color: #fffbeb; }
+.wall-toast-info span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.wall-toast-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.toast-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast-btn.mic {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.2);
+  color: #bae6fd;
+}
+.toast-close {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.vocab-card.done {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(34, 197, 94, 0.1);
+}
+.vocab-done-badge {
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.reward-banner {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.24), rgba(217, 119, 6, 0.18));
+  border: 1.5px solid #facc15;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.reward-banner h3 { margin: 0 0 4px; font-size: 17px; color: #fef08a; }
+.reward-banner p { margin: 0; font-size: 13px; color: #fef3c7; line-height: 1.55; }
 .speed-pill {
   display: inline-flex;
   align-items: center;
@@ -285,26 +373,85 @@ html, body {
   color: var(--muted);
 }
 
-/* ===== 階段 B：我方專屬回應面板（NPC 說完才浮現） ===== */
+/* ===== 階段 B：可上滑呼喚／下滑隱藏的我方回應抽屜 ===== */
 .player-box {
   position: fixed;
-  bottom: 16px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  width: min(920px, calc(100vw - 28px));
-  max-height: 78vh;
-  overflow-y: auto;
-  padding: 16px 22px 18px;
+  width: min(920px, calc(100vw - 24px));
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(16, 20, 34, 0.93), rgba(11, 14, 24, 0.95));
-  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(180deg, rgba(16, 20, 34, 0.94), rgba(11, 14, 24, 0.96));
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(16px);
   z-index: 22;
-  animation: fadeSlideUp 0.28s ease-out;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
 }
-.player-box::-webkit-scrollbar { width: 6px; }
-.player-box::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+.sheet-handle {
+  padding: 9px 18px 10px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.sheet-handle:hover { background: rgba(56, 189, 248, 0.16); }
+.handle-pill {
+  width: 44px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(186, 230, 253, 0.55);
+  margin: 0 auto 6px;
+}
+.handle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.handle-hint {
+  font-size: 13px;
+  font-weight: 700;
+  color: #bae6fd;
+  letter-spacing: 0.4px;
+}
+.handle-chevron {
+  font-size: 18px;
+  line-height: 1;
+  color: #fde68a;
+  transition: transform 0.24s ease;
+}
+.sheet-body {
+  max-height: 68dvh;
+  overflow-y: auto;
+  padding: 14px 20px 18px;
+  transition: max-height 0.28s ease, padding 0.24s ease, opacity 0.2s ease;
+}
+.sheet-body::-webkit-scrollbar { width: 6px; }
+.sheet-body::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 99px; }
+
+/* 收合狀態：只留頂部 52px 拉把條，讓出 90% 完整 3D 拉麵店與吧台視野！ */
+.player-box.sheet-collapsed {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+}
+.player-box.sheet-collapsed .sheet-handle {
+  border-bottom: none;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14));
+}
+.player-box.sheet-collapsed .sheet-body {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.player-box:not(.sheet-collapsed) .handle-chevron {
+  transform: rotate(180deg);
+}
 @keyframes fadeSlideUp {
   from { opacity: 0; transform: translate(-50%, 16px); }
   to   { opacity: 1; transform: translate(-50%, 0); }
@@ -559,9 +706,11 @@ html, body {
   .player-box {
     bottom: max(10px, env(safe-area-inset-bottom));
     width: calc(100vw - 18px);
-    max-height: 58dvh;
-    padding: 12px 13px 14px;
     border-radius: 16px;
+  }
+  .sheet-body {
+    max-height: 58dvh;
+    padding: 11px 12px 13px;
   }
   .recap-bar { padding: 6px 9px; margin-bottom: 9px; }
   .recap-text { font-size: 12px; }
@@ -650,9 +799,7 @@ html, body {
   padding-top: 6px;
 }
 
-  .free-order{display:grid;gap:.55rem}.free-order output{display:block;padding:.5rem;border-left:3px solid #df843e}.free-order label{display:grid;gap:.25rem}.free-order input,.free-order select,.free-order button{font:inherit;padding:.45rem;border-radius:.45rem}.free-controls{display:flex;gap:.5rem}.free-order select{width:100%;min-width:0}
-.keyboard-answer{grid-column:1/-1;flex:1 0 100%;display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.keyboard-answer small{flex-basis:100%}.keyboard-answer input{flex:1 1 7rem;min-width:0;font:inherit;font-size:16px;padding:.45rem}.vocab-card details{grid-column:1/-1}.voice-bar{flex-wrap:wrap}
-</style>
+  </style>
 </head>
 <body>
 <!-- 3D 第一人稱舞台 -->
@@ -665,7 +812,7 @@ html, body {
   <div id="startOverlay" class="center-overlay">
     <div class="title-card">
       <div class="title-icon">🍜🐕</div>
-      <h1 style="font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.2">點餐吧！<wbr>翻臉拉麵店！</h1>
+      <h1>柴犬拉麵屋</h1>
       <p class="title-sub">日文點餐大冒險・第一人稱 3D 聽說互動</p>
       <div class="title-rules">
         <div class="rule-item"><span>🎧</span><div><strong>先聽 NPC 說日文</strong>：等 NPC 說完後，才會出現我方回應框。</div></div>
@@ -674,7 +821,6 @@ html, body {
         <div class="rule-item"><span>🐱</span><div><strong>店外彩蛋</strong>：吃飽遇見貓頭番長，告訴他你來自台灣、想找傻瓜城主！</div></div>
       </div>
       <button id="btnStartGame" class="big-red-btn" type="button">🚪 拉開暖簾進店！</button>
-      <p><a href="../#projects" style="color:inherit">回貓老師作品首頁</a></p>
     </div>
   </div>
 
@@ -683,6 +829,10 @@ html, body {
     <div class="hud-left">
       <span id="stageTitle" class="stage-pill">第 1 關</span>
       <div id="hpHearts" class="hp-hearts" title="生命值">❤️❤️❤️</div>
+      <div id="scorePill" class="score-pill" title="練習與點餐累積積分，滿 100 分解鎖傻瓜城主額外獎賞！">
+        <span>⭐ <strong id="scoreVal">0</strong></span>
+        <small id="rewardGoal">/100 城主獎賞</small>
+      </div>
     </div>
     <div class="hud-right">
       <label class="speed-pill" title="調整 NPC 日文語速">
@@ -694,6 +844,19 @@ html, body {
       <button id="btnMute" class="hud-btn" type="button">🔊 音效</button>
     </div>
   </header>
+
+  <!-- 牆上木札即時練習浮動小卡（抽屜收合時點 3D 牆上木牌即彈出，可直接聽音＋複誦算分！） -->
+  <div id="wallPracticeToast" class="wall-toast hidden">
+    <div class="wall-toast-info">
+      <strong id="wallToastKana">しょうゆ ラーメン</strong>
+      <span id="wallToastSub">醬油拉麵・¥850</span>
+    </div>
+    <div class="wall-toast-actions">
+      <button id="btnWallListen" class="toast-btn" type="button">🔊 聽</button>
+      <button id="btnWallMic" class="toast-btn mic" type="button">🎙️ 複誦+15分</button>
+      <button id="btnWallClose" class="toast-close" type="button">✕</button>
+    </div>
+  </div>
 
   <!-- 階段 A：NPC 專屬對話框（NPC 說話中顯示，說完自動切換到我方回應框） -->
   <section id="npcBox" class="npc-box hidden">
@@ -709,34 +872,45 @@ html, body {
     <p id="npcZh" class="npc-zh"></p>
   </section>
 
-  <!-- 階段 B：我方專屬回應與練習框（等 NPC 說完才優雅浮現！） -->
-  <section id="playerBox" class="player-box hidden">
-    <!-- 精簡上一句回顧條 -->
-    <div class="recap-bar">
-      <button id="btnReplayNpc" class="recap-listen" type="button" title="再聽一次 NPC 說話">🔊</button>
-      <div class="recap-text">
-        <span id="recapSpeaker" class="recap-who"></span>
-        <span id="recapKana" class="recap-kana"></span>
+  <!-- 階段 B：我方回應／練習「可上滑呼喚」底部抽屜（預設收合，上滑或點擊才展開，保留完整 3D 吧台視野！） -->
+  <section id="playerBox" class="player-box sheet-collapsed hidden">
+    <!-- 上滑／點擊拉把條（收合時只露這一條，展開時下滑或點擊可收合） -->
+    <div id="sheetHandle" class="sheet-handle" title="上滑或點擊展開／收合回應面板">
+      <div class="handle-pill"></div>
+      <div class="handle-row">
+        <span id="handleHint" class="handle-hint">👆 上滑或點擊，開啟練習與回答</span>
+        <span id="handleChevron" class="handle-chevron">⌃</span>
       </div>
     </div>
 
-    <!-- 柴犬店長預習詞卡（僅第 3、4 關出現） -->
-    <div id="previewStrip" class="preview-strip hidden">
-      <span class="preview-label">📖 預習詞彙（點詞聽音）</span>
-      <div id="previewChips" class="preview-chips"></div>
-    </div>
+    <div class="sheet-body">
+      <!-- 精簡上一句回顧條 -->
+      <div class="recap-bar">
+        <button id="btnReplayNpc" class="recap-listen" type="button" title="再聽一次 NPC 說話">🔊</button>
+        <div class="recap-text">
+          <span id="recapSpeaker" class="recap-who"></span>
+          <span id="recapKana" class="recap-kana"></span>
+        </div>
+      </div>
 
-    <!-- 語音練習／辨識回饋條 -->
-    <div id="feedbackBar" class="feedback-bar hidden"></div>
+      <!-- 柴犬店長預習詞卡（僅第 3、4 關出現） -->
+      <div id="previewStrip" class="preview-strip hidden">
+        <span class="preview-label">📖 預習詞彙（點詞聽音）</span>
+        <div id="previewChips" class="preview-chips"></div>
+      </div>
 
-    <!-- 平片假名選項 / 菜單卡片 / 過關按鈕 -->
-    <div id="actionArea" class="action-area"></div>
+      <!-- 語音練習／辨識回饋條 -->
+      <div id="feedbackBar" class="feedback-bar hidden"></div>
 
-    <!-- 底部我方口說工具列 -->
-    <div id="voiceBar" class="voice-bar">
-      <button id="btnListenSample" class="voice-btn" type="button">🎧 聆聽示範回答</button>
-      <button id="btnPracticeMic" class="voice-btn practice-btn" type="button">🎙️ 練習唸唸看（看正確率）</button>
-      <button id="btnSubmitMic" class="red-mic-btn" type="button">🔴 語音正式回答</button>
+      <!-- 平片假名選項 / 菜單卡片 / 過關按鈕 -->
+      <div id="actionArea" class="action-area"></div>
+
+      <!-- 底部我方口說工具列 -->
+      <div id="voiceBar" class="voice-bar">
+        <button id="btnListenSample" class="voice-btn" type="button">🎧 聆聽示範回答</button>
+        <button id="btnPracticeMic" class="voice-btn practice-btn" type="button">🎙️ 練習唸唸看（看正確率）</button>
+        <button id="btnSubmitMic" class="red-mic-btn" type="button">🔴 語音正式回答</button>
+      </div>
     </div>
   </section>
 
@@ -2691,67 +2865,103 @@ function stopSpeaking() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
 
-let activeMic = null;
+// === 單次授權常駐麥克風與複用 SpeechRecognition 實例 ===
+let heldMicStream = null;
+let micPermissionGranted = false;
+let sharedRec = null;
+let isRecRunning = false;
+let currentHandlers = { onResult: null, onError: null, onEnd: null };
 
-function stopListening() {
-  const session = activeMic;
-  if (!session) return;
-  activeMic = null;
-  try { session.rec.abort(); } catch {}
-  session.onEnd?.();
-}
-
-function startListening({ onResult, onError, onEnd }) {
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const errors = {
-    'not-allowed': '麥克風權限遭拒。請檢查手機系統和此網站的麥克風權限，再按一次。',
-    'service-not-allowed': '瀏覽器未允許語音辨識服務。請用手機的完整瀏覽器開啟遊戲。',
-    'audio-capture': '無法取得麥克風。請檢查系統權限，以及是否有其他 App 正在收音。',
-    'network': '連不上語音辨識服務。請檢查網路後再試。',
-    'language-not-supported': '目前的語音服務不支援日文辨識。',
-    'no-speech': '沒有聽到日文，請再按一次麥克風。',
-    'aborted': '收音已中斷，請再按一次。'
-  };
-  function fail(message) { onError?.(message); onEnd?.(); }
-  if (!window.isSecureContext) { fail('請用 HTTPS 遊戲網址開啟，再按麥克風。'); return; }
-  if (!Recognition) { fail('此瀏覽器未提供語音辨識。請用手機的完整瀏覽器開啟；也可點選回答。'); return; }
-  if (activeMic) { onEnd?.(); onError?.('目前正在收音，請直接說日文。'); return; }
-
-  stopSpeaking();
-  let session;
+/**
+ * 在進店時一次性請求並保持麥克風串流，避免每次語音回答都重複彈出授權視窗
+ */
+export async function initMicPermissionOnce() {
+  if (micPermissionGranted && heldMicStream) return true;
+  if (!navigator.mediaDevices?.getUserMedia) return false;
   try {
-    const rec = new Recognition();
-    session = { rec, onEnd };
-    activeMic = session;
-    rec.lang = 'ja-JP';
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-    let handled = false;
-    rec.onresult = event => {
-      if (activeMic !== session || handled) return;
-      const result = event.results?.[event.resultIndex || 0];
-      const alternatives = Array.from(result || [], item => item.transcript.trim()).filter(Boolean);
-      handled = true;
-      if (alternatives.length) onResult?.(alternatives);
-      else onError?.(errors['no-speech']);
-    };
-    rec.onerror = event => {
-      if (activeMic !== session || handled) return;
-      handled = true; onError?.(errors[event.error] || '語音辨識失敗（' + event.error + '）。');
-    };
-    rec.onend = () => {
-      if (activeMic !== session) return;
-      activeMic = null;
-      if (!handled) onError?.(errors['no-speech']);
-      onEnd?.();
-    };
-    rec.start();
-  } catch (error) {
-    activeMic = null;
-    fail(error.name === 'NotAllowedError' ? errors['not-allowed'] : '無法啟動收音（' + error.name + '），請再按一次。');
+    heldMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micPermissionGranted = true;
+    return true;
+  } catch {
+    return false;
   }
 }
-window.addEventListener('pagehide', stopListening);
+
+function getSharedRecognition() {
+  if (sharedRec) return sharedRec;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+
+  const rec = new SR();
+  rec.lang = 'ja-JP';
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+
+  let handled = false;
+  rec.onstart = () => {
+    isRecRunning = true;
+    handled = false;
+  };
+  rec.onresult = (e) => {
+    handled = true;
+    const alts = [];
+    const res = e.results?.[0];
+    if (res) {
+      for (let i = 0; i < res.length; i++) alts.push(res[i].transcript);
+    }
+    currentHandlers.onResult?.(alts);
+  };
+  rec.onerror = (e) => {
+    handled = true;
+    isRecRunning = false;
+    if (e.error === 'aborted') return;
+    const msg =
+      e.error === 'not-allowed' ? '未允許麥克風權限，請允許一次後即可全程使用，或直接點平片假名作答。' :
+      e.error === 'no-speech'   ? '沒有聽到聲音，請再按一次麥克風大聲唸出來！' :
+      `語音辨識錯誤 (${e.error})`;
+    currentHandlers.onError?.(msg);
+  };
+  rec.onend = () => {
+    isRecRunning = false;
+    if (!handled) currentHandlers.onError?.('沒有收到語音內容，請再試一次。');
+    currentHandlers.onEnd?.();
+  };
+
+  sharedRec = rec;
+  return sharedRec;
+}
+
+export async function startListening({ onResult, onError, onEnd }) {
+  const rec = getSharedRecognition();
+  if (!rec) {
+    onError?.('瀏覽器不支援語音辨識（建議使用 Chrome / Edge），可直接點選平片假名按鈕過關！');
+    return null;
+  }
+  stopSpeaking();
+  if (!micPermissionGranted) {
+    await initMicPermissionOnce();
+  }
+  if (isRecRunning) {
+    try { rec.stop(); } catch {}
+    await new Promise((r) => setTimeout(r, 120));
+  }
+
+  currentHandlers = { onResult, onError, onEnd };
+  try {
+    rec.start();
+  } catch {
+    onError?.('麥克風忙碌中，請稍等半秒再按一次。');
+  }
+  return rec;
+}
+
+function stopListening() {
+  if (sharedRec && isRecRunning) {
+    try { sharedRec.stop(); } catch {}
+    isRecRunning = false;
+  }
+}
+
 
 // === Audio SFX & Festival BGM ===
 /**
@@ -2886,14 +3096,6 @@ const SHIBA_PREVIEW_WORDS = [
   { kana: 'なし',         zh: '不要',     say: 'なし' },
 ];
 
-const TOPPINGS = {
-  scallion:{kana:'ねぎ',zh:'蔥'}, garlic:{kana:'にんにく',zh:'蒜'}, sprouts:{kana:'もやし',zh:'豆芽'}
-};
-const PORTIONS = [
-  {id:'none',kana:'なし',zh:'不要',aliases:['ぬき','いりません']},
-  {id:'little',kana:'すこし',zh:'少量',aliases:['すくなめ']},
-  {id:'more',kana:'おおめ',zh:'多一點',aliases:['たっぷり']}
-];
 const STAGES = [
   // === 第 1 關：向女店員要菜單 ===
   {
@@ -2993,27 +3195,37 @@ const STAGES = [
     ],
   },
 
-  ...Object.entries(TOPPINGS).filter(([key]) => key !== 'sprouts').map(([key, topping]) => ({
-    id: 'ask-' + key, actTitle: '第 5 關｜' + topping.zh, location: 'inside',
-    speaker: '柴犬店長', speakerId: 'shiba', npcAnim: 'armsCrossed', npcPitch: .88,
-    npcKana: topping.kana + ' は どうしますか？', npcZh: topping.zh + '要多少？',
-    orderSlot: key, sampleAnswerKana: 'すこし', sampleAnswerZh: '少一點',
-    options: PORTIONS.map(p => ({kana:p.kana, zh:p.zh, correct:true, orderValue:p.id, orderLabel:p.kana})),
-    choiceMatchers: PORTIONS.map(p => ({value:p.id, label:p.kana, zh:p.zh, accept:[p.kana, topping.kana+p.kana, ...p.aliases]}))
-  })),
+  // === 第 5 關：柴犬店長問配料客製化（蔥、豆芽菜、大蒜、辣椒陷阱） ===
   {
-    id:'ask-spice', actTitle:'第 5 關｜辣度', location:'inside', speaker:'柴犬店長', speakerId:'shiba',
-    npcKana:'からく しますか？', npcZh:'要辣嗎？', sampleAnswerKana:'からく しないで', sampleAnswerZh:'請不要加辣',
-    acceptSpeech:['からくしないで','からいのはなし','なしで'], dangerSpeech:['げきからで'],
-    options:[{kana:'からく しないで',zh:'不要辣',correct:true},{kana:'げきから で',zh:'超激辣',isSpicyTrap:true}]
-  },
-  {
-    id:'free-order', type:'free-order', actTitle:'自由點餐', location:'inside', speaker:'店員', speakerId:'girl',
-    npcKana:'ごちゅうもん は？', npcZh:'想點什麼？可以沿用剛才的餐點，也可以一句一句改單。'
-  },
-  {
-    id:'read-order', type:'read-order', actTitle:'店員確認餐點', location:'inside', speaker:'店員', speakerId:'girl',
-    npcKana:'{TICKET}。こちらで よろしいですか？', npcZh:'{TICKET_ZH}。這樣對嗎？'
+    id: 'shiba-toppings',
+    actTitle: '第 5 關｜配料客製化（小心辣椒陷阱！）',
+    location: 'inside',
+    type: 'shiba-order',
+    showPreview: true,
+    speaker: '柴犬頭店長',
+    speakerId: 'shiba',
+    npcAnim: 'armsCrossed',
+    npcKana: 'ねぎ と もやし と にんにく は おおめ に しますか？ それとも とうがらし たっぷり の げきから に しますか？',
+    npcZh: '蔥、豆芽菜和大蒜要多一點嗎？還是要加滿辣椒的超激辣呢？（注意別點到「げきから 超激辣」！）',
+    npcPitch: 0.85,
+    sampleAnswerKana: 'ねぎ と もやし おおめ、からい の は なし で',
+    sampleAnswerZh: '蔥和豆芽菜多一點，不要辣',
+    acceptSpeech: [
+      'ねぎともやしおおめからいのはなしで',
+      'ねぎおおめからいのはなし',
+      'にんにくありからいのはなし',
+      'ねぎともやしおおめおねがいします',
+      'からいのはなしで',
+      'ねぎおおめ',
+      'もやしおおめ',
+      'にんにくすこし',
+    ],
+    dangerSpeech: ['げきから', 'とうがらしおおめ', 'すごくからい', 'からいのおおめ'],
+    options: [
+      { kana: 'ねぎ と もやし おおめ、からい の は なし で', zh: '蔥跟豆芽菜多一點，不要辣', correct: true },
+      { kana: 'にんにく すこし、ねぎ おおめ で おねがいします', zh: '大蒜少一點，蔥多一點拜託了', correct: true },
+      { kana: 'とうがらし おおめ、げきから で！', zh: '辣椒加爆，來碗超激辣！', correct: false, isSpicyTrap: true },
+    ],
   },
 
   // === 第 6 關：你點的拉麵＋餃子／小菜上桌！享用完走出店門 ===
@@ -3025,8 +3237,8 @@ const STAGES = [
     speaker: '柴犬頭店長',
     speakerId: 'shiba',
     npcAnim: 'welcome',
-    npcKana: 'おまたせ しました！ {BROTH} です。どうぞ！',
-    npcZh: '久等了！{TICKET_ZH}。請慢用！',
+    npcKana: 'おまたせ しました！ {BROTH} と {SIDE} です！ ゆっくり めしあがれ！',
+    npcZh: '久等了！你點的【{BROTH_ZH}】和【{SIDE_ZH}】上桌囉！請慢用！（看看吧台上你點的餐點，吃飽就走出店門吧！）',
     npcPitch: 0.88,
   },
 
@@ -3215,12 +3427,12 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   counterKey.position.set(2.8, 5.2, 4.0);
   scene.add(counterKey);
 
-  const streetLight = new THREE.PointLight(0xffba66, 8.8, 22, 1.2);
-  streetLight.position.set(0, 4.0, 7.8);
+  const streetLight = new THREE.PointLight(0xffba66, 8.8, 24, 1.2);
+  streetLight.position.set(0, 4.0, 10.2);
   scene.add(streetLight);
 
-  const partyLight = new THREE.PointLight(0xf472b6, 0, 20, 1.1);
-  partyLight.position.set(0, 4.4, 8.4);
+  const partyLight = new THREE.PointLight(0xf472b6, 0, 22, 1.1);
+  partyLight.position.set(0, 4.4, 10.8);
   scene.add(partyLight);
 
   const spicyLight = new THREE.PointLight(0xff1e00, 0, 6, 1.4);
@@ -3235,21 +3447,21 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   const redCloth = new THREE.MeshStandardMaterial({ color: 0xd12626, roughness: 0.72 });
   const lanternMat = new THREE.MeshStandardMaterial({ color: 0xffe29e, emissive: 0xff942e, emissiveIntensity: 1.0, roughness: 0.35 });
 
-  // 地面（貫穿店內與店外街道）
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(24, 28), floorMat);
+  // 地面（貫穿寬敞店內與店外街道）
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(26, 36), floorMat);
   ground.rotation.x = -Math.PI / 2;
-  ground.position.set(0, 0, 5);
+  ground.position.set(0, 0, 8);
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // 店內背牆與左右牆
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.4, 4.2, 0.25), wallMat);
-  backWall.position.set(0, 2.1, -2.0);
+  // 店內背牆與左右牆（店內深度擴展至 z = 6.2，鏡頭拉遠絕不穿牆！）
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.8, 4.6, 0.25), wallMat);
+  backWall.position.set(0, 2.3, -2.0);
   scene.add(backWall);
 
   for (const s of [-1, 1]) {
-    const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.2, 5.8), wallMat);
-    sideWall.position.set(s * 4.1, 2.1, 0.8);
+    const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 4.6, 8.4), wallMat);
+    sideWall.position.set(s * 4.3, 2.3, 2.1);
     scene.add(sideWall);
   }
 
@@ -3264,43 +3476,51 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   counterBase.position.set(0, 0.45, 0.92);
   scene.add(counterBase);
 
-  // === 真正的日式拉麵店牆上「直式木札菜單排」（9 塊可點擊聽日文發音！） ===
-  const menuRail = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 0.14), darkWood);
-  menuRail.position.set(0, 2.95, -1.84);
-  scene.add(menuRail);
+  // === 真正的日式拉麵店牆上「雙排直式木札菜單」（寬度緊湊，手機直螢幕也能一次看清全部 9 塊並點擊！） ===
+  const railTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 0.12), darkWood);
+  railTop.position.set(0, 3.68, -1.84);
+  scene.add(railTop);
+  const railBot = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 0.12), darkWood);
+  railBot.position.set(0, 2.60, -1.84);
+  scene.add(railBot);
 
   const plaqueMeshes = [];
-  const plaqueCount = wallMenuItems.length;
-  const plaqueSpacing = 0.54;
-  const startX = -((plaqueCount - 1) * plaqueSpacing) / 2;
+  const topRow = wallMenuItems.slice(0, 5); // 上排：3款拉麵＋餃子小/大
+  const botRow = wallMenuItems.slice(5);    // 下排：4款拉麵店小菜
+  const gapX = 0.56;
 
-  wallMenuItems.forEach((item, idx) => {
-    const tex = makeWoodenPlaqueTexture(item);
-    const pMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.22, 0.05), pMat);
-    plaque.position.set(startX + idx * plaqueSpacing, 2.38, -1.82);
-    plaque.userData = { menuItem: item, baseZ: -1.82, baseY: 2.38, pop: 0 };
-    scene.add(plaque);
-    plaqueMeshes.push(plaque);
-  });
+  function mountRow(items, yPos) {
+    const startX = -((items.length - 1) * gapX) / 2;
+    items.forEach((item, idx) => {
+      const tex = makeWoodenPlaqueTexture(item);
+      const pMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.96, 0.05), pMat);
+      plaque.position.set(startX + idx * gapX, yPos, -1.82);
+      plaque.userData = { menuItem: item, baseZ: -1.82, baseY: yPos, pop: 0 };
+      scene.add(plaque);
+      plaqueMeshes.push(plaque);
+    });
+  }
+  mountRow(topRow, 3.16);
+  mountRow(botRow, 2.08);
 
-  // 店內紅暖簾（懸掛在更上方，絕不遮擋牆上木札菜單）
+  // 店內紅暖簾（掛在最上方，絕不遮擋雙排木札菜單）
   for (let i = -2; i <= 2; i++) {
-    const noren = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.45, 0.04), redCloth);
-    noren.position.set(i * 1.05, 3.35, 0.7);
+    const noren = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.42, 0.04), redCloth);
+    noren.position.set(i * 1.05, 3.92, 0.7);
     scene.add(noren);
   }
 
   // 店內暖光燈籠（掛在兩側不擋菜單）
   for (const lx of [-2.85, 2.85]) {
     const lant = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.55, 14), lanternMat);
-    lant.position.set(lx, 2.85, 0.4);
+    lant.position.set(lx, 2.95, 0.4);
     scene.add(lant);
   }
 
-  // === 2. 拉麵店門面與夜晚街道 (z: 3.6 ~ 14) ===
+  // === 2. 拉麵店門面與夜晚街道 (z: 6.2 ~ 18) ===
   const facadeGroup = new THREE.Group();
-  facadeGroup.position.set(0, 0, 3.9);
+  facadeGroup.position.set(0, 0, 6.2);
   scene.add(facadeGroup);
 
   const facadeWall = new THREE.Mesh(new THREE.BoxGeometry(8.4, 4.2, 0.3), darkWood);
@@ -3381,18 +3601,12 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   egg.scale.set(1, 0.5, 1.2);
   egg.position.set(0.08, 0.09, -0.02);
   propDelicious.add(egg);
-  const garnish = {};
-  for(const [key,color,cx,cz] of [['scallion',0x4ade80,-.09,-.07],['garlic',0xffe3a6,.025,.10],['sprouts',0xe7d8a2,.048,-.10]]){
-    const material=new THREE.MeshStandardMaterial({color});
-    const geometry=key==='scallion'?new THREE.TorusGeometry(.010,.003,5,10):new THREE.SphereGeometry(.01,8,6);
-    garnish[key]=[];
-    for(let i=0;i<12;i++){
-      const piece=new THREE.Mesh(geometry,material), angle=i*2.4, radius=.012*Math.sqrt(i);
-      piece.position.set(cx+radius*Math.cos(angle),.093+.003*(i%2),cz+radius*Math.sin(angle));
-      if(key==='scallion')piece.rotation.x=Math.PI/2;
-      if(key==='sprouts'){piece.scale.set(2.3,.45,.55);piece.rotation.y=angle;}
-      propDelicious.add(piece);garnish[key].push(piece);
-    }
+  // 蔥花裝飾
+  const scallionMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.55 });
+  for (const [sx, sz] of [[0, 0.05], [0.03, 0.08], [-0.03, -0.05], [0.02, -0.02]]) {
+    const sc = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.015, 0.025), scallionMat);
+    sc.position.set(sx, 0.09, sz);
+    propDelicious.add(sc);
   }
   for (const cz of [0.23, 0.27]) {
     const chop = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.014, 0.014), woodMat);
@@ -3596,7 +3810,7 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
       bancho.root.visible = true;
       lord.root.visible = false;
 
-      bancho.root.position.set(0, 0, 5.45);
+      bancho.root.position.set(0, 0, 7.75);
       bancho.root.rotation.set(0, 0, 0);
     } else if (loc === 'finale') {
       girl.root.visible = true;
@@ -3604,18 +3818,18 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
       bancho.root.visible = true;
       lord.root.visible = true;
 
-      girl.root.position.set(-1.95, 0, 5.65);
+      girl.root.position.set(-1.95, 0, 7.95);
       girl.root.rotation.set(0, 0.2, 0);
-      shiba.root.position.set(-0.68, 0, 5.45);
+      shiba.root.position.set(-0.68, 0, 7.75);
       shiba.root.rotation.set(0, 0.06, 0);
-      lord.root.position.set(0.68, 0, 5.45);
+      lord.root.position.set(0.68, 0, 7.75);
       lord.root.rotation.set(0, -0.06, 0);
-      bancho.root.position.set(1.95, 0, 5.65);
+      bancho.root.position.set(1.95, 0, 7.95);
       bancho.root.rotation.set(0, -0.2, 0);
     }
   }
 
-  // === 5. 慶祝過關五彩紙花 ===
+  // === 5. 慶祝過關五彩紙花 ＋ 傻瓜城主額外獎賞「黃金金幣雨」 ===
   const confettiCount = 120;
   const confettiMeshes = [];
   const confettiColors = [0xff5ca8, 0xfacc15, 0x38bdf8, 0x4ade80, 0xf97316, 0xc084fc];
@@ -3627,12 +3841,28 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
       confGeo,
       new THREE.MeshBasicMaterial({ color: confettiColors[i % confettiColors.length] })
     );
-    m.position.set((Math.random() - 0.5) * 6.5, 1.0 + Math.random() * 4.5, 4.5 + Math.random() * 3.5);
+    m.position.set((Math.random() - 0.5) * 6.5, 1.0 + Math.random() * 4.5, 6.8 + Math.random() * 3.5);
     m.userData = { vy: 0.7 + Math.random() * 0.9, rx: Math.random() * 5, ry: Math.random() * 5 };
     confettiGroup.add(m);
     confettiMeshes.push(m);
   }
   scene.add(confettiGroup);
+
+  // 傻瓜城主額外獎賞：滿 100 分解鎖的 3D 旋轉金幣雨＋黃金閃耀光環！
+  const goldRainGroup = new THREE.Group();
+  goldRainGroup.visible = false;
+  const coinGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.025, 16);
+  const coinMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xb45309, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.2 });
+  const coinMeshes = [];
+  for (let i = 0; i < 48; i++) {
+    const coin = new THREE.Mesh(coinGeo, coinMat);
+    coin.position.set((Math.random() - 0.5) * 5.8, 1.2 + Math.random() * 4.5, 6.9 + Math.random() * 2.8);
+    coin.rotation.x = Math.PI / 2;
+    coin.userData = { vy: 0.9 + Math.random() * 0.8, spin: 4 + Math.random() * 4 };
+    goldRainGroup.add(coin);
+    coinMeshes.push(coin);
+  }
+  scene.add(goldRainGroup);
 
   // === 6. 攝影機與狀態控制 ===
   const camTarget = { pos: new THREE.Vector3(0, 1.62, 2.55), look: new THREE.Vector3(0, 1.32, -0.2) };
@@ -3683,38 +3913,51 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   });
 
   function updateCameraFraming() {
+    const w = containerEl.clientWidth || window.innerWidth;
+    const h = containerEl.clientHeight || window.innerHeight;
     const isPortrait = camera.aspect < 0.92;
-    camera.fov = isPortrait ? 58 : 46;
+    camera.fov = isPortrait ? 62 : 48;
+
+    // 因為底部回應抽屜預設收合，手機直螢幕只需輕微上移 6%，即可讓吧台、角色與牆上木牌都完美居中！
+    if (isPortrait) {
+      camera.setViewOffset(w, h, 0, Math.round(h * 0.06), w, h);
+    } else {
+      camera.clearViewOffset();
+    }
     camera.updateProjectionMatrix();
 
+    // 在店內時隱藏店面外牆，100% 杜絕任何螢幕比例下鏡頭退到門外被門板擋住！
+    facadeGroup.visible = (curLocation !== 'inside');
+
     if (curLocation === 'inside') {
-      const zPull = isPortrait ? 1.05 : 0;
-      const yShift = isPortrait ? -0.28 : 0;
+      const zPull = isPortrait ? 1.55 : 0.45;
       if (curSpeaker === 'menu') {
-        // 介紹菜單時稍微拉遠並微仰，讓一整排 9 塊日式直式木札菜單清楚入鏡可點擊！
-        camTarget.pos.set(0, 1.82, 3.35 + zPull);
-        camTarget.look.set(0, 2.05 + yShift, -1.8);
+        // 同時看到木質吧台＋女店員＋柴犬店長＋雙排 9 塊日式木札菜單
+        camTarget.pos.set(0, 1.88, 3.65 + zPull);
+        camTarget.look.set(0, 1.62, -1.2);
       } else if (curSpeaker === 'girl') {
-        camTarget.pos.set(-0.22, 1.62, 2.75 + zPull);
-        camTarget.look.set(-0.52, 1.48 + yShift, -0.4);
+        camTarget.pos.set(-0.22, 1.68, 3.15 + zPull);
+        camTarget.look.set(-0.42, 1.32, -0.35);
       } else if (curSpeaker === 'shiba') {
-        camTarget.pos.set(0.18, 1.66, 2.75 + zPull);
-        camTarget.look.set(0.25, 1.52 + yShift, -0.45);
+        camTarget.pos.set(0.18, 1.70, 3.15 + zPull);
+        camTarget.look.set(0.18, 1.34, -0.4);
       } else {
-        camTarget.pos.set(0, 1.66, 2.85 + zPull);
-        camTarget.look.set(0, 1.45 + yShift, -0.4);
+        camTarget.pos.set(0, 1.70, 3.25 + zPull);
+        camTarget.look.set(0, 1.32, -0.35);
       }
     } else if (curLocation === 'outside') {
-      const zPull = isPortrait ? 1.5 : 0;
-      const yShift = isPortrait ? -0.35 : 0;
-      camTarget.pos.set(0, 1.68, 8.75 + zPull);
-      camTarget.look.set(0, 1.32 + yShift, 5.45);
+      const zPull = isPortrait ? 1.7 : 0;
+      camTarget.pos.set(0, 1.7, 11.05 + zPull);
+      camTarget.look.set(0, 1.28, 7.75);
     } else if (curLocation === 'finale') {
-      const zPull = isPortrait ? 3.1 : 0;
-      const yShift = isPortrait ? -0.32 : 0;
-      camTarget.pos.set(0, 1.85, 10.65 + zPull);
-      camTarget.look.set(0, 1.25 + yShift, 5.45);
+      const zPull = isPortrait ? 3.2 : 0;
+      camTarget.pos.set(0, 1.85, 13.0 + zPull);
+      camTarget.look.set(0, 1.22, 7.75);
     }
+  }
+
+  function setBonusReward(unlocked) {
+    goldRainGroup.visible = Boolean(unlocked) && curLocation === 'finale';
   }
 
   function setLocation(loc, focusSpeaker = null) {
@@ -3722,6 +3965,7 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
     curSpeaker = focusSpeaker;
     placeForLocation(loc);
     confettiGroup.visible = (loc === 'finale');
+    if (loc !== 'finale') goldRainGroup.visible = false;
     partyLight.intensity = (loc === 'finale') ? 5.5 : 0;
     updateCameraFraming();
   }
@@ -3737,10 +3981,6 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
     // 隱藏全部小菜，若為美味上菜則只顯示玩家真正點的那道餃子／小菜與對應湯頭顏色！
     Object.values(sideProps).forEach((sp) => { sp.visible = false; });
     if (kind === 'delicious' && order) {
-      for(const [key,pieces] of Object.entries(garnish)){
-        const count=order[key]==='more'?12:order[key]==='little'?4:0;
-        pieces.forEach((piece,i)=>{piece.visible=i<count;});
-      }
       const brothColors = { shoyu: 0x8a4218, miso: 0xc97324, tonkotsu: 0xf3e5c3 };
       soupMat.color.setHex(brothColors[order.broth] || 0xe6a135);
       if (order.side && sideProps[order.side]) {
@@ -3848,6 +4088,14 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
         m.rotation.y += m.userData.ry * dt;
         if (m.position.y < 0.05) m.position.y = 4.6 + Math.random() * 1.5;
       }
+      // 城主額外獎賞：黃金金幣雨
+      if (goldRainGroup.visible) {
+        for (const c of coinMeshes) {
+          c.position.y -= c.userData.vy * dt;
+          c.rotation.z += c.userData.spin * dt;
+          if (c.position.y < 0.08) c.position.y = 4.8 + Math.random() * 1.4;
+        }
+      }
     } else {
       if (girl.root.visible)   girl.animate(simTime, animState.girl);
       if (shiba.root.visible)  shiba.animate(simTime, animState.shiba);
@@ -3877,7 +4125,7 @@ function createRamenWorld(containerEl, factories, wallMenuItems = [], onWallMenu
   }
   requestAnimationFrame(tick);
 
-  return { setLocation, setProp, setNpcAnim };
+  return { setLocation, setProp, setNpcAnim, setBonusReward };
 }
 
 
@@ -3896,6 +4144,15 @@ const dom = {
   topHud:          document.getElementById('topHud'),
   stageTitle:      document.getElementById('stageTitle'),
   hpHearts:        document.getElementById('hpHearts'),
+  scorePill:       document.getElementById('scorePill'),
+  scoreVal:        document.getElementById('scoreVal'),
+  rewardGoal:      document.getElementById('rewardGoal'),
+  wallToast:       document.getElementById('wallPracticeToast'),
+  wallToastKana:   document.getElementById('wallToastKana'),
+  wallToastSub:    document.getElementById('wallToastSub'),
+  btnWallListen:   document.getElementById('btnWallListen'),
+  btnWallMic:      document.getElementById('btnWallMic'),
+  btnWallClose:    document.getElementById('btnWallClose'),
   rateSlider:      document.getElementById('rateSlider'),
   rateVal:         document.getElementById('rateVal'),
   btnToggleZh:     document.getElementById('btnToggleZh'),
@@ -3907,6 +4164,8 @@ const dom = {
   npcKana:         document.getElementById('npcKana'),
   npcZh:           document.getElementById('npcZh'),
   playerBox:       document.getElementById('playerBox'),
+  sheetHandle:     document.getElementById('sheetHandle'),
+  handleHint:      document.getElementById('handleHint'),
   btnReplayNpc:    document.getElementById('btnReplayNpc'),
   recapSpeaker:    document.getElementById('recapSpeaker'),
   recapKana:       document.getElementById('recapKana'),
@@ -3925,10 +4184,16 @@ const dom = {
   btnRetry:        document.getElementById('btnRetry'),
 };
 
+const REWARD_TARGET_SCORE = 100;
+
 const game = {
   stageIdx: 0,
   hp: 3,
   maxHp: 3,
+  score: 0,
+  listenedIds: new Set(),
+  practicedIds: new Set(),
+  activeWallItem: null,
   showZh: true,
   locked: false,
   phaseToken: 0,
@@ -3937,6 +4202,25 @@ const game = {
     side: 'gyoza_s',   sideLabel: 'ぎょうざ しょう',     sideZh: '餃子小份(3顆)',
   },
 };
+
+function addScore(pts, reason = '') {
+  if (!pts) return;
+  const wasUnlocked = game.score >= REWARD_TARGET_SCORE;
+  game.score += pts;
+  dom.scoreVal.textContent = String(game.score);
+  const unlocked = game.score >= REWARD_TARGET_SCORE;
+  dom.scorePill.classList.toggle('unlocked', unlocked);
+  dom.rewardGoal.textContent = unlocked ? '🏯 城主獎賞已解鎖！' : `/${REWARD_TARGET_SCORE} 城主獎賞`;
+  dom.scorePill.classList.add('bump');
+  setTimeout(() => dom.scorePill.classList.remove('bump'), 220);
+
+  if (!wasUnlocked && unlocked) {
+    playSuccess();
+    showFeedback(`🏯 積分突破 ${REWARD_TARGET_SCORE} 分！已解鎖「傻瓜城主超級額外獎賞」！（通關時觸發黃金金幣雨！）`, 'ok');
+  } else if (reason) {
+    showFeedback(reason, 'ok');
+  }
+}
 
 function showFeedback(text, kind = 'info') {
   dom.feedbackBar.textContent = text;
@@ -3948,10 +4232,18 @@ function hideFeedback() {
   dom.feedbackBar.classList.add('hidden');
 }
 
-// 點擊 3D 拉麵店牆上的任一塊木札菜單：立刻慢速朗讀發音並提示！
+// 點擊 3D 拉麵店牆上的任一塊木札菜單：立刻慢速朗讀、首次聽音 +5 分，並彈出即時複誦小卡！
 const world = createRamenWorld(dom.worldWrap, window.__GAME_MODELS__, WALL_MENU_ITEMS, (item) => {
+  game.activeWallItem = item;
   speakJapanese(item.say);
-  if (!dom.playerBox.classList.contains('hidden')) {
+  dom.wallToastKana.textContent = item.kana;
+  dom.wallToastSub.textContent = `${item.sub}・${item.price}${game.practicedIds.has(item.id) ? '（已複誦 ✅）' : ''}`;
+  dom.wallToast.classList.remove('hidden');
+
+  if (!game.listenedIds.has(item.id)) {
+    game.listenedIds.add(item.id);
+    addScore(5, `🪵 牆上木札首次聆聽「${item.kana}」+5 分！點「🎙️ 複誦」可再拿 +15 分！`);
+  } else if (!dom.playerBox.classList.contains('hidden')) {
     showFeedback(`🪵 牆上木札菜單：${item.kana}（${item.sub}・${item.price}）`, 'info');
   }
 });
@@ -3965,18 +4257,8 @@ function triggerFlash() {
   setTimeout(() => dom.damageFlash.classList.remove('show'), 450);
 }
 
-function ticketText(zh) {
-  const items = [zh ? game.order.brothZh : game.order.brothLabel, zh ? game.order.sideZh : game.order.sideLabel];
-  for (const [key, topping] of Object.entries(TOPPINGS)) {
-    const amount = PORTIONS.find(p => p.id === game.order[key]);
-    if (amount) items.push(zh ? topping.zh + '：' + amount.zh : topping.kana + ' ' + amount.kana);
-  }
-  return items.join(zh ? '、' : '、 ');
-}
-
 function resolveText(str = '') {
   return str
-    .replaceAll('{TICKET}', ticketText(false)).replaceAll('{TICKET_ZH}', ticketText(true))
     .replaceAll('{BROTH}',    game.order.brothLabel)
     .replaceAll('{BROTH_ZH}', game.order.brothZh)
     .replaceAll('{SIDE}',     game.order.sideLabel)
@@ -3984,10 +4266,6 @@ function resolveText(str = '') {
 }
 
 function recordOrder(slot, value) {
-  if (Object.hasOwn(TOPPINGS,slot)) { game.order[slot]=value; return; }
-  if (slot==='side' && value==='none') {
-    Object.assign(game.order,{side:'none',sideLabel:'サイドメニュー なし',sideZh:'不點小菜'}); return;
-  }
   const item = WALL_MENU_ITEMS.find((x) => x.id === value);
   if (!item) return;
   if (slot === 'broth') {
@@ -4080,57 +4358,18 @@ function renderPreviewStrip(show) {
   });
 }
 
-function buildOrderChoices() {
-  const choices = WALL_MENU_ITEMS.map(item => ({
-    slot:item.group==='ramen'?'broth':'side', value:item.id, kana:item.kana, zh:item.sub,
-    phrases:[item.kana,item.say,...item.accept]
-  }));
-  choices.push({slot:'side',value:'none',kana:'サイドなし',zh:'不點小菜',phrases:['さいどなし','さいどめにゅーなし']});
-  for(const [slot,topping] of Object.entries(TOPPINGS)) for(const portion of PORTIONS){
-    const words=[portion.kana,...portion.aliases];
-    choices.push({slot,value:portion.id,kana:topping.kana+' '+portion.kana,zh:topping.zh+'：'+portion.zh,
-      phrases:words.flatMap(word=>['','は','を'].map(p=>topping.kana+p+word))});
-  }
-  return choices;
+function setSheetOpen(open) {
+  dom.playerBox.classList.toggle('sheet-collapsed', !open);
+  dom.handleHint.textContent = open
+    ? '👇 下滑或點此收合，欣賞店內與吧台'
+    : '👆 上滑或點此呼喚，開始練習與回答';
 }
-function parseRequest(text,choices) {
-  const phrases=text.split(/[、，,。！!\n]+/).map(t=>t.trim()).filter(Boolean);
-  const result=[];
-  for(const phrase of phrases){
-    const norm=normalizeJapanese(phrase).replace(/(?:を?ください|で?おねがいします|にしてください|です)$/,'').replace(/で$/,'');
-    const choice=choices.find(c=>c.phrases.some(p=>normalizeJapanese(p)===norm));
-    if(!choice)return [];
-    result.push(choice);
-  }
-  return result;
-}
-function showFreeOrder(){
-  const token=game.phaseToken, choices=buildOrderChoices(), area=dom.actionArea;
-  area.innerHTML='<div class="free-order"><strong>我的餐單</strong><output aria-live="polite"></output><label>點輸入框，切到日本語，再按手機鍵盤的麥克風。也可以用菜單改單。<input lang="ja" placeholder="例：にんにくなしで" maxlength="160"></label><div class="free-controls"><button type="button" data-mic>🎙 說一句</button><button type="button" data-apply>加入餐單</button></div><label>菜單<select></select></label><button type="button" data-pick>套用這一項</button><button type="button" class="big-red-btn" data-done>請店員確認</button></div>';
-  const select=area.querySelector('select'), input=area.querySelector('input');
-  for(const c of choices)select.add(new Option(c.kana+' · '+c.zh));
-  function refresh(){area.querySelector('output').textContent=ticketText(true);}
-  function apply(list){
-    if(!list.length){showFeedback('店員沒聽清楚。試試菜單上的短句，或點選一道餐點。餐單保留，可以再試。','info');return;}
-    list.forEach(c=>recordOrder(c.slot,c.value));refresh();
-    const reply=list.map(c=>c.kana).join('、');
-    speakJapanese(reply+' ですね。');showFeedback('店員：已記下「'+reply+'」。','ok');input.value='';
-  }
-  refresh();
-  area.querySelector('[data-apply]').onclick=()=>apply(parseRequest(input.value,choices));
-  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)area.querySelector('[data-apply]').click();};
-  area.querySelector('[data-pick]').onclick=()=>apply([choices[select.selectedIndex]]);
-  area.querySelector('[data-mic]').onclick=()=>{
-    stopSpeaking();showFeedback('請說一句日文，例如「みそラーメン」。','info');
-    startListening({onResult(alts){if(token!==game.phaseToken)return;
-      input.value=alts[0]||'';apply(alts.map(t=>parseRequest(t,choices)).find(list=>list.length)||[]);},
-      onError(msg){if(token===game.phaseToken)showFeedback(msg+'，也可以打字或用菜單。','info');}});
-  };
-  area.querySelector('[data-done]').onclick=()=>loadStage(game.stageIdx+1);
-}
+
 function showPlayerTurn(st) {
   dom.npcBox.classList.add('hidden');
   dom.playerBox.classList.remove('hidden');
+  // 預設先收合，保留完整 3D 吧台與角色視野；玩家上滑或點擊拉把就呼喚出來！
+  setSheetOpen(false);
 
   dom.recapSpeaker.textContent = `${st.speaker}：`;
   dom.recapKana.textContent = resolveText(st.npcKana);
@@ -4139,33 +4378,27 @@ function showPlayerTurn(st) {
   const isQA = !st.type || st.type === 'shiba-order';
   dom.voiceBar.classList.toggle('hidden', !isQA);
   dom.actionArea.innerHTML = '';
-  dom.voiceBar.querySelector('.keyboard-answer')?.remove();
-  if (isQA) dom.voiceBar.append(keyboardAnswer((answer, official) => gradeAnswer(st, [answer], official), true));
-
-  if (st.type === 'free-order') { showFreeOrder(); return; }
-  if (st.type === 'read-order') {
-    const edit=document.createElement('button'), serve=document.createElement('button');
-    edit.className='preview-chip'; edit.textContent='再改一下';
-    edit.onclick=()=>loadStage(game.stageIdx-1);
-    serve.className='big-red-btn'; serve.textContent='對，請上菜';
-    serve.onclick=()=>loadStage(game.stageIdx+1);
-    dom.actionArea.append(edit,serve); return;
-  }
 
   if (st.type === 'menu-study') {
     const buildVocabRow = (v) => {
       const card = document.createElement('div');
-      card.className = 'vocab-card';
+      const isDone = game.practicedIds.has(v.id);
+      card.className = `vocab-card ${isDone ? 'done' : ''}`;
       card.innerHTML = `
         <button class="vocab-listen" type="button" title="點我聽慢速日文發音">
-          <strong>🔊 ${v.kana}</strong>
+          <strong>🔊 ${v.kana}${isDone ? '<span class="vocab-done-badge">✅</span>' : ''}</strong>
           <span>${v.sub}・${v.price}</span>
         </button>
-        <button class="vocab-mic" type="button" title="複誦練習看正確率">🎙️ 複誦</button>
+        <button class="vocab-mic" type="button" title="複誦練習看正確率並算分">🎙️ 複誦</button>
       `;
       card.querySelector('.vocab-listen').addEventListener('click', () => {
         speakJapanese(v.say);
-        showFeedback(`🎧 聆聽練習：${v.kana}（${v.sub} ${v.price}）— 也可以直接點上方 3D 牆面木牌！`, 'info');
+        if (!game.listenedIds.has(v.id)) {
+          game.listenedIds.add(v.id);
+          addScore(5, `🎧 首次聆聽「${v.kana}」+5 分！（按 🎙️ 複誦可拿 +15 分）`);
+        } else {
+          showFeedback(`🎧 聆聽練習：${v.kana}（${v.sub} ${v.price}）`, 'info');
+        }
       });
       card.querySelector('.vocab-mic').addEventListener('click', () => {
         showFeedback(`🎙️ 請跟著唸出：「${v.kana}」...`, 'info');
@@ -4174,7 +4407,11 @@ function showPlayerTurn(st) {
             const best = alts.map((a) => ({ raw: a, ...evaluateSpeech(a, v.accept) })).sort((a, b) => b.accuracy - a.accuracy)[0];
             if (best.passed) {
               playSuccess();
-              showFeedback(`🎉 複誦過關！你唸了「${best.raw}」— 正確率 ${best.accuracy}%（≥80%）`, 'ok');
+              const firstTime = !game.practicedIds.has(v.id);
+              game.practicedIds.add(v.id);
+              card.classList.add('done');
+              const pts = firstTime ? 15 : 5;
+              addScore(pts, `🎉 複誦過關！你唸了「${best.raw}」— 正確率 ${best.accuracy}%（+${pts} 分！）`);
             } else {
               showFeedback(`🎙️ 你唸了「${best.raw}」— 正確率 ${best.accuracy}%，再按一次 🔊 聽清楚試試看！`, 'info');
             }
@@ -4182,14 +4419,6 @@ function showPlayerTurn(st) {
           onError(msg) { showFeedback(`⚠️ ${msg}`, 'info'); },
         });
       });
-      const typing = document.createElement('details');
-      const title = document.createElement('summary');
-      title.textContent = '鍵盤聽寫'; typing.append(title);
-      typing.append(keyboardAnswer(answer => {
-        const score = evaluateSpeech(answer, v.accept);
-        showFeedback('聽寫「' + answer + '」・符合度 ' + score.accuracy + '%', score.passed ? 'ok' : 'info');
-      }, false));
-      card.append(typing);
       return card;
     };
 
@@ -4233,11 +4462,28 @@ function showPlayerTurn(st) {
   }
 
   if (st.type === 'finale') {
+    const unlocked = game.score >= REWARD_TARGET_SCORE;
+    world.setBonusReward(unlocked);
+    const title =
+      game.score >= 160 ? '👑 傳說級拉麵日文大將軍' :
+      unlocked          ? '🏯 傻瓜城主欽點・黃金拉麵達人' :
+                          '🍜 柴犬拉麵屋見習旅人';
+
+    const banner = document.createElement('div');
+    banner.className = 'reward-banner';
+    banner.innerHTML = unlocked
+      ? `<h3>🏆 傻瓜城主額外獎賞解鎖！最終積分：⭐ ${game.score} 分</h3>
+         <p>稱號：<strong>${title}</strong><br>傻瓜城主大喜降下「3D 黃金金幣雨」並賜你黃金拉麵稱號！收合面板一起看全員跳傻瓜舞吧！</p>`
+      : `<h3>🎉 通關完成！最終積分：⭐ ${game.score} 分</h3>
+         <p>稱號：<strong>${title}</strong><br>（累積達 ${REWARD_TARGET_SCORE} 分可觸發傻瓜城主的「黃金金幣雨額外獎賞」，下次多練幾道菜單詞彙吧！）</p>`;
+    dom.actionArea.appendChild(banner);
+
     const cta = document.createElement('div');
     cta.className = 'cta-center';
     cta.innerHTML = `<button id="btnPlayAgain" class="big-red-btn" type="button">🎉 恭喜過關！再玩一次</button>`;
     cta.querySelector('#btnPlayAgain').addEventListener('click', restartGame);
     dom.actionArea.appendChild(cta);
+    setSheetOpen(true);
     return;
   }
 
@@ -4258,16 +4504,17 @@ function showPlayerTurn(st) {
     row.querySelector('.opt-pick').addEventListener('click', () => {
       if (game.locked) return;
       if (opt.correct) {
+        addScore(15);
         if (st.orderSlot && opt.orderValue) {
           recordOrder(st.orderSlot, opt.orderValue);
           advanceStage(
-            `店長聽懂了！已記錄【${opt.zh}】`,
+            `店長聽懂了！已記錄【${opt.zh}】（+15 分）`,
             `${opt.orderLabel} ですね！ わかりました！`,
             st.npcPitch || 0.86
           );
         } else {
           speakJapanese(opt.kana);
-          advanceStage(`答對了！「${opt.kana}」`);
+          advanceStage(`答對了！「${opt.kana}」（+15 分）`);
         }
       } else {
         speakJapanese(opt.kana);
@@ -4299,10 +4546,18 @@ function loadStage(idx) {
   else if (st.id === 'enjoy-ramen') world.setProp('delicious', game.order);
   else if (st.location !== 'inside') world.setProp('none');
 
-  if (st.type === 'finale') startDanceMusic();
+  if (st.type === 'finale') {
+    startDanceMusic();
+    world.setBonusReward(game.score >= REWARD_TARGET_SCORE);
+  }
+  dom.wallToast.classList.add('hidden');
 
-  const spokenKana = resolveText(st.npcKana);
-  const spokenZh = resolveText(st.npcZh);
+  let spokenKana = resolveText(st.npcKana);
+  let spokenZh = resolveText(st.npcZh);
+  if (st.type === 'finale' && game.score >= REWARD_TARGET_SCORE) {
+    spokenKana = `わっはっは！ ${game.score} てん！？ すばらしい！ ごほうび に おうごん コイン と バカおどり だー！`;
+    spokenZh = `哇哈哈哈哈！竟然拿了 ${game.score} 分！？太棒了！額外賞賜你「3D 黃金金幣雨」跟全員傻瓜舞！！`;
+  }
 
   dom.playerBox.classList.add('hidden');
   dom.npcBox.classList.remove('hidden');
@@ -4323,87 +4578,6 @@ function loadStage(idx) {
   });
 }
 
-function gradeAnswer(st, alts, isOfficial) {
-  if (game.locked || st !== STAGES[game.stageIdx] || !alts.length) return;
-  if (isOfficial && st.dangerSpeech) {
-    const dangerHit = alts.some((a) => evaluateSpeech(a, st.dangerSpeech).accuracy >= 75);
-    if (dangerHit) {
-      triggerGameOver('spicy');
-      return;
-    }
-  }
-
-  // 若本關有「多種餐點選擇配對器」（湯頭／餃子小大／小菜），找出玩家實際點的是哪一道菜！
-  let best = { raw: alts[0] || '', accuracy: 0, passed: false, matchedChoice: null };
-  if (st.choiceMatchers) {
-    for (const ch of st.choiceMatchers) {
-      for (const a of alts) {
-        const ev = evaluateSpeech(a, ch.accept);
-        if (ev.accuracy > best.accuracy) {
-          best = { raw: a, ...ev, matchedChoice: ch };
-        }
-      }
-    }
-  } else {
-    const ranked = alts
-      .map((a) => ({ raw: a, ...evaluateSpeech(a, st.acceptSpeech) }))
-      .sort((a, b) => b.accuracy - a.accuracy);
-    if (ranked[0]) best = { ...ranked[0], matchedChoice: null };
-  }
-
-  if (!isOfficial) {
-    const extra = best.matchedChoice ? ` → 聽成【${best.matchedChoice.zh}】` : '';
-    showFeedback(
-      best.passed
-        ? `🌟 練習通過！辨識「${best.raw}」${extra}（正確率 ${best.accuracy}% ≥80%），現在可按「🔴 語音正式回答」！`
-        : `🎙️ 練習辨識「${best.raw}」— 正確率 ${best.accuracy}%（需達 80%），按「🎧 聆聽示範回答」再練一次！`,
-      best.passed ? 'ok' : 'info'
-    );
-    return;
-  }
-
-  if (best.passed) {
-    if (st.orderSlot && best.matchedChoice) {
-      recordOrder(st.orderSlot, best.matchedChoice.value);
-      advanceStage(
-        `語音點餐成功！「${best.raw}」→ 店長已記錄【${best.matchedChoice.zh}】（正確率 ${best.accuracy}%）`,
-        `${best.matchedChoice.label} ですね！ わかりました！`,
-        st.npcPitch || 0.86
-      );
-    } else {
-      advanceStage(`語音過關！「${best.raw}」（正確率 ${best.accuracy}%）`);
-    }
-  } else {
-    handleWrongAnswer(`語音辨識「${best.raw}」正確率 ${best.accuracy}%（需達 80% 以上）`);
-  }
-}
-
-function keyboardAnswer(onSubmit, allowPractice) {
-  const panel = document.createElement('div');
-  panel.className = 'keyboard-answer';
-  const input = document.createElement('input');
-  input.type = 'text'; input.lang = 'ja'; input.maxLength = 160;
-  input.setAttribute('aria-label', '日文回答，可用手機鍵盤聽寫');
-  input.placeholder = '日文回答';
-  const hint = document.createElement('small');
-  hint.textContent = '點輸入框，切到日本語，再按手機鍵盤上的麥克風。';
-  input.addEventListener('focus', () => { stopListening(); stopSpeaking(); });
-  panel.append(hint, input);
-  function button(label, official) {
-    const btn = document.createElement('button');
-    btn.className = 'voice-btn'; btn.type = 'button'; btn.textContent = label;
-    btn.onclick = () => {
-      const answer = input.value.trim();
-      if (!answer) { input.focus(); return; }
-      onSubmit(answer, official);
-    };
-    panel.append(btn);
-  }
-  if (allowPractice) button('練習比對', false);
-  button(allowPractice ? '送出回答' : '比對這個詞', allowPractice);
-  return panel;
-}
-
 function runMic(isOfficial) {
   const st = STAGES[game.stageIdx];
   if (!st || (!st.acceptSpeech && !st.choiceMatchers) || game.locked) return;
@@ -4421,7 +4595,58 @@ function runMic(isOfficial) {
     onResult(alts) {
       btn.classList.remove('listening');
 
-      gradeAnswer(st, alts, isOfficial);
+      if (isOfficial && st.dangerSpeech) {
+        const dangerHit = alts.some((a) => evaluateSpeech(a, st.dangerSpeech).accuracy >= 75);
+        if (dangerHit) {
+          triggerGameOver('spicy');
+          return;
+        }
+      }
+
+      // 若本關有「多種餐點選擇配對器」（湯頭／餃子小大／小菜），找出玩家實際點的是哪一道菜！
+      let best = { raw: alts[0] || '', accuracy: 0, passed: false, matchedChoice: null };
+      if (st.choiceMatchers) {
+        for (const ch of st.choiceMatchers) {
+          for (const a of alts) {
+            const ev = evaluateSpeech(a, ch.accept);
+            if (ev.accuracy > best.accuracy) {
+              best = { raw: a, ...ev, matchedChoice: ch };
+            }
+          }
+        }
+      } else {
+        const ranked = alts
+          .map((a) => ({ raw: a, ...evaluateSpeech(a, st.acceptSpeech) }))
+          .sort((a, b) => b.accuracy - a.accuracy);
+        if (ranked[0]) best = { ...ranked[0], matchedChoice: null };
+      }
+
+      if (!isOfficial) {
+        const extra = best.matchedChoice ? ` → 聽成【${best.matchedChoice.zh}】` : '';
+        showFeedback(
+          best.passed
+            ? `🌟 練習通過！辨識「${best.raw}」${extra}（正確率 ${best.accuracy}% ≥80%），現在可按「🔴 語音正式回答」！`
+            : `🎙️ 練習辨識「${best.raw}」— 正確率 ${best.accuracy}%（需達 80%），按「🎧 聆聽示範回答」再練一次！`,
+          best.passed ? 'ok' : 'info'
+        );
+        return;
+      }
+
+      if (best.passed) {
+        addScore(25);
+        if (st.orderSlot && best.matchedChoice) {
+          recordOrder(st.orderSlot, best.matchedChoice.value);
+          advanceStage(
+            `語音點餐成功！「${best.raw}」→ 店長已記錄【${best.matchedChoice.zh}】（正確率 ${best.accuracy}%，+25 分！）`,
+            `${best.matchedChoice.label} ですね！ わかりました！`,
+            st.npcPitch || 0.86
+          );
+        } else {
+          advanceStage(`語音過關！「${best.raw}」（正確率 ${best.accuracy}%，+25 分！）`);
+        }
+      } else {
+        handleWrongAnswer(`語音辨識「${best.raw}」正確率 ${best.accuracy}%（需達 80% 以上）`);
+      }
     },
     onError(msg) {
       btn.classList.remove('listening');
@@ -4437,17 +4662,89 @@ function restartGame() {
   stopDanceMusic();
   stopListening();
   stopSpeaking();
-  recordOrder('broth','tonkotsu'); recordOrder('side','gyoza_s');
-  Object.assign(game.order,{scallion:'none',garlic:'none',sprouts:'none'});
   game.hp = game.maxHp;
+  game.score = 0;
+  game.listenedIds.clear();
+  game.practicedIds.clear();
   game.locked = false;
+  dom.scoreVal.textContent = '0';
+  dom.scorePill.classList.remove('unlocked');
+  dom.rewardGoal.textContent = `/${REWARD_TARGET_SCORE} 城主獎賞`;
+  dom.wallToast.classList.add('hidden');
+  world.setBonusReward(false);
   renderHp();
   dom.gameOverOverlay.classList.add('hidden');
   playDoorBell();
   loadStage(0);
 }
 
+// 牆上 3D 木札浮動練習小卡按鈕
+dom.btnWallListen.addEventListener('click', () => {
+  if (game.activeWallItem) speakJapanese(game.activeWallItem.say);
+});
+dom.btnWallClose.addEventListener('click', () => dom.wallToast.classList.add('hidden'));
+dom.btnWallMic.addEventListener('click', () => {
+  const item = game.activeWallItem;
+  if (!item) return;
+  dom.wallToastSub.textContent = `🎙️ 收音中！請唸「${item.kana}」...`;
+  startListening({
+    onResult(alts) {
+      const best = alts.map((a) => ({ raw: a, ...evaluateSpeech(a, item.accept) })).sort((a, b) => b.accuracy - a.accuracy)[0];
+      if (best.passed) {
+        playSuccess();
+        const firstTime = !game.practicedIds.has(item.id);
+        game.practicedIds.add(item.id);
+        const pts = firstTime ? 15 : 5;
+        addScore(pts);
+        dom.wallToastSub.textContent = `✅ 太棒了！「${best.raw}」${best.accuracy}%（+${pts} 分！）`;
+      } else {
+        dom.wallToastSub.textContent = `🎙️ 辨識「${best.raw}」${best.accuracy}%，再聽一次試試看！`;
+      }
+    },
+    onError(msg) { dom.wallToastSub.textContent = `⚠️ ${msg}`; },
+  });
+});
+
+// === 底部抽屜：點擊拉把切換 ＋ 手機全螢幕向上滑呼喚／向下滑收合 ===
+dom.sheetHandle.addEventListener('click', () => {
+  const isCollapsed = dom.playerBox.classList.contains('sheet-collapsed');
+  setSheetOpen(isCollapsed);
+});
+
+let swipeStartY = null;
+let swipeStartInBody = false;
+window.addEventListener('touchstart', (e) => {
+  if (dom.playerBox.classList.contains('hidden')) return;
+  swipeStartY = e.touches[0].clientY;
+  swipeStartInBody = Boolean(e.target.closest('.sheet-body'));
+}, { passive: true });
+
+window.addEventListener('touchend', (e) => {
+  if (swipeStartY === null || dom.playerBox.classList.contains('hidden')) return;
+  const dy = e.changedTouches[0].clientY - swipeStartY;
+  const isCollapsed = dom.playerBox.classList.contains('sheet-collapsed');
+  // 上滑超過 38px -> 呼喚面板；下滑超過 48px（非內容捲動中）-> 收合面板
+  if (isCollapsed && dy < -38) {
+    setSheetOpen(true);
+  } else if (!isCollapsed && dy > 48 && !swipeStartInBody) {
+    setSheetOpen(false);
+  }
+  swipeStartY = null;
+}, { passive: true });
+
+// 桌機也支援在拉把上直接拖曳上下滑
+let dragStartY = null;
+dom.sheetHandle.addEventListener('pointerdown', (e) => { dragStartY = e.clientY; });
+window.addEventListener('pointerup', (e) => {
+  if (dragStartY === null) return;
+  const dy = e.clientY - dragStartY;
+  dragStartY = null;
+  if (dy < -25) setSheetOpen(true);
+  else if (dy > 25) setSheetOpen(false);
+});
+
 dom.btnStartGame.addEventListener('click', () => {
+  initMicPermissionOnce();
   dom.startOverlay.classList.add('hidden');
   dom.topHud.classList.remove('hidden');
   restartGame();
