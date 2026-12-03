@@ -140,6 +140,26 @@ function showBanner(msg, duration = 2.0) {
 }
 
 // --- Opening Cinematic & Title ---
+const resultCountdown = document.getElementById('result-countdown');
+let resultDeadline = 0;
+let displayedSeconds = -1;
+
+function startResultCountdown() {
+  resultDeadline = performance.now() + 30000;
+  displayedSeconds = -1;
+  updateResultCountdown(performance.now());
+}
+
+function updateResultCountdown(now) {
+  const remaining = Math.ceil((resultDeadline - now) / 1000);
+  if (remaining <= 0) {
+    enterTitleScreen();
+  } else if (remaining !== displayedSeconds) {
+    displayedSeconds = remaining;
+    resultCountdown.textContent = remaining + ' 秒後回到遊戲主頁';
+  }
+}
+
 function enterTitleScreen() {
   openingMusic.pause();
   gameState = 'TITLE';
@@ -649,6 +669,7 @@ function finishMatch(winnerSide, reasonText) {
   }
 
   elResultModal.classList.remove('hidden');
+  startResultCountdown();
 }
 
 // --- Certificate Preview & Paginated Print ---
@@ -815,7 +836,16 @@ function animate(now) {
       }
     }
   } else {
-    // RESULT state
+    // Give players time to finish reviewing or printing an open record.
+    if (gameState === 'RESULT') {
+      if (!elCertModal.classList.contains('hidden') || !elRecordsModal.classList.contains('hidden')) {
+        resultDeadline = 0;
+      } else if (resultDeadline === 0) {
+        startResultCountdown();
+      } else {
+        updateResultCountdown(now);
+      }
+    }
     cinematic.setBattleView(0.05);
     for (const c of [...leftChars, ...rightChars]) c.update(dt, elapsedSec, false);
   }
@@ -930,9 +960,7 @@ document.getElementById('btn-end-early').addEventListener('click', () => {
   finishMatch(winner, '🏁 老師提前結束比賽並完成結算！');
 });
 
-document.getElementById('btn-close-result').addEventListener('click', () => {
-  elResultModal.classList.add('hidden');
-});
+document.getElementById('btn-close-result').addEventListener('click', enterTitleScreen);
 
 document.getElementById('btn-open-cert').addEventListener('click', () => {
   sound.playClick();
