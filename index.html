@@ -165,7 +165,19 @@
       .hero-actions .button { width: 100%; }
       .statement-crawl { width: calc(100% - 32px); }
     }
-  </style>
+
+    .works-nav{display:flex;flex-wrap:wrap;gap:.65rem;margin:0 0 1.35rem}
+    .works-nav a{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem;padding:.62rem .9rem;border:1px solid currentColor;border-radius:10px;color:inherit;text-decoration:none;font-weight:800}
+    .works-nav a:hover,.works-nav a:focus-visible{outline:2px solid #edb965;outline-offset:2px}
+    .works-nav span,.works-heading p{font-size:.84rem;opacity:.78;font-weight:400}
+    .works-group{scroll-margin-top:1.1rem;margin-bottom:1.6rem}
+    .works-group .project-card h3{margin-block:.45rem;font-size:1.15rem}
+    .works-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-block:.75rem .8rem}
+    .works-heading :is(h3,p){margin:0}
+    .works-heading h3{font-size:1.45rem}
+    .category-latest{outline:1px solid #edb965;outline-offset:-1px}
+    .latest-chip{display:inline-block;margin-left:.5rem;padding:.1rem .42rem;background:#edb965;color:#161819;border-radius:.4rem;font-weight:800;font-size:.67rem;vertical-align:middle}
+</style>
 <link rel="stylesheet" href="./slime.css">
 </head>
 <body>
@@ -195,7 +207,7 @@
     </section>
 
     <section id="subscriber-projects" class="section" aria-labelledby="subscriber-title">
-      <div class="section-head"><div><h2 id="subscriber-title">臉書訂閱限定</h2><p>從這裡開啟密碼入口。</p></div></div>
+      <div class="section-head"><div><h2 id="subscriber-title">臉書訂閱限定</h2><p>接力賽可由下方開啟。其他訂閱作品的連結與通行碼只在訂閱貼文提供。</p></div></div>
       <div class="project-grid">
         <article class="project-card">
           <div class="project-top"><div class="project-icon gold" aria-hidden="true">🏁</div><a class="status closed" style="text-decoration:underline;text-underline-offset:3px" href="./relay-unit-3d-r6p8w/" aria-label="臉書訂閱限定，開啟接力賽密碼頁">臉書訂閱限定 ↗</a></div>
@@ -206,21 +218,22 @@
       </div>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title"><div class="section-head"><div><h2 id="projects-title">公開遊戲與教學作品</h2><p>依最近更新日期排列</p></div></div><div class="project-grid">
-<article class="project-card">
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-head"><div><h2 id="projects-title">公開作品</h2><p>分成教學與遊戲，每區最新公開作品置頂，其餘依更新日期由新到舊排列。</p></div></div>
+      <nav class="works-nav" aria-label="作品分類">
+        <a href="#teaching">教學類 <span>課堂互動與學習活動</span></a>
+        <a href="#games">遊戲類 <span>冒險、策略與休閒</span></a>
+      </nav>
+      <section id="teaching" class="works-group" aria-labelledby="teaching-heading">
+        <div class="works-heading"><h3 id="teaching-heading">教學類</h3><p>把課堂知識變成可以玩的任務。</p></div>
+        <div class="project-grid">
+<article class="project-card category-latest">
   <div class="project-top"><div class="project-icon">❄️</div><span class="status">公開試玩</span></div>
-  <time datetime="2026-12-03">2026-12-03</time><h3><a style="color:inherit" href="./monster-snowball/">怪物雪球大戰</a></h3>
+  <time datetime="2026-12-03">2026-12-03</time><span class="latest-chip">最新公開</span><h3><a style="color:inherit" href="./monster-snowball/">怪物雪球大戰</a></h3>
   <p>冰霜龍和烈焰龍在雪地列隊！比一比數字大小，幫自己的怪獸小隊擲出雪球。</p>
   <div class="tags"><span class="tag">國小數學</span><span class="tag">數字比大小</span></div>
   <a class="project-link" href="./monster-snowball/">進入雪球大賽 →</a>
 </article>
-<article class="project-card">
-          <div class="project-top"><div class="project-icon gold">🏙️</div><span class="status closed">不開放</span></div>
-          <time datetime="2026-12-03">2026-12-03</time><h3>有夢最美，夢幻的美好城</h3>
-          <p>斜 65° 純手寫麥塊體素都市模擬 × 上帝與撒旦的 10 分鐘社群炎上守護戰（本企劃目前僅供內部測試，首頁暫不對外開放）。</p>
-          <div class="tags"><span class="tag">體素都市模擬</span><span class="tag">社群互動實驗</span><span class="tag">不開放</span></div>
-          <span class="project-link disabled" aria-disabled="true">🔒 目前不開放</span>
-        </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🍜</div><span class="status">公開試玩</span></div>
           <time datetime="2026-12-02">2026-12-02</time><h3><a style="color:inherit;text-decoration:none" href="./ramen-order/">點餐吧！翻臉拉麵店！</a></h3>
@@ -236,7 +249,6 @@
           <a class="project-link" href="./english-learning/">進入怪物的英文大作戰 →</a>
         </article>
 <article class="project-card"><div class="project-top"><div class="project-icon">🐉</div><span class="status">公開試玩</span></div><time datetime="2026-11-28">2026-11-28</time><h3><a style="color:inherit" href="./math_tug/index.html">怪物的數學大拔河賽</a></h3><p>答對算式，幫隊上的怪物把繩子拉回來！</p><p class="game-credit"><a href="https://www.facebook.com/devin2357?locale=zh_TW" target="_blank" rel="noopener noreferrer">創意來源 · Facebook（devin2357）</a></p><a class="project-link" href="./math_tug/index.html">進入怪物的數學大拔河賽 →</a></article>
-<article class="project-card"><div class="project-top"><div class="project-icon">🌱</div><span class="status">公開試玩</span></div><time datetime="2026-11-20">2026-11-20</time><h3>浮空微縮牧場</h3><p>走進浮空島上的立體牧場。</p><a class="project-link" href="./farmer/">進入浮空微縮牧場 →</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon">👽</div><span class="status">公開試玩</span></div>
           <time datetime="2026-10-21">2026-10-21</time><h3>異星定居測驗｜台灣地形卡牌</h3>
@@ -251,7 +263,6 @@
           <div class="tags"><span class="tag">Three.js</span><span class="tag">東海岸</span><span class="tag">探究學習</span></div>
           <a class="project-link" href="./oceanic-tribe/">進入黑潮之濱 →</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon gold">🌾</div><span class="status">公開試玩</span></div><time datetime="2026-10-19">2026-10-19</time><h3>夜巡農場</h3><p>以農場夜巡與狼嚎為主題的故事型互動遊戲。</p><div class="tags"><span class="tag">故事遊戲</span><span class="tag">互動敘事</span></div><a class="project-link" href="https://tangcat1125.github.io/night-patrol-farm/" target="_blank" rel="noreferrer">進入夜巡農場 ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🏘️</div><span class="status">公開試玩</span></div>
           <time datetime="2026-10-10">2026-10-10</time><h3>峽谷小鎮教室遊戲</h3>
@@ -259,20 +270,12 @@
           <div class="tags"><span class="tag">8-bit</span><span class="tag">公民教育</span><span class="tag">政策推理</span></div>
           <a class="project-link" href="./canyon_town/">進入峽谷小鎮 →</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon blue">🕳️</div><span class="status">公開試玩</span></div><time datetime="2026-10-08">2026-10-08</time><h3>回聲岩洞</h3><p>Three.js 第一人稱心理冒險遊戲，探索聲音與空間線索。</p><div class="tags"><span class="tag">Three.js</span><span class="tag">第一人稱</span></div><a class="project-link" href="https://tangcat1125.github.io/echo-cavern/" target="_blank" rel="noreferrer">進入回聲岩洞 ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🪨</div><span class="status">公開試玩</span></div>
           <time datetime="2026-10-05">2026-10-05</time><h3>長濱文化生活探索</h3>
           <p>以八仙洞長濱文化為核心，從生活場景與選擇理解史前人類如何找到適合居住的地方。</p>
           <div class="tags"><span class="tag">史前文化</span><span class="tag">故事探索</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/prehistoric-culture-game/" target="_blank" rel="noreferrer">進入長濱文化探索 ↗</a>
-        </article>
-<article class="project-card">
-          <div class="project-top"><div class="project-icon blue">🌙</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-10-01">2026-10-01</time><h3>月痕小鎮</h3>
-          <p>用月相、雙曆與村落守望的互動，讓學生觀察自然科學中的週期與時間變化。</p>
-          <div class="tags"><span class="tag">自然科學</span><span class="tag">天文週期</span></div>
-          <a class="project-link" href="https://tangcat1125.github.io/lunar-haven/" target="_blank" rel="noreferrer">進入月痕小鎮 ↗</a>
         </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon">👪</div><span class="status">公開試玩</span></div>
@@ -288,8 +291,6 @@
           <div class="tags"><span class="tag">防災教育</span><span class="tag">RPG</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/earthquake-coming/" target="_blank" rel="noreferrer">進入地震來了 ↗</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon gold">🐰</div><span class="status">公開試玩</span></div><time datetime="2026-09-14">2026-09-14</time><h3>小白兔猜拳</h3><p>適合幼兒園操作的剪刀石頭布互動遊戲。</p><div class="tags"><span class="tag">幼兒遊戲</span><span class="tag">直接操作</span></div><a class="project-link" href="https://tangcat1125.github.io/rabbit-rock-paper-scissors-game/" target="_blank" rel="noreferrer">進入小白兔猜拳 ↗</a></article>
-<article class="project-card"><div class="project-top"><div class="project-icon blue">🐙</div><span class="status">公開試玩</span></div><time datetime="2026-09-02">2026-09-02</time><h3>掃帚魔女：章魚暴走</h3><p>橫向射擊遊戲，結合角色、敵人與關卡節奏。</p><div class="tags"><span class="tag">橫向射擊</span><span class="tag">角色遊戲</span></div><a class="project-link" href="https://tangcat1125.github.io/star-serpent/" target="_blank" rel="noreferrer">進入掃帚魔女 ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon blue">🏠</div><span class="status">公開試玩</span></div>
           <time datetime="2026-09-02">2026-09-02</time><h3>我的家人</h3>
@@ -297,8 +298,6 @@
           <div class="tags"><span class="tag">三年級社會</span><span class="tag">家庭教育</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/family/" target="_blank" rel="noreferrer">進入我的家人 ↗</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon gold">📜</div><span class="status">公開試玩</span></div><time datetime="2026-06-30">2026-06-30</time><h3>紙片獵魔</h3><p>三關卡卡牌風格 3D 動作生存遊戲。</p><div class="tags"><span class="tag">3D</span><span class="tag">動作生存</span></div><a class="project-link" href="https://tangcat1125.github.io/paper_demon_hunter/" target="_blank" rel="noreferrer">進入紙片獵魔 ↗</a></article>
-<article class="project-card"><div class="project-top"><div class="project-icon">⚔️</div><span class="status">公開試玩</span></div><time datetime="2026-06-29">2026-06-29</time><h3>即時戰鬥系統</h3><p>展示即時戰鬥、角色互動與音效整合的遊戲原型。</p><div class="tags"><span class="tag">遊戲原型</span><span class="tag">即時互動</span></div><a class="project-link" href="https://tangcat1125.github.io/realtime_combat_system/" target="_blank" rel="noreferrer">進入即時戰鬥 ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon blue">🐺</div><span class="status">公開試玩</span></div>
           <time datetime="2026-06-29">2026-06-29</time><h3>滿月之狼：自然科思維版</h3>
@@ -306,8 +305,6 @@
           <div class="tags"><span class="tag">自然科</span><span class="tag">因果推理</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/full_moon_wolf_natural_science/" target="_blank" rel="noreferrer">進入滿月之狼 ↗</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon blue">🛡️</div><span class="status">公開試玩</span></div><time datetime="2026-06-25">2026-06-25</time><h3>星際防衛：戰車點擊戰記</h3><p>戰車點擊與關卡推進的瀏覽器遊戲。</p><div class="tags"><span class="tag">點擊遊戲</span><span class="tag">關卡制</span></div><a class="project-link" href="https://tangcat1125.github.io/tank_clicker/" target="_blank" rel="noreferrer">進入星際防衛 ↗</a></article>
-<article class="project-card"><div class="project-top"><div class="project-icon gold">🎋</div><span class="status">公開試玩</span></div><time datetime="2026-06-22">2026-06-22</time><h3>BambooPrincess</h3><p>竹取公主篇的直向射擊遊戲試玩版本。</p><div class="tags"><span class="tag">射擊遊戲</span><span class="tag">Playtest</span></div><a class="project-link" href="https://tangcat1125.github.io/SpaceFighter-playtest/" target="_blank" rel="noreferrer">進入 BambooPrincess ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🏘️</div><span class="status">公開試玩</span></div>
           <time datetime="2026-06-20">2026-06-20</time><h3>愛我家鄉：社區營造大作戰</h3>
@@ -315,7 +312,6 @@
           <div class="tags"><span class="tag">公民教育</span><span class="tag">卡牌策略</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/home_community_battle/" target="_blank" rel="noreferrer">進入社區營造 ↗</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon">🏰</div><span class="status">公開試玩</span></div><time datetime="2026-06-16">2026-06-16</time><h3>Moving Castle</h3><p>Three.js 3D 即時策略風格的移動城堡遊戲。</p><div class="tags"><span class="tag">3D</span><span class="tag">策略</span></div><a class="project-link" href="https://tangcat1125.github.io/moving-castle/" target="_blank" rel="noreferrer">進入 Moving Castle ↗</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon">⚡</div><span class="status">公開試玩</span></div>
           <time datetime="2026-06-12">2026-06-12</time><h3>台灣綠能生存戰</h3>
@@ -330,7 +326,38 @@
           <div class="tags"><span class="tag">方位判讀</span><span class="tag">家鄉學習</span></div>
           <a class="project-link" href="https://tangcat1125.github.io/anti-data-2026-05-25-game/" target="_blank" rel="noreferrer">進入方位大富翁 ↗</a>
         </article>
-</div></section>
+        </div>
+      </section>
+      <section id="games" class="works-group" aria-labelledby="games-heading">
+        <div class="works-heading"><h3 id="games-heading">遊戲類</h3><p>先從一場好玩的冒險開始。</p></div>
+        <div class="project-grid">
+<article class="project-card category-latest"><div class="project-top"><div class="project-icon">🌱</div><span class="status">公開試玩</span></div><time datetime="2026-11-20">2026-11-20</time><span class="latest-chip">最新公開</span><h3>浮空微縮牧場</h3><p>走進浮空島上的立體牧場。</p><a class="project-link" href="./farmer/">進入浮空微縮牧場 →</a></article>
+<article class="project-card">
+          <div class="project-top"><div class="project-icon gold">🏙️</div><span class="status closed">不開放</span></div>
+          <time datetime="2026-12-03">2026-12-03</time><h3>有夢最美，夢幻的美好城</h3>
+          <p>斜 65° 純手寫麥塊體素都市模擬 × 上帝與撒旦的 10 分鐘社群炎上守護戰（本企劃目前僅供內部測試，首頁暫不對外開放）。</p>
+          <div class="tags"><span class="tag">體素都市模擬</span><span class="tag">社群互動實驗</span><span class="tag">不開放</span></div>
+          <span class="project-link disabled" aria-disabled="true">🔒 目前不開放</span>
+        </article>
+<article class="project-card"><div class="project-top"><div class="project-icon gold">🌾</div><span class="status">公開試玩</span></div><time datetime="2026-10-19">2026-10-19</time><h3>夜巡農場</h3><p>以農場夜巡與狼嚎為主題的故事型互動遊戲。</p><div class="tags"><span class="tag">故事遊戲</span><span class="tag">互動敘事</span></div><a class="project-link" href="https://tangcat1125.github.io/night-patrol-farm/" target="_blank" rel="noreferrer">進入夜巡農場 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon blue">🕳️</div><span class="status">公開試玩</span></div><time datetime="2026-10-08">2026-10-08</time><h3>回聲岩洞</h3><p>Three.js 第一人稱心理冒險遊戲，探索聲音與空間線索。</p><div class="tags"><span class="tag">Three.js</span><span class="tag">第一人稱</span></div><a class="project-link" href="https://tangcat1125.github.io/echo-cavern/" target="_blank" rel="noreferrer">進入回聲岩洞 ↗</a></article>
+<article class="project-card">
+          <div class="project-top"><div class="project-icon blue">🌙</div><span class="status">公開試玩</span></div>
+          <time datetime="2026-10-01">2026-10-01</time><h3>月痕小鎮</h3>
+          <p>用月相、雙曆與村落守望的互動，讓學生觀察自然科學中的週期與時間變化。</p>
+          <div class="tags"><span class="tag">自然科學</span><span class="tag">天文週期</span></div>
+          <a class="project-link" href="https://tangcat1125.github.io/lunar-haven/" target="_blank" rel="noreferrer">進入月痕小鎮 ↗</a>
+        </article>
+<article class="project-card"><div class="project-top"><div class="project-icon gold">🐰</div><span class="status">公開試玩</span></div><time datetime="2026-09-14">2026-09-14</time><h3>小白兔猜拳</h3><p>適合幼兒園操作的剪刀石頭布互動遊戲。</p><div class="tags"><span class="tag">幼兒遊戲</span><span class="tag">直接操作</span></div><a class="project-link" href="https://tangcat1125.github.io/rabbit-rock-paper-scissors-game/" target="_blank" rel="noreferrer">進入小白兔猜拳 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon blue">🐙</div><span class="status">公開試玩</span></div><time datetime="2026-09-02">2026-09-02</time><h3>掃帚魔女：章魚暴走</h3><p>橫向射擊遊戲，結合角色、敵人與關卡節奏。</p><div class="tags"><span class="tag">橫向射擊</span><span class="tag">角色遊戲</span></div><a class="project-link" href="https://tangcat1125.github.io/star-serpent/" target="_blank" rel="noreferrer">進入掃帚魔女 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon gold">📜</div><span class="status">公開試玩</span></div><time datetime="2026-06-30">2026-06-30</time><h3>紙片獵魔</h3><p>三關卡卡牌風格 3D 動作生存遊戲。</p><div class="tags"><span class="tag">3D</span><span class="tag">動作生存</span></div><a class="project-link" href="https://tangcat1125.github.io/paper_demon_hunter/" target="_blank" rel="noreferrer">進入紙片獵魔 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon">⚔️</div><span class="status">公開試玩</span></div><time datetime="2026-06-29">2026-06-29</time><h3>即時戰鬥系統</h3><p>展示即時戰鬥、角色互動與音效整合的遊戲原型。</p><div class="tags"><span class="tag">遊戲原型</span><span class="tag">即時互動</span></div><a class="project-link" href="https://tangcat1125.github.io/realtime_combat_system/" target="_blank" rel="noreferrer">進入即時戰鬥 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon blue">🛡️</div><span class="status">公開試玩</span></div><time datetime="2026-06-25">2026-06-25</time><h3>星際防衛：戰車點擊戰記</h3><p>戰車點擊與關卡推進的瀏覽器遊戲。</p><div class="tags"><span class="tag">點擊遊戲</span><span class="tag">關卡制</span></div><a class="project-link" href="https://tangcat1125.github.io/tank_clicker/" target="_blank" rel="noreferrer">進入星際防衛 ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon gold">🎋</div><span class="status">公開試玩</span></div><time datetime="2026-06-22">2026-06-22</time><h3>BambooPrincess</h3><p>竹取公主篇的直向射擊遊戲試玩版本。</p><div class="tags"><span class="tag">射擊遊戲</span><span class="tag">Playtest</span></div><a class="project-link" href="https://tangcat1125.github.io/SpaceFighter-playtest/" target="_blank" rel="noreferrer">進入 BambooPrincess ↗</a></article>
+<article class="project-card"><div class="project-top"><div class="project-icon">🏰</div><span class="status">公開試玩</span></div><time datetime="2026-06-16">2026-06-16</time><h3>Moving Castle</h3><p>Three.js 3D 即時策略風格的移動城堡遊戲。</p><div class="tags"><span class="tag">3D</span><span class="tag">策略</span></div><a class="project-link" href="https://tangcat1125.github.io/moving-castle/" target="_blank" rel="noreferrer">進入 Moving Castle ↗</a></article>
+        </div>
+      </section>
+    </section>
 
     <section class="section" aria-labelledby="tools-title">
       <div class="section-head">
