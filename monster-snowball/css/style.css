@@ -1465,3 +1465,63 @@ html, body {
 @media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
   .quiz-dock.single-mode, .quiz-dock.dual-mode { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+/* Classroom display: balanced edge rails leave the snowfield unobstructed. */
+@media (min-width: 781px) and (min-height: 521px) and (orientation: landscape) {
+  #title-overlay {
+    padding: clamp(14px, 2.6vh, 32px) clamp(14px, 2.4vw, 48px);
+    text-align: center;
+  }
+  #title-overlay .title-top {
+    width: min(86vw, 1050px, 112vh);
+    margin: 0 auto;
+  }
+  #voxelTitleCanvas { max-height: none; }
+  #title-overlay .title-bottom-hud { margin: 0 auto; }
+
+  #battle-hud {
+    --board-inset: clamp(12px, 2vw, 44px);
+    --board-rail: clamp(250px, 26vw, 440px);
+    padding: clamp(10px, 1.8vh, 22px) var(--board-inset) clamp(10px, 1.8vh, 24px);
+  }
+  #battle-hud .hud-top,
+  #battle-hud .quiz-dock {
+    width: 100%;
+    margin: 0;
+    grid-template-columns: minmax(0, var(--board-rail)) minmax(0, 1fr) minmax(0, var(--board-rail));
+    gap: 0;
+  }
+  #battle-hud .quiz-dock { pointer-events: none; margin-top: auto; }
+  #battle-hud .left-quiz { grid-column: 1; }
+  #battle-hud :is(.right-quiz, .ai-status-panel) { grid-column: 3; }
+  #battle-hud :is(.quiz-panel, .ai-status-panel) {
+    grid-row: 1;
+    min-width: 0;
+    pointer-events: auto;
+    padding: clamp(6px, 1vh, 13px) clamp(9px, 1vw, 18px);
+    background: rgba(248, 252, 255, .91);
+  }
+  #battle-hud .ai-status-panel { background: rgba(255, 246, 248, .93); gap: 4px; }
+  #battle-hud .center-clock-card { justify-self: center; }
+  #battle-hud .team-hud-card { min-width: 0; padding: 7px 10px; }
+  #battle-hud .quiz-expression {
+    gap: clamp(6px, 1vw, 16px);
+    margin: 3px 0 6px;
+    min-height: 0;
+  }
+  #battle-hud .q-op { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; }
+  #battle-hud :is(.q-num, .math-whole) { font-size: clamp(1.2rem, 2vw, 2.25rem); }
+  #battle-hud .math-frac { font-size: clamp(.9rem, 1.3vw, 1.35rem); }
+  #battle-hud .quiz-buttons { gap: clamp(4px, .65vw, 10px); }
+  #battle-hud .ans-btn { min-height: 46px; padding: 4px 3px; }
+  #battle-hud .ans-btn .sym { font-size: 1.45rem; }
+  #battle-hud .battle-banner {
+    position: absolute;
+    top: max(96px, 15%);
+    align-self: center;
+    max-width: 85%;
+    padding: 6px 16px;
+    text-align: center;
+    font-size: clamp(.86rem, 1.2vw, 1.15rem);
+  }
+}

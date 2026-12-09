@@ -52,8 +52,11 @@
     }
 
     setBattleView(lerpAlpha = 0.08) {
-      const desiredPos = v3(0, 12.2, 21.0);
-      const desiredLook = v3(0, 1.8, -0.5);
+      const { width, height } = this.renderer;
+      const classroom = width > 780 && height > 520 && width >= height;
+      // Keep both teams above the answer controls and mirrored about the center line.
+      const desiredPos = classroom ? v3(0, 13.0, 24.0) : v3(0, 12.2, 21.0);
+      const desiredLook = classroom ? v3(0, -0.35, 0) : v3(0, 1.8, -0.5);
       this.camPos = v3Lerp(this.camPos, desiredPos, lerpAlpha);
       this.camLook = v3Lerp(this.camLook, desiredLook, lerpAlpha);
       this.renderer.setCamera(this.camPos, this.camLook);
