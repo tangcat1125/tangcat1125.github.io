@@ -179,7 +179,8 @@
     .latest-chip{display:inline-block;margin-left:.5rem;padding:.1rem .42rem;background:#edb965;color:#161819;border-radius:.4rem;font-weight:800;font-size:.67rem;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="./slime.css">
-<link rel="stylesheet" href="./catalog-columns.css">
+<link rel="stylesheet" href="./catalog-columns.css?v=compact2">
+<script src="./catalog-interaction.js?v=compact2" defer></script>
 <script src="./catalog-status.js" defer></script>
 </head>
 <body>
@@ -372,7 +373,8 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="tools-title">
+    <details class="catalog-fold"><summary>公開工具與實驗</summary>
+<section class="section" aria-labelledby="tools-title">
       <div class="section-head">
         <div>
           <h2 id="tools-title">公開工具與實驗</h2>
@@ -385,8 +387,10 @@
         <article class="project-card compact"><div class="project-top"><div class="project-icon gold">🖥️</div><span class="status">公開示範</span></div><h3>Windows 95 Boot Simulator</h3><p>以網頁模擬 Windows 95 開機與桌面操作，可作為介面示範素材。</p><div class="tags"><span class="tag">介面模擬</span><span class="tag">課程示範</span></div><a class="project-link" href="https://tangcat1125.github.io/codex-os/" target="_blank" rel="noreferrer">開啟 Windows 95 模擬器 ↗</a></article>
       </div>
     </section>
+</details>
 
-    <section class="section" aria-labelledby="principles-title">
+    <details class="catalog-fold"><summary>貓老師的設計方向</summary>
+<section class="section" aria-labelledby="principles-title">
       <div class="section-head">
         <div>
           <h2 id="principles-title">貓老師的設計方向</h2>
@@ -399,6 +403,7 @@
         <div class="principle"><b>留下學習歷程</b><p>保留作答、修改與回顧資訊，讓學生與教師都能看見下一步可以怎麼進步。</p></div>
       </div>
     </section>
+</details>
 
     <section class="section" aria-labelledby="statement-title">
       <div class="section-head">
@@ -410,10 +415,10 @@
       <div class="statement-panel">
         <div class="statement-head">
           <h2>貓老師聲明</h2>
-          <span class="statement-hint">文字播放中 · 移入可暫停</span>
+          <div class="statement-control"><span class="statement-hint">可在框內捲動閱讀</span><button type="button" class="statement-toggle" aria-controls="statement-body" hidden>播放</button></div>
         </div>
-        <div class="statement-viewport">
-          <div class="statement-crawl" tabindex="0" aria-label="貓老師的研究與教學理念聲明">
+        <div id="statement-body" class="statement-viewport" tabindex="0" aria-label="貓老師的研究與教學理念聲明">
+          <div class="statement-crawl">
             <h3>貓老師（唐宇新）</h3>
             <h4>從 2024 年開始</h4>
             <p>貓老師（唐宇新）從 2024 年起即致力於人工智慧走入教學的研究。現在各位看到的開發與研究結果，是針對課程而來的遊戲。</p>
