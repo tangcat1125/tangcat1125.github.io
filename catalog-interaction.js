@@ -1,7 +1,33 @@
 (()=>{
  const small=matchMedia('(max-width:740px)');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- for(const group of document.querySelectorAll('#projects .works-group')){
+ const groups=Array.from(document.querySelectorAll('#projects .works-group'));
+ const sections=new Map(groups.map(group=>[group.id,group]));
+ const categoryLinks=Array.from(document.querySelectorAll('#projects .works-nav a[href^="#"]')).filter(link=>sections.has(link.hash.slice(1)));
+ const getCategory=()=>sections.has(location.hash.slice(1))?location.hash.slice(1):null;
+ function activateCategory(id){
+   if(!sections.has(id))return;
+   groups.forEach(group=>{group.hidden=group.id!==id;});
+   categoryLinks.forEach(link=>{
+     if(link.hash.slice(1)===id)link.setAttribute('aria-current','true');
+     else link.removeAttribute('aria-current');
+   });
+ }
+ const initial=getCategory();
+ if(categoryLinks.length===2){
+   activateCategory(initial||'teaching');
+   categoryLinks.forEach(link=>link.addEventListener('click',event=>{
+     if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+     event.preventDefault();
+     const id=link.hash.slice(1);
+     if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+     activateCategory(id);
+   }));
+   window.addEventListener('hashchange',()=>{activateCategory(getCategory()||'teaching');});
+   window.addEventListener('popstate',()=>{activateCategory(getCategory()||'teaching');});
+   if(initial)requestAnimationFrame(()=>sections.get(initial).scrollIntoView({block:'start'}));
+ }
+ for(const group of groups){
   const grid=group.querySelector('.project-grid'), cards=Array.from(grid?.querySelectorAll(':scope > article')||[]);
   if(!grid||!cards.length)continue;
   const options=group.id==='teaching'
@@ -28,7 +54,7 @@
   pager.append(prev,counter,next);grid.after(pager);let page=0;
   const render=()=>{
     const matched=selected?cards.filter(c=>(c.dataset.facets||'').split(' ').includes(selected)):cards;
-    const size=small.matches?2:4,count=Math.max(1,Math.ceil(matched.length/size));page=Math.max(0,Math.min(page,count-1));
+    const size=small.matches?4:9,count=Math.max(1,Math.ceil(matched.length/size));page=Math.max(0,Math.min(page,count-1));
     const shown=new Set(matched.slice(page*size,(page+1)*size));
     cards.forEach(c=>c.hidden=!shown.has(c));
     buttons.forEach(([id,btn])=>btn.setAttribute('aria-pressed',String(id===selected)));
