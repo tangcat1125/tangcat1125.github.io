@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>貓老師｜遊玩密碼登入</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:radial-gradient(ellipse at top,#274b49,#101f28 68%);color:#f7edda;font:16px/1.55 system-ui,sans-serif;min-height:100dvh} main{max-width:620px;margin:0 auto;padding:clamp(20px,6vw,48px) 18px} .eyebrow{font-size:.8rem;letter-spacing:.17em;color:#ebc890;font-weight:750} h1{margin:.2rem 0;font-size:clamp(2rem,8vw,3.2rem);line-height:1.1} .muted{color:#bbd0cc;margin:.5rem 0 1.5rem} form{background:#142d34;border:1px solid #6e8279;border-radius:24px;padding:clamp(15px,4vw,29px);display:grid;gap:12px} label{font-weight:700} select,input,button{font:inherit;min-height:46px;border-radius:9px;padding:8px 12px} select,input{background:#0d232a;border:1px solid #789792;color:#fff;width:100%} button{cursor:pointer;background:#f3cf95;color:#152725;border:0;font-weight:800} button:disabled{opacity:.6} :focus-visible{outline:3px solid #ffe4b4;outline-offset:3px} #report{min-height:1.5em;margin:0;color:#ffdb9b} .links{margin-top:10px;color:#d5e5df}.links a{color:inherit} #frame{position:fixed;inset:0;width:100%;height:100dvh;border:0;visibility:hidden;pointer-events:none;background:#142d34} body.playing{overflow:hidden} body.playing #frame{visibility:visible;pointer-events:auto} #back{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:2;background:#243e42;color:#fff6e2;box-shadow:0 2px 8px #0008;border:1px solid #c4b290}
+fieldset{margin:0;border:1px solid #607c7d;border-radius:12px;padding:10px 12px}legend{font-weight:750;padding:0 4px}#refHelp{font-size:.82rem;color:#bbd0cc;margin:0 0 7px}.ref-fields{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.ref-fields label{font-size:.86rem}.ref-fields input{display:block;margin-top:4px}@media(max-width:460px){.ref-fields{grid-template-columns:1fr}}</style>
+<main id="portal">
+<div class="eyebrow">貓老師・密碼保護作品</div><h1>遊玩密碼登入</h1><p class="muted">選擇作品，輸入該作品的遊玩密碼。這裡不需要用 Facebook 登入。</p>
+<form id="entry" action="" method="post"><label for="pick">選擇遊戲</label><select id="pick">
+<option value="coast">荷西時代下的平地族群</option><option value="relay">怪獸接力大賽</option><option value="dongning">陳永華的煩惱：東寧大總管的生存戰</option></select>
+<label for="pass">這款遊戲的密碼</label><input id="pass" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" aria-describedby="report">
+<fieldset aria-describedby="refHelp"><legend>推薦者（選填）</legend><p id="refHelp">這兩欄不影響解鎖，目前不會傳送或留存。</p><div class="ref-fields"><label>Facebook 帳號<input id="refFb" type="text" maxlength="120" autocomplete="off"></label><label>電子郵件<input id="refEmail" type="email" maxlength="254" autocomplete="off"></label></div></fieldset>
+<button id="submit">解鎖並開始</button><p id="report" role="status" aria-live="polite"></p>
+</form><div class="links"><a id="direct" href="/tayouan-coast/" target="_blank" rel="noopener noreferrer">使用這款遊戲的原入口 ↗</a></div>
+</main>
+<iframe id="frame" title="訂閱遊戲" allow="fullscreen" tabindex="-1"></iframe><button id="back" type="button" hidden>回選遊戲</button>
+<script>
+'use strict';
+const games={
+ coast:{path:'/tayouan-coast/',gate:'#unlock',input:'#password',status:'#status',ready:d=>d.querySelector('#gate')?.hidden===true},
+ relay:{path:'/relay-unit-3d-r6p8w/',gate:'#gate',input:'#code',status:'#status',ready:d=>d.readyState==='complete'&&!d.querySelector('#gate')},
+ dongning:{path:'/dongning-kingdom/',gate:'#unlock',input:'#password',status:'#status',ready:d=>d.querySelector('#gate')?.hidden===true}
+};
+const $=id=>document.getElementById(id), form=$('entry'),pick=$('pick'),pass=$('pass'),report=$('report'),frame=$('frame'),btn=$('submit');
+let attempt=0,active='',timeout=0,watch=0;
+const query=new URLSearchParams(location.search);const wanted=query.get('game');if(Object.hasOwn(games,wanted))pick.value=wanted;
+function picked(){const direct=$('direct');direct.hidden=pick.value==='relay';direct.href=games[pick.value].path;}
+function clearReferral(){$('refFb').value='';$('refEmail').value='';}
+picked();
+function stopWatch(){clearTimeout(timeout);clearInterval(watch);}
+function clearRelaySession(){try{
+  for(let i=sessionStorage.length-1;i>=0;i--){const key=sessionStorage.key(i);if(key?.startsWith('cat-relay-r6p8w:'))sessionStorage.removeItem(key);}
+}catch{}}
+function showPortal(text=''){
+  ++attempt;stopWatch();frame.onload=null;frame.removeAttribute('src');
+  if(active==='relay')clearRelaySession();
+  active='';document.body.classList.remove('playing');$('portal').hidden=false;$('back').hidden=true;
+  pass.value='';btn.disabled=false;pick.disabled=false;report.textContent=text;
+}
+pick.addEventListener('change',()=>{picked();pass.value='';clearReferral();report.textContent='';});
+$('back').addEventListener('click',()=>{showPortal();pick.focus();});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(btn.disabled)return;
+ if(!isSecureContext||!crypto.subtle||location.protocol==='file:'){report.textContent='請使用 HTTPS 網址，或從本機預覽程式開啟。';return;}
+ const value=pass.value.trim(),id=++attempt,spec=games[pick.value];
+ if(!value){report.textContent='請輸入遊玩密碼。';return;}
+ pass.value='';active=pick.value;btn.disabled=true;pick.disabled=true;report.textContent='正在驗證…';
+ if(active==='relay')clearRelaySession();
+ const fail=message=>{if(id!==attempt)return;showPortal(message);pass.focus();};
+ timeout=setTimeout(()=>fail('驗證逾時。可重試，或使用原入口。'),30000);
+ const url=new URL(spec.path,location.origin);
+ frame.onload=()=>{
+   if(id!==attempt||frame.contentWindow.location.href!==url.href)return;
+   frame.onload=null;
+   try{
+    const d=frame.contentDocument,other=d.querySelector(spec.gate),field=d.querySelector(spec.input);
+    if(!other||!field){fail('無法載入這款遊戲的密碼頁，請使用原入口。');return;}
+    field.value=value;
+    other.requestSubmit();
+    watch=setInterval(()=>{
+      try{
+       if(id!==attempt)return;
+       const doc=frame.contentDocument;
+       if(spec.ready(doc)){
+        stopWatch();btn.disabled=false;pick.disabled=false;report.textContent='';
+        clearReferral();$('portal').hidden=true;$('back').hidden=false;document.body.classList.add('playing');frame.focus();return;
+       }
+       const msg=doc.querySelector(spec.status)?.textContent.trim()||'';
+       if(/不正確|更換|核對|無法|支援|封鎖|HTTPS|重試/.test(msg))fail(msg);
+      }catch{fail('這款遊戲未能開啟，請改用原入口。');}
+    },100);
+   }catch{fail('無法載入這款遊戲，請改用原入口。');}
+ };
+ frame.src=url.href;
+});
+</script>
+</html>

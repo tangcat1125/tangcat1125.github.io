@@ -179,6 +179,8 @@
     .latest-chip{display:inline-block;margin-left:.5rem;padding:.1rem .42rem;background:#edb965;color:#161819;border-radius:.4rem;font-weight:800;font-size:.67rem;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="./slime.css">
+<link rel="stylesheet" href="./catalog-columns.css">
+<script src="./catalog-status.js" defer></script>
 </head>
 <body>
   <main class="site-shell">
@@ -208,85 +210,76 @@
       </div>
     </section>
 
-    <section id="subscriber-projects" class="section" aria-labelledby="subscriber-title">
-      <div class="section-head"><div><h2 id="subscriber-title">臉書訂閱限定</h2><p>接力賽可由下方開啟。其他訂閱作品的連結與通行碼只在訂閱貼文提供。</p></div></div>
-      <div class="project-grid">
-        <article class="project-card">
-          <div class="project-top"><div class="project-icon gold" aria-hidden="true">🏁</div><a class="status closed" style="text-decoration:underline;text-underline-offset:3px" href="./relay-unit-3d-r6p8w/" aria-label="臉書訂閱限定，開啟接力賽密碼頁">臉書訂閱限定 ↗</a></div>
-          <h3>怪獸接力大賽：單位換算極速跑道</h3>
-          <p>答對單位換算題，幫怪獸跑過接力跑道。點「臉書訂閱限定」，輸入訂閱者貼文提供的遊玩密碼。</p>
-          <div class="tags"><span class="tag">國小數學</span><span class="tag">單位換算</span></div>
-        </article>
-      </div>
-    </section>
-
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="section-head"><div><h2 id="projects-title">作品一覽</h2><p>教學類與遊戲類依更新日期排列。標示密碼保護的作品，須先解鎖才能遊玩。</p></div></div>
       <nav class="works-nav" aria-label="作品分類">
         <a href="#teaching">教學類 <span>課堂互動與學習活動</span></a>
         <a href="#games">遊戲類 <span>冒險、策略與休閒</span></a>
+        <a href="./subscriber-access/">🔒 密碼登入 <span>開啟密碼保護作品</span></a>
       </nav>
+      <div class="works-columns">
       <section id="teaching" class="works-group" aria-labelledby="teaching-heading">
         <div class="works-heading"><h3 id="teaching-heading">教學類</h3><p>把課堂知識變成可以玩的任務。</p></div>
         <div class="project-grid">
 <article class="project-card category-latest">
-  <div class="project-top"><div class="project-icon gold" aria-hidden="true">🏯</div><span class="status closed">密碼保護</span></div>
-  <time datetime="2026-12-10">2026-12-10</time><span class="latest-chip">最新教學遊戲</span>
-  <h3><a style="color:inherit" href="./dongning-kingdom/">陳永華的煩惱：東寧大總管的生存戰</a></h3>
-  <p>扮演陳永華，解決糧鹽危機、興建孔廟，在十七世紀的臺灣經營東寧國。</p>
-  <div class="tags"><span class="tag">臺灣歷史</span><span class="tag">3D 策略</span></div>
-  <a class="project-link" href="./dongning-kingdom/">開啟密碼入口 →</a>
-</article>
-<article class="project-card category-latest">
   <div class="project-top"><div class="project-icon gold" aria-hidden="true">⛵</div><span class="status closed">密碼保護</span></div>
-  <time datetime="2026-12-09">2026-12-09</time><span class="latest-chip">最新教學遊戲</span>
-  <h3><a style="color:inherit" href="./tayouan-coast/">荷西時代下的平地族群</a></h3>
+  <time datetime="2026-12-11">2026-12-11</time><span class="latest-chip">最新教學篇</span>
+  <h3><a style="color:inherit" href="./subscriber-access/?game=coast">荷西時代下的平地族群</a></h3>
   <p>從虛構的星港社出發，探索十七世紀臺灣西部的部落生活與海上貿易。</p>
   <div class="tags"><span class="tag">臺灣歷史</span><span class="tag">3D 策略</span></div>
-  <a class="project-link" href="./tayouan-coast/">開啟密碼入口 →</a>
+  <a class="project-link" href="./subscriber-access/?game=coast">開啟密碼入口 →</a>
 </article>
-<article class="project-card category-latest">
+<article class="project-card"><div class="project-top"><div class="project-icon gold" aria-hidden="true">🏁</div><span class="status closed">密碼保護</span></div><time datetime="2026-12-11">2026-12-11</time><h3><a style="color:inherit" href="./subscriber-access/?game=relay">怪獸接力大賽：單位換算極速跑道</a></h3><p>答對單位換算題，幫怪獸跑過接力跑道。</p><div class="tags"><span class="tag">國小數學</span><span class="tag">單位換算</span></div><a class="project-link" href="./subscriber-access/?game=relay">前往密碼登入 →</a></article>
+<article class="project-card">
+  <div class="project-top"><div class="project-icon gold" aria-hidden="true">🏯</div><span class="status closed">密碼保護</span></div>
+  <time datetime="2026-12-10">2026-12-10</time>
+  <h3><a style="color:inherit" href="./subscriber-access/?game=dongning">陳永華的煩惱：東寧大總管的生存戰</a></h3>
+  <p>扮演陳永華，解決糧鹽危機、興建孔廟，在十七世紀的臺灣經營東寧國。</p>
+  <div class="tags"><span class="tag">臺灣歷史</span><span class="tag">3D 策略</span></div>
+  <a class="project-link" href="./subscriber-access/?game=dongning">開啟密碼入口 →</a>
+</article>
+<article class="project-card">
   <div class="project-top"><div class="project-icon">❄️</div><span class="status">公開試玩</span></div>
-  <time datetime="2026-12-03">2026-12-03</time><span class="latest-chip">最新公開</span><h3><a style="color:inherit" href="./monster-snowball/">怪物雪球大戰</a></h3>
+  <time datetime="2026-12-09">2026-12-09</time><h3><a style="color:inherit" href="./monster-snowball/">怪物雪球大戰</a></h3>
   <p>冰霜龍和烈焰龍在雪地列隊！比一比數字大小，幫自己的怪獸小隊擲出雪球。</p>
   <div class="tags"><span class="tag">國小數學</span><span class="tag">數字比大小</span></div>
   <a class="project-link" href="./monster-snowball/">進入雪球大賽 →</a>
 </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🍜</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-12-02">2026-12-02</time><h3><a style="color:inherit;text-decoration:none" href="./ramen-order/">點餐吧！翻臉拉麵店！</a></h3>
+          <time datetime="2026-12-03">2026-12-03</time><h3><a style="color:inherit;text-decoration:none" href="./ramen-order/">點餐吧！翻臉拉麵店！</a></h3>
           <p>聽柴犬店長說日文，開口點一碗拉麵。聽清楚辣度再回答，小心點到激辣！</p>
           <div class="tags"><span class="tag">日語聽說</span><span class="tag">情境點餐</span></div>
           <a class="project-link" href="./ramen-order/">進店點餐 →</a>
         </article>
+<article class="project-card"><div class="project-top"><div class="project-icon">🐉</div><span class="status">公開試玩</span></div><time datetime="2026-12-02">2026-12-02</time><h3><a style="color:inherit" href="./math_tug/index.html">怪物的數學大拔河賽</a></h3><p>答對算式，幫隊上的怪物把繩子拉回來！</p><p class="game-credit"><a href="https://www.facebook.com/devin2357?locale=zh_TW" target="_blank" rel="noopener noreferrer">創意來源 · Facebook（devin2357）</a></p><a class="project-link" href="./math_tug/index.html">進入怪物的數學大拔河賽 →</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">⚔️</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-12-01">2026-12-01</time><h3><a style="color:inherit;text-decoration:none" href="./english-learning/">怪物的英文大作戰｜3D 英語學習網</a></h3>
+          <time datetime="2026-12-02">2026-12-02</time><h3><a style="color:inherit;text-decoration:none" href="./english-learning/">怪物的英文大作戰｜3D 英語學習網</a></h3>
           <p>國小三～六年級（330 字遞增詞庫）3D 語音與聽音辨字 RPG！支援口語辨識、聽音點選、45 度世界地圖複習與舊設備免 3D 低配自動切換。</p>
           <div class="tags"><span class="tag">國小英語</span><span class="tag">語音／聽音辨字</span><span class="tag">3D 冒險 RPG</span><span class="tag">低配自動適配</span></div>
           <a class="project-link" href="./english-learning/">進入怪物的英文大作戰 →</a>
         </article>
-<article class="project-card"><div class="project-top"><div class="project-icon">🐉</div><span class="status">公開試玩</span></div><time datetime="2026-11-28">2026-11-28</time><h3><a style="color:inherit" href="./math_tug/index.html">怪物的數學大拔河賽</a></h3><p>答對算式，幫隊上的怪物把繩子拉回來！</p><p class="game-credit"><a href="https://www.facebook.com/devin2357?locale=zh_TW" target="_blank" rel="noopener noreferrer">創意來源 · Facebook（devin2357）</a></p><a class="project-link" href="./math_tug/index.html">進入怪物的數學大拔河賽 →</a></article>
-<article class="project-card">
-          <div class="project-top"><div class="project-icon">👽</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-10-21">2026-10-21</time><h3>異星定居測驗｜台灣地形卡牌</h3>
-          <p>用麥塊風格的 3D 臺灣島，讓外星人認識五大地形、山脈、河川與海岸，透過卡牌定位完成學習任務。</p>
-          <div class="tags"><span class="tag">3D 地圖</span><span class="tag">臺灣地理</span><span class="tag">卡牌測驗</span></div>
-          <a class="project-link" href="https://tangcat1125.github.io/taiwan-alien-settlement/" target="_blank" rel="noreferrer">進入異星定居測驗 ↗</a>
-        </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon blue">🌊</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-10-19">2026-10-19</time><h3>黑潮之濱 3D 教學沙盒</h3>
+          <time datetime="2026-11-28">2026-11-28</time><h3>黑潮之濱 3D 教學沙盒</h3>
           <p>以臺灣東海岸為場景，串連長濱文化、海階、海蝕洞、潮間帶與黑潮食物鏈，搭配 3D 觀察和時空偵探題卡。</p>
           <div class="tags"><span class="tag">Three.js</span><span class="tag">東海岸</span><span class="tag">探究學習</span></div>
           <a class="project-link" href="./oceanic-tribe/">進入黑潮之濱 →</a>
         </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🏘️</div><span class="status">公開試玩</span></div>
-          <time datetime="2026-10-10">2026-10-10</time><h3>峽谷小鎮教室遊戲</h3>
+          <time datetime="2026-11-28">2026-11-28</time><h3>峽谷小鎮教室遊戲</h3>
           <p>學生觀察 NPC、閱讀小鎮報，再用政策手牌處理城鎮問題，理解公共決策如何改變生活環境。</p>
           <div class="tags"><span class="tag">8-bit</span><span class="tag">公民教育</span><span class="tag">政策推理</span></div>
           <a class="project-link" href="./canyon_town/">進入峽谷小鎮 →</a>
+        </article>
+<article class="project-card">
+          <div class="project-top"><div class="project-icon">👽</div><span class="status">公開試玩</span></div>
+          <time datetime="2026-10-21">2026-10-21</time><h3>異星定居測驗｜台灣地形卡牌</h3>
+          <p>用麥塊風格的 3D 臺灣島，讓外星人認識五大地形、山脈、河川與海岸，透過卡牌定位完成學習任務。</p>
+          <div class="tags"><span class="tag">3D 地圖</span><span class="tag">臺灣地理</span><span class="tag">卡牌測驗</span></div>
+          <a class="project-link" href="https://tangcat1125.github.io/taiwan-alien-settlement/" target="_blank" rel="noreferrer">進入異星定居測驗 ↗</a>
         </article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🪨</div><span class="status">公開試玩</span></div>
@@ -349,7 +342,7 @@
       <section id="games" class="works-group" aria-labelledby="games-heading">
         <div class="works-heading"><h3 id="games-heading">遊戲類</h3><p>先從一場好玩的冒險開始。</p></div>
         <div class="project-grid">
-<article class="project-card category-latest"><div class="project-top"><div class="project-icon">🌱</div><span class="status">公開試玩</span></div><time datetime="2026-11-20">2026-11-20</time><span class="latest-chip">最新公開</span><h3>浮空微縮牧場</h3><p>走進浮空島上的立體牧場。</p><a class="project-link" href="./farmer/">進入浮空微縮牧場 →</a></article>
+<article class="project-card category-latest"><div class="project-top"><div class="project-icon blue" aria-hidden="true">⚓</div><span id="naval-card-status" class="status">限時試玩</span></div><time datetime="2026-12-11">2026-12-11</time><span class="latest-chip">最新遊戲篇</span><h3><a style="color:inherit" href="./naval-battle/">第二次世界大戰：大海戰</a></h3><p>網頁試玩支援海、陸、空三種遊戲入口。</p><div class="tags"><span class="tag">方塊模型</span><span class="tag">策略遊戲</span></div><a class="project-link" href="./naval-battle/">前往試玩入口 →</a></article>
 <article class="project-card">
           <div class="project-top"><div class="project-icon gold">🏙️</div><span class="status closed">不開放</span></div>
           <time datetime="2026-12-03">2026-12-03</time><h3>有夢最美，夢幻的美好城</h3>
@@ -357,6 +350,7 @@
           <div class="tags"><span class="tag">體素都市模擬</span><span class="tag">社群互動實驗</span><span class="tag">不開放</span></div>
           <span class="project-link disabled" aria-disabled="true">🔒 目前不開放</span>
         </article>
+<article class="project-card"><div class="project-top"><div class="project-icon">🌱</div><span class="status">公開試玩</span></div><time datetime="2026-11-28">2026-11-28</time><h3>浮空微縮牧場</h3><p>走進浮空島上的立體牧場。</p><a class="project-link" href="./farmer/">進入浮空微縮牧場 →</a></article>
 <article class="project-card"><div class="project-top"><div class="project-icon gold">🌾</div><span class="status">公開試玩</span></div><time datetime="2026-10-19">2026-10-19</time><h3>夜巡農場</h3><p>以農場夜巡與狼嚎為主題的故事型互動遊戲。</p><div class="tags"><span class="tag">故事遊戲</span><span class="tag">互動敘事</span></div><a class="project-link" href="https://tangcat1125.github.io/night-patrol-farm/" target="_blank" rel="noreferrer">進入夜巡農場 ↗</a></article>
 <article class="project-card"><div class="project-top"><div class="project-icon blue">🕳️</div><span class="status">公開試玩</span></div><time datetime="2026-10-08">2026-10-08</time><h3>回聲岩洞</h3><p>Three.js 第一人稱心理冒險遊戲，探索聲音與空間線索。</p><div class="tags"><span class="tag">Three.js</span><span class="tag">第一人稱</span></div><a class="project-link" href="https://tangcat1125.github.io/echo-cavern/" target="_blank" rel="noreferrer">進入回聲岩洞 ↗</a></article>
 <article class="project-card">
@@ -375,6 +369,7 @@
 <article class="project-card"><div class="project-top"><div class="project-icon">🏰</div><span class="status">公開試玩</span></div><time datetime="2026-06-16">2026-06-16</time><h3>Moving Castle</h3><p>Three.js 3D 即時策略風格的移動城堡遊戲。</p><div class="tags"><span class="tag">3D</span><span class="tag">策略</span></div><a class="project-link" href="https://tangcat1125.github.io/moving-castle/" target="_blank" rel="noreferrer">進入 Moving Castle ↗</a></article>
         </div>
       </section>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="tools-title">
