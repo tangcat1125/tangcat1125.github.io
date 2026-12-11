@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 基隆和平島與聖薩爾瓦多城：寫實地理沙盤 | 100% Procedural Three.js | © TangYuHsin · 筱嵐Gemini -->
+    <title>基隆和平島與聖薩爾瓦多城：寫實地理沙盤</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', '"Songti TC"', '"PMingLiU"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #b4c9d8;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        #canvas-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .glass-panel {
+            background: rgba(250, 248, 243, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(100, 116, 139, 0.28);
+            box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.24);
+        }
+        #hud-body {
+            transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding 0.24s ease;
+            overflow: hidden;
+        }
+        #hud-body.collapsed {
+            max-height: 0 !important;
+            opacity: 0;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #compass-dial {
+            will-change: transform;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800">
+
+    <!-- WebGL 3D 寫實地理沙盤舞台 -->
+    <div id="canvas-container"></div>
+
+    <!-- 右上角即時方位羅盤 -->
+    <div class="fixed top-3 right-3 z-30 pointer-events-none">
+        <div class="glass-panel w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center relative">
+            <div id="compass-dial" class="w-full h-full relative flex items-center justify-center">
+                <span class="absolute top-1 left-1/2 -translate-x-1/2 text-xs font-bold text-red-700 leading-none">N</span>
+                <span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-slate-500 leading-none">S</span>
+                <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 leading-none">E</span>
+                <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 leading-none">W</span>
+                <div class="w-2 h-7 flex flex-col items-center justify-center">
+                    <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-b-[13px] border-b-red-600"></div>
+                    <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[13px] border-t-slate-400"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部可收合地理與歷史解說 HUD -->
+    <header class="fixed top-3 left-3 right-22 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-30 sm:w-[92%] sm:max-w-2xl pointer-events-none">
+        <div class="glass-panel rounded-2xl pointer-events-auto overflow-hidden">
+            <div class="px-4 py-3 flex items-center justify-between gap-2 bg-white/60 border-b border-slate-200/70">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="hud-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-amber-700 text-white tracking-wide">1626 選址</span>
+                    <h1 id="hud-title" class="font-serif font-bold text-base sm:text-xl text-slate-900 leading-snug">基隆和平島與聖薩爾瓦多城：寫實地理沙盤</h1>
+                </div>
+                <button id="btn-hud-toggle" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-semibold text-slate-700 transition-colors">
+                    <span id="hud-toggle-text">隱藏解說 ▲</span>
+                </button>
+            </div>
+
+            <div id="hud-body" class="px-4 py-3 space-y-2.5 max-h-[420px]">
+                <p id="hud-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+                <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl px-3.5 py-2.5">
+                    <div class="text-xs sm:text-sm font-bold text-amber-900 mb-1">💡 課堂觀察重點</div>
+                    <p id="hud-question" class="text-sm sm:text-[15px] font-medium text-slate-800 leading-snug"></p>
+                </div>
+                <!-- 1642 荷蘭砲台互動提示鈕（進入 1642 或點圓堡時顯示） -->
+                <div id="dutch-build-cta" class="hidden">
+                    <button id="btn-build-dutch-battery" class="w-full py-2 px-3.5 rounded-xl text-sm sm:text-base font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors flex items-center justify-center gap-2">
+                        <span>🔥 點擊山上荷蘭砲台（或點此處）：派小紅髮荷蘭人上山蓋砲台！</span>
+                    </button>
+                </div>
+                <!-- 快速聚焦地標膠囊 -->
+                <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                    <button data-lm="fort" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">聖薩爾瓦多城</button>
+                    <button data-lm="redoubt" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">制高點圓堡／荷蘭砲台</button>
+                    <button data-lm="waterway" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">八尺門水道</button>
+                    <button data-lm="church" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">諸聖教堂</button>
+                    <button data-lm="village" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">巴賽族大雞籠社</button>
+                    <button data-lm="market" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">島民日常與市集</button>
+                    <button data-lm="fishing" class="lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors">近海漁船與港灣</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 海上遭遇與砲擊即時快報 -->
+    <div id="encounter-banner" class="hidden fixed bottom-36 sm:bottom-32 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-xl pointer-events-none">
+        <div id="encounter-card" class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 border-2 border-amber-400">
+            <span id="encounter-icon" class="text-xl shrink-0">🔭</span>
+            <div class="min-w-0">
+                <div id="encounter-title" class="text-sm sm:text-base font-bold text-slate-900"></div>
+                <div id="encounter-desc" class="text-xs sm:text-sm text-slate-700"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部教學情境與圖層控制列 -->
+    <footer class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-4xl pointer-events-none">
+        <div class="glass-panel rounded-2xl px-3.5 py-2.5 pointer-events-auto space-y-2">
+            <!-- 第一列：三個教學情境 -->
+            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-1.5 bg-slate-200/75 p-1 rounded-xl shrink-0">
+                    <button data-scenario="1626" class="scenario-btn px-3 sm:px-4 py-1.5 rounded-lg text-sm sm:text-base font-bold transition-all bg-amber-700 text-white shadow-sm">
+                        1626 選址與防禦
+                    </button>
+                    <button data-scenario="1642" class="scenario-btn px-3 sm:px-4 py-1.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-700 hover:bg-white/80">
+                        1642 高地攻城戰
+                    </button>
+                    <button data-scenario="village" class="scenario-btn px-3 sm:px-4 py-1.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-700 hover:bg-white/80">
+                        島嶼聚落與漁業關聯
+                    </button>
+                </div>
+
+                <div id="status-pill" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-800 shrink-0">
+                    <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                    <span id="status-text">港灣平靜巡邏中</span>
+                </div>
+            </div>
+
+            <!-- 第二列：方格網、戰略標示、視角切換、隨機船艦、音效與浮水印 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <button id="btn-grid" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-slate-800 text-white border-slate-800">
+                        地形方格網：開
+                    </button>
+                    <button id="btn-strategy" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-amber-700 text-white border-amber-700">
+                        戰略標示：開
+                    </button>
+                    <button id="btn-camera" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/85 hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors">
+                        視角：等角全景
+                    </button>
+                    <button id="btn-encounter" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-700 hover:bg-sky-800 text-white border border-sky-700 transition-colors">
+                        ⛵ 遭遇隨機船艦
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btn-sound" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/85 hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors">
+                        🔇 音效
+                    </button>
+                    <span class="hidden sm:inline text-xs text-slate-400 font-serif tracking-wide">© TangYuHsin · 筱嵐Gemini</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           基隆和平島與聖薩爾瓦多城：寫實地理沙盤 (Museum-Grade 3D Topographic Sandbox)
+           Clean 5-Module Architecture: State / AudioSynth / TerrainEngine / Renderer / Main
+           100% Procedural Three.js (Zero External Image Assets)
+           Credit: © TangYuHsin · 筱嵐Gemini
+           ===================================================================== */
+
+        // =====================================================================
+        // MODULE 1: State (單一真相來源)
+        // =====================================================================
+        const State = {
+            scenario: '1626',          // '1626' | '1642' | 'village'
+            selectedLandmark: null,    // null | 'fort' | 'redoubt' | 'church' | 'village' | 'waterway' | 'market' | 'fishing'
+            dutchBatteryStage: 'idle', // 'idle' | 'climbing' | 'building' | 'ready'
+            showGrid: true,
+            showStrategy: true,
+            soundEnabled: false,
+            hudCollapsed: false,
+            cameraPresetIndex: 0,
+            isPaused: false,
+
+            cameraPresets: [
+                { name: '等角全景', pos: [-24, 24, 24], target: [-0.5, 0.8, -1.5] },
+                { name: '俯瞰地圖', pos: [0, 40, 8], target: [-0.5, 0.5, -0.5] },
+                { name: '制高點俯視', pos: [5.5, 13.5, -15.5], target: [-4.2, 1.0, -0.4] },
+                { name: '港灣平視', pos: [-19, 6.8, 12.5], target: [-1.5, 1.2, -0.5] }
+            ],
+
+            landmarkCameras: {
+                fort:     { pos: [-12.5, 7.2, 6.8],  target: [-4.8, 1.1, -0.2] },
+                redoubt:  { pos: [5.8, 11.2, -14.8], target: [1.2, 4.5, -6.8] },
+                waterway: { pos: [-6.5, 8.2, 11.5],  target: [1.5, 0.2, 2.4] },
+                church:   { pos: [-4.2, 6.8, 6.8],   target: [-0.6, 1.0, -0.4] },
+                village:  { pos: [10.5, 7.2, 5.2],   target: [4.2, 1.0, -1.6] },
+                market:   { pos: [1.4, 4.6, 5.6],    target: [1.6, 0.9, -0.5] },
+                fishing:  { pos: [-14.5, 8.5, 9.5],  target: [-9.2, 0.2, 0.5] }
+            },
+
+            scenarios: {
+                '1626': {
+                    badge: '1626 選址與防禦',
+                    title: '為什麼西班牙人選在和平島西南角建城？',
+                    desc: '聖薩爾瓦多城建於和平島西南側平坦沙地，正面扼守「雞籠港外海入口」，背後則有狹窄的「八尺門水道」作為天然護城河，能同時防禦海上敵艦與基隆本島的陸路突襲。',
+                    question: '觀察橘紅色的海港火力扇區與青色水道線：如果城堡改建在基隆本島深處，防守上會失去哪些優勢？',
+                    status: '港灣平靜巡邏中'
+                },
+                '1642': {
+                    badge: '1642 高地攻城戰',
+                    title: '地形制高點如何決定荷西雞籠之戰的勝負？',
+                    desc: '1642 年荷蘭東印度公司（VOC）進攻基隆，並未直接硬攻主堡，而是先派兵登上和平島北側山脊搶占「制高點圓堡」修築高地砲台，完工後再居高臨下轟擊聖薩爾瓦多城。請點擊山上的「制高點圓堡」派小紅髮荷蘭工兵上山蓋砲台！',
+                    question: '點擊山上圓堡觀察工兵築砲台與開砲：當敵軍控制了北側高地，原本堅固的四角稜堡為什麼會陷入被動？',
+                    status: '請點擊山上圓堡，派荷蘭工兵築砲台'
+                },
+                'village': {
+                    badge: '島嶼聚落與漁業',
+                    title: '平坦海岸如何串聯城堡、教堂、市集與原住民漁村？',
+                    desc: '和平島北側山勢險峻，但西南與東南側擁有避風的平坦台地與沙岸。西班牙主堡、諸聖教堂、魚菜市集與巴賽族「大雞籠社」皆沿著這條海岸線相連，島民划船出海捕魚並與歐洲駐軍進行日常貿易。',
+                    question: '點擊「島民日常與市集」拉近觀察：平坦海岸與避風港灣如何促成巴賽族居民與西班牙駐軍的日常生活交流？',
+                    status: '島民日常與近海捕魚中'
+                }
+            },
+
+            landmarks: {
+                fort: {
+                    badge: '軍事要塞',
+                    title: '聖薩爾瓦多城 (Fort San Salvador)',
+                    desc: '1626 年西班牙人取用和平島當地砂岩修築的四角稜堡（Bastion）要塞。四個突出稜堡能消除射擊死角，交叉火力完全封鎖雞籠港入口。1642 年荷蘭攻克後改稱「北荷蘭城」。',
+                    question: '觀察城堡與海岸的距離：為何西班牙人要讓城牆緊貼西南海角，並把大砲架設在稜堡轉角？'
+                },
+                redoubt: {
+                    badge: '制高點防禦',
+                    title: '制高點圓堡 (El Cubo / La Mira)',
+                    desc: '建於和平島北側最高岩石山脊上的圓形石造瞭望堡壘，視野可達 360 度外海。然而 1642 年荷軍攻下此處後，這裡反倒成了居高臨下砲轟聖薩爾瓦多城的致命高地。',
+                    question: '試著切換到「1642 高地攻城戰」，觀察紅色拋物線砲火如何從北側山脊俯射低處主堡！'
+                },
+                waterway: {
+                    badge: '天然護城河',
+                    title: '八尺門水道',
+                    desc: '分隔和平島與基隆本島的狹窄天然海峽。在沒有跨海大橋的 17 世紀，這條水道既能阻隔本島陸路偷襲，又是巴賽族漁船避風、停泊與往來兩岸的黃金水路。',
+                    question: '當 1642 年外海爆發戰事時，為什麼島上的居民漁船會迅速撤回八尺門水道內側避險？'
+                },
+                church: {
+                    badge: '宗教與考古',
+                    title: '諸聖教堂 (Iglesia de Todos los Santos)',
+                    desc: '西班牙道明會傳教士在城堡與原住民聚落之間興建的石造教堂，具備白牆山牆、紅瓦雙坡屋頂與鐘樓。2019 年起臺西跨國考古團隊於和平島發掘出其石牆地基與墓葬。',
+                    question: '為什麼諸聖教堂剛好建在「聖薩爾瓦多城」與「巴賽族大雞籠社」的中間位置？'
+                },
+                village: {
+                    badge: '原住民族群',
+                    title: '巴賽族「大雞籠社」聚落',
+                    desc: '善於航海與貿易的平埔原住民巴賽族世居於和平島東南背風灣岸，以干欄式高腳茅草屋聚居，並為歐洲駐軍提供糧食、硫磺與鹿皮，是北臺灣大航海貿易的關鍵夥伴。',
+                    question: '為什麼巴賽族聚落選擇建在面向八尺門水道的東南側緩坡，而不是面朝外海的西北角？'
+                },
+                market: {
+                    badge: '島民日常與貿易',
+                    title: '沿岸魚菜市集與跨族群生活圈',
+                    desc: '平時島上充滿生機：西班牙士兵與軍官會走出聖薩爾瓦多城散步、抽菸斗，並來到諸聖教堂與大雞籠社之間的沿岸小攤向居民買魚、買菜；巴賽族漁民則會在沙灘合力將漁船拉上岸，卸下漁獲後再推船出海捕魚。',
+                    question: '拉近觀察西班牙人與村民的互動：為什麼遠道而來的歐洲駐軍，在日常糧食上必須高度依賴當地原住民？'
+                },
+                fishing: {
+                    badge: '近海漁業與港灣',
+                    title: '居民漁船與近海漁場',
+                    desc: '和平島周邊海域礁岩豐富、魚群匯聚。平時可見多艘巴賽族與沿岸居民的竹篷小船與獨木舟從大雞籠社出發，划向西南近海撒網捕魚；遇見戰事時則迅速回航至八尺門水道躲避砲火。',
+                    question: '觀察岸邊拍打的白色碎浪與水深漸層：為什麼大帆船必須停在外海深水區，而小漁船卻能自由進出淺灘？'
+                }
+            }
+        };
+
+        // =====================================================================
+        // MODULE 2: AudioSynth (Web Audio API 純程式碼合成音效)
+        // =====================================================================
+        const AudioSynth = {
+            ctx: null,
+            ambientGain: null,
+
+            unlock() {
+                if (!this.ctx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return;
+                    this.ctx = new AC();
+                    this.setupAmbientOcean();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            setupAmbientOcean() {
+                if (!this.ctx) return;
+                const sr = this.ctx.sampleRate;
+                const buf = this.ctx.createBuffer(1, sr * 3, sr);
+                const d = buf.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < d.length; i++) {
+                    const white = Math.random() * 2 - 1;
+                    d[i] = (lastOut + 0.02 * white) / 1.02;
+                    lastOut = d[i];
+                    d[i] *= 2.4;
+                }
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+                src.loop = true;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 340;
+
+                const gain = this.ctx.createGain();
+                gain.gain.value = 0;
+                this.ambientGain = gain;
+
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+                src.start();
+            },
+
+            setEnabled(enabled) {
+                State.soundEnabled = enabled;
+                if (enabled) this.unlock();
+                if (this.ambientGain && this.ctx) {
+                    this.ambientGain.gain.setTargetAtTime(enabled ? 0.06 : 0, this.ctx.currentTime, 0.25);
+                }
+            },
+
+            playClick() {
+                if (!State.soundEnabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            },
+
+            playMusket() {
+                if (!State.soundEnabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const len = Math.floor(this.ctx.sampleRate * 0.12);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.2));
+                }
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+                const bp = this.ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.value = 1500;
+                const gain = this.ctx.createGain();
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                src.connect(bp);
+                bp.connect(gain);
+                gain.connect(this.ctx.destination);
+                src.start(now);
+            },
+
+            playCannon() {
+                if (!State.soundEnabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const og = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(105, now);
+                osc.frequency.exponentialRampToValueAtTime(26, now + 0.5);
+                og.gain.setValueAtTime(0.26, now);
+                og.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                osc.connect(og);
+                og.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.58);
+
+                const len = Math.floor(this.ctx.sampleRate * 0.42);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) {
+                    d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.34));
+                }
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+                const lp = this.ctx.createBiquadFilter();
+                lp.type = 'lowpass';
+                lp.frequency.value = 420;
+                const ng = this.ctx.createGain();
+                ng.gain.setValueAtTime(0.22, now);
+                ng.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                src.connect(lp);
+                lp.connect(ng);
+                ng.connect(this.ctx.destination);
+                src.start(now);
+            },
+
+            playHammer() {
+                if (!State.soundEnabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(260 + Math.random() * 90, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.055);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.065);
+            }
+        };
+
+        // =====================================================================
+        // MODULE 3: TerrainEngine (純數學碎形高度場，無 DOM 操作)
+        // =====================================================================
+        const TerrainEngine = {
+            SIZE: 40,
+            SEGMENTS: 140,
+            WATER_Y: 0.0,
+            BASE_Y: -2.9,
+
+            hash(ix, iz) {
+                const n = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453123;
+                return n - Math.floor(n);
+            },
+
+            valueNoise(x, z) {
+                const ix = Math.floor(x);
+                const iz = Math.floor(z);
+                const fx = x - ix;
+                const fz = z - iz;
+                const ux = fx * fx * (3 - 2 * fx);
+                const uz = fz * fz * (3 - 2 * fz);
+                const a = this.hash(ix, iz);
+                const b = this.hash(ix + 1, iz);
+                const c = this.hash(ix, iz + 1);
+                const d = this.hash(ix + 1, iz + 1);
+                return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+            },
+
+            fbm(x, z, octaves = 4) {
+                let val = 0, amp = 0.5, freq = 1;
+                for (let i = 0; i < octaves; i++) {
+                    val += amp * (this.valueNoise(x * freq, z * freq) * 2 - 1);
+                    freq *= 2.08;
+                    amp *= 0.48;
+                }
+                return val;
+            },
+
+            ridgedNoise(x, z, octaves = 4) {
+                let val = 0, amp = 0.52, freq = 1, weight = 1;
+                for (let i = 0; i < octaves; i++) {
+                    let n = 1 - Math.abs(this.valueNoise(x * freq, z * freq) * 2 - 1);
+                    n = n * n * weight;
+                    weight = Math.min(1, Math.max(0, n * 1.8));
+                    val += n * amp;
+                    freq *= 2.12;
+                    amp *= 0.48;
+                }
+                return val;
+            },
+
+            smoothstep(e0, e1, x) {
+                const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+                return t * t * (3 - 2 * t);
+            },
+
+            // 計算點到線段的最短距離與比例 t（用於精準雕塑和平島東側細長尖岬）
+            distToSegment(px, pz, ax, az, bx, bz) {
+                const abx = bx - ax, abz = bz - az;
+                const len2 = abx * abx + abz * abz;
+                const t = len2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * abx + (pz - az) * abz) / len2)) : 0;
+                const cx = ax + abx * t;
+                const cz = az + abz * t;
+                return { dist: Math.hypot(px - cx, pz - cz), t };
+            },
+
+            getHeight(x, z) {
+                // 細緻海岸線有機扭曲（幅度適中，保留 Google Maps 真實輪廓）
+                const wx = x + this.fbm(x * 0.19 + 3.1, z * 0.19 - 1.7, 3) * 0.92;
+                const wz = z + this.fbm(x * 0.19 - 5.2, z * 0.19 + 4.4, 3) * 0.92;
+
+                // 基礎海床深度（深水基隆外海）
+                let h = -1.78 + this.fbm(x * 0.12, z * 0.12, 2) * 0.22;
+
+                // =========================================================
+                // 1. 和平島真實多葉輪廓（對照 Google Maps 衛星圖）
+                //    - 主島（社寮島）
+                //    - 西南平坦岬角（聖薩爾瓦多城）
+                //    - 西北「桶盤嶼」岩礁岬角
+                //    - 北側「和平島地質公園」海蝕岬角
+                //    - 東側細長三角形長岬（指向外海）
+                // =========================================================
+                const mainD = Math.hypot((wx - 0.5) / 5.9, (wz + 3.4) / 4.0);
+                const mainMask = 1 - this.smoothstep(0.72, 1.12, mainD);
+
+                // 西南岬角（聖薩爾瓦多城與造船廠台地）
+                const swD = Math.hypot((wx + 4.7) / 3.0, (wz + 0.3) / 2.6);
+                const swMask = 1 - this.smoothstep(0.68, 1.12, swD);
+
+                // 西北「桶盤嶼」小岩礁岬角
+                const tongpanD = Math.hypot((wx + 7.6) / 1.95, (wz + 4.2) / 1.65);
+                const tongpanMask = 1 - this.smoothstep(0.62, 1.12, tongpanD);
+
+                // 北側「和平島地質公園」海蝕岬角
+                const geoParkD = Math.hypot((wx + 1.0) / 3.3, (wz + 8.6) / 2.45);
+                const geoParkMask = 1 - this.smoothstep(0.62, 1.12, geoParkD);
+
+                // 東側細長三角形長岬：從 (3.2, -3.5) 尖縮延伸至 (13.6, -3.0)
+                const eastSeg = this.distToSegment(wx, wz, 3.2, -3.5, 13.6, -3.0);
+                const eastHalfW = THREE.MathUtils.lerp(2.65, 0.58, eastSeg.t);
+                const eastCapeMask = 1 - this.smoothstep(eastHalfW * 0.55, eastHalfW * 1.12, eastSeg.dist);
+
+                const islandMask = Math.max(mainMask, swMask, tongpanMask * 0.96, geoParkMask, eastCapeMask);
+
+                if (islandMask > 0.001) {
+                    const baseLand = 0.68 + this.fbm(x * 0.26, z * 0.26, 3) * 0.28;
+                    h = THREE.MathUtils.lerp(h, baseLand, islandMask);
+
+                    // 北側「和平島地質公園」海蝕平台（低平微凹凸岩岸）
+                    if (geoParkMask > 0.15) {
+                        const terrace = 0.38 + this.fbm(x * 0.65, z * 0.65, 2) * 0.18;
+                        h = THREE.MathUtils.lerp(h, terrace, geoParkMask * 0.52);
+                    }
+
+                    // 桶盤嶼微隆起岩丘
+                    if (tongpanMask > 0.1) {
+                        h += tongpanMask * 0.65;
+                    }
+
+                    // 中北部山脊（天顯宮／社寮山脊，制高點圓堡所在）
+                    const ridgeDx = (x - 1.2) / 4.8;
+                    const ridgeDz = (z + 6.4) / 2.6;
+                    const ridgeDist = Math.sqrt(ridgeDx * ridgeDx + ridgeDz * ridgeDz);
+                    const ridgeMask = (1 - this.smoothstep(0.18, 1.12, ridgeDist)) * islandMask;
+                    const crag = this.ridgedNoise(x * 0.3 + 1.4, z * 0.3 - 2.2, 4);
+                    h += ridgeMask * (2.55 + crag * 2.35);
+
+                    // 制高點圓堡山頂微平平台 (x: 1.2, z: -6.8)
+                    const topD = Math.hypot(x - 1.2, z + 6.8);
+                    const topFlat = 1 - this.smoothstep(0.65, 1.55, topD);
+                    h = THREE.MathUtils.lerp(h, 4.35, topFlat);
+
+                    // 聖薩爾瓦多城西南平坦台地 (x: -4.8, z: -0.2)
+                    const fortD = Math.hypot((x + 4.8) * 0.88, (z + 0.2) * 0.95);
+                    const fortFlat = 1 - this.smoothstep(1.3, 2.55, fortD);
+                    h = THREE.MathUtils.lerp(h, 0.86, fortFlat * islandMask);
+
+                    // 諸聖教堂、魚菜市集至巴賽族大雞籠社平坦南岸台地
+                    const coastSeg = this.distToSegment(x, z, -1.6, -0.3, 5.2, -1.5);
+                    const coastFlat = 1 - this.smoothstep(0.85, 2.25, coastSeg.dist);
+                    h = THREE.MathUtils.lerp(h, 0.74 + this.fbm(x * 0.32, z * 0.32, 2) * 0.08, coastFlat * islandMask * 0.88);
+                }
+
+                // =========================================================
+                // 2. 基隆本島東南側（正濱漁港、大沙灣、中正區、海洋大學、槓子寮山脈）
+                // =========================================================
+                // 海岸線：左側沿大沙灣 (x ≈ -5.8)，中段緊貼八尺門斜向水道，右側沿海洋大學彎向東南
+                const chLineZ = 3.2 - (x - 1.0) * 0.38;
+                const eastOceanEdge = 1.9 + Math.max(0, x - 6.8) * 0.48;
+                const mainlandNorthZ = Math.max(chLineZ + 1.05, eastOceanEdge) + this.fbm(x * 0.16, z * 0.16, 2) * 0.85;
+                const dashawanWestX = -6.2 + Math.sin(z * 0.18) * 0.85 + Math.max(0, 6.5 - z) * 0.42;
+                const mainlandMask = this.smoothstep(mainlandNorthZ - 0.9, mainlandNorthZ + 2.2, wz)
+                                   * this.smoothstep(dashawanWestX - 1.4, dashawanWestX + 1.8, wx);
+
+                if (mainlandMask > 0.001) {
+                    const mCrag = this.ridgedNoise(x * 0.22 - 4.1, z * 0.22 + 2.7, 4);
+                    // 越往東南（中正區、槓子寮山脈）山勢越高
+                    const inlandBoost = this.smoothstep(4.5, 16.0, z) * 1.4 + this.smoothstep(2.0, 15.0, x) * 0.8;
+                    const mHeight = 0.75 + mainlandMask * (1.85 + inlandBoost + mCrag * 3.1);
+                    h = Math.max(h, THREE.MathUtils.lerp(-1.5, mHeight, mainlandMask));
+                }
+
+                // =========================================================
+                // 3. 基隆港西岸半島（太白莊、仙洞巖山丘）
+                // =========================================================
+                const westCoastX = -14.2 + Math.sin(z * 0.22) * 0.65 + this.smoothstep(1.0, 16.0, z) * 1.6;
+                const westMask = (1 - this.smoothstep(westCoastX - 1.6, westCoastX + 1.1, wx))
+                               * this.smoothstep(-2.4, 0.8, wz);
+                if (westMask > 0.001) {
+                    const wCrag = this.ridgedNoise(x * 0.25 + 6.3, z * 0.25 - 3.2, 3);
+                    const wHeight = 0.78 + westMask * (1.8 + wCrag * 2.4);
+                    h = Math.max(h, THREE.MathUtils.lerp(-1.5, wHeight, westMask));
+                }
+
+                // =========================================================
+                // 4. 強制深切「八尺門水道」（西南往東北的狹窄天然海峽）
+                // =========================================================
+                if (x > -5.5 && x < 13.5) {
+                    const chCenterZ = 3.2 - (x - 1.0) * 0.38 + Math.sin(x * 0.35) * 0.18;
+                    const chDist = Math.abs(z - chCenterZ);
+                    const chMask = (1 - this.smoothstep(0.52, 1.25, chDist))
+                                 * this.smoothstep(-5.2, -3.2, x)
+                                 * (1 - this.smoothstep(9.5, 12.8, x));
+                    if (chMask > 0.001) {
+                        h = THREE.MathUtils.lerp(h, -1.18, chMask * 0.96);
+                    }
+                }
+
+                // =========================================================
+                // 5. 強制深切「基隆港主航道」（對應 Google Maps 藍色航線）
+                // =========================================================
+                const harborCenterX = -10.8 + this.smoothstep(-8.0, 14.0, z) * 1.4;
+                const harborDist = Math.abs(x - harborCenterX);
+                const harborMask = 1 - this.smoothstep(1.8, 3.6, harborDist);
+                if (harborMask > 0.001) {
+                    h = Math.min(h, THREE.MathUtils.lerp(h, -1.82, harborMask));
+                }
+
+                return h;
+            }
+        };
+
+        // =====================================================================
+        // MODULE 4: Renderer (Three.js 場景、地形、水體著色器、建築與動態生態)
+        // =====================================================================
+        const Renderer = {
+            scene: null,
+            camera: null,
+            renderer: null,
+            controls: null,
+            clock: null,
+            elapsed: 0,
+
+            gridLines: null,
+            waterUniforms: null,
+            selectionRing: null,
+            clickableMeshes: [],
+            strategyGroups: {},
+
+            patrolShip: null,
+            dutchShips: [],
+            redoubtFlags: null,
+            dutchBatteryGroup: null,
+            dutchBuilders: [],
+            dutchBuildTimer: 0,
+            dutchHammerCd: 0,
+            encounter: null,
+            encounterCooldown: 6.5,
+            fishingBoats: [],
+            people: [],
+            beachBoat: null,
+            beachCycle: null,
+            animatedSails: [],
+            animatedFlags: [],
+            sailTextures: {},
+            soldiers: [],
+            projectiles: [],
+            particles: [],
+            wakes: [],
+            cannonCooldowns: [2.2, 4.8],
+            redoubtCooldown: 3.0,
+
+            camTransition: null,
+
+            init() {
+                const container = document.getElementById('canvas-container');
+                this.scene = new THREE.Scene();
+                this.scene.background = new THREE.Color('#b4c9d8');
+                this.scene.fog = new THREE.Fog('#b4c9d8', 54, 108);
+
+                this.camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 180);
+                this.camera.position.set(-24, 24, 24);
+
+                this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+                // 教室平板與筆電省電：PixelRatio 上限鎖在 1.5
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.shadowMap.enabled = true;
+                this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+                this.renderer.outputEncoding = THREE.sRGBEncoding;
+                container.appendChild(this.renderer.domElement);
+
+                this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+                this.controls.enableDamping = true;
+                this.controls.dampingFactor = 0.065;
+                this.controls.maxPolarAngle = Math.PI * 0.465;
+                this.controls.minDistance = 4.2;
+                this.controls.maxDistance = 54;
+                this.controls.target.set(-0.5, 0.8, -1.5);
+
+                this.clock = new THREE.Clock();
+
+                this.setupLights();
+                this.buildTerrain();
+                this.buildGeologicalSkirt();
+                this.buildQuadGrid();
+                this.buildWaterBlock();
+                this.buildLandmarks();
+                this.buildShips();
+                this.buildFishingBoats();
+                this.buildLivingIsland();
+                this.buildStrategyOverlays();
+                this.buildSelectionRing();
+                this.updateScenarioVisuals();
+            },
+
+            setupLights() {
+                const hemi = new THREE.HemisphereLight('#eef5fc', '#3e463a', 0.68);
+                this.scene.add(hemi);
+
+                const sun = new THREE.DirectionalLight('#fff9ee', 1.18);
+                sun.position.set(-24, 28, 18);
+                sun.castShadow = true;
+                sun.shadow.mapSize.width = 1024;
+                sun.shadow.mapSize.height = 1024;
+                sun.shadow.camera.near = 6;
+                sun.shadow.camera.far = 75;
+                const d = 22;
+                sun.shadow.camera.left = -d;
+                sun.shadow.camera.right = d;
+                sun.shadow.camera.top = d;
+                sun.shadow.camera.bottom = -d;
+                sun.shadow.bias = -0.0008;
+                this.scene.add(sun);
+
+                const fill = new THREE.DirectionalLight('#b7d5eb', 0.32);
+                fill.position.set(20, 12, -18);
+                this.scene.add(fill);
+            },
+
+            buildTerrain() {
+                const size = TerrainEngine.SIZE;
+                const seg = TerrainEngine.SEGMENTS;
+                const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+                geo.rotateX(-Math.PI / 2);
+
+                const pos = geo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i);
+                    const z = pos.getZ(i);
+                    pos.setY(i, TerrainEngine.getHeight(x, z));
+                }
+                geo.computeVertexNormals();
+
+                const norm = geo.attributes.normal;
+                const colors = new Float32Array(pos.count * 3);
+
+                // Google Maps 衛星圖寫實用色：深海藍灰、淺礁青灰、和平島風化砂岩、亞熱帶深翠林木
+                const cDeepSea = new THREE.Color('#0d2333');
+                const cShallow = new THREE.Color('#2a4a54');
+                const cSand = new THREE.Color('#b9ae97');
+                const cGeoRock = new THREE.Color('#c4b79d');
+                const cGrassLow = new THREE.Color('#3b5d34');
+                const cGrassMid = new THREE.Color('#2c4e28');
+                const cGrassHigh = new THREE.Color('#1f3e20');
+                const cRock = new THREE.Color('#635e56');
+                const cRockDark = new THREE.Color('#423f3a');
+                const tmp = new THREE.Color();
+
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i);
+                    const y = pos.getY(i);
+                    const z = pos.getZ(i);
+                    const slope = 1 - Math.max(0, Math.min(1, norm.getY(i)));
+                    const canopy = TerrainEngine.fbm(x * 0.95 + 1.3, z * 0.95 - 2.1, 3);
+                    const micro = canopy * 0.055;
+
+                    if (y < -0.55) {
+                        const t = TerrainEngine.smoothstep(-1.8, -0.55, y);
+                        tmp.copy(cDeepSea).lerp(cShallow, t);
+                    } else if (y < 0.28) {
+                        const t = TerrainEngine.smoothstep(-0.55, 0.28, y);
+                        tmp.copy(cShallow).lerp(cSand, t);
+                    } else {
+                        // 亞熱帶濃密山林漸層（對應 Google Maps 中正區、槓子寮、仙洞巖與天顯宮深綠林相）
+                        const vegT = TerrainEngine.smoothstep(0.32, 3.8, y);
+                        tmp.copy(cGrassLow).lerp(cGrassMid, Math.min(1, vegT * 1.4));
+                        tmp.lerp(cGrassHigh, TerrainEngine.smoothstep(1.2, 4.2, y));
+                        // 模擬衛星圖樹冠深淺斑駁感
+                        if (canopy > 0.1) tmp.lerp(cGrassLow, canopy * 0.35);
+                        else tmp.lerp(cGrassHigh, -canopy * 0.35);
+
+                        // 低平岸線與和平島北側「地質公園」淺色砂岩海蝕平台
+                        if (y < 0.72) {
+                            const sandT = 1 - TerrainEngine.smoothstep(0.25, 0.72, y);
+                            const isNorthGeo = z < -6.8 && x > -8.5 && x < 7.0;
+                            tmp.lerp(isNorthGeo ? cGeoRock : cSand, sandT * (isNorthGeo ? 0.88 : 0.65));
+                        }
+                        // 陡坡顯露深色海岸岩壁
+                        const rockT = TerrainEngine.smoothstep(0.18, 0.48, slope + (y > 2.9 ? 0.08 : 0));
+                        tmp.lerp(slope > 0.42 ? cRockDark : cRock, rockT * 0.82);
+                    }
+
+                    tmp.offsetHSL(0, 0, micro);
+                    colors[i * 3] = tmp.r;
+                    colors[i * 3 + 1] = tmp.g;
+                    colors[i * 3 + 2] = tmp.b;
+                }
+
+                geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+                const mat = new THREE.MeshStandardMaterial({
+                    vertexColors: true,
+                    roughness: 0.93,
+                    metalness: 0.02
+                });
+
+                const terrainMesh = new THREE.Mesh(geo, mat);
+                terrainMesh.receiveShadow = true;
+                terrainMesh.castShadow = true;
+                this.scene.add(terrainMesh);
+            },
+
+            buildGeologicalSkirt() {
+                const half = TerrainEngine.SIZE / 2;
+                const steps = TerrainEngine.SEGMENTS;
+                const baseY = TerrainEngine.BASE_Y;
+                const mat = new THREE.MeshStandardMaterial({
+                    color: '#332b24',
+                    roughness: 0.96,
+                    side: THREE.DoubleSide
+                });
+
+                const buildEdge = (getPoint) => {
+                    const positions = [];
+                    const indices = [];
+                    for (let i = 0; i <= steps; i++) {
+                        const t = i / steps;
+                        const p = getPoint(t);
+                        const y = TerrainEngine.getHeight(p.x, p.z);
+                        positions.push(p.x, y, p.z);
+                        positions.push(p.x, baseY, p.z);
+                        if (i < steps) {
+                            const a = i * 2;
+                            indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+                        }
+                    }
+                    const g = new THREE.BufferGeometry();
+                    g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                    g.setIndex(indices);
+                    g.computeVertexNormals();
+                    const mesh = new THREE.Mesh(g, mat);
+                    this.scene.add(mesh);
+                };
+
+                buildEdge(t => ({ x: -half + t * TerrainEngine.SIZE, z: half }));
+                buildEdge(t => ({ x: half - t * TerrainEngine.SIZE, z: -half }));
+                buildEdge(t => ({ x: -half, z: -half + t * TerrainEngine.SIZE }));
+                buildEdge(t => ({ x: half, z: half - t * TerrainEngine.SIZE }));
+
+                const bottom = new THREE.Mesh(new THREE.PlaneGeometry(TerrainEngine.SIZE, TerrainEngine.SIZE), mat);
+                bottom.rotation.x = Math.PI / 2;
+                bottom.position.y = baseY;
+                this.scene.add(bottom);
+            },
+
+            // 乾淨純四邊形地理方格網 (非三角 wireframe)
+            buildQuadGrid() {
+                const half = TerrainEngine.SIZE / 2;
+                const lines = 20;
+                const samples = 110;
+                const verts = [];
+                const yOff = 0.045;
+
+                for (let i = 0; i <= lines; i++) {
+                    const coord = -half + (i / lines) * TerrainEngine.SIZE;
+                    for (let s = 0; s < samples; s++) {
+                        const a = -half + (s / samples) * TerrainEngine.SIZE;
+                        const b = -half + ((s + 1) / samples) * TerrainEngine.SIZE;
+                        // 東西線
+                        verts.push(a, TerrainEngine.getHeight(a, coord) + yOff, coord);
+                        verts.push(b, TerrainEngine.getHeight(b, coord) + yOff, coord);
+                        // 南北線
+                        verts.push(coord, TerrainEngine.getHeight(coord, a) + yOff, a);
+                        verts.push(coord, TerrainEngine.getHeight(coord, b) + yOff, b);
+                    }
+                }
+
+                const geo = new THREE.BufferGeometry();
+                geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+                const mat = new THREE.LineBasicMaterial({
+                    color: '#ffffff',
+                    transparent: true,
+                    opacity: 0.15
+                });
+                this.gridLines = new THREE.LineSegments(geo, mat);
+                this.gridLines.visible = State.showGrid;
+                this.scene.add(this.gridLines);
+            },
+
+            // 自訂水體著色器：真實水深漸層 + 岸邊白色碎浪沖刷 + 四周水體切面
+            buildWaterBlock() {
+                const res = 140;
+                const data = new Uint8Array(res * res * 4);
+                const size = TerrainEngine.SIZE;
+                const half = size / 2;
+
+                for (let iz = 0; iz < res; iz++) {
+                    for (let ix = 0; ix < res; ix++) {
+                        const x = -half + (ix / (res - 1)) * size;
+                        const z = -half + (iz / (res - 1)) * size;
+                        const h = TerrainEngine.getHeight(x, z);
+                        // 映射 [-2.2, 1.0] -> [0, 255]
+                        const normH = Math.max(0, Math.min(1, (h + 2.2) / 3.2));
+                        const v = Math.floor(normH * 255);
+                        const idx = (iz * res + ix) * 4;
+                        data[idx] = v;
+                        data[idx + 1] = v;
+                        data[idx + 2] = v;
+                        data[idx + 3] = 255;
+                    }
+                }
+
+                const heightTex = new THREE.DataTexture(data, res, res, THREE.RGBAFormat);
+                heightTex.needsUpdate = true;
+                heightTex.minFilter = THREE.LinearFilter;
+                heightTex.magFilter = THREE.LinearFilter;
+
+                this.waterUniforms = {
+                    uTime: { value: 0 },
+                    uHeightMap: { value: heightTex }
+                };
+
+                const waterMat = new THREE.ShaderMaterial({
+                    transparent: true,
+                    depthWrite: false,
+                    uniforms: this.waterUniforms,
+                    vertexShader: `
+                        varying vec2 vUv;
+                        varying vec3 vWorldPos;
+                        uniform float uTime;
+                        void main() {
+                            vUv = uv;
+                            vec3 p = position;
+                            float wave = sin(p.x * 0.75 + uTime * 1.4) * 0.018 + cos(p.y * 0.9 - uTime * 1.1) * 0.014;
+                            p.z += wave;
+                            vec4 wp = modelMatrix * vec4(p, 1.0);
+                            vWorldPos = wp.xyz;
+                            gl_Position = projectionMatrix * viewMatrix * wp;
+                        }
+                    `,
+                    fragmentShader: `
+                        varying vec2 vUv;
+                        varying vec3 vWorldPos;
+                        uniform float uTime;
+                        uniform sampler2D uHeightMap;
+
+                        float hash(vec2 p) {
+                            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+                        }
+                        float noise(vec2 p) {
+                            vec2 i = floor(p);
+                            vec2 f = fract(p);
+                            vec2 u = f * f * (3.0 - 2.0 * f);
+                            return mix(
+                                mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                                mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                                u.y
+                            );
+                        }
+
+                        void main() {
+                            vec2 hUv = vec2(vUv.x, 1.0 - vUv.y);
+                            float rawH = texture2D(uHeightMap, hUv).r;
+                            float terrainH = rawH * 3.2 - 2.2;
+                            float depth = max(0.0, -terrainH);
+
+                            if (terrainH > 0.08) discard;
+
+                            // Google Maps 衛星海面寫實色票（深藍灰外海 -> 沉穩港灣藍 -> 淺礁青灰）
+                            vec3 deepCol = vec3(0.065, 0.165, 0.235);
+                            vec3 midCol  = vec3(0.095, 0.225, 0.300);
+                            vec3 shallowCol = vec3(0.175, 0.340, 0.395);
+
+                            vec3 col = mix(shallowCol, midCol, smoothstep(0.05, 0.65, depth));
+                            col = mix(col, deepCol, smoothstep(0.55, 1.55, depth));
+
+                            // 有機波紋擾動
+                            float n1 = noise(vWorldPos.xz * 1.35 + vec2(uTime * 0.25, -uTime * 0.18));
+                            float n2 = noise(vWorldPos.xz * 2.8 - vec2(uTime * 0.32, uTime * 0.22));
+                            float organic = (n1 * 0.65 + n2 * 0.35);
+
+                            // 岸邊朝岸推進的自然白色碎浪 (Breaking Waves)
+                            float shoreZone = 1.0 - smoothstep(0.02, 0.48, depth);
+                            float wavePhase = depth * 18.0 + uTime * 2.2 + organic * 2.8;
+                            float crest = smoothstep(0.66, 0.95, sin(wavePhase)) * shoreZone;
+                            float edgeFoam = (1.0 - smoothstep(0.0, 0.12 + organic * 0.06, depth)) * (0.72 + 0.28 * sin(uTime * 2.4 + organic * 5.0));
+
+                            float foam = clamp(crest * 0.65 + edgeFoam * 0.82, 0.0, 1.0);
+                            col = mix(col, vec3(0.88, 0.92, 0.95), foam * 0.78);
+
+                            // 柔和海面波光反射
+                            float glint = smoothstep(0.78, 0.96, n1 * n2 * 1.65) * (1.0 - foam * 0.7);
+                            col += vec3(0.11, 0.14, 0.16) * glint;
+
+                            float alpha = mix(0.72, 0.92, smoothstep(0.0, 0.75, depth));
+                            alpha = max(alpha, foam * 0.88);
+                            gl_FragColor = vec4(col, alpha);
+                        }
+                    `
+                });
+
+                const wSize = TerrainEngine.SIZE - 0.04;
+                const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(wSize, wSize, 64, 64), waterMat);
+                waterPlane.rotation.x = -Math.PI / 2;
+                waterPlane.position.y = TerrainEngine.WATER_Y;
+                this.scene.add(waterPlane);
+
+                // 四周半透明水體切面封邊
+                const wHalf = wSize / 2;
+                const sideMat = new THREE.MeshBasicMaterial({
+                    color: '#132c3d',
+                    transparent: true,
+                    opacity: 0.72,
+                    side: THREE.DoubleSide
+                });
+                const buildWaterEdge = (getPt) => {
+                    const segs = 60;
+                    const verts = [];
+                    const idx = [];
+                    for (let i = 0; i <= segs; i++) {
+                        const t = i / segs;
+                        const p = getPt(t);
+                        const th = Math.min(TerrainEngine.WATER_Y, TerrainEngine.getHeight(p.x, p.z));
+                        verts.push(p.x, TerrainEngine.WATER_Y, p.z);
+                        verts.push(p.x, th, p.z);
+                        if (i < segs) {
+                            const a = i * 2;
+                            idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+                        }
+                    }
+                    const g = new THREE.BufferGeometry();
+                    g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+                    g.setIndex(idx);
+                    this.scene.add(new THREE.Mesh(g, sideMat));
+                };
+                buildWaterEdge(t => ({ x: -wHalf + t * wSize, z: wHalf }));
+                buildWaterEdge(t => ({ x: wHalf - t * wSize, z: -wHalf }));
+                buildWaterEdge(t => ({ x: -wHalf, z: -wHalf + t * wSize }));
+                buildWaterEdge(t => ({ x: wHalf, z: wHalf - t * wSize }));
+            },
+
+            // 建立高細分動態飄揚旗幟
+            createWavingFlag(type) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 96;
+                canvas.height = 64;
+                const c = canvas.getContext('2d');
+                if (type === 'spain') {
+                    c.fillStyle = '#f8f5ec';
+                    c.fillRect(0, 0, 96, 64);
+                    c.strokeStyle = '#b91c1c';
+                    c.lineWidth = 10;
+                    c.beginPath();
+                    c.moveTo(0, 0); c.lineTo(96, 64);
+                    c.moveTo(96, 0); c.lineTo(0, 64);
+                    c.stroke();
+                } else if (type === 'pirate_jp') {
+                    // 日本海賊（倭寇）暗紅黑底白紋海賊旗
+                    c.fillStyle = '#18181b';
+                    c.fillRect(0, 0, 96, 64);
+                    c.fillStyle = '#991b1b';
+                    c.fillRect(0, 0, 96, 12);
+                    c.fillRect(0, 52, 96, 12);
+                    c.fillStyle = '#f8fafc';
+                    c.beginPath();
+                    c.arc(48, 32, 13, 0, Math.PI * 2);
+                    c.fill();
+                    c.fillStyle = '#18181b';
+                    c.fillRect(41, 28, 4, 4);
+                    c.fillRect(51, 28, 4, 4);
+                    c.strokeStyle = '#f8fafc';
+                    c.lineWidth = 4;
+                    c.beginPath();
+                    c.moveTo(22, 18); c.lineTo(74, 46);
+                    c.moveTo(74, 18); c.lineTo(22, 46);
+                    c.stroke();
+                } else if (type === 'pirate_black') {
+                    // 黑旗海盜船
+                    c.fillStyle = '#0f172a';
+                    c.fillRect(0, 0, 96, 64);
+                    c.strokeStyle = '#f8fafc';
+                    c.lineWidth = 5;
+                    c.beginPath();
+                    c.moveTo(24, 18); c.lineTo(72, 48);
+                    c.moveTo(72, 18); c.lineTo(24, 48);
+                    c.stroke();
+                    c.fillStyle = '#f8fafc';
+                    c.beginPath();
+                    c.arc(48, 28, 11, 0, Math.PI * 2);
+                    c.fill();
+                } else if (type === 'ming') {
+                    // 大明商船金紅旗
+                    c.fillStyle = '#b91c1c';
+                    c.fillRect(0, 0, 96, 64);
+                    c.strokeStyle = '#facc15';
+                    c.lineWidth = 6;
+                    c.strokeRect(8, 8, 80, 48);
+                    c.fillStyle = '#facc15';
+                    c.beginPath();
+                    c.arc(48, 32, 12, 0, Math.PI * 2);
+                    c.fill();
+                } else if (type === 'portugal') {
+                    // 葡萄牙白底紅十字商旗
+                    c.fillStyle = '#f8fafc';
+                    c.fillRect(0, 0, 96, 64);
+                    c.fillStyle = '#dc2626';
+                    c.fillRect(42, 8, 12, 48);
+                    c.fillRect(20, 26, 56, 12);
+                    c.fillStyle = '#f8fafc';
+                    c.fillRect(46, 12, 4, 40);
+                    c.fillRect(24, 30, 48, 4);
+                } else {
+                    c.fillStyle = '#c23b2b'; c.fillRect(0, 0, 96, 21);
+                    c.fillStyle = '#f8fafc'; c.fillRect(0, 21, 96, 22);
+                    c.fillStyle = '#1d4ed8'; c.fillRect(0, 43, 96, 21);
+                }
+                const tex = new THREE.CanvasTexture(canvas);
+                const geo = new THREE.PlaneGeometry(0.46, 0.28, 8, 4);
+                geo.translate(0.23, 0, 0);
+                const mat = new THREE.MeshStandardMaterial({
+                    map: tex,
+                    roughness: 0.85,
+                    side: THREE.DoubleSide
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.castShadow = true;
+                this.animatedFlags.push({ mesh, basePos: geo.attributes.position.array.slice(), phase: Math.random() * 6.28 });
+                return mesh;
+            },
+
+            buildLandmarks() {
+                const stoneMat = new THREE.MeshStandardMaterial({ color: '#d8cbb4', roughness: 0.92 });
+                const stoneDarkMat = new THREE.MeshStandardMaterial({ color: '#b8a88d', roughness: 0.94 });
+                const roofMat = new THREE.MeshStandardMaterial({ color: '#a8442e', roughness: 0.88 });
+                const whiteMat = new THREE.MeshStandardMaterial({ color: '#f3eee4', roughness: 0.9 });
+                const woodMat = new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.92 });
+                const thatchMat = new THREE.MeshStandardMaterial({ color: '#c4a264', roughness: 0.96 });
+                const ironMat = new THREE.MeshStandardMaterial({ color: '#333538', roughness: 0.6, metalness: 0.5 });
+
+                // ---------------------------------------------------------
+                // 1. 聖薩爾瓦多城 (微縮真實比例，位於和平島西南平坦岬角，正對基隆港入口)
+                // ---------------------------------------------------------
+                const fx = -4.8, fz = -0.2;
+                const fy = TerrainEngine.getHeight(fx, fz);
+                const fort = new THREE.Group();
+                fort.position.set(fx, fy - 0.12, fz);
+
+                const baseSlab = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.25, 2.1), stoneDarkMat);
+                baseSlab.position.y = 0.12;
+                fort.add(baseSlab);
+
+                // 四面城牆
+                const wallN = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.52, 0.18), stoneMat);
+                wallN.position.set(0, 0.42, -0.82);
+                const wallS = wallN.clone(); wallS.position.z = 0.82;
+                const wallW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.52, 1.7), stoneMat);
+                wallW.position.set(-0.82, 0.42, 0);
+                const wallE = wallW.clone(); wallE.position.x = 0.82;
+                fort.add(wallN, wallS, wallW, wallE);
+
+                // 四角菱形稜堡 (Bastions)
+                [[-0.95, -0.95], [0.95, -0.95], [-0.95, 0.95], [0.95, 0.95]].forEach(([bx, bz]) => {
+                    const bastion = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.62, 4), stoneMat);
+                    bastion.position.set(bx, 0.46, bz);
+                    bastion.rotation.y = Math.PI / 4;
+                    fort.add(bastion);
+                });
+
+                // 中央指揮官樓與雙坡紅瓦頂
+                const keep = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.52, 0.56), stoneMat);
+                keep.position.set(0, 0.46, 0);
+                const keepRoof = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.26, 4), roofMat);
+                keepRoof.position.set(0, 0.85, 0);
+                keepRoof.rotation.y = Math.PI / 4;
+                fort.add(keep, keepRoof);
+
+                // 稜堡上的微縮鑄鐵大砲 (朝向外海)
+                [[-0.95, -0.95], [-0.95, 0.95]].forEach(([cx, cz]) => {
+                    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.044, 0.26, 6), ironMat);
+                    barrel.rotation.z = Math.PI / 2;
+                    barrel.position.set(cx - 0.12, 0.8, cz);
+                    fort.add(barrel);
+                });
+
+                // 城頭旗桿與西班牙旗
+                const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.95, 5), woodMat);
+                pole.position.set(0, 1.32, 0);
+                const fortFlag = this.createWavingFlag('spain');
+                fortFlag.position.set(0, 1.64, 0);
+                fort.add(pole, fortFlag);
+
+                // 城牆巡邏守備兵 (6名有手有腳、戴頭盔持火繩槍的西班牙士兵)
+                [
+                    { x: -0.82, z: -0.42, axis: 'z' },
+                    { x: -0.82, z: 0.38, axis: 'z' },
+                    { x: -0.25, z: -0.82, axis: 'x' },
+                    { x: 0.32, z: 0.82, axis: 'x' },
+                    { x: 0.82, z: -0.25, axis: 'z' },
+                    { x: -0.95, z: 0.0, axis: 'z' }
+                ].forEach((sp, i) => {
+                    const rig = this.createStickPerson('spanish_guard');
+                    rig.root.scale.setScalar(1.05);
+                    rig.root.position.set(sp.x, 0.68, sp.z);
+                    fort.add(rig.root);
+                    this.soldiers.push({
+                        mesh: rig.root,
+                        rig,
+                        baseY: 0.68,
+                        baseX: sp.x,
+                        baseZ: sp.z,
+                        axis: sp.axis,
+                        phase: i * 1.25
+                    });
+                });
+
+                fort.traverse(o => {
+                    if (o.isMesh) {
+                        o.castShadow = true;
+                        o.receiveShadow = true;
+                        o.userData.landmark = 'fort';
+                        this.clickableMeshes.push(o);
+                    }
+                });
+                this.scene.add(fort);
+
+                // ---------------------------------------------------------
+                // 2. 制高點圓堡 (北側天顯宮／社寮山脊最高點)
+                // ---------------------------------------------------------
+                const rx = 1.2, rz = -6.8;
+                const ry = TerrainEngine.getHeight(rx, rz);
+                const redoubt = new THREE.Group();
+                redoubt.position.set(rx, ry - 0.1, rz);
+
+                const rBase = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.54, 0.56, 12), stoneDarkMat);
+                rBase.position.y = 0.28;
+                const rTop = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 0.14, 12), stoneMat);
+                rTop.position.y = 0.62;
+                const rRoof = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.22, 12), roofMat);
+                rRoof.position.y = 0.8;
+                const rPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.55, 5), woodMat);
+                rPole.position.set(0.12, 1.05, 0);
+                const rFlagSpain = this.createWavingFlag('spain');
+                rFlagSpain.scale.setScalar(0.75);
+                rFlagSpain.position.set(0.12, 1.22, 0);
+                const rFlagDutch = this.createWavingFlag('dutch');
+                rFlagDutch.scale.setScalar(0.75);
+                rFlagDutch.position.set(0.12, 1.22, 0);
+                rFlagDutch.visible = false;
+                this.redoubtFlags = { spain: rFlagSpain, dutch: rFlagDutch };
+                redoubt.add(rBase, rTop, rRoof, rPole, rFlagSpain, rFlagDutch);
+
+                // 荷蘭高地砲台工事（預設隱藏，點擊山上圓堡後由小紅髮荷蘭工兵上山搭建！）
+                const battery = new THREE.Group();
+                const sandbagMat = new THREE.MeshStandardMaterial({ color: '#c4ab82', roughness: 0.96 });
+                const plankMat = new THREE.MeshStandardMaterial({ color: '#8a623c', roughness: 0.92 });
+                const bronzeMat = new THREE.MeshStandardMaterial({ color: '#5c4b32', roughness: 0.45, metalness: 0.65 });
+                const aimYaw = Math.atan2(-4.8 - rx, -0.2 - rz);
+                battery.rotation.y = aimYaw;
+
+                // 木質砲台甲板
+                const deck = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.12, 1.05), plankMat);
+                deck.position.set(0, 0.06, 0.72);
+                battery.add(deck);
+
+                // 弧形沙包胸牆（朝向聖薩爾瓦多城）
+                for (let b = -3; b <= 3; b++) {
+                    for (let row = 0; row < 2; row++) {
+                        const bag = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.18), sandbagMat);
+                        const ang = b * 0.22;
+                        bag.position.set(Math.sin(ang) * 0.78, 0.16 + row * 0.13, 0.72 + Math.cos(ang) * 0.42);
+                        bag.rotation.y = ang;
+                        battery.add(bag);
+                    }
+                }
+
+                // 兩門荷蘭重型攻城砲 + 砲車
+                [-0.36, 0.36].forEach((cxOff) => {
+                    const carriage = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.36), woodMat);
+                    carriage.position.set(cxOff, 0.2, 0.78);
+                    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.062, 0.56, 8), bronzeMat);
+                    barrel.rotation.x = Math.PI / 2 + 0.16;
+                    barrel.position.set(cxOff, 0.32, 0.92);
+                    const wheelL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.04, 8), woodMat);
+                    wheelL.rotation.z = Math.PI / 2;
+                    wheelL.position.set(cxOff - 0.13, 0.15, 0.8);
+                    const wheelR = wheelL.clone();
+                    wheelR.position.x = cxOff + 0.13;
+                    battery.add(carriage, barrel, wheelL, wheelR);
+                });
+
+                // 砲彈堆與火藥桶
+                const ammoPile = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), ironMat);
+                ammoPile.position.set(0, 0.18, 0.52);
+                const barrelProp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.2, 7), woodMat);
+                barrelProp.position.set(-0.56, 0.2, 0.5);
+                battery.add(ammoPile, barrelProp);
+
+                battery.scale.set(1, 0.05, 1);
+                battery.visible = false;
+                this.dutchBatteryGroup = battery;
+                redoubt.add(battery);
+
+                redoubt.traverse(o => {
+                    if (o.isMesh) {
+                        o.castShadow = true;
+                        o.receiveShadow = true;
+                        o.userData.landmark = 'redoubt';
+                        this.clickableMeshes.push(o);
+                    }
+                });
+                this.scene.add(redoubt);
+
+                // 8 名小紅髮荷蘭工兵（點擊山上砲台後從北側和平島地質公園岸邊爬上山蓋砲台！）
+                const builderStarts = [
+                    [-2.2, -9.8], [-1.5, -10.1], [-0.7, -10.2], [0.1, -10.1],
+                    [0.9, -9.9], [1.7, -9.7], [2.5, -9.4], [3.2, -9.1]
+                ];
+                const builderTargets = [
+                    [0.45, -5.95], [0.82, -5.78], [1.35, -5.82], [1.75, -6.05],
+                    [0.3, -6.45], [0.75, -6.18], [1.58, -6.42], [1.95, -6.75]
+                ];
+                builderStarts.forEach(([sx, sz], idx) => {
+                    const rig = this.createStickPerson('dutch_builder');
+                    rig.root.scale.setScalar(1.08);
+                    rig.root.visible = false;
+                    rig.root.position.set(sx, Math.max(TerrainEngine.WATER_Y + 0.05, TerrainEngine.getHeight(sx, sz)), sz);
+                    this.scene.add(rig.root);
+                    this.dutchBuilders.push({
+                        rig,
+                        start: new THREE.Vector3(sx, 0, sz),
+                        target: new THREE.Vector3(builderTargets[idx][0], 0, builderTargets[idx][1]),
+                        delay: idx * 0.28,
+                        speed: 1.05 + (idx % 3) * 0.14,
+                        phase: idx * 0.9
+                    });
+                });
+
+                // ---------------------------------------------------------
+                // 3. 諸聖教堂 (精準對稱白牆三角山牆 + 紅瓦雙坡屋頂 + 鐘樓)
+                // ---------------------------------------------------------
+                const cx = -0.6, cz = -0.4;
+                const cy = TerrainEngine.getHeight(cx, cz);
+                const church = new THREE.Group();
+                church.position.set(cx, cy - 0.08, cz);
+                church.rotation.y = 0.16;
+
+                // 主殿長方體 (寬 0.54, 高 0.44, 長 0.96)
+                const naveW = 0.54, naveH = 0.44, naveL = 0.96;
+                const nave = new THREE.Mesh(new THREE.BoxGeometry(naveW, naveH, naveL), whiteMat);
+                nave.position.y = naveH / 2;
+                church.add(nave);
+
+                // 前後對稱白色三角山牆 (擠出精準貼合屋脊)
+                const gableShape = new THREE.Shape();
+                gableShape.moveTo(-naveW / 2, 0);
+                gableShape.lineTo(naveW / 2, 0);
+                gableShape.lineTo(0, 0.24);
+                gableShape.closePath();
+                const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: naveL, bevelEnabled: false });
+                gableGeo.translate(0, naveH, -naveL / 2);
+                const gable = new THREE.Mesh(gableGeo, whiteMat);
+                church.add(gable);
+
+                // 左右對稱出簷紅瓦雙坡屋頂
+                const slopeLen = Math.hypot(naveW / 2 + 0.06, 0.26);
+                const roofAngle = Math.atan2(0.24, naveW / 2);
+                const roofL = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.04, naveL + 0.1), roofMat);
+                roofL.position.set(-(naveW / 4 + 0.015), naveH + 0.125, 0);
+                roofL.rotation.z = roofAngle;
+                const roofR = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.04, naveL + 0.1), roofMat);
+                roofR.position.set(naveW / 4 + 0.015, naveH + 0.125, 0);
+                roofR.rotation.z = -roofAngle;
+                const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, naveL + 0.12), roofMat);
+                ridge.position.set(0, naveH + 0.25, 0);
+                church.add(roofL, roofR, ridge);
+
+                // 前方方形鐘樓 + 四坡尖頂 + 十字架
+                const bellTower = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.72, 0.24), whiteMat);
+                bellTower.position.set(0, 0.36, naveL / 2 - 0.06);
+                const bellRoof = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.18, 4), roofMat);
+                bellRoof.position.set(0, 0.81, naveL / 2 - 0.06);
+                bellRoof.rotation.y = Math.PI / 4;
+
+                const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.16, 0.024), woodMat);
+                crossV.position.set(0, 0.96, naveL / 2 - 0.06);
+                const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.024, 0.024), woodMat);
+                crossH.position.set(0, 0.99, naveL / 2 - 0.06);
+                church.add(bellTower, bellRoof, crossV, crossH);
+
+                church.traverse(o => {
+                    if (o.isMesh) {
+                        o.castShadow = true;
+                        o.receiveShadow = true;
+                        o.userData.landmark = 'church';
+                        this.clickableMeshes.push(o);
+                    }
+                });
+                this.scene.add(church);
+
+                // ---------------------------------------------------------
+                // 4. 巴賽族「大雞籠社」干欄式聚落與海岸林木
+                // ---------------------------------------------------------
+                const village = new THREE.Group();
+                [
+                    { x: 3.7, z: -1.7, rot: 0.2, s: 1.0 },
+                    { x: 4.5, z: -1.5, rot: -0.3, s: 0.92 },
+                    { x: 4.0, z: -0.95, rot: 0.5, s: 0.86 },
+                    { x: 5.0, z: -2.0, rot: -0.1, s: 0.88 }
+                ].forEach(h => {
+                    const hut = new THREE.Group();
+                    const hy = TerrainEngine.getHeight(h.x, h.z);
+                    hut.position.set(h.x, hy - 0.05, h.z);
+                    hut.rotation.y = h.rot;
+                    hut.scale.setScalar(h.s);
+
+                    // 高腳木樁
+                    [[-0.18, -0.14], [0.18, -0.14], [-0.18, 0.14], [0.18, 0.14]].forEach(([px, pz]) => {
+                        const stilt = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.14, 5), woodMat);
+                        stilt.position.set(px, 0.07, pz);
+                        hut.add(stilt);
+                    });
+                    const body = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.36), woodMat);
+                    body.position.y = 0.23;
+                    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.26, 4), thatchMat);
+                    roof.position.y = 0.46;
+                    roof.rotation.y = Math.PI / 4;
+                    hut.add(body, roof);
+                    village.add(hut);
+                });
+
+                // 聚落與山坡周圍微縮植披（僅種在乾燥陸地上，避免長在海中）
+                const treeMat = new THREE.MeshStandardMaterial({ color: '#3b5e32', roughness: 0.95 });
+                [
+                    [3.1, -2.3], [5.4, -2.6], [2.8, -3.2], [-2.5, -2.5], [-3.8, -4.0], [1.8, -3.8], [6.8, -3.4], [8.2, -3.3]
+                ].forEach(([tx, tz]) => {
+                    const ty = TerrainEngine.getHeight(tx, tz);
+                    if (ty < 0.45) return;
+                    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.032, 0.18, 5), woodMat);
+                    trunk.position.set(tx, ty + 0.08, tz);
+                    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16, 0), treeMat);
+                    crown.position.set(tx, ty + 0.24, tz);
+                    village.add(trunk, crown);
+                });
+
+                village.traverse(o => {
+                    if (o.isMesh) {
+                        o.castShadow = true;
+                        o.receiveShadow = true;
+                        o.userData.landmark = 'village';
+                        this.clickableMeshes.push(o);
+                    }
+                });
+                this.scene.add(village);
+
+                // ---------------------------------------------------------
+                // 5. 八尺門水道浮標 (斜向水道中線，可點擊)
+                // ---------------------------------------------------------
+                const buoyMat = new THREE.MeshStandardMaterial({ color: '#d96b43', roughness: 0.7 });
+                [[-1.0, 3.4], [3.8, 1.4]].forEach(([bx, bz]) => {
+                    const buoy = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.26, 8), buoyMat);
+                    buoy.position.set(bx, TerrainEngine.WATER_Y + 0.08, bz);
+                    buoy.userData.landmark = 'waterway';
+                    this.clickableMeshes.push(buoy);
+                    this.scene.add(buoy);
+                });
+            },
+
+            // 離屏 Canvas 繪製亞麻布織紋與各國／海賊帆布材質
+            getSailTexture(shipType) {
+                const key = typeof shipType === 'boolean' ? (shipType ? 'dutch' : 'spain') : (shipType || 'spain');
+                if (this.sailTextures[key]) return this.sailTextures[key];
+
+                const cv = document.createElement('canvas');
+                cv.width = 128;
+                cv.height = 128;
+                const c = cv.getContext('2d');
+                if (key === 'pirate_jp') {
+                    c.fillStyle = '#2b1e1c';
+                } else if (key === 'pirate_black') {
+                    c.fillStyle = '#1e242e';
+                } else if (key === 'ming') {
+                    c.fillStyle = '#d6b174';
+                } else if (key === 'dutch') {
+                    c.fillStyle = '#ece2cc';
+                } else {
+                    c.fillStyle = '#f4ede0';
+                }
+                c.fillRect(0, 0, 128, 128);
+
+                // 細微編織經緯紋
+                c.fillStyle = 'rgba(120, 96, 68, 0.08)';
+                for (let y = 0; y < 128; y += 4) c.fillRect(0, y, 128, 1);
+                for (let x = 0; x < 128; x += 4) c.fillRect(x, 0, 1, 128);
+
+                // 水平帆布拼接縫線（大明戎克船為粗竹骨條紋）
+                c.strokeStyle = key === 'ming' ? 'rgba(92, 58, 28, 0.55)' : 'rgba(110, 88, 62, 0.25)';
+                c.lineWidth = key === 'ming' ? 3 : 1.5;
+                for (let y = 20; y < 128; y += (key === 'ming' ? 18 : 26)) {
+                    c.beginPath(); c.moveTo(0, y); c.lineTo(128, y); c.stroke();
+                }
+
+                // 各國與海賊徽飾
+                if (key === 'dutch') {
+                    c.fillStyle = 'rgba(185, 55, 42, 0.4)';
+                    c.fillRect(0, 46, 128, 14);
+                    c.fillStyle = 'rgba(35, 85, 165, 0.4)';
+                    c.fillRect(0, 72, 128, 14);
+                } else if (key === 'pirate_jp') {
+                    c.strokeStyle = '#dc2626';
+                    c.lineWidth = 10;
+                    c.strokeRect(10, 10, 108, 108);
+                    c.fillStyle = '#f8fafc';
+                    c.beginPath();
+                    c.arc(64, 58, 22, 0, Math.PI * 2);
+                    c.fill();
+                    c.fillStyle = '#2b1e1c';
+                    c.fillRect(52, 52, 7, 7);
+                    c.fillRect(69, 52, 7, 7);
+                } else if (key === 'pirate_black') {
+                    c.strokeStyle = '#e2e8f0';
+                    c.lineWidth = 7;
+                    c.beginPath();
+                    c.moveTo(28, 32); c.lineTo(100, 96);
+                    c.moveTo(100, 32); c.lineTo(28, 96);
+                    c.stroke();
+                    c.fillStyle = '#f8fafc';
+                    c.beginPath();
+                    c.arc(64, 54, 18, 0, Math.PI * 2);
+                    c.fill();
+                } else if (key === 'ming') {
+                    c.strokeStyle = '#b91c1c';
+                    c.lineWidth = 7;
+                    c.strokeRect(8, 8, 112, 112);
+                } else if (key === 'portugal') {
+                    c.fillStyle = 'rgba(205, 38, 38, 0.72)';
+                    c.fillRect(54, 24, 20, 80);
+                    c.fillRect(24, 54, 80, 20);
+                    c.fillStyle = '#f4ede0';
+                    c.fillRect(60, 32, 8, 64);
+                    c.fillRect(32, 60, 64, 8);
+                } else {
+                    c.strokeStyle = 'rgba(175, 42, 34, 0.55)';
+                    c.lineWidth = 7;
+                    c.beginPath();
+                    c.moveTo(64, 34); c.lineTo(64, 94);
+                    c.moveTo(36, 64); c.lineTo(92, 64);
+                    c.stroke();
+                }
+
+                const tex = new THREE.CanvasTexture(cv);
+                this.sailTextures[key] = tex;
+                return tex;
+            },
+
+            // 建立高細分鼓風布料帆船 (支援西班牙、荷蘭、日本海賊、黑旗海盜、大明福船、葡萄牙商船)
+            createShipMesh(shipType) {
+                const key = typeof shipType === 'boolean' ? (shipType ? 'dutch' : 'spain') : (shipType || 'spain');
+                const ship = new THREE.Group();
+                const hullColorMap = {
+                    spain: '#6b4528',
+                    dutch: '#4e3522',
+                    pirate_jp: '#2c1e1a',
+                    pirate_black: '#1f232b',
+                    ming: '#8a5528',
+                    portugal: '#6e472b'
+                };
+                const hullMat = new THREE.MeshStandardMaterial({ color: hullColorMap[key] || '#6b4528', roughness: 0.9 });
+                const deckMat = new THREE.MeshStandardMaterial({ color: '#9c7852', roughness: 0.92 });
+                const mastMat = new THREE.MeshStandardMaterial({ color: '#5c3c22', roughness: 0.9 });
+
+                // 流線船身 (朝 +Z 前進)
+                const hullShape = new THREE.Shape();
+                hullShape.moveTo(0, 0.72);
+                hullShape.quadraticCurveTo(0.28, 0.38, 0.24, -0.58);
+                hullShape.lineTo(-0.24, -0.58);
+                hullShape.quadraticCurveTo(-0.28, 0.38, 0, 0.72);
+                const hullGeo = new THREE.ExtrudeGeometry(hullShape, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 2 });
+                hullGeo.rotateX(Math.PI / 2);
+                hullGeo.translate(0, 0.22, 0);
+                const hull = new THREE.Mesh(hullGeo, hullMat);
+                ship.add(hull);
+
+                // 甲板與挑高船尾樓
+                const sternCastle = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.44), hullMat);
+                sternCastle.position.set(0, 0.32, -0.36);
+                const deck = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.03, 0.78), deckMat);
+                deck.position.set(0, 0.23, 0.06);
+                ship.add(sternCastle, deck);
+
+                // 船首斜桅
+                const bowsprit = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.48, 5), mastMat);
+                bowsprit.rotation.x = Math.PI * 0.34;
+                bowsprit.position.set(0, 0.34, 0.76);
+                ship.add(bowsprit);
+
+                // 建立鼓風布料帆面 (10x10 細分)
+                const sailMat = new THREE.MeshStandardMaterial({
+                    map: this.getSailTexture(key),
+                    roughness: 0.92,
+                    side: THREE.DoubleSide
+                });
+                const addMastWithSail = (zPos, height, sailW, sailH, sailY) => {
+                    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, height, 6), mastMat);
+                    mast.position.set(0, 0.22 + height / 2, zPos);
+                    const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, sailW + 0.1, 5), mastMat);
+                    yard.rotation.z = Math.PI / 2;
+                    yard.position.set(0, sailY + sailH / 2, zPos + 0.02);
+                    ship.add(mast, yard);
+
+                    const sGeo = new THREE.PlaneGeometry(sailW, sailH, 10, 10);
+                    const pos = sGeo.attributes.position;
+                    for (let i = 0; i < pos.count; i++) {
+                        const nx = pos.getX(i) / (sailW * 0.5);
+                        const ny = pos.getY(i) / (sailH * 0.5);
+                        const billow = Math.cos(nx * Math.PI * 0.5) * Math.cos(ny * Math.PI * 0.5) * 0.17;
+                        pos.setZ(i, billow);
+                    }
+                    sGeo.computeVertexNormals();
+                    const sail = new THREE.Mesh(sGeo, sailMat);
+                    sail.position.set(0, sailY, zPos + 0.03);
+                    ship.add(sail);
+
+                    this.animatedSails.push({
+                        mesh: sail,
+                        basePos: sGeo.attributes.position.array.slice(),
+                        phase: Math.random() * 6.28
+                    });
+                };
+
+                addMastWithSail(0.05, 1.12, 0.64, 0.58, 0.76);
+                addMastWithSail(0.42, 0.86, 0.44, 0.42, 0.64);
+
+                // 深褐色索具線
+                const rigVerts = [
+                    0, 1.32, 0.05,   0, 0.52, 0.94,
+                    0, 1.32, 0.05,   0.22, 0.24, -0.32,
+                    0, 1.32, 0.05,  -0.22, 0.24, -0.32,
+                    0, 1.06, 0.42,   0, 0.52, 0.94
+                ];
+                const rigGeo = new THREE.BufferGeometry();
+                rigGeo.setAttribute('position', new THREE.Float32BufferAttribute(rigVerts, 3));
+                ship.add(new THREE.LineSegments(rigGeo, new THREE.LineBasicMaterial({ color: '#3b281a', transparent: true, opacity: 0.7 })));
+
+                // 桅頂旗幟
+                const flag = this.createWavingFlag(key);
+                flag.scale.setScalar(0.68);
+                flag.position.set(0, 1.34, 0.05);
+                flag.rotation.y = Math.PI * 0.5;
+                ship.add(flag);
+
+                ship.traverse(o => {
+                    if (o.isMesh) {
+                        o.castShadow = true;
+                        o.userData.landmark = 'fishing';
+                        this.clickableMeshes.push(o);
+                    }
+                });
+                return ship;
+            },
+
+            buildShips() {
+                this.patrolShip = this.createShipMesh(false);
+                this.patrolShip.position.set(-12.5, TerrainEngine.WATER_Y, 6.5);
+                this.scene.add(this.patrolShip);
+
+                for (let i = 0; i < 2; i++) {
+                    const ds = this.createShipMesh(true);
+                    ds.visible = false;
+                    this.scene.add(ds);
+                    this.dutchShips.push(ds);
+                }
+            },
+
+            // 建立 5 艘居民漁船與獨木舟 (平時出海捕魚，戰時回港避險)
+            buildFishingBoats() {
+                const woodMat = new THREE.MeshStandardMaterial({ color: '#7a5230', roughness: 0.92 });
+                const bambooMat = new THREE.MeshStandardMaterial({ color: '#c4a76c', roughness: 0.95 });
+                const sailMat = new THREE.MeshStandardMaterial({ color: '#ece5d3', roughness: 0.94, side: THREE.DoubleSide });
+                const fisherMat = new THREE.MeshStandardMaterial({ color: '#3a5468', roughness: 0.9 });
+
+                const routes = [
+                    { home: [1.8, 2.3], fish: [-8.2, 4.5], safe: [2.2, 2.1], hasAwning: true },
+                    { home: [3.2, 1.7], fish: [-9.2, 2.2], safe: [3.6, 1.5], hasAwning: false },
+                    { home: [0.4, 2.9], fish: [-7.4, 6.8], safe: [0.9, 2.7], hasAwning: true },
+                    { home: [4.8, 1.0], fish: [-9.8, -0.5], safe: [5.2, 0.8], hasAwning: false },
+                    { home: [-0.8, 3.4], fish: [-8.6, 3.4], safe: [-0.4, 3.2], hasAwning: true }
+                ];
+
+                routes.forEach((rt, idx) => {
+                    const boat = new THREE.Group();
+                    const hull = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, 0.56), woodMat);
+                    hull.position.y = 0.04;
+                    const bow = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.2, 4), woodMat);
+                    bow.rotation.x = Math.PI / 2;
+                    bow.rotation.y = Math.PI / 4;
+                    bow.position.set(0, 0.05, 0.36);
+                    boat.add(hull, bow);
+
+                    if (rt.hasAwning) {
+                        const awning = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.24, 6, 1, false, 0, Math.PI), bambooMat);
+                        awning.rotation.z = Math.PI / 2;
+                        awning.rotation.y = Math.PI / 2;
+                        awning.position.set(0, 0.09, -0.06);
+                        boat.add(awning);
+                    } else {
+                        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.34, 4), woodMat);
+                        mast.position.set(0, 0.21, 0.04);
+                        const triSail = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.24), sailMat);
+                        triSail.position.set(0, 0.23, 0.06);
+                        boat.add(mast, triSail);
+                    }
+
+                    // 船上微縮漁夫
+                    const fisher = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.11, 5), fisherMat);
+                    fisher.position.set(0, 0.12, 0.12);
+                    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.03, 6), bambooMat);
+                    hat.position.set(0, 0.19, 0.12);
+                    boat.add(fisher, hat);
+
+                    boat.traverse(o => {
+                        if (o.isMesh) {
+                            o.castShadow = true;
+                            o.userData.landmark = 'fishing';
+                            this.clickableMeshes.push(o);
+                        }
+                    });
+                    boat.position.set(rt.home[0], TerrainEngine.WATER_Y, rt.home[1]);
+                    this.scene.add(boat);
+
+                    this.fishingBoats.push({
+                        mesh: boat,
+                        home: new THREE.Vector3(rt.home[0], TerrainEngine.WATER_Y, rt.home[1]),
+                        fish: new THREE.Vector3(rt.fish[0], TerrainEngine.WATER_Y, rt.fish[1]),
+                        safe: new THREE.Vector3(rt.safe[0], TerrainEngine.WATER_Y, rt.safe[1]),
+                        state: idx % 2 === 0 ? 'going' : 'fishing',
+                        timer: Math.random() * 5,
+                        speed: 0.78 + Math.random() * 0.24,
+                        phase: Math.random() * 6.28
+                    });
+                });
+            },
+
+            // 沿指定 X 軸搜尋特定高度的海岸線座標 (確保拉船與走路精準貼地)
+            findShorePoint(x, zStart, zEnd, targetH) {
+                let bestZ = zStart;
+                let minDiff = Infinity;
+                const steps = 40;
+                for (let i = 0; i <= steps; i++) {
+                    const z = zStart + (zEnd - zStart) * (i / steps);
+                    const h = TerrainEngine.getHeight(x, z);
+                    const diff = Math.abs(h - targetH);
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        bestZ = z;
+                    }
+                }
+                return new THREE.Vector3(x, TerrainEngine.getHeight(x, bestZ), bestZ);
+            },
+
+            // 建立有手有腳、關節可動的微縮火柴人 (支援西班牙守軍/軍官、紅髮荷蘭工兵、神父、巴賽族村民、漁民)
+            createStickPerson(role) {
+                const root = new THREE.Group();
+                const isSpanishGuard = role === 'spanish_guard';
+                const isSpanish = role === 'spanish_smoker' || role === 'spanish_shopper' || isSpanishGuard;
+                const isDutchBuilder = role === 'dutch_builder';
+                const isFriar = role === 'friar';
+                const isVillager = !isSpanish && !isFriar && !isDutchBuilder;
+
+                const skinMat = new THREE.MeshStandardMaterial({
+                    color: isVillager ? '#b8845a' : '#e8c4a6',
+                    roughness: 0.85
+                });
+                const torsoColor = isSpanishGuard ? '#b91c1c'
+                    : (isSpanish ? '#9e2a2b'
+                    : (isDutchBuilder ? '#1d4ed8'
+                    : (isFriar ? '#4a3525'
+                    : (role === 'vendor' ? '#3d6b5e' : '#3b526b'))));
+                const limbColor = isSpanish ? '#2f2a28'
+                    : (isDutchBuilder ? '#7c2d12'
+                    : (isFriar ? '#3b291c' : '#8c6244'));
+                const torsoMat = new THREE.MeshStandardMaterial({ color: torsoColor, roughness: 0.88 });
+                const limbMat = new THREE.MeshStandardMaterial({ color: limbColor, roughness: 0.9 });
+
+                const bodyPivot = new THREE.Group();
+                root.add(bodyPivot);
+
+                // 雙腿 (樞紐位於髖部 y = 0.13)
+                const legGeo = new THREE.CylinderGeometry(0.013, 0.011, 0.13, 5);
+                legGeo.translate(0, -0.065, 0);
+                const legL = new THREE.Mesh(legGeo, limbMat);
+                legL.position.set(-0.026, 0.13, 0);
+                const legR = new THREE.Mesh(legGeo, limbMat);
+                legR.position.set(0.026, 0.13, 0);
+
+                // 細長火柴人軀幹
+                const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.02, 0.125, 6), torsoMat);
+                torso.position.y = 0.192;
+
+                // 雙手 (樞紐位於肩部 y = 0.245)
+                const armGeo = new THREE.CylinderGeometry(0.011, 0.009, 0.115, 5);
+                armGeo.translate(0, -0.055, 0);
+                const armL = new THREE.Mesh(armGeo, isVillager ? skinMat : torsoMat);
+                armL.position.set(-0.038, 0.245, 0);
+                const armR = new THREE.Mesh(armGeo, isVillager ? skinMat : torsoMat);
+                armR.position.set(0.038, 0.245, 0);
+
+                // 手提魚籃／蔬菜籃道具 (預設隱藏，買完魚菜或搬運漁獲時顯示)
+                const carryBasket = new THREE.Group();
+                const bMesh = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.036, 0.026, 0.042, 6),
+                    new THREE.MeshStandardMaterial({ color: '#c49a5c', roughness: 0.95 })
+                );
+                const bFish = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.048, 0.016, 0.022),
+                    new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.4, metalness: 0.4 })
+                );
+                bFish.position.y = 0.022;
+                const bVeg = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.02, 5, 5),
+                    new THREE.MeshStandardMaterial({ color: '#4d7c0f', roughness: 0.9 })
+                );
+                bVeg.position.set(0.012, 0.025, 0.01);
+                carryBasket.add(bMesh, bFish, bVeg);
+                carryBasket.position.set(0, -0.11, 0.02);
+                carryBasket.visible = false;
+                armR.add(carryBasket);
+
+                // 頭部群組 (可左右張望、點頭品頭論足)
+                const headGroup = new THREE.Group();
+                headGroup.position.y = 0.285;
+                const head = new THREE.Mesh(new THREE.SphereGeometry(0.036, 7, 7), skinMat);
+                headGroup.add(head);
+
+                let pipeMesh = null;
+                let musketMesh = null;
+                let hammerMesh = null;
+                let timberMesh = null;
+
+                if (isSpanishGuard) {
+                    // 西班牙守軍莫里翁鋼盔 + 頭冠 + 右手持火繩槍
+                    const helmMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.55, roughness: 0.35 });
+                    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.052, 0.012, 8), helmMat);
+                    brim.position.y = 0.022;
+                    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.038, 7, 6, 0, Math.PI * 2, 0, Math.PI * 0.58), helmMat);
+                    dome.position.y = 0.022;
+                    const crest = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.028, 0.075), helmMat);
+                    crest.position.y = 0.054;
+                    headGroup.add(brim, dome, crest);
+
+                    // 火繩槍
+                    const gunGroup = new THREE.Group();
+                    const stock = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.014, 0.018, 0.14),
+                        new THREE.MeshStandardMaterial({ color: '#5c3a21', roughness: 0.9 })
+                    );
+                    const barrel = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.005, 0.006, 0.19, 5),
+                        new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.6, roughness: 0.4 })
+                    );
+                    barrel.rotation.x = Math.PI / 2;
+                    barrel.position.set(0, 0.008, 0.08);
+                    gunGroup.add(stock, barrel);
+                    gunGroup.position.set(0, -0.09, 0.03);
+                    armR.add(gunGroup);
+                    musketMesh = gunGroup;
+                } else if (isDutchBuilder) {
+                    // 鮮明橘紅色蓬鬆頭髮（小紅髮荷蘭人！）+ 橘色腰帶 + 木槌與搬運木料
+                    const redHairMat = new THREE.MeshStandardMaterial({ color: '#ea580c', roughness: 0.85 });
+                    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 7, 6, 0, Math.PI * 2, 0, Math.PI * 0.65), redHairMat);
+                    hairCap.position.y = 0.01;
+                    const tuft1 = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.042, 5), redHairMat);
+                    tuft1.position.set(0, 0.048, 0.01);
+                    tuft1.rotation.x = 0.25;
+                    const tuft2 = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.036, 5), redHairMat);
+                    tuft2.position.set(-0.026, 0.032, -0.01);
+                    tuft2.rotation.z = 0.55;
+                    const tuft3 = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.036, 5), redHairMat);
+                    tuft3.position.set(0.026, 0.032, -0.01);
+                    tuft3.rotation.z = -0.55;
+                    headGroup.add(hairCap, tuft1, tuft2, tuft3);
+
+                    // 荷蘭橘色斜背帶
+                    const sash = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.052, 0.028, 0.052),
+                        new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.85 })
+                    );
+                    sash.position.y = 0.165;
+                    bodyPivot.add(sash);
+
+                    // 建造木槌（建造時顯示）
+                    const mallet = new THREE.Group();
+                    const handle = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.005, 0.005, 0.11, 5),
+                        new THREE.MeshStandardMaterial({ color: '#785032', roughness: 0.9 })
+                    );
+                    handle.position.y = -0.04;
+                    const mHead = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.034, 0.026, 0.052),
+                        new THREE.MeshStandardMaterial({ color: '#475569', metalness: 0.4, roughness: 0.6 })
+                    );
+                    mHead.position.y = -0.095;
+                    mallet.add(handle, mHead);
+                    mallet.position.set(0, -0.09, 0.03);
+                    mallet.rotation.x = Math.PI * 0.4;
+                    mallet.visible = false;
+                    armR.add(mallet);
+                    hammerMesh = mallet;
+
+                    // 搬運木料／沙包（爬山時顯示）
+                    timberMesh = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.14, 0.032, 0.042),
+                        new THREE.MeshStandardMaterial({ color: '#a16207', roughness: 0.92 })
+                    );
+                    timberMesh.position.set(0, 0.24, 0.055);
+                    timberMesh.visible = false;
+                    bodyPivot.add(timberMesh);
+                } else if (isSpanish) {
+                    const hatMat = new THREE.MeshStandardMaterial({
+                        color: role === 'spanish_smoker' ? '#3b2e2a' : '#94a3b8',
+                        roughness: role === 'spanish_smoker' ? 0.9 : 0.45,
+                        metalness: role === 'spanish_smoker' ? 0.05 : 0.45
+                    });
+                    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.01, 8), hatMat);
+                    brim.position.y = 0.024;
+                    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.036, 0.036, 7), hatMat);
+                    crown.position.y = 0.042;
+                    headGroup.add(brim, crown);
+
+                    pipeMesh = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.005, 0.004, 0.048, 5),
+                        new THREE.MeshStandardMaterial({ color: '#5c3a21', roughness: 0.9 })
+                    );
+                    pipeMesh.rotation.x = Math.PI * 0.45;
+                    pipeMesh.position.set(0.012, -0.01, 0.045);
+                    pipeMesh.visible = false;
+                    headGroup.add(pipeMesh);
+                } else if (isVillager) {
+                    const hat = new THREE.Mesh(
+                        new THREE.ConeGeometry(0.062, 0.032, 8),
+                        new THREE.MeshStandardMaterial({ color: '#c4a468', roughness: 0.95 })
+                    );
+                    hat.position.y = 0.034;
+                    headGroup.add(hat);
+                } else if (isFriar) {
+                    const scapular = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.036, 0.11, 0.048),
+                        new THREE.MeshStandardMaterial({ color: '#f1ece1', roughness: 0.92 })
+                    );
+                    scapular.position.y = 0.19;
+                    bodyPivot.add(scapular);
+                }
+
+                bodyPivot.add(legL, legR, torso, armL, armR, headGroup);
+                root.traverse(o => { if (o.isMesh) o.castShadow = true; });
+
+                return {
+                    root, bodyPivot, legL, legR, armL, armR, headGroup,
+                    carryBasket, pipeMesh, musketMesh, hammerMesh, timberMesh
+                };
+            },
+
+            // 建立島民日常生態：沿岸魚菜市集、沙灘拉船出海捕魚組、走出城堡抽菸與買菜的西班牙人
+            buildLivingIsland() {
+                const mx = 1.6, mz = -0.6;
+                const my = TerrainEngine.getHeight(mx, mz);
+                const marketGroup = new THREE.Group();
+                marketGroup.position.set(mx, my, mz);
+
+                const woodMat = new THREE.MeshStandardMaterial({ color: '#785233', roughness: 0.92 });
+                const clothMat = new THREE.MeshStandardMaterial({ color: '#d9c6a3', roughness: 0.95, side: THREE.DoubleSide });
+                const table = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.16, 0.36), woodMat);
+                table.position.y = 0.12;
+
+                [[-0.34, -0.15], [0.34, -0.15], [-0.34, 0.15], [0.34, 0.15]].forEach(([px, pz]) => {
+                    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.56, 5), woodMat);
+                    post.position.set(px, 0.28, pz);
+                    marketGroup.add(post);
+                });
+                const awning = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.025, 0.52), clothMat);
+                awning.position.set(0, 0.56, 0);
+                awning.rotation.x = 0.15;
+
+                const fishMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.35, metalness: 0.45 });
+                for (let f = 0; f < 3; f++) {
+                    const fish = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.025, 0.04), fishMat);
+                    fish.position.set(-0.22 + f * 0.08, 0.22, 0.03 - (f % 2) * 0.05);
+                    fish.rotation.y = 0.3 * f;
+                    marketGroup.add(fish);
+                }
+                const basketMat = new THREE.MeshStandardMaterial({ color: '#b58d52', roughness: 0.94 });
+                const vegMat = new THREE.MeshStandardMaterial({ color: '#4d7c0f', roughness: 0.9 });
+                [0.14, 0.28].forEach((bx) => {
+                    const bsk = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.07, 7), basketMat);
+                    bsk.position.set(bx, 0.23, 0);
+                    const veg = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 0), vegMat);
+                    veg.position.set(bx, 0.28, 0);
+                    marketGroup.add(bsk, veg);
+                });
+
+                marketGroup.add(table, awning);
+                marketGroup.traverse(obj => {
+                    if (obj.isMesh) {
+                        obj.castShadow = true;
+                        obj.receiveShadow = true;
+                        obj.userData.landmark = 'market';
+                        this.clickableMeshes.push(obj);
+                    }
+                });
+                this.scene.add(marketGroup);
+
+                // 沙灘拉船與搭船出海捕魚專用獨木舟（八尺門北岸沙灘）
+                const shoreWater = this.findShorePoint(2.5, -0.4, 2.4, -0.08);
+                const shoreDry = this.findShorePoint(2.5, -0.8, 1.8, 0.36);
+                const seaSpot = new THREE.Vector3(1.8, TerrainEngine.WATER_Y, 2.3);
+                const fishSpot = new THREE.Vector3(-4.2, TerrainEngine.WATER_Y, 4.2);
+
+                const canoe = new THREE.Group();
+                const cWood = new THREE.MeshStandardMaterial({ color: '#6b4423', roughness: 0.92 });
+                const cHull = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.68), cWood);
+                cHull.position.y = 0.045;
+                const cBow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.16), cWood);
+                cBow.rotation.x = -0.3;
+                cBow.position.set(0, 0.075, 0.38);
+                const cStern = cBow.clone();
+                cStern.rotation.x = 0.3;
+                cStern.position.set(0, 0.075, -0.38);
+                canoe.add(cHull, cBow, cStern);
+                canoe.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.landmark = 'market'; this.clickableMeshes.push(o); } });
+                canoe.position.set(shoreWater.x, Math.max(TerrainEngine.WATER_Y, shoreWater.y), shoreWater.z);
+                this.scene.add(canoe);
+                this.beachBoat = canoe;
+
+                const fisherA = this.createStickPerson('fisher');
+                const fisherB = this.createStickPerson('fisher');
+                this.scene.add(fisherA.root, fisherB.root);
+
+                this.beachCycle = {
+                    phase: 'pulling_up',
+                    timer: 0,
+                    shoreWater,
+                    shoreDry,
+                    seaSpot,
+                    fishSpot,
+                    fisherA,
+                    fisherB
+                };
+
+                const addPerson = (role, startX, startZ, shelter, routine) => {
+                    const rig = this.createStickPerson(role);
+                    const sy = TerrainEngine.getHeight(startX, startZ);
+                    rig.root.position.set(startX, sy, startZ);
+                    this.scene.add(rig.root);
+                    this.people.push({
+                        role,
+                        rig,
+                        pos: rig.root.position,
+                        shelter: new THREE.Vector3(shelter[0], TerrainEngine.getHeight(shelter[0], shelter[1]), shelter[1]),
+                        routine,
+                        stepIdx: 0,
+                        stepTimer: 0,
+                        speed: 0.72 + Math.random() * 0.18,
+                        smokeCd: 1.5,
+                        phase: Math.random() * 6.28
+                    });
+                };
+
+                // 西班牙軍官：走出城堡 -> 抽菸 -> 市集買魚買菜 -> 沿海岸步道提籃回城堡
+                addPerson('spanish_smoker', -3.5, -0.2, [-4.6, -0.2], [
+                    { type: 'walk', x: -1.8, z: 0.45 },
+                    { type: 'smoke', duration: 6.5, lookAt: [-0.6, -0.4] },
+                    { type: 'walk', x: -0.6, z: 0.55 },
+                    { type: 'walk', x: 1.25, z: 0.1 },
+                    { type: 'chat', duration: 6.0, lookAt: [1.6, -0.6], giveBasket: true },
+                    { type: 'walk', x: -0.6, z: 0.55 },
+                    { type: 'walk', x: -3.5, z: -0.2 },
+                    { type: 'smoke', duration: 5.0, lookAt: [-9.5, -0.2], dropBasket: true }
+                ]);
+
+                // 西班牙巡邏兵：港邊抽菸 -> 看拉船品頭論足 -> 市集買菜 -> 沿海岸步道回城堡
+                addPerson('spanish_shopper', -3.6, 0.35, [-4.8, 0.0], [
+                    { type: 'walk', x: -2.4, z: 0.9 },
+                    { type: 'smoke', duration: 5.5, lookAt: [-9.0, 2.0] },
+                    { type: 'walk', x: -0.6, z: 0.7 },
+                    { type: 'walk', x: 0.8, z: 0.45 },
+                    { type: 'inspect', duration: 5.5, lookAt: [2.5, 1.2] },
+                    { type: 'walk', x: 1.85, z: 0.0 },
+                    { type: 'chat', duration: 5.0, lookAt: [1.6, -0.6], giveBasket: true },
+                    { type: 'walk', x: -0.6, z: 0.7 },
+                    { type: 'walk', x: -3.6, z: 0.35 },
+                    { type: 'inspect', duration: 4.0, lookAt: [-0.6, -0.4], dropBasket: true }
+                ]);
+
+                // 道明會神父：教堂與巴賽族大雞籠社交流
+                addPerson('friar', -0.6, 0.25, [-0.6, -0.3], [
+                    { type: 'inspect', duration: 4.5, lookAt: [1.6, -0.6] },
+                    { type: 'walk', x: 3.1, z: -1.1 },
+                    { type: 'chat', duration: 6.5, lookAt: [3.7, -1.5] },
+                    { type: 'walk', x: -0.6, z: 0.25 }
+                ]);
+
+                // 魚菜市集攤販
+                addPerson('vendor', 1.6, -0.95, [3.8, -1.5], [
+                    { type: 'chat', duration: 8.0, lookAt: [1.5, 0.1] },
+                    { type: 'inspect', duration: 5.0, lookAt: [2.5, 1.0] }
+                ]);
+
+                // 品頭論足巴賽族村民組
+                addPerson('villager', 3.4, -1.25, [4.1, -1.6], [
+                    { type: 'chat', duration: 5.5, lookAt: [3.9, -1.15] },
+                    { type: 'walk', x: 0.2, z: 0.35 },
+                    { type: 'inspect', duration: 6.5, lookAt: [-4.8, -0.2] },
+                    { type: 'walk', x: 3.4, z: -1.25 }
+                ]);
+                addPerson('villager', 3.8, -1.15, [4.3, -1.4], [
+                    { type: 'chat', duration: 5.5, lookAt: [3.4, -1.25] },
+                    { type: 'walk', x: 0.55, z: 0.45 },
+                    { type: 'inspect', duration: 6.5, lookAt: [-0.6, -0.4] },
+                    { type: 'walk', x: 3.8, z: -1.15 }
+                ]);
+                addPerson('villager', 4.3, -1.0, [4.5, -1.4], [
+                    { type: 'walk', x: 2.1, z: -0.35 },
+                    { type: 'chat', duration: 5.0, lookAt: [1.6, -0.9], giveBasket: true },
+                    { type: 'walk', x: 4.3, z: -1.0 },
+                    { type: 'inspect', duration: 5.0, lookAt: [3.7, -1.5], dropBasket: true }
+                ]);
+            },
+
+            updatePersonPose(rig, pose, t, phase) {
+                const { bodyPivot, legL, legR, armL, armR, headGroup, pipeMesh } = rig;
+                bodyPivot.position.y = 0;
+                bodyPivot.rotation.set(0, 0, 0);
+                headGroup.rotation.set(0, 0, 0);
+                if (pipeMesh) pipeMesh.visible = false;
+
+                if (pose === 'walk') {
+                    const w = Math.sin(t * 10.5 + phase);
+                    legL.rotation.x = w * 0.65;
+                    legR.rotation.x = -w * 0.65;
+                    armL.rotation.x = -w * 0.55;
+                    armR.rotation.x = rig.carryBasket.visible ? -0.35 : w * 0.55;
+                    armL.rotation.z = 0.08;
+                    armR.rotation.z = -0.08;
+                    bodyPivot.position.y = Math.abs(w) * 0.016;
+                } else if (pose === 'chat' || pose === 'inspect') {
+                    legL.rotation.x = 0.05;
+                    legR.rotation.x = -0.05;
+                    armR.rotation.x = -0.85 + Math.sin(t * 4.8 + phase) * 0.42;
+                    armR.rotation.z = -0.18 + Math.cos(t * 3.2 + phase) * 0.14;
+                    armL.rotation.x = pose === 'inspect' ? -0.55 + Math.sin(t * 2.5) * 0.15 : -0.35 + Math.cos(t * 4.2 + phase) * 0.25;
+                    armL.rotation.z = 0.15;
+                    headGroup.rotation.x = Math.sin(t * 3.6 + phase) * 0.22;
+                    headGroup.rotation.y = Math.sin(t * 1.9 + phase) * (pose === 'inspect' ? 0.48 : 0.26);
+                } else if (pose === 'smoke') {
+                    legL.rotation.x = 0.06;
+                    legR.rotation.x = -0.06;
+                    const puff = Math.sin(t * 1.8 + phase);
+                    const raising = puff > 0.15 ? 1 : 0;
+                    armR.rotation.x = raising ? -1.45 : -0.45;
+                    armR.rotation.z = raising ? 0.25 : -0.12;
+                    armL.rotation.x = -0.15;
+                    armL.rotation.z = 0.18;
+                    headGroup.rotation.y = Math.sin(t * 0.9 + phase) * 0.35;
+                    if (pipeMesh) pipeMesh.visible = true;
+                } else if (pose === 'pull') {
+                    const tug = Math.sin(t * 5.8 + phase);
+                    bodyPivot.rotation.x = -0.34 + tug * 0.12;
+                    legL.rotation.x = 0.38;
+                    legR.rotation.x = -0.25;
+                    armL.rotation.x = -1.25 - tug * 0.16;
+                    armR.rotation.x = -1.25 - tug * 0.16;
+                    armL.rotation.z = 0.12;
+                    armR.rotation.z = -0.12;
+                } else if (pose === 'row') {
+                    const stroke = Math.sin(t * 4.8 + phase);
+                    bodyPivot.position.y = -0.06;
+                    bodyPivot.rotation.x = stroke * 0.22;
+                    legL.rotation.x = -1.3;
+                    legR.rotation.x = -1.3;
+                    armL.rotation.x = -0.9 + stroke * 0.45;
+                    armR.rotation.x = -0.9 + stroke * 0.45;
+                } else if (pose === 'aim') {
+                    legL.rotation.x = 0.22;
+                    legR.rotation.x = -0.22;
+                    armR.rotation.x = -1.38 + Math.sin(t * 6.0 + phase) * 0.08;
+                    armL.rotation.x = -1.15;
+                    armL.rotation.z = -0.22;
+                    armR.rotation.z = 0.08;
+                    bodyPivot.position.y = Math.abs(Math.sin(t * 5.0 + phase)) * 0.012;
+                } else if (pose === 'carry') {
+                    const w = Math.sin(t * 12.0 + phase);
+                    legL.rotation.x = w * 0.72;
+                    legR.rotation.x = -w * 0.72;
+                    armL.rotation.x = -1.15;
+                    armR.rotation.x = -1.15;
+                    armL.rotation.z = -0.14;
+                    armR.rotation.z = 0.14;
+                    bodyPivot.rotation.x = 0.18;
+                    bodyPivot.position.y = Math.abs(w) * 0.022;
+                } else if (pose === 'hammer') {
+                    const swing = Math.sin(t * 14.0 + phase);
+                    legL.rotation.x = 0.16;
+                    legR.rotation.x = -0.16;
+                    armR.rotation.x = -1.55 + swing * 0.85;
+                    armR.rotation.z = -0.1;
+                    armL.rotation.x = -0.75 + Math.cos(t * 7.0 + phase) * 0.2;
+                    armL.rotation.z = 0.15;
+                    bodyPivot.rotation.x = 0.14 + Math.max(0, swing) * 0.12;
+                } else {
+                    legL.rotation.x = 0;
+                    legR.rotation.x = 0;
+                    armL.rotation.x = 0;
+                    armR.rotation.x = 0;
+                }
+            },
+
+            updateLivingIsland(dt) {
+                const isSiege = State.scenario === '1642';
+
+                for (let i = 0; i < this.people.length; i++) {
+                    const p = this.people[i];
+                    if (isSiege) {
+                        const dist = Math.hypot(p.shelter.x - p.pos.x, p.shelter.z - p.pos.z);
+                        if (dist > 0.15) {
+                            const dx = (p.shelter.x - p.pos.x) / dist;
+                            const dz = (p.shelter.z - p.pos.z) / dist;
+                            p.pos.x += dx * (p.speed * 1.9) * dt;
+                            p.pos.z += dz * (p.speed * 1.9) * dt;
+                            p.pos.y = TerrainEngine.getHeight(p.pos.x, p.pos.z);
+                            p.rig.root.rotation.y = Math.atan2(dx, dz);
+                            this.updatePersonPose(p.rig, 'walk', this.elapsed * 1.6, p.phase);
+                        } else {
+                            this.updatePersonPose(p.rig, 'idle', this.elapsed, p.phase);
+                        }
+                        continue;
+                    }
+
+                    const step = p.routine[p.stepIdx];
+                    if (step.type === 'walk') {
+                        const dx = step.x - p.pos.x;
+                        const dz = step.z - p.pos.z;
+                        const dist = Math.hypot(dx, dz);
+                        if (dist < 0.08) {
+                            p.stepIdx = (p.stepIdx + 1) % p.routine.length;
+                            p.stepTimer = 0;
+                        } else {
+                            p.pos.x += (dx / dist) * p.speed * dt;
+                            p.pos.z += (dz / dist) * p.speed * dt;
+                            p.pos.y = Math.max(TerrainEngine.WATER_Y + 0.02, TerrainEngine.getHeight(p.pos.x, p.pos.z));
+                            p.rig.root.rotation.y = Math.atan2(dx, dz);
+                            this.updatePersonPose(p.rig, 'walk', this.elapsed, p.phase);
+                        }
+                    } else {
+                        if (step.lookAt) {
+                            p.rig.root.rotation.y = Math.atan2(step.lookAt[0] - p.pos.x, step.lookAt[1] - p.pos.z);
+                        }
+                        if (step.giveBasket) p.rig.carryBasket.visible = true;
+                        if (step.dropBasket) p.rig.carryBasket.visible = false;
+
+                        this.updatePersonPose(p.rig, step.type, this.elapsed, p.phase);
+
+                        if (step.type === 'smoke') {
+                            p.smokeCd -= dt;
+                            if (p.smokeCd <= 0) {
+                                p.smokeCd = 2.1 + Math.random() * 0.9;
+                                this.spawnSmoke(p.pos.x, p.pos.y + 0.34, p.pos.z, 0xf8fafc, 0.055);
+                            }
+                        }
+
+                        p.stepTimer += dt;
+                        if (p.stepTimer >= step.duration) {
+                            p.stepTimer = 0;
+                            p.stepIdx = (p.stepIdx + 1) % p.routine.length;
+                        }
+                    }
+                }
+
+                if (!this.beachCycle || !this.beachBoat) return;
+                const bc = this.beachCycle;
+                const boat = this.beachBoat;
+                const fA = bc.fisherA;
+                const fB = bc.fisherB;
+
+                if (isSiege) {
+                    boat.position.set(bc.shoreDry.x, Math.max(TerrainEngine.WATER_Y, bc.shoreDry.y), bc.shoreDry.z);
+                    fA.root.position.set(3.5, TerrainEngine.getHeight(3.5, -1.2), -1.2);
+                    fB.root.position.set(3.8, TerrainEngine.getHeight(3.8, -1.1), -1.1);
+                    this.updatePersonPose(fA, 'idle', this.elapsed, 0);
+                    this.updatePersonPose(fB, 'idle', this.elapsed, 1);
+                    return;
+                }
+
+                bc.timer += dt;
+                const setOnGround = (rig, x, z) => {
+                    rig.root.position.set(x, Math.max(TerrainEngine.WATER_Y, TerrainEngine.getHeight(x, z)), z);
+                };
+
+                if (bc.phase === 'pulling_up') {
+                    const t = Math.min(1, bc.timer / 6.0);
+                    const bx = THREE.MathUtils.lerp(bc.shoreWater.x, bc.shoreDry.x, t);
+                    const bz = THREE.MathUtils.lerp(bc.shoreWater.z, bc.shoreDry.z, t);
+                    boat.position.set(bx, Math.max(TerrainEngine.WATER_Y, TerrainEngine.getHeight(bx, bz)), bz);
+                    boat.rotation.y = 0;
+
+                    setOnGround(fA, bx - 0.16, bz - 0.42);
+                    setOnGround(fB, bx + 0.16, bz - 0.42);
+                    fA.root.rotation.y = 0;
+                    fB.root.rotation.y = 0;
+                    fA.carryBasket.visible = false;
+                    fB.carryBasket.visible = false;
+                    this.updatePersonPose(fA, 'pull', this.elapsed, 0.2);
+                    this.updatePersonPose(fB, 'pull', this.elapsed, 0.8);
+
+                    if (t >= 1) { bc.phase = 'admiring'; bc.timer = 0; }
+                } else if (bc.phase === 'admiring') {
+                    fA.root.rotation.y = Math.PI * 0.4;
+                    fB.root.rotation.y = -Math.PI * 0.4;
+                    this.updatePersonPose(fA, 'chat', this.elapsed, 0.2);
+                    this.updatePersonPose(fB, 'inspect', this.elapsed, 1.5);
+                    if (bc.timer >= 4.0) {
+                        bc.phase = 'deliver_fish';
+                        bc.timer = 0;
+                        fA.carryBasket.visible = true;
+                    }
+                } else if (bc.phase === 'deliver_fish') {
+                    const mx = 1.85, mz = -0.35;
+                    const homeX = bc.shoreDry.x - 0.2, homeZ = bc.shoreDry.z - 0.35;
+                    this.updatePersonPose(fB, 'inspect', this.elapsed, 1.2);
+                    if (bc.timer < 3.5) {
+                        const t = bc.timer / 3.5;
+                        const x = THREE.MathUtils.lerp(homeX, mx, t);
+                        const z = THREE.MathUtils.lerp(homeZ, mz, t);
+                        setOnGround(fA, x, z);
+                        fA.root.rotation.y = Math.atan2(mx - homeX, mz - homeZ);
+                        this.updatePersonPose(fA, 'walk', this.elapsed, 0.2);
+                    } else if (bc.timer < 5.5) {
+                        fA.carryBasket.visible = false;
+                        fA.root.rotation.y = Math.atan2(1.6 - mx, -0.7 - mz);
+                        this.updatePersonPose(fA, 'chat', this.elapsed, 0.2);
+                    } else if (bc.timer < 9.0) {
+                        const t = (bc.timer - 5.5) / 3.5;
+                        const x = THREE.MathUtils.lerp(mx, homeX, t);
+                        const z = THREE.MathUtils.lerp(mz, homeZ, t);
+                        setOnGround(fA, x, z);
+                        fA.root.rotation.y = Math.atan2(homeX - mx, homeZ - mz);
+                        this.updatePersonPose(fA, 'walk', this.elapsed, 0.2);
+                    } else {
+                        bc.phase = 'pushing_out';
+                        bc.timer = 0;
+                    }
+                } else if (bc.phase === 'pushing_out') {
+                    const t = Math.min(1, bc.timer / 4.5);
+                    const bx = THREE.MathUtils.lerp(bc.shoreDry.x, bc.shoreWater.x, t);
+                    const bz = THREE.MathUtils.lerp(bc.shoreDry.z, bc.shoreWater.z, t);
+                    boat.position.set(bx, Math.max(TerrainEngine.WATER_Y, TerrainEngine.getHeight(bx, bz)), bz);
+                    setOnGround(fA, bx - 0.16, bz - 0.42);
+                    setOnGround(fB, bx + 0.16, bz - 0.42);
+                    fA.root.rotation.y = 0;
+                    fB.root.rotation.y = 0;
+                    this.updatePersonPose(fA, 'walk', this.elapsed, 0.1);
+                    this.updatePersonPose(fB, 'walk', this.elapsed, 0.7);
+                    if (t >= 1) { bc.phase = 'rowing_out'; bc.timer = 0; }
+                } else if (bc.phase === 'rowing_out') {
+                    const t = Math.min(1, bc.timer / 8.0);
+                    const bx = THREE.MathUtils.lerp(bc.shoreWater.x, bc.fishSpot.x, t);
+                    const bz = THREE.MathUtils.lerp(bc.shoreWater.z, bc.fishSpot.z, t);
+                    const bob = Math.sin(this.elapsed * 3.0) * 0.025;
+                    boat.position.set(bx, TerrainEngine.WATER_Y + bob, bz);
+                    const heading = Math.atan2(bc.fishSpot.x - bc.shoreWater.x, bc.fishSpot.z - bc.shoreWater.z);
+                    boat.rotation.y = heading;
+
+                    const dx = Math.sin(heading) * 0.16, dz = Math.cos(heading) * 0.16;
+                    fA.root.position.set(bx + dx, TerrainEngine.WATER_Y + 0.06 + bob, bz + dz);
+                    fB.root.position.set(bx - dx, TerrainEngine.WATER_Y + 0.06 + bob, bz - dz);
+                    fA.root.rotation.y = heading;
+                    fB.root.rotation.y = heading;
+                    this.updatePersonPose(fA, 'row', this.elapsed, 0);
+                    this.updatePersonPose(fB, 'row', this.elapsed, 0.3);
+
+                    if (t >= 1) { bc.phase = 'fishing'; bc.timer = 0; }
+                } else if (bc.phase === 'fishing') {
+                    const bob = Math.sin(this.elapsed * 2.5) * 0.025;
+                    boat.position.y = TerrainEngine.WATER_Y + bob;
+                    fA.root.position.y = TerrainEngine.WATER_Y + 0.06 + bob;
+                    fB.root.position.y = TerrainEngine.WATER_Y + 0.06 + bob;
+                    this.updatePersonPose(fA, 'inspect', this.elapsed, 0.4);
+                    this.updatePersonPose(fB, 'chat', this.elapsed, 1.1);
+                    if (Math.random() < dt * 0.6) {
+                        this.spawnWake(boat.position.x + (Math.random() - 0.5) * 0.4, boat.position.z + (Math.random() - 0.5) * 0.4);
+                    }
+                    if (bc.timer >= 6.0) { bc.phase = 'rowing_back'; bc.timer = 0; }
+                } else if (bc.phase === 'rowing_back') {
+                    const t = Math.min(1, bc.timer / 8.0);
+                    const bx = THREE.MathUtils.lerp(bc.fishSpot.x, bc.shoreWater.x, t);
+                    const bz = THREE.MathUtils.lerp(bc.fishSpot.z, bc.shoreWater.z, t);
+                    const bob = Math.sin(this.elapsed * 3.0) * 0.025;
+                    boat.position.set(bx, TerrainEngine.WATER_Y + bob, bz);
+                    const heading = Math.atan2(bc.shoreWater.x - bc.fishSpot.x, bc.shoreWater.z - bc.fishSpot.z);
+                    boat.rotation.y = heading;
+
+                    const dx = Math.sin(heading) * 0.16, dz = Math.cos(heading) * 0.16;
+                    fA.root.position.set(bx + dx, TerrainEngine.WATER_Y + 0.06 + bob, bz + dz);
+                    fB.root.position.set(bx - dx, TerrainEngine.WATER_Y + 0.06 + bob, bz - dz);
+                    fA.root.rotation.y = heading;
+                    fB.root.rotation.y = heading;
+                    this.updatePersonPose(fA, 'row', this.elapsed, 0);
+                    this.updatePersonPose(fB, 'row', this.elapsed, 0.3);
+
+                    if (t >= 1) { bc.phase = 'pulling_up'; bc.timer = 0; }
+                }
+            },
+
+            buildStrategyOverlays() {
+                // 1626：海港火力封鎖扇區 + 八尺門水道天然護城河線
+                const g1626 = new THREE.Group();
+                const arcShape = new THREE.Shape();
+                arcShape.moveTo(0, 0);
+                arcShape.absarc(0, 0, 8.2, Math.PI * 0.62, Math.PI * 1.28, false);
+                arcShape.closePath();
+                const arcGeo = new THREE.ShapeGeometry(arcShape, 28);
+                arcGeo.rotateX(-Math.PI / 2);
+                const arcMesh = new THREE.Mesh(arcGeo, new THREE.MeshBasicMaterial({
+                    color: '#f97316',
+                    transparent: true,
+                    opacity: 0.36,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                }));
+                arcMesh.renderOrder = 5;
+                arcMesh.position.set(-4.8, 0.14, -0.2);
+                g1626.add(arcMesh);
+
+                const arcOutlinePts = arcShape.getPoints(32).map(p => new THREE.Vector3(p.x, 0.16, -p.y));
+                arcOutlinePts.push(arcOutlinePts[0].clone());
+                const arcOutline = new THREE.Line(
+                    new THREE.BufferGeometry().setFromPoints(arcOutlinePts),
+                    new THREE.LineBasicMaterial({ color: '#ea580c', transparent: true, opacity: 0.85 })
+                );
+                arcOutline.renderOrder = 6;
+                arcOutline.position.set(-4.8, 0, -0.2);
+                g1626.add(arcOutline);
+
+                // 八尺門水道斜向天然護城河線（西南 -> 東北）
+                const chPts = [
+                    new THREE.Vector3(-4.5, 0.15, 4.9),
+                    new THREE.Vector3(0.5, 0.15, 2.8),
+                    new THREE.Vector3(5.5, 0.15, 0.7),
+                    new THREE.Vector3(10.5, 0.15, -1.3)
+                ];
+                const chCurve = new THREE.CatmullRomCurve3(chPts);
+                const chGeo = new THREE.BufferGeometry().setFromPoints(chCurve.getPoints(36));
+                const chLine = new THREE.Line(chGeo, new THREE.LineDashedMaterial({
+                    color: '#38bdf8',
+                    dashSize: 0.55,
+                    gapSize: 0.32
+                }));
+                chLine.computeLineDistances();
+                g1626.add(chLine);
+                this.scene.add(g1626);
+                this.strategyGroups['1626'] = g1626;
+
+                // 1642：北側制高點圓堡俯射聖薩爾瓦多城的紅色彈道弧線
+                const g1642 = new THREE.Group();
+                const bombardCurve = new THREE.QuadraticBezierCurve3(
+                    new THREE.Vector3(1.2, 5.05, -6.8),
+                    new THREE.Vector3(-1.8, 7.8, -3.5),
+                    new THREE.Vector3(-4.8, 1.45, -0.2)
+                );
+                const bGeo = new THREE.BufferGeometry().setFromPoints(bombardCurve.getPoints(36));
+                const bLine = new THREE.Line(bGeo, new THREE.LineDashedMaterial({
+                    color: '#ef4444',
+                    dashSize: 0.45,
+                    gapSize: 0.25
+                }));
+                bLine.computeLineDistances();
+                g1642.add(bLine);
+                this.scene.add(g1642);
+                this.strategyGroups['1642'] = g1642;
+
+                // village：島嶼聚落金色連線 (城堡 -> 教堂前海岸步道 -> 魚菜市集前 -> 大雞籠社)
+                const gVillage = new THREE.Group();
+                const linkPts = [
+                    [-3.6, 0.1], [-0.6, 0.45], [1.6, 0.15], [4.1, -1.0]
+                ].map(([x, z]) => new THREE.Vector3(x, TerrainEngine.getHeight(x, z) + 0.24, z));
+                const vCurve = new THREE.CatmullRomCurve3(linkPts);
+                const vGeo = new THREE.BufferGeometry().setFromPoints(vCurve.getPoints(42));
+                const vLine = new THREE.Line(vGeo, new THREE.LineBasicMaterial({ color: '#eab308' }));
+                gVillage.add(vLine);
+                this.scene.add(gVillage);
+                this.strategyGroups['village'] = gVillage;
+            },
+
+            buildSelectionRing() {
+                const ringGeo = new THREE.RingGeometry(0.85, 1.0, 32);
+                ringGeo.rotateX(-Math.PI / 2);
+                this.selectionRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
+                    color: '#f59e0b',
+                    transparent: true,
+                    opacity: 0.85,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                }));
+                this.selectionRing.visible = false;
+                this.scene.add(this.selectionRing);
+            },
+
+            highlightLandmark(key) {
+                const map = {
+                    fort: [-4.8, -0.2, 1.55],
+                    redoubt: [1.2, -6.8, 0.62],
+                    waterway: [1.5, 2.4, 0.85],
+                    church: [-0.6, -0.4, 0.78],
+                    village: [4.2, -1.6, 1.35],
+                    market: [1.6, -0.6, 1.05],
+                    fishing: [-9.2, 1.5, 1.55]
+                };
+                if (!key || !map[key]) {
+                    this.selectionRing.visible = false;
+                    return;
+                }
+                const [x, z, r] = map[key];
+                const y = Math.max(TerrainEngine.WATER_Y + 0.08, TerrainEngine.getHeight(x, z) + 0.06);
+                this.selectionRing.position.set(x, y, z);
+                this.selectionRing.scale.setScalar(r);
+                this.selectionRing.visible = true;
+            },
+
+            updateScenarioVisuals() {
+                const isSiege = State.scenario === '1642';
+                const batteryReady = isSiege && State.dutchBatteryStage === 'ready';
+                Object.keys(this.strategyGroups).forEach(k => {
+                    if (k === '1642') {
+                        this.strategyGroups[k].visible = State.showStrategy && batteryReady;
+                    } else {
+                        this.strategyGroups[k].visible = State.showStrategy && (k === State.scenario);
+                    }
+                });
+                this.dutchShips.forEach(ds => { ds.visible = isSiege; });
+                if (this.redoubtFlags) {
+                    const showDutchFlag = isSiege && (State.dutchBatteryStage === 'ready' || (State.dutchBatteryStage === 'building' && this.dutchBuildTimer > 2.4));
+                    this.redoubtFlags.spain.visible = !showDutchFlag;
+                    this.redoubtFlags.dutch.visible = showDutchFlag;
+                }
+                if (!isSiege && State.dutchBatteryStage !== 'idle') {
+                    this.resetDutchBattery();
+                }
+            },
+
+            resetDutchBattery() {
+                State.dutchBatteryStage = 'idle';
+                this.dutchBuildTimer = 0;
+                if (this.dutchBatteryGroup) {
+                    this.dutchBatteryGroup.visible = false;
+                    this.dutchBatteryGroup.scale.set(1, 0.05, 1);
+                }
+                this.dutchBuilders.forEach(b => {
+                    b.rig.root.visible = false;
+                    b.rig.root.position.set(b.start.x, Math.max(TerrainEngine.WATER_Y + 0.05, TerrainEngine.getHeight(b.start.x, b.start.z)), b.start.z);
+                    if (b.rig.hammerMesh) b.rig.hammerMesh.visible = false;
+                    if (b.rig.timberMesh) b.rig.timberMesh.visible = false;
+                });
+            },
+
+            triggerDutchBatteryBuild() {
+                this.resetDutchBattery();
+                State.dutchBatteryStage = 'climbing';
+                this.dutchBuildTimer = 0;
+                this.dutchHammerCd = 0.2;
+                this.redoubtCooldown = 1.6;
+                this.dutchBuilders.forEach(b => {
+                    b.rig.root.visible = true;
+                    if (b.rig.timberMesh) b.rig.timberMesh.visible = true;
+                    if (b.rig.hammerMesh) b.rig.hammerMesh.visible = false;
+                });
+                this.updateScenarioVisuals();
+                Main.updateHUD();
+                Main.showEncounterBanner('🏃', '小紅髮荷蘭工兵正在爬上山頭！', '8 名紅髮工兵扛著木料與沙包攀登北側山脊，準備修築高地砲台…', 'amber');
+                this.flyTo([5.6, 11.4, -14.8], [1.2, 4.4, -6.8]);
+            },
+
+            updateDutchBattery(dt) {
+                if (State.scenario !== '1642' || State.dutchBatteryStage === 'idle') return;
+                this.dutchBuildTimer += dt;
+
+                if (State.dutchBatteryStage === 'climbing') {
+                    let arrivedCount = 0;
+                    this.dutchBuilders.forEach(b => {
+                        const localT = Math.max(0, this.dutchBuildTimer - b.delay);
+                        const progress = Math.min(1, localT / 4.2);
+                        const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                        const x = THREE.MathUtils.lerp(b.start.x, b.target.x, ease);
+                        const z = THREE.MathUtils.lerp(b.start.z, b.target.z, ease);
+                        const y = Math.max(TerrainEngine.WATER_Y + 0.05, TerrainEngine.getHeight(x, z));
+                        b.rig.root.position.set(x, y, z);
+                        b.rig.root.rotation.y = Math.atan2(b.target.x - b.start.x, b.target.z - b.start.z);
+                        this.updatePersonPose(b.rig, progress < 1 ? 'carry' : 'idle', this.elapsed, b.phase);
+                        if (progress >= 1) arrivedCount++;
+                    });
+                    if (arrivedCount === this.dutchBuilders.length) {
+                        State.dutchBatteryStage = 'building';
+                        this.dutchBuildTimer = 0;
+                        if (this.dutchBatteryGroup) {
+                            this.dutchBatteryGroup.visible = true;
+                            this.dutchBatteryGroup.scale.set(1, 0.05, 1);
+                        }
+                        this.dutchBuilders.forEach(b => {
+                            if (b.rig.timberMesh) b.rig.timberMesh.visible = false;
+                            if (b.rig.hammerMesh) b.rig.hammerMesh.visible = true;
+                        });
+                        Main.updateHUD();
+                        Main.showEncounterBanner('🔨', '紅髮荷蘭工兵正在山頂趕工蓋砲台！', '堆疊沙包胸牆、架設兩門重型攻城砲並升起荷蘭國旗…', 'amber');
+                    }
+                } else if (State.dutchBatteryStage === 'building') {
+                    const buildDur = 5.0;
+                    const p = Math.min(1, this.dutchBuildTimer / buildDur);
+                    if (this.dutchBatteryGroup) {
+                        this.dutchBatteryGroup.scale.set(1, 0.05 + p * 0.95, 1);
+                    }
+                    // 建到一半時升起荷蘭國旗
+                    if (p > 0.48 && this.redoubtFlags && !this.redoubtFlags.dutch.visible) {
+                        this.redoubtFlags.spain.visible = false;
+                        this.redoubtFlags.dutch.visible = true;
+                    }
+                    this.dutchBuilders.forEach(b => {
+                        b.rig.root.rotation.y = Math.atan2(1.2 - b.rig.root.position.x, -6.8 - b.rig.root.position.z);
+                        this.updatePersonPose(b.rig, 'hammer', this.elapsed, b.phase);
+                    });
+                    this.dutchHammerCd -= dt;
+                    if (this.dutchHammerCd <= 0) {
+                        this.dutchHammerCd = 0.42;
+                        AudioSynth.playHammer();
+                        this.spawnSmoke(1.2 + (Math.random() - 0.5) * 1.1, TerrainEngine.getHeight(1.2, -6.8) + 0.25, -6.5 + (Math.random() - 0.5) * 0.9, 0xd6c3a5, 0.12);
+                    }
+                    if (p >= 1) {
+                        State.dutchBatteryStage = 'ready';
+                        this.dutchBuildTimer = 0;
+                        this.redoubtCooldown = 0.8;
+                        this.dutchBuilders.forEach(b => {
+                            if (b.rig.hammerMesh) b.rig.hammerMesh.visible = false;
+                            b.rig.root.rotation.y = Math.atan2(-4.8 - b.rig.root.position.x, -0.2 - b.rig.root.position.z);
+                        });
+                        this.updateScenarioVisuals();
+                        Main.updateHUD();
+                        Main.showEncounterBanner('💥', '山上荷蘭砲台完工！開始砲擊聖薩爾瓦多城！', '制高點重砲居高臨下傾瀉火力，西班牙守軍陷入苦戰！', 'red');
+                        this.flyTo([5.5, 13.5, -15.5], [-4.2, 1.0, -0.4]);
+                    }
+                } else if (State.dutchBatteryStage === 'ready') {
+                    this.dutchBuilders.forEach(b => {
+                        b.rig.root.rotation.y = Math.atan2(-4.8 - b.rig.root.position.x, -0.2 - b.rig.root.position.z);
+                        this.updatePersonPose(b.rig, 'aim', this.elapsed, b.phase);
+                    });
+                }
+            },
+
+            // 隨機海上遭遇系統（日本海賊、黑旗海盜、荷蘭偵察艦、大明商船、葡萄牙商船）
+            spawnRandomEncounter() {
+                if (State.scenario === '1642') return;
+                if (this.encounter) this.clearEncounter();
+
+                const pool = [
+                    { id: 'wokou', name: '日本海賊船（倭寇）', flagType: 'pirate_jp', isHostile: true, desc: '懸掛海賊旗的日本倭寇快船逼近雞籠港外海！' },
+                    { id: 'pirate', name: '黑旗海盜船', flagType: 'pirate_black', isHostile: true, desc: '無國籍黑旗海盜船逼近港灣，企圖劫掠漁船！' },
+                    { id: 'dutch_scout', name: '荷蘭 VOC 偵察艦', flagType: 'dutch', isHostile: true, desc: '荷蘭武裝偵察艦試探聖薩爾瓦多城防禦火力！' },
+                    { id: 'ming_junk', name: '大明商船（福船）', flagType: 'ming', isHostile: false, desc: '載運瓷器與絲綢的大明商船駛經雞籠外海。' },
+                    { id: 'portugal', name: '葡萄牙貿易帆船', flagType: 'portugal', isHostile: false, desc: '來自澳門的葡萄牙商船請求和平通過港灣。' }
+                ];
+                const pick = pool[Math.floor(Math.random() * pool.length)];
+                const mesh = this.createShipMesh(pick.flagType);
+                // 沿真實基隆港主航道（北北西外海 -> 聖薩爾瓦多城港門 -> 基隆內港）航行
+                const startPos = new THREE.Vector3(-12.2 + (Math.random() - 0.5) * 2.2, TerrainEngine.WATER_Y, -18.5);
+                const holdPos = new THREE.Vector3(-9.8 + (Math.random() - 0.5) * 1.2, TerrainEngine.WATER_Y, -0.8 + (Math.random() - 0.5) * 2.4);
+                const exitPos = pick.isHostile
+                    ? new THREE.Vector3(-13.2, TerrainEngine.WATER_Y, -19.2)
+                    : new THREE.Vector3(-8.8, TerrainEngine.WATER_Y, 18.8);
+
+                mesh.position.copy(startPos);
+                this.scene.add(mesh);
+
+                this.encounter = {
+                    info: pick,
+                    mesh,
+                    phase: 'approaching', // 'approaching' | 'inspecting' | 'combat' | 'passing' | 'fleeing'
+                    timer: 0,
+                    hits: 0,
+                    fireCd: 0.6,
+                    holdPos,
+                    exitPos
+                };
+
+                Main.showEncounterBanner('🔭', `瞭望哨發現：${pick.name} 靠近港灣！`, pick.desc + ' 守軍正在辨識身分…', 'sky');
+            },
+
+            clearEncounter() {
+                if (!this.encounter) return;
+                const ship = this.encounter.mesh;
+                this.scene.remove(ship);
+                // 清理該船隻註冊的帆布與旗幟動畫參考
+                const removedSet = new Set();
+                ship.traverse(o => {
+                    if (o.isMesh) {
+                        removedSet.add(o);
+                        const cIdx = this.clickableMeshes.indexOf(o);
+                        if (cIdx !== -1) this.clickableMeshes.splice(cIdx, 1);
+                    }
+                });
+                this.animatedSails = this.animatedSails.filter(s => !removedSet.has(s.mesh));
+                this.animatedFlags = this.animatedFlags.filter(f => !removedSet.has(f.mesh));
+                this.encounter = null;
+                this.encounterCooldown = 12 + Math.random() * 6;
+            },
+
+            updateEncounter(dt) {
+                if (State.scenario === '1642') {
+                    if (this.encounter) this.clearEncounter();
+                    return;
+                }
+
+                if (!this.encounter) {
+                    this.encounterCooldown -= dt;
+                    if (this.encounterCooldown <= 0) {
+                        this.spawnRandomEncounter();
+                    }
+                    return;
+                }
+
+                const enc = this.encounter;
+                const ship = enc.mesh;
+                enc.timer += dt;
+
+                const moveToward = (target, speed) => {
+                    const dx = target.x - ship.position.x;
+                    const dz = target.z - ship.position.z;
+                    const dist = Math.hypot(dx, dz);
+                    if (dist > 0.25) {
+                        ship.position.x += (dx / dist) * speed * dt;
+                        ship.position.z += (dz / dist) * speed * dt;
+                        ship.rotation.y = Math.atan2(dx, dz);
+                    }
+                    ship.position.y = TerrainEngine.WATER_Y + Math.sin(this.elapsed * 2.5) * 0.035;
+                    ship.rotation.z = Math.sin(this.elapsed * 2.2) * 0.045;
+                    if (Math.random() < dt * 1.8) this.spawnWake(ship.position.x, ship.position.z);
+                    return dist;
+                };
+
+                if (enc.phase === 'approaching') {
+                    const dist = moveToward(enc.holdPos, 2.3);
+                    if (dist <= 0.45) {
+                        enc.phase = 'inspecting';
+                        enc.timer = 0;
+                    }
+                } else if (enc.phase === 'inspecting') {
+                    ship.position.y = TerrainEngine.WATER_Y + Math.sin(this.elapsed * 2.5) * 0.035;
+                    ship.rotation.y = Math.atan2(-4.8 - ship.position.x, -0.2 - ship.position.z);
+                    if (enc.timer >= 1.8) {
+                        enc.timer = 0;
+                        if (enc.info.isHostile) {
+                            enc.phase = 'combat';
+                            enc.fireCd = 0.25;
+                            Main.showEncounterBanner('🚨', `判定為賊（${enc.info.name}）！聖薩爾瓦多城發動砲擊！`, '城頭大砲與火繩槍守軍齊射驅逐敵船！', 'red');
+                        } else {
+                            enc.phase = 'passing';
+                            Main.showEncounterBanner('🕊️', `判定為友善船艦（${enc.info.name}），和平放行`, '守軍解除警戒，商船安全駛入基隆港航道。', 'emerald');
+                        }
+                    }
+                } else if (enc.phase === 'combat') {
+                    // 敵船在港外閃避盤旋，聖薩爾瓦多城持續發動砲擊
+                    ship.position.y = TerrainEngine.WATER_Y + Math.sin(this.elapsed * 3.0) * 0.04;
+                    ship.position.z += Math.sin(this.elapsed * 1.4) * 0.55 * dt;
+                    ship.rotation.y = Math.atan2(-4.8 - ship.position.x, -0.2 - ship.position.z);
+                    enc.fireCd -= dt;
+                    if (enc.fireCd <= 0) {
+                        enc.fireCd = 1.65;
+                        const bastionIdx = enc.hits % 2;
+                        const st = new THREE.Vector3(-5.75, 1.68, -0.2 + (bastionIdx === 0 ? -0.95 : 0.95));
+                        const ed = ship.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.5, 0.22, (Math.random() - 0.5) * 0.5));
+                        this.spawnSmoke(st.x, st.y, st.z, 0xf8fafc, 0.16);
+                        AudioSynth.playCannon();
+                        enc.hits++;
+                        this.launchCannonball(st, ed, 2.2, () => {
+                            this.spawnSmoke(ed.x, ed.y + 0.18, ed.z, 0x334155, 0.24);
+                            this.spawnWake(ed.x, ed.z);
+                        });
+                    }
+                    if (enc.hits >= 4 && enc.timer >= 6.8) {
+                        enc.phase = 'fleeing';
+                        enc.timer = 0;
+                        Main.showEncounterBanner('💥', `${enc.info.name} 中砲起火，逃離雞籠港！`, '聖薩爾瓦多城成功守衛港灣與居民安全。', 'amber');
+                    }
+                } else if (enc.phase === 'fleeing') {
+                    const dist = moveToward(enc.exitPos, 3.1);
+                    if (Math.random() < dt * 3.2) {
+                        this.spawnSmoke(ship.position.x, ship.position.y + 0.5, ship.position.z, 0x475569, 0.13);
+                    }
+                    if (dist <= 0.6 || enc.timer > 8) {
+                        this.clearEncounter();
+                        Main.hideEncounterBanner();
+                    }
+                } else if (enc.phase === 'passing') {
+                    const dist = moveToward(enc.exitPos, 2.4);
+                    if (dist <= 0.8 || enc.timer > 10) {
+                        this.clearEncounter();
+                        Main.hideEncounterBanner();
+                    }
+                }
+            },
+
+            flyTo(posArr, targetArr) {
+                this.camTransition = {
+                    t: 0,
+                    duration: 0.9,
+                    startPos: this.camera.position.clone(),
+                    endPos: new THREE.Vector3(...posArr),
+                    startTarget: this.controls.target.clone(),
+                    endTarget: new THREE.Vector3(...targetArr)
+                };
+            },
+
+            spawnSmoke(x, y, z, colorHex = 0xe2e8f0, radius = 0.11) {
+                const m = new THREE.Mesh(
+                    new THREE.SphereGeometry(radius, 6, 6),
+                    new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.78 })
+                );
+                m.position.set(x, y, z);
+                this.scene.add(m);
+                this.particles.push({ mesh: m, life: 0, maxLife: 1.5, vy: 0.42 + Math.random() * 0.25 });
+            },
+
+            spawnWake(x, z) {
+                const g = new THREE.RingGeometry(0.06, 0.11, 14);
+                g.rotateX(-Math.PI / 2);
+                const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
+                    color: '#e0f2fe',
+                    transparent: true,
+                    opacity: 0.65,
+                    depthWrite: false
+                }));
+                m.position.set(x, TerrainEngine.WATER_Y + 0.03, z);
+                this.scene.add(m);
+                this.wakes.push({ mesh: m, life: 0, maxLife: 1.8 });
+            },
+
+            launchCannonball(start, end, arcH, onHit) {
+                const ball = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.065, 6, 6),
+                    new THREE.MeshBasicMaterial({ color: '#1e293b' })
+                );
+                ball.position.copy(start);
+                this.scene.add(ball);
+                this.projectiles.push({ mesh: ball, start, end, arcH, t: 0, dur: 1.35, onHit });
+            },
+
+            update(dt) {
+                this.elapsed += dt;
+
+                // 1. 更新水體著色器時間
+                if (this.waterUniforms) {
+                    this.waterUniforms.uTime.value = this.elapsed;
+                }
+
+                // 1b. 布料帆面鼓風呼吸與旗幟波浪飄揚
+                for (let i = 0; i < this.animatedSails.length; i++) {
+                    const s = this.animatedSails[i];
+                    const pos = s.mesh.geometry.attributes.position;
+                    const base = s.basePos;
+                    const breath = 1.0 + Math.sin(this.elapsed * 2.2 + s.phase) * 0.12;
+                    for (let v = 0; v < pos.count; v++) {
+                        pos.setZ(v, base[v * 3 + 2] * breath);
+                    }
+                    pos.needsUpdate = true;
+                }
+                for (let i = 0; i < this.animatedFlags.length; i++) {
+                    const f = this.animatedFlags[i];
+                    const pos = f.mesh.geometry.attributes.position;
+                    const base = f.basePos;
+                    for (let v = 0; v < pos.count; v++) {
+                        const bx = base[v * 3];
+                        pos.setZ(v, Math.sin(bx * 12.0 - this.elapsed * 6.0 + f.phase) * bx * 0.22);
+                    }
+                    pos.needsUpdate = true;
+                }
+
+                // 2. 常駐西班牙巡航帆船（在基隆港外海主航道巡邏）
+                if (this.patrolShip) {
+                    const a = this.elapsed * 0.16;
+                    const px = -11.4 + Math.cos(a) * 1.5;
+                    const pz = -10.8 + Math.sin(a) * 4.2;
+                    const nx = -11.4 + Math.cos(a + 0.05) * 1.5;
+                    const nz = -10.8 + Math.sin(a + 0.05) * 4.2;
+                    this.patrolShip.position.set(px, TerrainEngine.WATER_Y + Math.sin(this.elapsed * 2.1) * 0.03, pz);
+                    this.patrolShip.rotation.y = Math.atan2(nx - px, nz - pz);
+                    this.patrolShip.rotation.z = Math.sin(this.elapsed * 1.9) * 0.04;
+                    if (Math.random() < dt * 1.4) this.spawnWake(px, pz);
+                }
+
+                // 2b. 居民漁船出海捕魚與戰時避險
+                const isSiege = State.scenario === '1642';
+                for (let i = 0; i < this.fishingBoats.length; i++) {
+                    const fb = this.fishingBoats[i];
+                    const pos = fb.mesh.position;
+                    let target = fb.fish;
+                    let spd = fb.speed;
+
+                    if (isSiege) {
+                        target = fb.safe;
+                        spd = fb.speed * 1.85;
+                    } else if (fb.state === 'going') {
+                        target = fb.fish;
+                    } else if (fb.state === 'returning') {
+                        target = fb.home;
+                    }
+
+                    if (!isSiege && fb.state === 'fishing') {
+                        fb.timer += dt;
+                        if (Math.random() < dt * 0.45) {
+                            this.spawnWake(pos.x + (Math.random() - 0.5) * 0.45, pos.z + (Math.random() - 0.5) * 0.45);
+                        }
+                        if (fb.timer > 6.5) {
+                            fb.timer = 0;
+                            fb.state = 'returning';
+                        }
+                    } else {
+                        const dx = target.x - pos.x;
+                        const dz = target.z - pos.z;
+                        const dist = Math.hypot(dx, dz);
+                        if (dist > 0.25) {
+                            pos.x += (dx / dist) * spd * dt;
+                            pos.z += (dz / dist) * spd * dt;
+                            fb.mesh.rotation.y = Math.atan2(dx, dz);
+                        } else if (!isSiege) {
+                            if (fb.state === 'going') { fb.state = 'fishing'; fb.timer = 0; }
+                            else if (fb.state === 'returning') { fb.state = 'going'; fb.timer = 0; }
+                        }
+                    }
+                    pos.y = TerrainEngine.WATER_Y + Math.sin(this.elapsed * 2.6 + fb.phase) * 0.025;
+                }
+
+                // 2c. 島上居住火柴人、西班牙人抽菸買菜、沙灘拉船出海捕魚
+                this.updateLivingIsland(dt);
+
+                // 2d. 山上荷蘭砲台（小紅髮工兵爬山 -> 蓋砲台 -> 完工）與隨機海上遭遇系統
+                this.updateDutchBattery(dt);
+                this.updateEncounter(dt);
+
+                // 3. 1642 高地攻城戰：荷蘭戰艦逼近外海航道 + 高地俯射 + 主堡反擊
+                this.dutchShips.forEach((ds, idx) => {
+                    if (!ds.visible) return;
+                    const ang = this.elapsed * 0.22 + idx * 2.6;
+                    const sx = -11.4 + Math.sin(ang) * 1.3 + idx * 0.8;
+                    const sz = -11.2 + Math.cos(ang * 0.8) * 3.2 + idx * 3.0;
+                    ds.position.set(sx, TerrainEngine.WATER_Y + Math.sin(this.elapsed * 2.4 + idx) * 0.03, sz);
+                    ds.rotation.y = Math.atan2(-4.8 - sx, -0.2 - sz);
+                });
+
+                // 守備兵巡邏（有手有腳擺動）或戰時舉槍瞄準敵船／高地
+                const isUnderAttack = (isSiege && State.dutchBatteryStage !== 'idle') || (this.encounter && this.encounter.phase === 'combat');
+                this.soldiers.forEach(s => {
+                    if (isUnderAttack) {
+                        s.mesh.position.x = s.baseX;
+                        s.mesh.position.z = s.baseZ;
+                        s.mesh.position.y = s.baseY;
+                        // 朝向敵船或北側高地舉槍瞄準
+                        if (this.encounter && this.encounter.phase === 'combat') {
+                            const ex = this.encounter.mesh.position.x - (-4.8 + s.baseX);
+                            const ez = this.encounter.mesh.position.z - (-0.2 + s.baseZ);
+                            s.mesh.rotation.y = Math.atan2(ex, ez);
+                        } else {
+                            s.mesh.rotation.y = Math.atan2(1.2 - (-4.8 + s.baseX), -6.8 - (-0.2 + s.baseZ));
+                        }
+                        this.updatePersonPose(s.rig, 'aim', this.elapsed, s.phase);
+                    } else {
+                        s.mesh.position.y = s.baseY;
+                        const vel = Math.cos(this.elapsed * 0.9 + s.phase);
+                        const patrolOffset = Math.sin(this.elapsed * 0.9 + s.phase) * 0.22;
+                        if (s.axis === 'x') {
+                            s.mesh.position.x = s.baseX + patrolOffset;
+                            s.mesh.position.z = s.baseZ;
+                            s.mesh.rotation.y = vel >= 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+                        } else {
+                            s.mesh.position.x = s.baseX;
+                            s.mesh.position.z = s.baseZ + patrolOffset;
+                            s.mesh.rotation.y = vel >= 0 ? 0 : Math.PI;
+                        }
+                        this.updatePersonPose(s.rig, 'walk', this.elapsed * 0.75, s.phase);
+                    }
+                });
+
+                if (isSiege && State.dutchBatteryStage === 'ready') {
+                    // 北側制高點荷蘭砲台完工後，開始俯射聖薩爾瓦多城 (每 3.6 秒)
+                    this.redoubtCooldown -= dt;
+                    if (this.redoubtCooldown <= 0) {
+                        this.redoubtCooldown = 3.6;
+                        const st = new THREE.Vector3(0.85, 4.95, -6.15);
+                        const ed = new THREE.Vector3(-4.8 + (Math.random() - 0.5) * 1.1, 1.35, -0.2 + (Math.random() - 0.5) * 1.1);
+                        this.spawnSmoke(st.x, st.y, st.z, 0xf8fafc, 0.18);
+                        AudioSynth.playCannon();
+                        this.launchCannonball(st, ed, 2.8, () => {
+                            this.spawnSmoke(ed.x, ed.y + 0.1, ed.z, 0x475569, 0.24);
+                        });
+                    }
+
+                    // 主堡還擊外海荷蘭戰艦
+                    for (let i = 0; i < this.cannonCooldowns.length; i++) {
+                        this.cannonCooldowns[i] -= dt;
+                        if (this.cannonCooldowns[i] <= 0) {
+                            this.cannonCooldowns[i] = 4.8 + Math.random() * 1.8;
+                            const targetShip = this.dutchShips[i % this.dutchShips.length];
+                            const st = new THREE.Vector3(-5.75, 1.65, -0.2 + (i === 0 ? -0.9 : 0.9));
+                            const ed = targetShip.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0.1, (Math.random() - 0.5) * 1.4));
+                            this.spawnSmoke(st.x, st.y, st.z, 0xf1f5f9, 0.14);
+                            AudioSynth.playMusket();
+                            this.launchCannonball(st, ed, 2.1, () => {
+                                this.spawnWake(ed.x, ed.z);
+                                this.spawnSmoke(ed.x, 0.2, ed.z, 0xe0f2fe, 0.18);
+                            });
+                        }
+                    }
+                }
+
+                // 4. 更新砲彈拋物線、煙霧與水波圈
+                for (let i = this.projectiles.length - 1; i >= 0; i--) {
+                    const p = this.projectiles[i];
+                    p.t += dt / p.dur;
+                    if (p.t >= 1) {
+                        this.scene.remove(p.mesh);
+                        p.mesh.geometry.dispose();
+                        p.mesh.material.dispose();
+                        if (p.onHit) p.onHit();
+                        this.projectiles.splice(i, 1);
+                    } else {
+                        p.mesh.position.lerpVectors(p.start, p.end, p.t);
+                        p.mesh.position.y += Math.sin(p.t * Math.PI) * p.arcH;
+                    }
+                }
+
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    const pt = this.particles[i];
+                    pt.life += dt;
+                    if (pt.life >= pt.maxLife) {
+                        this.scene.remove(pt.mesh);
+                        pt.mesh.geometry.dispose();
+                        pt.mesh.material.dispose();
+                        this.particles.splice(i, 1);
+                    } else {
+                        const r = pt.life / pt.maxLife;
+                        pt.mesh.position.y += pt.vy * dt;
+                        pt.mesh.scale.setScalar(1 + r * 2.2);
+                        pt.mesh.material.opacity = (1 - r) * 0.72;
+                    }
+                }
+
+                for (let i = this.wakes.length - 1; i >= 0; i--) {
+                    const wk = this.wakes[i];
+                    wk.life += dt;
+                    if (wk.life >= wk.maxLife) {
+                        this.scene.remove(wk.mesh);
+                        wk.mesh.geometry.dispose();
+                        wk.mesh.material.dispose();
+                        this.wakes.splice(i, 1);
+                    } else {
+                        const r = wk.life / wk.maxLife;
+                        wk.mesh.scale.setScalar(1 + r * 3.8);
+                        wk.mesh.material.opacity = (1 - r) * 0.6;
+                    }
+                }
+
+                // 5. 平滑鏡頭轉場
+                if (this.camTransition) {
+                    const ct = this.camTransition;
+                    ct.t += dt / ct.duration;
+                    const ease = ct.t >= 1 ? 1 : 1 - Math.pow(1 - ct.t, 3);
+                    this.camera.position.lerpVectors(ct.startPos, ct.endPos, ease);
+                    this.controls.target.lerpVectors(ct.startTarget, ct.endTarget, ease);
+                    if (ct.t >= 1) this.camTransition = null;
+                }
+
+                // 選取光環微幅脈動
+                if (this.selectionRing && this.selectionRing.visible) {
+                    this.selectionRing.material.opacity = 0.55 + Math.sin(this.elapsed * 4.0) * 0.25;
+                }
+
+                this.controls.update();
+                this.renderer.render(this.scene, this.camera);
+            },
+
+            resize() {
+                this.camera.aspect = window.innerWidth / window.innerHeight;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        };
+
+        // =====================================================================
+        // MODULE 5: Main (初始化、事件綁定、Raycaster 地標點擊與方位羅盤同步)
+        // =====================================================================
+        const Main = {
+            raycaster: new THREE.Raycaster(),
+            pointerDownPos: { x: 0, y: 0 },
+
+            init() {
+                Renderer.init();
+                this.bindUI();
+                this.bindRaycaster();
+                this.updateHUD();
+
+                window.addEventListener('resize', () => Renderer.resize());
+
+                // 切換分頁自動暫停 WebGL 渲染以節省電力
+                document.addEventListener('visibilitychange', () => {
+                    State.isPaused = document.hidden;
+                    if (!State.isPaused) Renderer.clock.getDelta();
+                });
+
+                this.animate();
+            },
+
+            bindUI() {
+                // 收合 / 展開上方解說 HUD
+                document.getElementById('btn-hud-toggle').addEventListener('click', () => {
+                    AudioSynth.playClick();
+                    State.hudCollapsed = !State.hudCollapsed;
+                    document.getElementById('hud-body').classList.toggle('collapsed', State.hudCollapsed);
+                    document.getElementById('hud-toggle-text').textContent = State.hudCollapsed ? '展開解說 ▼' : '隱藏解說 ▲';
+                });
+
+                // 切換三個教學情境
+                document.querySelectorAll('.scenario-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        AudioSynth.playClick();
+                        this.setScenario(btn.dataset.scenario);
+                    });
+                });
+
+                // 點擊「派小紅髮荷蘭人上山蓋砲台」按鈕
+                document.getElementById('btn-build-dutch-battery').addEventListener('click', () => {
+                    AudioSynth.playClick();
+                    if (State.scenario !== '1642') {
+                        this.setScenario('1642', true);
+                    }
+                    Renderer.triggerDutchBatteryBuild();
+                });
+
+                // 手動觸發隨機船艦遭遇（日本海賊、各國商船／艦隊）
+                document.getElementById('btn-encounter').addEventListener('click', () => {
+                    AudioSynth.playClick();
+                    if (State.scenario === '1642') {
+                        this.setScenario('1626');
+                    }
+                    Renderer.spawnRandomEncounter();
+                    Renderer.flyTo([-22, 16, 20], [-8.5, 0.8, 2.5]);
+                });
+
+                // 快速聚焦地標膠囊
+                document.querySelectorAll('.lm-chip').forEach(chip => {
+                    chip.addEventListener('click', () => {
+                        AudioSynth.playClick();
+                        this.focusLandmark(chip.dataset.lm);
+                    });
+                });
+
+                // 開關純四邊形地形方格網
+                document.getElementById('btn-grid').addEventListener('click', (e) => {
+                    AudioSynth.playClick();
+                    State.showGrid = !State.showGrid;
+                    Renderer.gridLines.visible = State.showGrid;
+                    e.currentTarget.textContent = State.showGrid ? '地形方格網：開' : '地形方格網：關';
+                    e.currentTarget.className = State.showGrid
+                        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-slate-800 text-white border-slate-800'
+                        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-white/85 text-slate-700 border-slate-300';
+                });
+
+                // 開關戰略標示圖層
+                document.getElementById('btn-strategy').addEventListener('click', (e) => {
+                    AudioSynth.playClick();
+                    State.showStrategy = !State.showStrategy;
+                    Renderer.updateScenarioVisuals();
+                    e.currentTarget.textContent = State.showStrategy ? '戰略標示：開' : '戰略標示：關';
+                    e.currentTarget.className = State.showStrategy
+                        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-amber-700 text-white border-amber-700'
+                        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-white/85 text-slate-700 border-slate-300';
+                });
+
+                // 循環切換 4 組鏡頭視角
+                document.getElementById('btn-camera').addEventListener('click', (e) => {
+                    AudioSynth.playClick();
+                    State.cameraPresetIndex = (State.cameraPresetIndex + 1) % State.cameraPresets.length;
+                    const p = State.cameraPresets[State.cameraPresetIndex];
+                    e.currentTarget.textContent = `視角：${p.name}`;
+                    Renderer.flyTo(p.pos, p.target);
+                });
+
+                // 開關 Web Audio 音效
+                document.getElementById('btn-sound').addEventListener('click', (e) => {
+                    const next = !State.soundEnabled;
+                    AudioSynth.setEnabled(next);
+                    if (next) AudioSynth.playClick();
+                    e.currentTarget.textContent = next ? '🔊 音效' : '🔇 音效';
+                    e.currentTarget.className = next
+                        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-700 text-white border border-emerald-700 transition-colors'
+                        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/85 hover:bg-slate-100 text-slate-700 border border-slate-300 transition-colors';
+                });
+            },
+
+            setScenario(scenarioKey, skipCamera = false) {
+                State.scenario = scenarioKey;
+                State.selectedLandmark = null;
+                if (scenarioKey === '1642') {
+                    Renderer.resetDutchBattery();
+                    Renderer.highlightLandmark('redoubt');
+                    this.showEncounterBanner('⛰️', '請點擊山上的「制高點圓堡」', '點下去才會派出一堆小紅髮荷蘭工兵上山蓋砲台，完工後才開始砲擊西班牙城！', 'amber');
+                } else {
+                    Renderer.highlightLandmark(null);
+                    this.hideEncounterBanner();
+                }
+                Renderer.updateScenarioVisuals();
+                this.updateHUD();
+
+                document.querySelectorAll('.scenario-btn').forEach(b => {
+                    const active = b.dataset.scenario === State.scenario;
+                    b.className = active
+                        ? 'scenario-btn px-3 sm:px-4 py-1.5 rounded-lg text-sm sm:text-base font-bold transition-all bg-amber-700 text-white shadow-sm'
+                        : 'scenario-btn px-3 sm:px-4 py-1.5 rounded-lg text-sm sm:text-base font-bold transition-all text-slate-700 hover:bg-white/80';
+                });
+
+                if (!skipCamera) {
+                    if (State.scenario === '1642') {
+                        Renderer.flyTo([5.5, 13.5, -15.5], [-2.0, 2.2, -3.5]);
+                    } else if (State.scenario === 'village') {
+                        Renderer.flyTo([1.4, 7.6, 8.8], [1.2, 0.8, -0.8]);
+                    } else {
+                        Renderer.flyTo([-24, 24, 24], [-0.5, 0.8, -1.5]);
+                    }
+                }
+            },
+
+            showEncounterBanner(icon, title, desc, tone = 'amber') {
+                const wrap = document.getElementById('encounter-banner');
+                const card = document.getElementById('encounter-card');
+                const borderMap = {
+                    amber: 'border-amber-500',
+                    red: 'border-red-600',
+                    emerald: 'border-emerald-600',
+                    sky: 'border-sky-600'
+                };
+                card.className = `glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 border-2 ${borderMap[tone] || 'border-amber-500'}`;
+                document.getElementById('encounter-icon').textContent = icon;
+                document.getElementById('encounter-title').textContent = title;
+                document.getElementById('encounter-desc').textContent = desc;
+                wrap.classList.remove('hidden');
+            },
+
+            hideEncounterBanner() {
+                document.getElementById('encounter-banner').classList.add('hidden');
+            },
+
+            bindRaycaster() {
+                const dom = Renderer.renderer.domElement;
+                dom.addEventListener('pointerdown', (e) => {
+                    this.pointerDownPos = { x: e.clientX, y: e.clientY };
+                });
+                dom.addEventListener('pointerup', (e) => {
+                    const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
+                    if (dist > 6) return; // 拖曳旋轉不觸發點擊
+
+                    const mouse = new THREE.Vector2(
+                        (e.clientX / window.innerWidth) * 2 - 1,
+                        -(e.clientY / window.innerHeight) * 2 + 1
+                    );
+                    this.raycaster.setFromCamera(mouse, Renderer.camera);
+                    const hits = this.raycaster.intersectObjects(Renderer.clickableMeshes, false);
+                    if (hits.length > 0 && hits[0].object.userData.landmark) {
+                        AudioSynth.playClick();
+                        this.focusLandmark(hits[0].object.userData.landmark);
+                    }
+                });
+            },
+
+            focusLandmark(key) {
+                State.selectedLandmark = key;
+                Renderer.highlightLandmark(key);
+                // 點擊山上荷蘭砲台（制高點圓堡）：直接派出小紅髮荷蘭工兵上山蓋砲台並開砲！
+                if (key === 'redoubt') {
+                    if (State.scenario !== '1642') {
+                        this.setScenario('1642', true);
+                        State.selectedLandmark = 'redoubt';
+                        Renderer.highlightLandmark('redoubt');
+                    }
+                    if (State.dutchBatteryStage === 'idle') {
+                        Renderer.triggerDutchBatteryBuild();
+                    } else if (State.landmarkCameras[key]) {
+                        const cam = State.landmarkCameras[key];
+                        Renderer.flyTo(cam.pos, cam.target);
+                    }
+                } else if (State.landmarkCameras[key]) {
+                    const cam = State.landmarkCameras[key];
+                    Renderer.flyTo(cam.pos, cam.target);
+                }
+                if (State.hudCollapsed) {
+                    State.hudCollapsed = false;
+                    document.getElementById('hud-body').classList.remove('collapsed');
+                    document.getElementById('hud-toggle-text').textContent = '隱藏解說 ▲';
+                }
+                this.updateHUD();
+            },
+
+            updateHUD() {
+                const info = State.selectedLandmark
+                    ? State.landmarks[State.selectedLandmark]
+                    : State.scenarios[State.scenario];
+                const sc = State.scenarios[State.scenario];
+
+                document.getElementById('hud-badge').textContent = info.badge;
+                document.getElementById('hud-title').textContent = info.title;
+                document.getElementById('hud-desc').textContent = info.desc;
+                document.getElementById('hud-question').textContent = info.question;
+
+                // 控制 1642 荷蘭砲台互動按鈕顯示
+                const ctaWrap = document.getElementById('dutch-build-cta');
+                const ctaBtn = document.getElementById('btn-build-dutch-battery');
+                if (ctaWrap && ctaBtn) {
+                    if (State.scenario === '1642' && State.dutchBatteryStage === 'idle') {
+                        ctaWrap.classList.remove('hidden');
+                        ctaBtn.innerHTML = '<span>🔥 點擊山上荷蘭砲台（或點此處）：派小紅髮荷蘭人上山蓋砲台！</span>';
+                    } else if (State.scenario === '1642' && State.dutchBatteryStage === 'ready') {
+                        ctaWrap.classList.remove('hidden');
+                        ctaBtn.innerHTML = '<span>🔄 重新播放：小紅髮荷蘭人上山蓋砲台與砲擊</span>';
+                    } else {
+                        ctaWrap.classList.add('hidden');
+                    }
+                }
+
+                const statusText = document.getElementById('status-text');
+                const statusDot = document.getElementById('status-dot');
+                if (statusText && sc) {
+                    let sTxt = sc.status;
+                    if (State.scenario === '1642') {
+                        if (State.dutchBatteryStage === 'climbing') sTxt = '🏃 小紅髮荷蘭工兵爬山中…';
+                        else if (State.dutchBatteryStage === 'building') sTxt = '🔨 荷蘭工兵正在山頂蓋砲台…';
+                        else if (State.dutchBatteryStage === 'ready') sTxt = '💥 荷蘭高地砲台砲轟西班牙城！';
+                    }
+                    statusText.textContent = sTxt;
+                    statusDot.className = State.scenario === '1642'
+                        ? 'w-2.5 h-2.5 rounded-full bg-red-600 animate-ping'
+                        : 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+                }
+
+                document.querySelectorAll('.lm-chip').forEach(c => {
+                    const active = c.dataset.lm === State.selectedLandmark;
+                    c.className = active
+                        ? 'lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amber-700 text-white border border-amber-700 transition-colors'
+                        : 'lm-chip shrink-0 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/85 hover:bg-amber-100 text-slate-700 border border-slate-300/80 transition-colors';
+                });
+            },
+
+            updateCompass() {
+                const dial = document.getElementById('compass-dial');
+                if (!dial || !Renderer.camera) return;
+                const dir = new THREE.Vector3();
+                Renderer.camera.getWorldDirection(dir);
+                const angle = Math.atan2(dir.x, -dir.z) * (180 / Math.PI);
+                dial.style.transform = `rotate(${(-angle).toFixed(1)}deg)`;
+            },
+
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                if (State.isPaused) return;
+                const dt = Math.min(0.05, Renderer.clock.getDelta());
+                Renderer.update(dt);
+                this.updateCompass();
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => Main.init());
+    </script>
+</body>
+</html>
