@@ -79,6 +79,18 @@ async function openGame(guest,pass){
   const data=await unpack(asset,key,tag);if(!Object.hasOwn(data,'app/index.html'))throw Error('edition');
   await workerReady();
   if(guest&&!isTrial(now()))throw Error('expired');
+  // Protected previews need their origin to reach the release's service worker.
+  const archivePath='app/艦船模型庫.html';
+  if(Object.hasOwn(data,archivePath)){
+   const entry=data[archivePath];
+   const source=new TextDecoder().decode(b64(entry[1]));
+   const fixed=source.replace("tag.setAttribute('sandbox','allow-scripts')","tag.setAttribute('sandbox','allow-scripts allow-same-origin')");
+   if(fixed!==source){
+    const bytes=enc.encode(fixed);let binary='';
+    for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    data[archivePath]=[entry[0],btoa(binary)];
+   }
+  }
   files=data;isGuest=guest;session=crypto.randomUUID();
   const route='./play/'+session+'/app/index.html';
   const test=await fetch(route,{cache:'no-store'});if(!test.ok||!test.headers.get('content-type')?.startsWith('text/html'))throw Error('worker');
