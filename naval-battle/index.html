@@ -1,4 +1,40 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>大海戰｜限時開放試玩</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#f5f4ec;background:#081622;min-height:100dvh} main{max-width:900px;margin:auto;padding:clamp(14px,5vw,36px)} .navhero{min-height:clamp(260px,36vw,320px);border-radius:23px;background:#141c35 url(duel.svg?v=hull-2) center bottom/100% auto no-repeat;display:flex;align-items:flex-start;border:1px solid #596e79;overflow:hidden}.navhero p{max-width:38ch}.copy{width:100%;padding:clamp(17px,4vw,32px);background:linear-gradient(180deg,#081527fc,transparent);text-shadow:0 2px 8px #071321} h1{margin:.15em 0;font-size:clamp(2.15rem,7vw,4.4rem);line-height:1.06;text-wrap:balance}.badge{font-size:.78rem;font-weight:800;color:#ffdf8b;letter-spacing:.11em}p{margin:.55em 0}.notice{font-weight:800;color:#ffdc84}.gate{margin-top:14px;border:1px solid #546e7e;border-radius:18px;background:#102431;padding:clamp(15px,4vw,27px);display:grid;gap:12px} .langs{display:flex;align-items:center;gap:10px;flex-wrap:wrap} input,button,select{min-height:44px;border-radius:9px;padding:8px 12px;font:inherit} select,input{color:#fff;background:#071b28;border:1px solid #859ca8} input{width:100%;margin:.4rem 0} button{background:#ffcf72;border:0;font-weight:850;color:#192123;cursor:pointer} :focus-visible{outline:3px solid #f8e3a2;outline-offset:3px} button:disabled{opacity:.55} .links{display:flex;gap:15px;flex-wrap:wrap} a{color:#b9e9fc} #feedback{min-height:1.6em;color:#ffd895}.screen{position:fixed;inset:0;width:100%;height:100dvh;border:0;background:#081622} #back{position:fixed;z-index:2;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));font-size:.8rem;background:#101e2c;color:white;border:1px solid #aaa} body.playing{overflow:hidden}
-</style></head><body><main id="gate"><section class="navhero"><div class="copy"><div class="badge" data-t="badge"></div><h1 id="title" data-t="title">限時開放試玩</h1></div></section><section class="gate"><div class="langs"><label for="lang" data-t="language">語言</label><select id="lang"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></div><p id="trial-note" class="notice"></p><button id="guest" hidden data-t="go">立即免費試玩</button><form id="form"><label for="password" data-t="label"></label><input id="password" type="password" autocomplete="off" spellcheck="false" minlength="1" maxlength="128" required><button id="unlock" data-t="unlock"></button></form><p id="feedback" role="status" aria-live="polite"></p><small data-t="note"></small><div class="links"><a data-t="facebook" href="https://www.facebook.com/kemi.tang" target="_blank" rel="noopener noreferrer">開發者臉書</a><a data-t="home" href="../">返回作品首頁</a></div></section></main><iframe id="screen" class="screen" title="大海戰" allow="fullscreen" hidden></iframe><button id="back" data-t="back" hidden></button><script src="gate.js?v=8af732c" defer></script></body></html>
+
+.trial-clock{width:min(100%,29rem);justify-self:center;display:grid;justify-items:center;gap:.42rem;margin:.2rem 0;padding:clamp(.7rem,3vw,1.15rem);border:1px solid #763236;border-radius:12px;background:#050405;box-shadow:inset 0 0 22px #2b090a,0 5px 16px #0005;color:#ffc7bf}
+.trial-clock-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-align:center}.trial-clock-face{--px:clamp(2px,1.15vw,5px);display:flex;align-items:center;gap:calc(var(--px) * .7);color:#ff514d}
+.trial-digit{display:grid;grid-template-columns:repeat(4,var(--px));gap:1px;width:max-content}.trial-digit i{height:var(--px);width:var(--px);background:#251011}.trial-digit i.on,.trial-colon i{background:currentColor;box-shadow:0 0 3px #ff514d88}.trial-colon{display:grid;gap:calc(var(--px) * 1.6);padding-inline:calc(var(--px) * .3)}.trial-colon i{width:var(--px);height:var(--px)}
+</style></head><body><main id="gate"><section class="navhero"><div class="copy"><div class="badge" data-t="badge"></div><h1 id="title" data-t="title">限時開放試玩</h1></div></section><section class="gate"><div class="langs"><label for="lang" data-t="language">語言</label><select id="lang"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></div><div id="trial-clock" class="trial-clock" role="timer" aria-live="off" hidden><div class="trial-clock-label" aria-hidden="true"></div><div class="trial-clock-face" aria-hidden="true"></div></div><p id="trial-note" class="notice"></p><button id="guest" hidden data-t="go">立即免費試玩</button><form id="form"><label for="password" data-t="label"></label><input id="password" type="password" autocomplete="off" spellcheck="false" minlength="1" maxlength="128" required><button id="unlock" data-t="unlock"></button></form><p id="feedback" role="status" aria-live="polite"></p><small data-t="note"></small><div class="links"><a data-t="facebook" href="https://www.facebook.com/kemi.tang" target="_blank" rel="noopener noreferrer">開發者臉書</a><a data-t="home" href="../">返回作品首頁</a></div></section></main><iframe id="screen" class="screen" title="大海戰" allow="fullscreen" hidden></iframe><button id="back" data-t="back" hidden></button><script src="gate.js?v=8af732c" defer></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const clock=document.getElementById('trial-clock'),label=clock.firstElementChild,face=label.nextElementSibling;
+ const bits=[
+  '111110011001100110011111','001001100010001000100111','111100010001111110001111','111100010111000100011111','100110011111000100010001',
+  '111110001111000100011111','111110001111100110011111','111100010010001001000100','111110011111100110011111','111110011111000100011111'
+ ];
+ const units={zh:['距離免密碼試玩結束','小時','分鐘','秒'],en:['FREE TRIAL ENDS IN',' hours, ',' minutes, ',' seconds'],ja:['無料プレイ終了まで','時間','分','秒']};
+ let last='';
+ function tick(){
+  const serverTime=now();
+  clock.hidden=!isTrial(serverTime);
+  if(clock.hidden)return;
+  const seconds=Math.ceil((CUT-serverTime)/1000);
+  const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;
+  const lang=document.documentElement.lang.split('-')[0],words=units[lang]||units.zh;
+  const value=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');
+  if(last===lang+value)return;
+  last=lang+value;label.textContent=words[0];
+  clock.setAttribute('aria-label',words[0]+'：'+h+words[1]+m+words[2]+s+words[3]);
+  const fragment=document.createDocumentFragment();
+  for(const c of value){
+   const glyph=document.createElement('span');glyph.className=c===':'?'trial-colon':'trial-digit';
+   for(const on of c===':'?'11':bits[Number(c)]){const pixel=document.createElement('i');if(on==='1')pixel.className='on';glyph.append(pixel)}
+   fragment.append(glyph);
+  }
+  face.replaceChildren(fragment);
+ }
+ if(typeof now==='function'&&typeof isTrial==='function'){
+  tick();window.setInterval(tick,250);
+ }
+});
+</script></body></html>
