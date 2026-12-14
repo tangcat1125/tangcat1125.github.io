@@ -80,7 +80,7 @@ const cinematic = new CinematicDirector(renderer, arena, leftChars, rightChars);
 const MATCH_DURATION_SEC = 10 * 60; // 10 minutes
 let gameState = 'CINEMATIC'; // CINEMATIC | TITLE | SETUP | SALUTE | BATTLE | RESULT
 let matchTimeLeft = MATCH_DURATION_SEC;
-let saluteTimer = 0;
+let saluteEndsAt = 0;
 let bannerTimer = 0;
 let devBadgeClicks = 0;
 let currentCertRecord = null;
@@ -393,8 +393,9 @@ function launchMatch() {
 
   // Start Salute sequence!
   gameState = 'SALUTE';
-  saluteTimer = 2.4;
-  showBanner('🙇 雙方敬禮！雪球大賽準備開始！', 2.3);
+  saluteEndsAt = performance.now() + 2400;
+  quizButtons.forEach(button => { button.disabled = true; });
+  showBanner('🙇 雙方敬禮！等「開始」亮起再答題。', 2.4);
 }
 
 // --- Question Rendering & Answer Processing ---
@@ -774,7 +775,7 @@ function animate(now) {
     if (rally) updateTitleRally(dt);
   } else if (gameState === 'SALUTE') {
     cinematic.setBattleView(0.07);
-    saluteTimer -= dt;
+    const saluteTimer = Math.max(0, (saluteEndsAt - now) / 1000);
     // Cute synchronized bow!
     const bowWave = Math.sin(Math.max(0, Math.min(1, (2.4 - saluteTimer) / 1.8)) * Math.PI);
     for (const c of [...leftChars, ...rightChars]) {
@@ -785,6 +786,7 @@ function animate(now) {
       for (const c of [...leftChars, ...rightChars]) c.saluteAmount = 0;
       sound.resetBattleMusic();
       gameState = 'BATTLE';
+      quizButtons.forEach(button => { button.disabled = false; });
       const startNow = performance.now();
       teamState.left.questionShownAt = startNow;
       teamState.right.questionShownAt = startNow;
@@ -937,12 +939,30 @@ document.getElementById('mode-pvp').addEventListener('click', () => {
 
 document.getElementById('btn-launch-match').addEventListener('click', launchMatch);
 
-// Quiz Answer Buttons
-document.querySelectorAll('.ans-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const side = btn.getAttribute('data-side');
-    const ans = btn.getAttribute('data-ans');
-    handleAnswer(side, ans);
+// Separate pointer IDs let students on both sides answer at the same time.
+const quizButtons = [...document.querySelectorAll('.ans-btn')];
+quizButtons.forEach((button) => {
+  const touches = new Set();
+  let lastDirectTouch = -Infinity;
+  const submit = () => handleAnswer(button.dataset.side, button.dataset.ans);
+  button.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      touches.add(event.pointerId);
+    }
+  });
+  button.addEventListener('pointercancel', (event) => touches.delete(event.pointerId));
+  button.addEventListener('pointerup', (event) => {
+    if (!touches.delete(event.pointerId)) return;
+    const hit = document.elementFromPoint(event.clientX, event.clientY);
+    if (!button.contains(hit) || button.disabled) return;
+    lastDirectTouch = performance.now();
+    submit();
+  });
+  button.addEventListener('click', (event) => {
+    // Keep mouse, keyboard, and assistive clicks; don't count the touch's synthetic click twice.
+    if (event.detail > 0 && !((event.pointerType || '') === 'mouse' && !event.sourceCapabilities?.firesTouchEvents)
+        && performance.now() - lastDirectTouch < 500) return;
+    submit();
   });
 });
 
