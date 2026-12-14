@@ -10,6 +10,9 @@
     const left = Math.ceil((end - Date.now()) / 1000);
     if (left <= 0) {
       clock.hidden = true;
+      const [coast, dongning] = root.querySelectorAll('[data-tw-game]');
+      coast.textContent = '荷治台灣史・密碼入口';
+      dongning.textContent = '陳永華篇・密碼入口';
       const state = root.querySelector('[data-tw-state]');
       state.textContent = '活動時段已結束，仍可使用一般密碼入口。';
       root.querySelector('.tw-kicker span').textContent = '聖誕優惠已結束';
