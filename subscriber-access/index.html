@@ -10,19 +10,20 @@ fieldset{margin:0;border:1px solid #607c7d;border-radius:12px;padding:10px 12px}
 <main id="portal">
 <nav class="portal-top" aria-label="網站導覽"><span class="eyebrow">貓老師・密碼保護作品</span><a id="portal-home" href="../">‹ 回首頁</a></nav><h1>遊玩密碼登入</h1><p id="portal-intro" class="muted">選擇作品，輸入該作品的遊玩密碼。這裡不需要用 Facebook 登入。</p>
 <form id="entry" action="" method="post"><label for="pick">選擇遊戲</label><select id="pick">
-<option value="coast">荷西時代下的平地族群</option><option value="relay">怪獸接力大賽</option><option value="dongning">陳永華的煩惱：東寧大總管的生存戰</option></select>
+<option value="coast">荷西時代下的平地族群</option><option value="relay">怪獸接力大賽</option><option value="dongning">陳永華的煩惱：東寧大總管的生存戰</option><option value="rise-fall">東寧王國興衰史</option></select>
 <div id="trial-clock" hidden>✦ 免密碼試玩至 <time datetime="2026-12-24T12:00:00+08:00">12/24 中午 12:00</time>（台灣時間）<output id="trial-left" aria-live="off"></output></div>
 <label for="pass">這款遊戲的密碼</label><input id="pass" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" aria-describedby="report">
 <fieldset aria-describedby="refHelp"><legend>推薦者（選填）</legend><p id="refHelp">這兩欄不影響解鎖，目前不會傳送或留存。</p><div class="ref-fields"><label>Facebook 帳號<input id="refFb" type="text" maxlength="120" autocomplete="off"></label><label>電子郵件<input id="refEmail" type="email" maxlength="254" autocomplete="off"></label></div></fieldset>
 <button id="submit">解鎖並開始</button><p id="report" role="status" aria-live="polite"></p>
 </form>
 </main>
-<iframe id="frame" title="訂閱遊戲" allow="fullscreen" tabindex="-1"></iframe><button id="back" type="button" hidden>回選遊戲</button>
+<iframe id="frame" title="訂閱遊戲" allow="fullscreen; autoplay" tabindex="-1"></iframe><button id="back" type="button" hidden>回選遊戲</button>
 <script>
 'use strict';
 const games={
  coast:{path:'/tayouan-coast/',gate:'#unlock',input:'#password',status:'#status',ready:d=>d.querySelector('#gate')?.hidden===true},
  relay:{path:'/relay-unit-3d-r6p8w/',gate:'#gate',input:'#code',status:'#status',ready:d=>d.readyState==='complete'&&!d.querySelector('#gate')},
+ 'rise-fall':{path:'/zhengjing-chenyonghua-dialogue/',gate:'#unlock',input:'#password',status:'#status',ready:d=>d.querySelector('#gate')?.hidden===true},
  dongning:{path:'/dongning-kingdom/',gate:'#unlock',input:'#password',status:'#status',ready:d=>d.querySelector('#gate')?.hidden===true}
 };
 const $=id=>document.getElementById(id), form=$('entry'),pick=$('pick'),pass=$('pass'),report=$('report'),frame=$('frame'),btn=$('submit');
@@ -30,14 +31,14 @@ let attempt=0,active='',timeout=0,watch=0;
 const query=new URLSearchParams(location.search);const wanted=query.get('game');if(Object.hasOwn(games,wanted))pick.value=wanted;
 const trialEnd=Date.parse('2026-12-24T12:00:00+08:00');
 const trialOrigin='https://taiwan-history-christmas-trial.cattang.chatgpt.site';
-const trialGame=()=>pick.value==='coast'||pick.value==='dongning';
+const trialGame=()=>['coast','dongning','rise-fall'].includes(pick.value);
 const canTrial=()=>trialGame()&&Date.now()<trialEnd;
 function syncTrial(){
  const show=canTrial(); pass.disabled=show; pass.required=!show;
  if(show&&pass.value)pass.value='';
  btn.formNoValidate=show;
  btn.textContent=show?'開始免費遊玩':'解鎖並開始';
- $('portal-intro').textContent=show?'這兩篇台灣史遊戲限時免密碼，點下按鈕就能玩。':'選擇作品，輸入該作品的遊玩密碼。這裡不需要用 Facebook 登入。';
+ $('portal-intro').textContent=show?'這三篇台灣史遊戲限時免密碼，點下按鈕就能玩。':'選擇作品，輸入該作品的遊玩密碼。這裡不需要用 Facebook 登入。';
  if(!show)pass.removeAttribute('placeholder'); else pass.placeholder='免費試玩期間不用輸入';
  $('trial-clock').hidden=!show;
  if(show){
