@@ -25,7 +25,7 @@ form.addEventListener('submit',async e=>{
     await sw.register('./game-worker.js',{scope:'./'});
     await Promise.race([controlled,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker')),10000))]);
     key=candidate; session=crypto.randomUUID();
-    const route='./play/'+session+'/index.html';
+    const route='./play/'+session+'/player.html#index.html';
     const probe=await fetch(route,{cache:'no-store'});
     if(!probe.ok||!probe.headers.get('Content-Type')?.includes('text/html'))throw Error('edition start');
     input.value='';frame.src=route;frame.hidden=false;document.querySelector('#gate').hidden=true;
