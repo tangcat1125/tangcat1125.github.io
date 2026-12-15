@@ -36,6 +36,16 @@ form.addEventListener('submit', async e=>{
     catch {status.textContent='密碼不正確，請再試一次。';input.select();return;}
     const unpacked=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(clear));
     if(!Object.hasOwn(unpacked,'index.html'))throw Error('edition');
+    // This versioned patch is separately encrypted with the edition key and a fresh nonce.
+    const learn=await fetch('./learning-20261215.json',{cache:'no-cache'});
+    if(!learn.ok)throw Error('learning edition');
+    const patch=await learn.json();
+    if(patch.v!==1)throw Error('learning edition');
+    const zipped=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(patch.iv),additionalData:encode.encode('dongning-coast:learning:20261215')},key,bytes(patch.ct));
+    const decoded=await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    const allowed=['js/ending_legacy.js','js/systems/behavior_report.js','js/systems/crisis_sys.js','js/systems/tribe_sys.js','js/systems/village_sys.js','chapters/ch6_ending_cinema.html','chapters/storybook_pdf.html'];
+    if(Object.keys(decoded).length!==allowed.length||allowed.some(path=>!Object.hasOwn(unpacked,path)||!Object.hasOwn(decoded,path)))throw Error('learning edition');
+    for(const path of allowed)unpacked[path]=decoded[path];
     status.textContent='正在準備遊戲…';
     await navigator.serviceWorker.register('./game-worker.js',{scope:'./'});
     await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker')),15000))]);
