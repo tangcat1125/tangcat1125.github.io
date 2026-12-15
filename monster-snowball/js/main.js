@@ -79,6 +79,22 @@ const cinematic = new CinematicDirector(renderer, arena, leftChars, rightChars);
 // --- Game State ---
 const MATCH_DURATION_SEC = 10 * 60; // 10 minutes
 let gameState = 'CINEMATIC'; // CINEMATIC | TITLE | SETUP | SALUTE | BATTLE | RESULT
+const battleTop = elBattleHud.querySelector('.hud-top');
+const battlePanels = Array.from(elBattleHud.querySelectorAll('.quiz-panel, .ai-status-panel'));
+let stageBounds = null, stageDirty = true, fittedLastFrame = false;
+if (window.ResizeObserver) {
+  const hudObserver = new ResizeObserver(() => { stageDirty = true; });
+  [battleTop, ...battlePanels].forEach(node => hudObserver.observe(node));
+}
+function measureBattleFrame() {
+  const top = battleTop.getBoundingClientRect().bottom;
+  const edges = battlePanels.filter(panel => !panel.classList.contains('hidden')).map(panel => panel.getBoundingClientRect().top);
+  const bottom = Math.min(renderer.height, ...edges);
+  const margin = Math.max(10, renderer.height * .017);
+  elBattleHud.style.setProperty('--battle-note-y', (top + 4) + 'px');
+  stageBounds = [top + margin * 2.5, bottom - margin];
+  stageDirty = false;
+}
 let matchTimeLeft = MATCH_DURATION_SEC;
 let saluteEndsAt = 0;
 let bannerTimer = 0;
@@ -879,16 +895,27 @@ function animate(now) {
   arena.update(dt, elapsedSec);
 
   // Render full 3D winter scene in pure Canvas2D!
+  const fitField = gameState === 'BATTLE' || gameState === 'SALUTE';
+  if (fitField) {
+    if (stageDirty || !fittedLastFrame) measureBattleFrame();
+    renderer.fitBattleFrame(...stageBounds);
+  } else {
+    renderer.resetBattleFrame();
+  }
+  fittedLastFrame = fitField;
+  const highlightSnowballs = fitField || gameState === 'TITLE';
   renderer.beginFrame();
-  arena.draw(renderer);
+  arena.draw(renderer, highlightSnowballs);
   for (const c of leftChars) c.draw(renderer, elapsedSec);
   for (const c of rightChars) c.draw(renderer, elapsedSec);
   renderer.endFrame();
+  if (highlightSnowballs && arena.snowballs.length) arena.drawSnowballFlights(renderer);
 }
 
 // --- Event Listeners ---
 window.addEventListener('resize', () => {
   renderer.resize();
+  stageDirty = true;
 });
 
 document.getElementById('btn-skip-intro').addEventListener('click', () => {

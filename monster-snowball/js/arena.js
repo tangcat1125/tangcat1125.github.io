@@ -262,7 +262,45 @@
       }
     }
 
-    draw(renderer) {
+    // The original 3D trajectory, with a colored rim and a short fading wake.
+    drawSnowballFlights(renderer) {
+      const ctx = renderer.ctx;
+      ctx.save();
+      for (const s of this.snowballs) {
+        const head = renderer.project(s.pos.x, s.pos.y, s.pos.z);
+        if (!head) continue;
+        const r = Math.max(Math.min(renderer.width, renderer.height) >= 560 ? 8.5 : 5, s.radius * head.scale);
+        const cold = s.targetSide ? s.targetSide === 'right' : s.start.x < s.target.x;
+        const stroke = cold ? '#075985' : '#9f1239';
+        for (let i = 4; i >= 1; i--) {
+          const t = s.t - i * .035;
+          if (t < 0) continue;
+          const q = v3Lerp(s.start, s.target, t);
+          const p = renderer.project(q.x, q.y + Math.sin(Math.PI * t) * s.arcHeight, q.z);
+          if (!p) continue;
+          ctx.globalAlpha = (5 - i) * .11;
+          ctx.fillStyle = stroke;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, Math.max(2, r * (.57 - i * .08)), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = Math.max(2, Math.min(5, r * .23));
+        ctx.beginPath();
+        ctx.arc(head.sx, head.sy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = cold ? '#bae6fd' : '#fecdd3';
+        ctx.beginPath();
+        ctx.arc(head.sx + r * .13, head.sy + r * .16, r * .40, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    draw(renderer, showFlightOverlay = false) {
       // Subdivided snowy ground tiles so close-up shots never clip the ground plane!
       const gxCols = 6;
       const gzRows = 4;
@@ -315,7 +353,7 @@
       }
 
       // Flying snowballs
-      for (let i = 0; i < this.snowballs.length; i++) {
+      for (let i = 0; !showFlightOverlay && i < this.snowballs.length; i++) {
         const s = this.snowballs[i];
         const fill =
           s.blockSize >= 10 ? '#e0f2fe' : s.blockSize >= 4 ? '#fff1f2' : '#ffffff';

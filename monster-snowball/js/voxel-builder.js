@@ -98,6 +98,37 @@
       const phoneView = window.matchMedia('(max-width: 780px), (max-height: 520px) and (pointer: coarse)').matches;
       const scale = phoneView ? (this.width < this.height ? 0.64 : 0.91) : 1.12;
       this.fovScale = Math.min(this.width, this.height) * scale;
+      this.resetBattleFrame();
+    }
+
+    resetBattleFrame() {
+      this.projectionScale = this.fovScale;
+      this.frameY = this.height / 2;
+    }
+
+    fitBattleFrame(top, bottom) {
+      if (bottom - top < 90) { this.resetBattleFrame(); return; }
+      this.projectionScale = 1;
+      this.frameY = 0;
+      let xMax = 0, yMin = Infinity, yMax = -Infinity;
+      const include = (x, y, z) => {
+        const p = this.project(x, y, z);
+        if (!p) return;
+        xMax = Math.max(xMax, Math.abs(p.sx - this.width / 2));
+        yMin = Math.min(yMin, p.sy);
+        yMax = Math.max(yMax, p.sy);
+      };
+      // Fit the feet and bodies of both teams plus the crest of the tallest throw.
+      for (const x of [-13.2, 13.2]) {
+        for (const y of [-.2, 5.6]) {
+          for (const z of [-3.3, 3.3]) include(x, y, z);
+        }
+      }
+      for (const x of [-2, 2]) include(x, 8.9, 1.5);
+      if (xMax <= 0 || yMax <= yMin) { this.resetBattleFrame(); return; }
+      const inset = Math.max(9, Math.min(26, this.width * .037));
+      this.projectionScale = Math.min((this.width / 2 - inset) / xMax, (bottom - top) / (yMax - yMin), this.height * 1.36);
+      this.frameY = (top + bottom) / 2 - (yMax + yMin) / 2 * this.projectionScale;
     }
 
     setCamera(pos, target) {
@@ -122,10 +153,10 @@
       if (cz <= 0.35) return null;
       const cx = dx * this.right.x + dy * this.right.y + dz * this.right.z;
       const cy = dx * this.up.x + dy * this.up.y + dz * this.up.z;
-      const inv = this.fovScale / cz;
+      const inv = this.projectionScale / cz;
       return {
         sx: this.width * 0.5 + cx * inv,
-        sy: this.height * 0.5 - cy * inv,
+        sy: this.frameY - cy * inv,
         z: cz,
         scale: inv,
       };
@@ -352,17 +383,25 @@
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       octx.font = `900 ${sampleFontSize}px "Microsoft JhengHei", "Noto Sans TC", sans-serif`;
-      octx.fillText(text, sampleW / 2, sampleH / 2);
+      octx.fillText(text, sampleW / 2, sampleH / 2, sampleW - 12);
 
       const img = octx.getImageData(0, 0, sampleW, sampleH).data;
       const startY = centerY - (sampleH * blockSize) / 2;
       const depth = Math.max(3, Math.floor(blockSize * 0.65));
+      let lo = sampleW, hi = -1;
+      for (let y = 0; y < sampleH; y++) {
+        for (let x = 0; x < sampleW; x++) {
+          if (img[(y * sampleW + x) * 4 + 3] >= 115) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+        }
+      }
+      if (hi < lo) return;
+      const shiftX = Math.round((W - ((lo + hi + 1) * blockSize + depth)) / 2);
 
       for (let y = 0; y < sampleH; y++) {
         for (let x = 0; x < sampleW; x++) {
           const alpha = img[(y * sampleW + x) * 4 + 3];
           if (alpha < 115) continue;
-          const px = x * blockSize;
+          const px = x * blockSize + shiftX;
           const py = startY + y * blockSize;
           ctx.fillStyle = palette.side;
           ctx.fillRect(px + depth, py + depth, blockSize, blockSize);
@@ -375,7 +414,7 @@
         for (let x = 0; x < sampleW; x++) {
           const idx = (y * sampleW + x) * 4 + 3;
           if (img[idx] < 115) continue;
-          const px = x * blockSize;
+          const px = x * blockSize + shiftX;
           const py = startY + y * blockSize;
           const topEmpty = y === 0 || img[((y - 1) * sampleW + x) * 4 + 3] < 115;
 

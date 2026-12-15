@@ -1646,3 +1646,28 @@ html, body {
   #battle-hud .math-frac { font-size: .82rem; }
   #battle-hud .frac-top, #battle-hud .frac-bot { padding-inline: 2px; }
 }
+
+/* Big-screen: the two answer boards sit outside the dedicated play field. */
+#title-overlay { padding-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+#title-overlay .title-top { flex:0 0 auto; width:min(100%, 1340px, 340dvh); margin:0 auto; }
+#voxelTitleCanvas { display:block; width:100%; height:auto; max-height:none; aspect-ratio:960 / 230; }
+#battle-hud .battle-banner { position:absolute; top:var(--battle-note-y,66px); }
+@media (orientation:landscape) and (min-width:700px) {
+  #battle-hud { --board-panel:min(33.5vw,672px); }
+  #battle-hud :is(.quiz-panel,.ai-status-panel) { padding:clamp(7px,1.4dvh,17px) clamp(9px,1.05vw,24px); }
+  #battle-hud .quiz-panel-header { gap:6px; font-size:clamp(.75rem,1.23vw,1.32rem); }
+  #battle-hud .quiz-expression { gap:clamp(5px,1.2vw,22px); margin:clamp(3px,.85dvh,12px) 0; }
+  #battle-hud :is(.q-num,.math-whole) { font-size:clamp(1.12rem,2.75vw,3.25rem); }
+  #battle-hud .math-frac { font-size:clamp(.83rem,1.7vw,1.95rem); }
+  #battle-hud .q-op { width:clamp(31px,5.6dvh,58px); height:clamp(31px,5.6dvh,58px); }
+  #battle-hud .quiz-buttons { gap:clamp(5px,.75vw,14px); }
+  #battle-hud .ans-btn { min-height:clamp(48px,10.35dvh,116px); }
+  #battle-hud .ans-btn .sym { font-size:clamp(1.32rem,3.25vw,3.65rem); line-height:1; }
+  #battle-hud .ans-btn .lbl { font-size:clamp(.64rem,1.06vw,1.1rem); }
+}
+@media (orientation:portrait), (max-width:699px) {
+  #battle-hud .quiz-expression { gap:3px; }
+  #battle-hud :is(.q-num,.math-whole) { font-size:clamp(.84rem,4.7vw,1.35rem); }
+  #battle-hud .q-op { width:25px; height:25px; flex:none; }
+  #battle-hud .math-mixed { gap:2px; }
+}
