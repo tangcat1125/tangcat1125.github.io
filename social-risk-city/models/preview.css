@@ -1,0 +1,39 @@
+body.model-library{display:block;min-height:100dvh;margin:0;overflow:auto;background:#eaf2ff;color:#182c4c;font-family:system-ui,sans-serif}
+.ml-shell{width:min(100% - 1.1rem,67rem);margin:auto;padding:clamp(.8rem,3.5vw,2rem) 0}
+.ml-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
+.ml-head h1,.ml-head p,.ml-label h2{margin:0}
+.ml-head h1{font-size:clamp(1.55rem,5vw,2.45rem)}
+.ml-head p,.ml-label span{color:#345e91;font-weight:800;font-size:.88rem}
+.ml-head a,.ml-controls button{display:inline-grid;place-items:center;min-height:44px;border-radius:10px;padding:.35rem .75rem;background:#15385f;color:white;border:0;text-decoration:none;font:inherit;font-weight:750;white-space:nowrap}
+.ml-layout{display:grid;grid-template-columns:minmax(12rem,.6fr) minmax(0,1.4fr);gap:.8rem}
+.ml-options,.ml-display{border:1px solid #bfcee5;border-radius:17px;padding:clamp(.65rem,2vw,1rem);background:#fff;min-width:0}
+.ml-options h2{font-size:1.06rem;margin:0 0 .3rem}
+.ml-options label{display:block;font-weight:750;margin-top:.55rem}
+.ml-options select{width:100%;min-height:44px;border:1px solid #a9bdd8;border-radius:9px;margin:.22rem 0 .2rem;padding:.3rem .5rem;background:#f7faff;color:#172c4a;font:inherit}
+.ml-options p,.ml-hint{font-size:.9rem;color:#37536e;margin:.55rem 0 0;line-height:1.45}
+.ml-label h2{font-size:1.34rem;margin-bottom:.5rem}
+.ml-stage{position:relative;display:grid;place-items:center;height:clamp(240px,47vh,410px);isolation:isolate;overflow:hidden;border-radius:13px;perspective:830px;background:radial-gradient(ellipse at 50% 26%,#e5f5ff,#91abc8);--ml-angle:-20deg;--offset:0s}
+.ml-floor{position:absolute;inset:63% -22% -36%;transform:perspective(240px) rotateX(42deg);background:repeating-linear-gradient(90deg,#537aab46 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,#5277ad50 0 1px,transparent 1px 22px),#dbeafb}
+.ml-actor,.ml-frame{position:relative;transform-style:preserve-3d}
+.ml-actor[data-kind=person] .ml-frame{width:210px;height:318px;transform:scale(.68) rotateX(-9deg) rotateY(var(--ml-angle))}
+.ml-actor.ml-head-only .ml-frame{width:160px;height:164px;transform:scale(1.07) rotateX(-9deg) rotateY(var(--ml-angle))}
+.ml-actor .vox,.ml-actor .tiny-vox{animation:none;transform:none}
+.ml-actor:not(.ml-head-only) .ml-frame{transform-origin:center center}
+.ml-stage:not(.ml-playing) .ml-actor *, .ml-stage:not(.ml-playing) .ml-actor *::after{animation-play-state:paused}
+.ml-stage:not(.ml-playing) .ml-actor .dance-joint,.ml-stage:not(.ml-playing) .ml-actor .tiny-bob,.ml-stage:not(.ml-playing) .ml-actor .animal-roll{animation:none}
+.ml-playing .ml-actor[data-kind=person] .vox{animation:cast-cha 2.12s ease-in-out infinite}
+.ml-actor[data-kind=citizen] .ml-frame.tiny{position:relative;margin:0;transform:scale(3.05) rotateX(-8deg) rotateY(var(--ml-angle));perspective:none}
+.ml-actor[data-kind=pet] .ml-frame{width:170px;height:150px;transform:scale(.98)}
+.ml-playing .ml-actor[data-model=cat] .animal-roll{animation:catRoll 4.2s ease-in-out infinite}
+.ml-playing .ml-actor[data-model=dog] .animal-roll{animation:dogHop 2.6s ease-in-out infinite}
+.ml-actor .atag{display:none}
+.ml-actor[data-kind=vehicle]{width:min(76%,355px)}
+.ml-actor > svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 5px #172d5970)}
+.ml-playing .ml-actor[data-kind=vehicle]{animation:ml-arrive 1.2s ease-out both}
+@keyframes ml-arrive{from{transform:translateX(85%);opacity:.12}to{transform:none;opacity:1}}
+.ml-controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.6rem}
+.ml-controls label:not([hidden]){display:flex;align-items:center;gap:.42rem}
+.ml-controls input{width:clamp(88px,23vw,160px);min-height:44px}
+.ml-controls button:disabled{opacity:.5}
+@media(max-width:640px){.ml-layout{grid-template-columns:1fr}.ml-stage{height:275px}.ml-options p{display:none}}
+@media(prefers-reduced-motion:reduce){.ml-stage:not(.ml-playing) *{animation:none!important}}

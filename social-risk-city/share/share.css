@@ -1,0 +1,9 @@
+.edu-share{width:min(100%,29rem);margin:.6rem auto 0;padding:.5rem;border-top:1px solid #aac3dc;color:#22456a}
+.edu-share p{margin:0 0 .35rem;display:flex;justify-content:center;align-items:baseline;gap:.35rem .62rem;flex-wrap:wrap;font-size:.86rem}
+.edu-share-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem}
+.edu-share-actions a,.edu-share-actions button{min-height:44px;display:inline-flex;align-items:center;padding:.22rem .52rem;border:1px solid #b8cbdf;border-radius:9px;background:#fff;color:#19416a;font:inherit;font-size:.82rem;font-weight:750;text-decoration:none;cursor:pointer}
+.edu-share-actions button[hidden],.edu-share-fallback[hidden]{display:none}
+.edu-share-actions a:hover,.edu-share-actions button:hover{background:#e3efff}
+.edu-share-fallback{width:100%;margin-top:.35rem;padding:.4rem;font:inherit}
+.edu-share-notice:empty{display:none}
+.edu-share-notice{font-size:.83rem;margin-top:.3rem}

@@ -1,0 +1,7 @@
+.repost-pictures{position:absolute;inset:0;z-index:29;overflow:hidden;pointer-events:none;perspective:1000px;contain:layout paint}
+.repost-pictures[hidden],.repost-pic[hidden]{display:none}
+.repost-pic{position:absolute;top:0;left:0;display:grid;grid-template-rows:auto auto;width:clamp(75px,13vw,205px);background:#e3fff0;color:#123f36;border:3px solid #baf5ce;border-radius:.7rem;overflow:hidden;box-shadow:5px 7px 0 #1d3b4588,0 12px 26px #130c26d1;transform-style:preserve-3d}
+.repost-pic.tiktook{background:#241933;color:#fff3f9;border-color:#ed9bd1 #a5f5f5 #a5f5f5 #ed9bd1;box-shadow:5px 7px 0 #4327479a,0 12px 26px #130c26d1}
+.repost-pic img{display:block;width:100%;aspect-ratio:18/12;object-fit:cover;image-rendering:pixelated;background:#36264e}
+.repost-pic span{display:block;font-weight:850;font-size:clamp(.59rem,1.15vw,.92rem);padding:.35em .4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.repost-pictures{display:none}}

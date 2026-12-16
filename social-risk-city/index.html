@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>小宇與小晴的社群世界｜學生社群安全教學</title>
+<link rel="canonical" href="https://tangcat1125.github.io/social-risk-city/">
+<meta name="description" content="適合國小三到五年級。用模擬社群練習保護個資、查證再轉傳，遇到陌生邀約或索取驗證碼，知道何時該停下來找大人。免費、免登入、免密碼。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://tangcat1125.github.io/social-risk-city/">
+<meta property="og:title" content="小宇與小晴的社群世界｜學生社群安全教學">
+<meta property="og:description" content="適合國小三到五年級。用模擬社群練習保護個資、查證再轉傳，遇到陌生邀約或索取驗證碼，知道何時該停下來找大人。免費、免登入、免密碼。">
+<meta property="og:image" content="https://tangcat1125.github.io/social-risk-city/share/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="小宇與小晴的社群世界，學生社群安全教學">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="share/share.css">
+<link rel="stylesheet" href="css/style.css?v=20261216-models2">
+<link rel="stylesheet" href="guide/quick.css">
+<link rel="stylesheet" href="ending/film.css">
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div class="where"><span id="whereText">小宇的社群世界</span></div>
+<div class="topbtns">
+<div class="progress" id="progress" aria-label="事件進度"></div>
+<div id="riskHud" class="risk-hud" role="status" aria-label="惡化度 0 顆黑星，共五顆">惡化 <span class="risk-stars" aria-hidden="true">☆☆☆☆☆</span><span class="risk-count" aria-hidden="true">0／5</span></div>
+<button class="pillbtn" id="pauseBtn" aria-pressed="false">暫停</button>
+<button class="pillbtn" id="endBtn">結束結算</button>
+<button class="pillbtn" id="bgmBtn" aria-pressed="true">音樂：開</button>
+<button class="pillbtn" id="soundBtn" aria-pressed="true">輸入聲：開</button>
+<button class="pillbtn" id="restartBtn">重新開始</button>
+</div>
+</div>
+
+<div class="board" id="board">
+<section class="panel stage night" id="stage" aria-label="主角舞台">
+<div class="cap" id="stageCap">床邊 · 夜晚</div>
+<div class="freeze-veil" id="stageFreeze" aria-hidden="true"><span>⏸ 時空暫停中</span></div>
+<div class="orb"></div><div class="stars" id="stars"></div>
+<div class="props" id="propsBed"><div class="bed"></div><div class="blanket"></div><div class="lamp"></div></div>
+<div class="props" id="propsSchool">
+<div class="board-black">今日提醒：<br>先查證，再轉貼<br>認證碼永遠不給任何人</div>
+<div class="desk" style="left:22px"></div><div class="desk" style="right:22px"></div>
+</div>
+<div class="props" id="propsStore">
+<div class="store"><div class="sign">貓 貓 超 商</div>
+<div class="shelf"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="shelf"><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="ground"></div>
+<div class="bubble" id="bubble"><span class="who" id="bubbleWho">小宇的心裡話</span><br><span id="bubbleText">……</span><span class="mini" id="bubbleMini"></span></div>
+<div class="animal" id="animal" aria-hidden="true"></div>
+<button class="hero tired" id="hero" aria-label="主角，點他看目前狀態數值">
+<div class="swaywrap"><div class="vox-mount" id="heroMount" data-char="hero" data-scale="1"></div>
+<span class="heroname" id="heroName">小宇（無知跟風者）</span></div>
+</button>
+<div class="herohint" id="heroHint">點主角，看現在怎麼樣</div>
+<button class="demonhead" id="demonHead" aria-label="惡魔帳號頭像，點他檢查帳號資料">
+<div class="vox-mount" data-char="demonHead" data-scale="0.94"></div>
+<span class="dtag" id="demonTag">陌生帳號 · 點我檢查</span>
+</button>
+<div class="hud" id="hud" aria-label="主角的狀態數值">
+<h3><span id="hudWho">小宇現在的狀態</span> <button id="hudClose" style="float:right;border:2px solid var(--line);background:#fff;border-radius:999px;padding:2px 14px;font-weight:800;min-height:36px">收起</button></h3>
+<div class="lights" id="lights">
+<span data-l="1">極有幫助</span><span data-l="2">有幫助</span><span data-l="3">一般般</span>
+<span data-l="4">有害</span><span data-l="5">極有害</span><span data-l="6">惡魔</span>
+</div>
+<div class="meter"><label><span>搖擺值（越想按下發布）</span><span id="swayNum"></span></label>
+<div class="bar"><i id="swayBar" style="background:#e23b3b"></i></div></div>
+<div class="meter"><label><span>疲倦值（累的時候判斷力下降）</span><span id="tiredNum"></span></label>
+<div class="bar"><i id="tiredBar" style="background:#7c3aed"></i></div></div>
+<div class="engines" id="engines"></div>
+<div class="danger" id="dangerLink"></div>
+</div>
+</section>
+
+<div class="phonewrap">
+<section class="phone" aria-label="大手機">
+<div class="screen" id="screen">
+<div class="notch"><span id="clock">22:47</span><i></i><span>虛擬電量 38%</span></div>
+<div class="apphead">
+  <div class="appbrand"><b>串串 Threads</b><span>虛擬練習版 · 全部虛構帳號</span></div>
+  <span class="viralpill" id="viralPill"></span>
+</div>
+
+<!-- Une 同學訊息彈出通知 -->
+<div class="line-toast" id="lineToast" role="status" aria-live="polite">
+  <span class="line-ico">Une<b class="une-badge" id="uneBadge">1</b></span>
+  <div class="line-body">
+    <div class="line-top"><b id="lineSender">同學</b><span id="lineBoost">⚡ 發送加速！</span></div>
+    <div class="line-msg" id="lineMsg"></div>
+  </div>
+</div>
+
+<!-- 手機內精簡回饋提示條 -->
+<div class="phone-toast" id="phoneToast" role="status" aria-live="polite"></div>
+
+<div class="feed" id="feed"></div>
+<div class="composer">
+<div class="lbl">
+  <span id="composerLbl">城市日常中……</span>
+  <span class="speedtag" id="speedTag"></span>
+  <span id="likeCount"></span>
+</div>
+<button class="draftbox" id="draftBox" aria-label="小宇正在打的發文，點它阻止小宇">
+<div class="draft" id="draft">下一個事件隨時會隨機發生，先看看城市裡的人在做什麼。</div>
+<span class="tapHint" id="tapHint">點這篇發文，暫停時空 15 秒阻止小宇</span>
+</button>
+<div class="pubrow">
+<div class="watch" id="watchText">點草稿，暫停 15 秒。先看清楚，再決定。</div>
+<button class="pubbtn" id="pubBtn">發布</button>
+</div>
+<div class="spreadrow" id="spreadRow"></div>
+<div class="pressure"><i id="pressureBar"></i></div>
+</div>
+<div class="suggest" id="suggest">
+<div class="suggestcard" role="dialog" aria-label="守護者建議">
+<div class="freeze-bar-wrap" id="freezeBarWrap">
+  <div class="freeze-head">
+    <span>⏸ 時空暫停決策中</span>
+    <b id="freezeSec">15.0 秒</b>
+  </div>
+  <div class="freeze-track"><i id="freezeFill"></i></div>
+</div>
+<h3 id="suggestTitle">你點住了這篇發文！</h3>
+<p id="suggestSub">時空暫停 15 秒，小宇停下來聽你說。你的選擇將決定事件因果：</p>
+<div id="evidenceShelf" hidden></div>
+<div id="choiceList"></div>
+<button class="letgo" id="letGoBtn">先放開（恢復時空，他會繼續打字）</button>
+</div>
+</div>
+<div class="acct" id="acct">
+<div class="acctcard" role="dialog" aria-label="帳號檢視卡">
+<h3>帳號檢視卡</h3>
+<div style="color:var(--muted);font-size:13px;font-weight:700">加好友前，先看他的活動痕跡與方塊照片。點照片可以放大找破綻，點下方項目找紅旗。</div>
+<div class="accttabs" id="acctTabs"></div>
+<div id="acctBody"></div>
+<div class="checklist"><h4>加好友前檢查清單 <span id="flagCount" style="color:var(--amber)"></span></h4>
+<div id="checkItems"></div></div>
+<div class="acctbtns">
+<button class="tell" id="tellBtn" disabled>告訴小宇：先別加</button>
+<button class="blockb" id="blockBtn">封鎖＋告訴大人</button>
+<button id="closeAcct">關閉</button>
+</div>
+<div class="acctnote" id="acctNote">檢查時打字會暫停——慢慢看，這正是你要教小宇的事。</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<section class="panel city night" id="city" aria-label="小宇的社群世界">
+<div class="cap">小宇的社群世界<span id="citySub" style="display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:2px">夜晚：大家回大樓了，窗戶還亮著，滴滴打字聲不停</span></div>
+<div class="freeze-veil" id="cityFreeze" aria-hidden="true"><span>⏸ 時空暫停中</span></div>
+<div class="buildings" id="buildings"></div>
+<div class="shoprow"><div class="s1">超商</div><div class="s2">學校</div><div class="s3">廣場</div></div>
+<div class="street"></div>
+<div id="people"></div>
+<button class="cityadvisor" id="cityAdvisor" aria-label="放大查看網友留言" aria-haspopup="dialog" aria-controls="advisorReader">
+<span class="minibub" id="advisorBub"></span>
+<div class="vox-mount" data-char="advisor" data-scale="0.48"></div>
+</button>
+<button class="citydemon" id="cityDemon" aria-label="惡魔全身，點他檢查帳號資料">
+<span class="demonbub">陌生帳號<br>點我檢查資料</span>
+<div class="vox-mount" data-char="demon" data-scale="0.48"></div>
+</button>
+<div class="legend" id="legend"></div>
+</section>
+
+<div class="walker" id="walker" aria-hidden="true"><div class="vox-mount" data-char="demon" data-scale="0.58"></div></div>
+</div>
+</div>
+
+<dialog id="advisorReader" class="advisor-reader" aria-labelledby="advisorReaderTitle">
+ <header><span>網友留言</span><button type="button" id="advisorReaderClose" aria-label="關閉勸告">×</button></header>
+ <h2 id="advisorReaderTitle"></h2><p id="advisorReaderText"></p>
+ <footer><small id="advisorReaderNote">閱讀時，遊戲暫停。</small><button type="button" id="advisorPin">置頂這則留言</button></footer>
+</dialog>
+<div class="photoview" id="photoView">
+<div class="photocard" role="dialog" aria-label="放大檢視方塊照片">
+<h3 id="photoTitle">放大看這張方塊照片</h3>
+<div id="photoBig"></div>
+<div class="flaw" id="photoFlaw"></div>
+<button class="bigbtn" id="photoClose">看完了，關閉</button>
+</div>
+</div>
+
+<div class="overlay start-overlay" id="startOverlay">
+<div class="sheet start-sheet">
+<div class="start-badge">學生社群安全教學</div>
+<h1 class="start-title" id="startTitle">小宇與小晴的社群世界</h1>
+<p class="start-sub"><span>先選一位主角。你想幫誰守住發送鍵？</span><span>假消息湧進來時，記得先停一下，再決定。</span></p>
+<div class="gender-picker" role="radiogroup" aria-label="選擇主角性別">
+  <button type="button" class="gender-card on" id="pickBoyBtn" data-gender="boy" aria-checked="true">
+    <div class="vox-mount" data-char="hero" data-scale="0.34"></div>
+    <b>小宇</b>
+    <span>藍色帽T・好奇心強</span>
+  </button>
+  <button type="button" class="gender-card" id="pickGirlBtn" data-gender="girl" aria-checked="false">
+    <div class="vox-mount" data-char="heroGirl" data-scale="0.34"></div>
+    <b>小晴</b>
+    <span>粉色水手服・喜歡交朋友</span>
+  </button>
+</div>
+<button class="bigbtn start-btn" id="startBtn">開始遊戲</button>
+<button type="button" class="quick-guide-entry" id="quickGuideOpen" aria-haspopup="dialog" aria-controls="quickGuide"><span aria-hidden="true">▶</span> 15 秒教學示範</button>
+<a class="model-preview-entry" href="models/index.html">角色預覽</a>
+<div class="edu-share" aria-label="分享學生社群安全教材"><p><strong>學生社群安全教學</strong><span>國小三到五年級｜免費、免密碼</span></p><div class="edu-share-actions">
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftangcat1125.github.io%2Fsocial-risk-city%2F" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Ftangcat1125.github.io%2Fsocial-risk-city%2F" target="_blank" rel="noopener noreferrer">LINE</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftangcat1125.github.io%2Fsocial-risk-city%2F&text=%E5%B0%8F%E5%AE%87%E8%88%87%E5%B0%8F%E6%99%B4%E7%9A%84%E7%A4%BE%E7%BE%A4%E4%B8%96%E7%95%8C%EF%BD%9C%E5%AD%B8%E7%94%9F%E7%A4%BE%E7%BE%A4%E5%AE%89%E5%85%A8%E6%95%99%E5%AD%B8" target="_blank" rel="noopener noreferrer">X</a><button type="button" id="eduCopy">複製連結</button><button type="button" id="eduNative" hidden>更多分享</button>
+</div><input aria-label="遊戲分享網址" class="edu-share-fallback" id="eduShareUrl" readonly hidden value="https://tangcat1125.github.io/social-risk-city/"><div class="edu-share-notice" id="eduShareNotice" role="status"></div></div>
+<details class="start-rules">
+  <summary>玩法說明</summary>
+  <ol class="start-steps">
+    <li><b>看清訊息</b><span>每局有八起主事件。Une 催促和其他動態會穿插進來。</span></li>
+    <li><b>點草稿做決定</b><span>點正在打字的草稿，暫停 15 秒。你可以先查證、拒絕，或找大人。</span></li>
+    <li><b>留意後續</b><span>第一次踩雷只加一顆黑星，還有機會補救。滿五顆黑星才進惡結局。</span></li>
+    <li><b>看結局</b><span>片尾之後是獎狀和行為分析，也可以跳過動畫直接看。</span></li>
+  </ol>
+  <p class="start-privacy">都是虛構帳號，不用登入，不收集資料。<a href="ending/index.html">只看片尾動畫</a></p>
+</details>
+</div>
+</div>
+
+
+<dialog class="quick-guide" id="quickGuide" aria-labelledby="quickGuideTitle">
+  <header class="qg-head"><div><span>給老師、家長</span><h2 id="quickGuideTitle">15 秒操作示範</h2></div><button type="button" id="quickGuideClose" aria-label="關閉教學" autofocus>關閉</button></header>
+  <div class="qg-demo" aria-hidden="true">
+    <div class="qg-screen" data-guide-frame><div class="qg-brand">角色選擇</div><div class="qg-pair"><b>🧢<br>小宇</b><b>🎀<br>小晴</b></div><div class="qg-target">開始遊戲 <span>↖</span></div></div>
+    <div class="qg-screen" data-guide-frame hidden><div class="qg-brand">串串 Threads <small>模擬貼文</small></div><div class="qg-post">快轉傳！點連結就能領紅包！</div><div class="qg-target">正在打字：我也來轉發…… <span>↖</span></div></div>
+    <div class="qg-screen" data-guide-frame hidden><div class="qg-brand">時空暫停 <small>還有 15 秒</small></div><div class="qg-post">先想想：消息是哪裡來的？</div><div class="qg-target">先查證，不轉傳 <span>↖</span></div></div>
+    <div class="qg-screen" data-guide-frame hidden><div class="qg-brand">遊戲結算</div><div class="qg-post">片尾之後，跟孩子聊聊他的選擇。</div><div class="qg-pair qg-results"><b>領取獎狀證書</b><b>學生行為分析報</b></div></div>
+  </div>
+  <p class="qg-caption" id="quickGuideCaption" aria-live="polite"></p>
+  <progress class="qg-progress" id="quickGuideProgress" aria-label="教學示範進度" max="15000" value="0"></progress>
+  <footer class="qg-actions"><button type="button" id="quickGuideReplay">重播</button><button type="button" id="quickGuidePause">暫停</button></footer>
+</dialog>
+<div class="overlay off" id="consequenceScene" role="dialog" aria-modal="true" aria-labelledby="consequenceTitle">
+ <div class="sheet chain-sheet"><div class="chain-scene" id="consequenceVisual" aria-hidden="true"></div>
+ <h2 id="consequenceTitle"></h2><p id="consequenceText"></p>
+ <button type="button" class="bigbtn" id="consequenceNext">看結局</button></div>
+</div>
+<div class="overlay off" id="endOverlay">
+<div class="sheet report-sheet">
+  <section id="endingRecap" class="ending-recap" aria-label="結局講評"></section>
+  <div class="end-tabs" role="tablist" aria-label="結算檢視切換">
+    <button type="button" class="on" id="tabCertBtn" role="tab" aria-selected="true">🏅 領取獎狀證書</button>
+    <button type="button" id="tabReportBtn" role="tab" aria-selected="false">📰 學生行為分析報 &amp; 星芒圖</button>
+  </div>
+
+  <div class="end-pane on" id="paneCert">
+    <div id="certMount"></div>
+    <div class="cert-actions">
+      <button type="button" class="printbtn" id="printCertBtn">列印 / 另存這張獎狀</button>
+      <button type="button" id="goReportBtn">查看行為分析報與星芒圖 →</button>
+    </div>
+    <div class="fb-feedback-card">
+      <p>老師／同學完成體驗了嗎？先在下方寫好操作心得，一鍵複製就能直接貼到貓老師臉書分享！</p>
+      <textarea class="fb-draft" id="fbDraftBox" rows="6" aria-label="操作心得分享文字"></textarea>
+      <div class="fb-btn-row">
+        <button type="button" class="fb-copy-btn" id="fbCopyOnlyBtn">📋 複製心得文字</button>
+        <button type="button" class="fb-btn" id="fbShareBtn">
+          <span class="fb-ico">f</span> 複製並前往貓老師臉書貼文 ↗
+        </button>
+      </div>
+      <div class="fb-status" id="fbStatus" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="end-pane" id="paneReport">
+  <div class="newspaper">
+    <div class="news-mast">
+      <span>虛擬城市校園觀察報 · 數位素養特刊</span>
+      <span id="newsDate">即時分析報告</span>
+    </div>
+    <div class="news-banner" id="newsBanner">
+      <span class="news-tag" id="newsTag">特報</span>
+      <h1 id="endTitle">學生行為分析報</h1>
+      <p class="news-lead" id="endText"></p>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-card">
+        <h3>六維行為星芒圖</h3>
+        <div class="starburst-wrap" id="starburstBox"></div>
+        <div class="badges" id="badges"></div>
+      </div>
+      <div class="report-card">
+        <h3>行為診斷與總評</h3>
+        <div class="kpi-row" id="kpiRow"></div>
+        <div class="diagnosis" id="diagnosisBox"></div>
+      </div>
+    </div>
+
+    <div class="report-card" style="margin-top:12px">
+      <h3>事件因果星芒分析與操作紀錄檢視</h3>
+      <div class="causal-tabs" id="causalTabs"></div>
+      <div class="causal-detail" id="causalDetail"></div>
+    </div>
+
+    <div class="report-card" style="margin-top:12px">
+      <h3>完整操作時間軸</h3>
+      <ul class="op-log" id="opLogList"></ul>
+    </div>
+
+    <div class="discuss" style="margin-top:12px"><b>全班討論題</b><br>
+    1. 當同學透過 Une 不斷催促、發文越來越快時，你當下的感覺是什麼？<br>
+    2. 時空暫停 15 秒裡，哪一個決策最能直接拆解事件因果？<br>
+    3. 為什麼同樣的假消息被大量轉貼時，會讓人忘記先查證？<br>
+    4. 看完星芒圖與分析報，你覺得自己最需要加強哪一項能力？</div>
+  </div>
+  </div>
+  <button class="bigbtn" id="againBtn" style="margin-top:14px">再玩一次（重新隨機）</button>
+</div>
+</div>
+
+<!-- 分層腳本載入（支援 file:// 直接雙擊離線遊玩與本機伺服器） -->
+<script src="data/pixel_art.js"></script>
+<script src="data/accounts.js"></script>
+<script src="data/scenes.js"></script>
+<script src="data/events.js"></script>
+<script src="data/risk_lessons.js"></script>
+<script src="data/chains.js"></script>
+<script src="data/public_feed.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/sfx.js"></script>
+<script src="models/characters.js"></script>
+<script src="models/citizens.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/city.js"></script>
+<script src="js/state.js"></script>
+<script src="js/account_card.js"></script>
+<script src="js/certificate.js"></script>
+<script src="js/report.js"></script>
+<script src="js/ending_bridge.js"></script>
+<script src="models/vehicles/police-cruiser.js"></script>
+<script src="js/consequence_scene.js?v=20261216-models2"></script>
+<script src="js/ending_results.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/advisor_reader.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ending_test.js"></script>
+<script src="guide/quick.js"></script>
+<script src="share/share.js"></script>
+</body>
+</html>

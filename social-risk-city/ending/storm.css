@@ -1,0 +1,20 @@
+/* Reuse small, opaque message cards as visible snow; model faces surface through the rotating front layer. */
+.storm-back,.storm-front{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:layout paint;perspective:720px}
+.storm-back{z-index:2}
+.storm-front{z-index:28}
+.storm-back[hidden],.storm-front[hidden],.storm-ticket[hidden]{display:none}
+.storm-front.has-storm-window{
+ --cut:radial-gradient(circle at var(--storm-x,50%) var(--storm-y,50%),transparent 0 var(--storm-open,0vmin),#000 calc(var(--storm-open,0vmin) + 6vmin));
+ -webkit-mask-image:var(--cut);mask-image:var(--cut);
+}
+.storm-ticket{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:.14em;padding:.44em .57em;background:#ccffd6;color:#133f29;border:1px solid #85d9ac;border-left:3px solid #44d888;border-radius:9px;font:850 clamp(.68rem,1.13vw,.94rem)/1.06 "Microsoft JhengHei",system-ui,sans-serif;white-space:nowrap;box-shadow:1px 4px 0 #0c2d2590;transform-origin:center}
+.storm-ticket.tt{background:#241b36;color:#fff2f7;border-color:#f38caf #f38caf #76e9eb #76e9eb;box-shadow:1px 4px 0 #170a32a0}
+.storm-ticket.tt b{color:#a2fcff}
+.storm-ticket small{font-size:.79em;opacity:.92}
+.storm-ticket.turn-share{flex-direction:row;align-items:center;gap:.45em;border-radius:999px}
+.storm-ticket.far{padding:.34em .47em}
+.dance-world .vox.storm-emerge{translate:0 -6px 24px;filter:drop-shadow(0 0 12px #a9ccff74)}
+@media(max-width:620px){.storm-ticket{font-size:clamp(.62rem,2.1vw,.81rem);padding:.39em .51em}}
+@media(prefers-reduced-motion:reduce){.storm-front,.storm-back{display:none}.dance-world .vox.storm-emerge{translate:none;filter:none}}
+
+.storm-ticket.near{min-width:clamp(54px,5.2vw,112px);padding:.48em .61em}

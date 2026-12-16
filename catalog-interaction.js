@@ -31,7 +31,7 @@
   const grid=group.querySelector('.project-grid'), cards=Array.from(grid?.querySelectorAll(':scope > article')||[]);
   if(!grid||!cards.length)continue;
   const options=group.id==='teaching'
-    ? [['','全部'],['math','數學'],['language','語文'],['social','社會・歷史'],['geo','地理'],['science','自然'],['safety','防災']]
+    ? [['','全部'],['math','數學'],['language','語文'],['social','社會・歷史'],['geo','地理'],['science','自然'],['safety','防災'],['digital','數位素養']]
     : [['','全部'],['strategy','策略'],['manage','經營'],['action','動作'],['story','劇情'],['explore','探索'],['casual','休閒']];
   const controls=document.createElement('div');
   controls.className='catalog-filters';controls.setAttribute('role','group');

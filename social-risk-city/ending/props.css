@@ -1,0 +1,45 @@
+.social-stage-props{position:absolute;inset:0;z-index:24;pointer-events:none;overflow:hidden;perspective:850px;isolation:isolate}
+.social-prop{position:absolute;top:0;left:0;transform-style:preserve-3d;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 9px 12px #070411a8)}
+.social-prop[hidden]{display:none}
+.social-prop--une,.social-prop--tiktook{display:grid;gap:.18em;width:clamp(82px,10.5vw,176px);padding:.47em .7em;border-radius:13px 13px 13px 3px;color:#152619;background:#d4ffce;border:2px solid #a0f3a5;font-size:clamp(.73rem,1.32vw,1.16rem);line-height:1.25;font-weight:850;box-shadow:inset 0 -4px #4dba6550}
+.social-prop--une b,.social-prop--tiktook b{font-size:.81em;letter-spacing:.08em}
+.social-prop--une b{color:#12733c}
+.social-prop--tiktook{color:#fdf6ff;background:#261936;border:2px solid #ec95c4;border-left-color:#76ebee;border-bottom-color:#76ebee;box-shadow:inset 0 -4px #4c305c}
+.social-prop--tiktook b{color:#a9f7ff}
+.social-prop--phone,.social-prop--tablet{display:grid;place-items:stretch;padding:5px;border-radius:13px;background:#1d172e;border:2px solid #beaded;box-shadow:5px 6px 0 #3c2a5d,8px 8px 0 #1e1532;width:clamp(54px,6.5vw,115px);aspect-ratio:10/17}
+.social-prop--tablet{width:clamp(94px,12vw,204px);aspect-ratio:5/3;border-color:#efc5a0;background:#251e34;box-shadow:5px 6px 0 #8f5970,8px 8px 0 #2e2034}
+.sp-screen{overflow:hidden;position:relative;border-radius:7px;background:radial-gradient(circle at 74% 26%,#fff1b4,transparent 56%),linear-gradient(148deg,#80eee8,#a5a5fd 58%,#724eab);box-shadow:inset 0 0 5px #4a348c80}
+.social-prop--tablet .sp-screen{background:radial-gradient(circle at 17% 79%,#ffdc9d,transparent 69%),linear-gradient(145deg,#aa8ade,#ed91ab)}
+.sp-camera{position:absolute;top:5%;left:42%;width:16%;height:3%;border-radius:10px;background:#211730}
+.sp-apps{position:absolute;inset:22% 15% 22%;display:grid;grid-template-columns:repeat(2,1fr);gap:13%;place-items:center}
+.social-prop--tablet .sp-apps{grid-template-columns:repeat(3,1fr);inset:22% 22% 22%;gap:13%}
+.sp-apps i{display:block;width:min(94%,27px);aspect-ratio:1;border-radius:29%;background:#fff6d9;box-shadow:0 2px 0 #4a348c59}
+.sp-apps i:nth-child(3n+1){background:#a8f6b2}.sp-apps i:nth-child(3n+2){background:#ffaac7}
+.sp-device-bar{position:absolute;bottom:6%;left:30%;width:40%;height:2%;border-radius:8px;background:#fff9}
+.social-prop--clip{width:clamp(66px,8.1vw,136px);aspect-ratio:3/4;border:2px solid #fff1c9;border-radius:14px;overflow:hidden;background:linear-gradient(#a693fa 0 59%,#73ccba 60%);box-shadow:6px 6px 0 #4b3159}
+.sp-clip-sun{position:absolute;border-radius:50%;background:#ffe8a4;left:12%;top:10%;width:38%;aspect-ratio:1;box-shadow:0 0 10px #ffe8a478}
+.sp-clip-cat{position:absolute;left:28%;top:46%;width:44%;height:31%;border:2px solid #a1504c;border-radius:36% 36% 42% 42%;background:#ffc58b;animation:sp-cat-bob 1.1s ease-in-out infinite}
+.sp-clip-cat:before,.sp-clip-cat:after{content:"";position:absolute;top:-29%;width:29%;height:49%;background:#ffc58b;border-left:2px solid #a1504c;border-top:2px solid #a1504c;border-radius:30%;transform:rotate(20deg);z-index:-1}
+.sp-clip-cat:before{left:2%}.sp-clip-cat:after{right:2%;transform:rotate(75deg)}
+.sp-clip-cat i{position:absolute;left:20%;top:41%;width:17%;aspect-ratio:1;border-radius:50%;background:#552b4e;box-shadow:1em 0 #552b4e}
+.sp-clip-play{position:absolute;right:8%;top:4%;font-size:clamp(.7rem,1.3vw,1.05rem);color:#fff;text-shadow:0 2px 1px #4b3159}
+.sp-clip-track{position:absolute;bottom:8%;left:10%;width:80%;height:3%;border-radius:8px;background:#10172865;overflow:hidden}.sp-clip-track i{display:block;width:100%;height:100%;background:#fff0c4;transform-origin:left;animation:sp-clip-progress 2.4s linear infinite}
+@keyframes sp-cat-bob{50%{transform:translateY(-14%) rotate(-8deg)}}@keyframes sp-clip-progress{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+@media(max-width:600px) and (orientation:portrait){.social-prop--une,.social-prop--tiktook{padding:.4em .5em}.social-prop--clip{width:65px}}
+@media(prefers-reduced-motion:reduce){.social-stage-props{display:none}}
+
+/* Notification surge and glyphs in between actors and the centered poem. */
+.social-stage-waves{position:absolute;inset:0;z-index:25;overflow:hidden;pointer-events:none;isolation:isolate}
+.sp-wave-token{position:absolute;left:0;top:0;transform-origin:center;will-change:opacity,transform;pointer-events:none}
+.sp-wave-token[hidden]{display:none}
+.sp-wave-mail{display:flex;align-items:center;gap:.35em;white-space:nowrap;line-height:1;border:1px solid #80f399;border-radius:8px 8px 8px 2px;padding:.46em .58em;background:#dbfbd4;color:#17472a;font-size:clamp(.64rem,1.06vw,1rem);font-weight:850;box-shadow:0 2px 0 #327b4480,0 4px 12px #0816088f}
+.sp-wave-mail.tt{background:#291b3f;color:#fff6ff;border-color:#f6a4d2 #8becf0 #8becf0 #f6a4d2;box-shadow:0 2px 0 #71406b,0 3px 15px #07010d9c}
+.sp-wave-mail.tt b{color:#b1f8ff}
+.sp-wave-mail.reshared{padding:.39em .52em;border-radius:999px}
+.sp-wave-mail i{display:block;width:.99em;height:.99em;color:#257e61}
+.sp-wave-mail.tt i{color:#ffb3dc}
+.sp-wave-mail svg,.sp-wave-react svg{display:block;width:100%;height:100%}
+.sp-wave-react{width:clamp(20px,3.1vw,56px);aspect-ratio:1;display:grid;place-items:center;border:2px solid #deecff;border-radius:50%;padding:clamp(4px,.6vw,10px);box-sizing:border-box;background:#2777cc;color:#fff;box-shadow:0 3px 8px #070c2a96}
+.sp-wave-react[data-glyph="heart"]{background:#9c264e;border-color:#ffd7dc;color:#ffd2e3}
+.sp-wave-react[data-glyph="plane"]{border-color:#e4fff6;background:#1d715e;color:#d7fff4}
+@media(prefers-reduced-motion:reduce){.social-stage-waves{display:none}}
