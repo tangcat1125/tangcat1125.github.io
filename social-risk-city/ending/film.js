@@ -1,5 +1,5 @@
 "use strict";
-const embedded=window.parent!==window && new URLSearchParams(location.search).get("embedded")==="1";
+const embedded=window.parent!==window;
 const pulse=(type,fields={})=>{if(embedded)window.parent.postMessage({type,...fields},"*");};
 const track=()=>new Audio("../music/結尾曲恰恰/社群風險-2.mp3");
 const DURATION=ChaDirector.duration;
@@ -77,14 +77,12 @@ function finish(skipped){
  playing=false;cancelAnimationFrame(raf);props?.clear();waves?.clear();storm?.clear();reposts?.clear();
  if(music){music.pause();music=null;}
  if(embedded){screen.hidden=true;pulse("social-film-done");return;}
- if(skipped){location.href="../index.html?certificatePreview=1";return;}
  finished=true;screen.classList.remove("dim");screen.classList.add("hold");
  $("dancePause").textContent="重播";$("dancePause").setAttribute("aria-pressed","false");
  $("danceMusic").hidden=true;
  $("filmNotice").textContent="恰恰短片播放完畢。";
 }
 $("danceClose").onclick=()=>{
- if(finished&&!embedded){location.href="../index.html?certificatePreview=1";return;}
  finish(true);
 };
 $("dancePause").onclick=function(){

@@ -47,7 +47,7 @@ function beginDance(){
  cancelDance();filmWarning="";
  document.querySelector(".wrap").inert=true;
  var frame=document.createElement("iframe");
- frame.id="endingFilmFrame";frame.title="社群城市｜結局動畫";frame.src="ending/index.html?embedded=1";filmFrame=frame;
+ frame.id="endingFilmFrame";frame.title="社群城市｜結局動畫";frame.srcdoc=endingFilmMarkup();filmFrame=frame;
  function send(){
   frame.contentWindow?.postMessage({type:"social-film-start",gender:heroGender,sound:bgmOn},"*");
  }

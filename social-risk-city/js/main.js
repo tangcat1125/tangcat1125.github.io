@@ -152,11 +152,4 @@ followTimer=setInterval(followStep,2000);
 setWindows("night");
 renderProgress();
 renderHUD();
-if(new URLSearchParams(location.search).get("certificatePreview")==="1"){
- endingMode="preview";
- $("startOverlay").classList.add("off");
- showEndingReport(true);
- $("againBtn").textContent="回到遊戲";
- $("againBtn").onclick=()=>location.replace("index.html");
-}
 })();
