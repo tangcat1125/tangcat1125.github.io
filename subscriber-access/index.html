@@ -31,7 +31,8 @@ let attempt=0,active='',timeout=0,watch=0;
 const query=new URLSearchParams(location.search);const wanted=query.get('game');if(Object.hasOwn(games,wanted))pick.value=wanted;
 const trialEnd=Date.parse('2026-12-24T12:00:00+08:00');
 const trialOrigin='https://taiwan-history-christmas-trial.cattang.chatgpt.site';
-const trialGame=()=>['coast','dongning','rise-fall'].includes(pick.value);
+const trialPaths=Object.freeze({coast:'/coast/',dongning:'/dongning/','rise-fall':'/rise/'});
+const trialGame=()=>Object.hasOwn(trialPaths,pick.value);
 const canTrial=()=>trialGame()&&Date.now()<trialEnd;
 function syncTrial(){
  const show=canTrial(); pass.disabled=show; pass.required=!show;
@@ -64,7 +65,7 @@ $('back').addEventListener('click',()=>{showPortal();pick.focus();});
 form.addEventListener('submit',e=>{
  e.preventDefault();
  if(btn.disabled)return;
- if(canTrial()){clearReferral();location.assign(trialOrigin+games[pick.value].path);return;}
+ if(canTrial()){clearReferral();location.assign(trialOrigin+trialPaths[pick.value]);return;}
  syncTrial();
  if(!isSecureContext||!crypto.subtle||location.protocol==='file:'){report.textContent='請使用 HTTPS 網址，或從本機預覽程式開啟。';return;}
  const value=pass.value.trim(),id=++attempt,spec=games[pick.value];
