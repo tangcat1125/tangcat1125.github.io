@@ -1,11 +1,11 @@
 "use strict";
 
 /* =========================================================================
-   兒少保護故事：小雨與小晴的一天 — 隱藏製作名單
+   兒少保護故事：小宇與小晴的一天 — 隱藏製作名單
    Antigravity + Muse (咪咪) + 貓老師 (https://www.facebook.com/kemi.tang)
    ========================================================================= */
 const STORY_CREDITS = Object.freeze({
-  project: "兒少保護故事：小雨與小晴的一天",
+  project: "兒少保護故事：小宇與小晴的一天",
   team: Object.freeze([
     { id: "antigravity", name: "Antigravity", role: "架構師與互動系統實作" },
     { id: "muse", name: "Muse（咪咪）", role: "創意靈感與守護小幫手" },
@@ -20,7 +20,7 @@ window.__STORY_CREDITS__ = STORY_CREDITS;
 (function logHiddenCredits() {
   try {
     console.log(
-      "%c🛡️ 兒少保護故事：小雨與小晴的一天 %c\n" +
+      "%c🛡️ 兒少保護故事：小宇與小晴的一天 %c\n" +
       "製作團隊：Antigravity ＋ Muse（咪咪）＋ 貓老師\n" +
       "貓老師臉書：https://www.facebook.com/kemi.tang",
       "background:#0e7c86;color:#fff;font-weight:900;padding:4px 10px;border-radius:6px;font-size:13px;",
