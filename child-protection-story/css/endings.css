@@ -1,0 +1,250 @@
+/* ---------- 計分、倒數、獎狀與各載具文字舒適度 ---------- */
+#scoreChip{font-weight:900;white-space:nowrap;background:var(--sun);color:#5b3a00;
+  border:2px solid #d99400;border-radius:999px;padding:.14rem .65rem}
+#segClock{display:block;font-size:.8rem;font-weight:800;opacity:.85}
+.choiceBtn{border-width:3px;min-height:58px;font-size:1.02rem;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:0 4px 0 rgba(23,32,58,.25)}
+.choiceBtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(23,32,58,.25)}
+#cardTimer{display:flex;align-items:center;gap:.55rem;font-weight:900}
+#cardTimer .bar{flex:1;height:16px;border-radius:8px;background:#d7e5ec;border:2px solid var(--ink);overflow:hidden}
+#cardTimer .fill{height:100%;width:100%;background:linear-gradient(90deg,#2a9d5c,#ffd60a);transition:width .1s linear}
+#cardTimer.urgent{color:var(--red)}
+#cardTimer.urgent .fill{background:var(--red)}
+.endStats{grid-template-columns:repeat(2,1fr)}
+
+#certOverlay{z-index:80;background:rgba(8,36,48,.34);backdrop-filter:none}
+#reportOverlay{z-index:85;background:rgba(8,36,48,.34);backdrop-filter:none}
+
+/* ---------- 獎評系統上帝視角背景：全角色圍著網頁四周走動＋主角對鏡頭揮手 ---------- */
+#awardBackdrop{
+  position:fixed; inset:0; z-index:76; pointer-events:none; overflow:hidden;
+  background:radial-gradient(ellipse at center, rgba(140,216,238,.28), rgba(11,59,71,.78));
+  perspective:1100px;
+}
+#awardBackdrop[hidden]{display:none}
+.abTrack{
+  position:absolute; inset:3.5% 3%; border-radius:28px;
+  border:6px dashed rgba(255,214,10,.45);
+  box-shadow:inset 0 0 60px rgba(87,204,122,.22);
+}
+.abWalker{
+  position:absolute; width:88px; text-align:center;
+  transform:translate(-50%,-50%) rotateX(28deg);
+  transform-style:preserve-3d; will-change:left,top;
+}
+.abWalker::after{
+  content:""; position:absolute; left:50%; bottom:12px; width:54px; height:14px;
+  transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(8,30,42,.42),transparent 72%); z-index:-1;
+}
+.abWalker .abTag{
+  display:inline-block; margin-top:-4px; padding:1px 7px; border-radius:999px;
+  background:rgba(255,255,255,.92); color:#17324a; border:1.5px solid #0e7c86;
+  font-size:.66rem; font-weight:900; white-space:nowrap;
+}
+.abWalker.isHero .abTag{background:#ffd60a;color:#4a2c00;border-color:#8a5a00}
+.abBubble{
+  position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%) scale(.8);
+  width:max-content; max-width:175px; padding:4px 10px; border-radius:12px;
+  background:#fffef2; color:#0a5a63; border:2px solid #ffb703;
+  font-size:.74rem; font-weight:900; box-shadow:0 4px 12px rgba(0,0,0,.25);
+  opacity:0; transition:opacity .35s ease, transform .35s ease;
+}
+.abBubble.show{opacity:1; transform:translateX(-50%) scale(1)}
+
+/* 上帝視角：主角停下來抬頭看著上方鏡頭，右手高高舉起快樂揮揮手！ */
+.abWalker.waving{
+  transform:translate(-50%,-50%) rotateX(12deg) scale(1.18);
+  transition:transform .4s cubic-bezier(.2,1.3,.4,1);
+}
+.abWalker.waving .vox{
+  animation:none !important;
+  transform:rotateX(32deg) rotateY(0deg) translateY(-6px) !important;
+  transition:transform .4s ease;
+}
+.abWalker.waving .vArmR{
+  animation:heroWaveHand .26s ease-in-out infinite alternate !important;
+  transform-origin:50% 12px !important;
+}
+@keyframes heroWaveHand{
+  from{transform:rotateZ(-138deg) rotateX(18deg)}
+  to{transform:rotateZ(-168deg) rotateX(26deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .abWalker.waving .vArmR{animation:none !important}
+}
+.certSheet{width:min(680px,100%);max-height:calc(100dvh - 28px);min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.7rem}
+.certPaper{
+  background:linear-gradient(180deg,#fffdf4,#fff4d9); color:#17324a;
+  border:7px solid #e0a82e; border-radius:24px; padding:10px;
+  text-align:center; box-shadow:0 16px 40px rgba(10,40,60,.35);
+  font-family:"DFKai-SB","KaiTi","Ma Shan Zheng","Noto Sans TC",serif;
+}
+.certInnerFrame{
+  position:relative; border:3px dashed #d99400; border-radius:16px;
+  padding:1.1rem 1.25rem .95rem; background:rgba(255,255,255,.55);
+}
+.certCorner{position:absolute;font-size:1.15rem;color:#e0a82e;font-weight:900;pointer-events:none}
+.certCorner.tl{top:8px;left:12px}.certCorner.tr{top:8px;right:12px}
+.certCorner.bl{bottom:8px;left:12px;color:#ff5d8f}.certCorner.br{bottom:8px;right:12px;color:#ff5d8f}
+.certTierBadge{
+  display:inline-block; margin:.25rem auto .1rem; padding:.22rem 1.1rem;
+  border-radius:999px; font-weight:900; font-size:1.05rem; letter-spacing:.08em;
+  background:linear-gradient(135deg,#ffd60a,#ffb703); color:#5b3a00;
+  border:2.5px solid #b87300; box-shadow:0 4px 12px rgba(217,148,0,.35);
+  font-family:"Noto Sans TC",sans-serif;
+}
+.certPaper.goldCert{border-color:#e0a82e;background:linear-gradient(180deg,#fffef5,#ffefc2)}
+.certPaper.goldCert .certInnerFrame{border-color:#d99400}
+.certPaper.silverCert{border-color:#8fa6b8;background:linear-gradient(180deg,#f9fcff,#e6eff6)}
+.certPaper.silverCert .certInnerFrame{border-color:#6c879c}
+.certPaper.silverCert .certTierBadge{background:linear-gradient(135deg,#eef4f8,#b8cad8);color:#1f3b4d;border-color:#6c879c}
+.certPaper.bronzeCert{border-color:#c47a45;background:linear-gradient(180deg,#fffaf5,#f8e4d4)}
+.certPaper.bronzeCert .certInnerFrame{border-color:#a85f2c}
+.certPaper.bronzeCert .certTierBadge{background:linear-gradient(135deg,#f4c095,#d98a52);color:#4a2208;border-color:#8f4b1d}
+.certPaper.devilCert{background:linear-gradient(180deg,#2d1245,#1c0a2e);color:#f3e8ff;border-color:#ff4d6d}
+.certPaper.devilCert .certInnerFrame{border-color:#ff8fab;background:rgba(255,255,255,.06)}
+.certPaper.devilCert .certTierBadge{background:linear-gradient(135deg,#e63946,#9d174d);color:#fff;border-color:#ffccd5}
+.certAdviceBox{
+  margin:.65rem auto; max-width:540px; text-align:left;
+  background:rgba(255,255,255,.82); border:2.5px solid #0e7c86; border-radius:14px;
+  padding:.65rem .85rem; font-family:"Noto Sans TC",sans-serif;
+}
+.certAdviceBox b{display:block;color:#0a5a63;font-size:.92rem;margin-bottom:.25rem}
+.certAdviceBox p{margin:0;font-size:.9rem;line-height:1.65;font-weight:700;white-space:pre-line}
+.certPaper.devilCert .certAdviceBox{background:rgba(61,29,92,.85);border-color:#ffb3c1;color:#fff}
+.certPaper.devilCert .certAdviceBox b{color:#ffd83d}
+.certSignBlock{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;justify-content:flex-end}
+.certSignerAvatar{
+  width:64px; height:64px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+  border:3px solid #0e7c86; background:radial-gradient(circle,#fffef0,#cfeff7);
+  display:grid; place-items:center; box-shadow:0 4px 12px rgba(10,50,70,.2);
+}
+.certPaper.devilCert .certSignerAvatar{border-color:#ff4d6d;background:radial-gradient(circle,#4a1b66,#1c0a2e)}
+.certSignerAvatar .char{transform:translateY(10px) scaleX(var(--face,1))}
+.certSignerMeta{text-align:left}
+.certSignerRole{display:block;font-size:.78rem;font-weight:900;opacity:.85;font-family:"Noto Sans TC",sans-serif}
+.certSignerSig svg{width:136px;height:46px;display:block}
+.certTop{font-size:1.5rem;font-weight:900;letter-spacing:.18em;color:#8a5a00}
+.certTitle{font-size:2rem;font-weight:900;color:var(--teal-d);margin:.35rem 0}
+.certLine{margin:.25rem 0;font-weight:700}
+.certName{font-size:1.9rem;font-weight:900;border-bottom:3px solid #d9b978;display:inline-block;padding:0 1.2rem .15rem}
+.certTop,.certTitle,.certName{font-family:"Ma Shan Zheng","DFKai-SB","KaiTi","Noto Sans TC",serif}
+.certChars{display:flex;justify-content:center;align-items:flex-end;gap:1rem;margin:1rem 0 .4rem}
+.certSec{font-weight:900;color:#8a5a00;margin:.7rem 0 .3rem;font-size:1.05rem}
+.certList{list-style:none;margin:0 auto;padding:0;max-width:430px;text-align:left;line-height:1.75;font-weight:800}
+.certText{line-height:1.65;margin:.3rem auto;max-width:520px;font-weight:700}
+.certStats{font-weight:900;background:#fff;border:2.5px solid #d9b978;border-radius:12px;padding:.5rem;margin:.7rem auto;max-width:520px}
+.certFoot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;font-weight:800}
+.certSeal{width:74px;height:74px;border:3.5px solid #c0392b;color:#c0392b;border-radius:50%;
+  display:grid;place-items:center;font-weight:900;line-height:1.25;transform:rotate(-8deg)}
+.certTools{background:var(--panel);color:var(--ink);border:3px solid var(--ink);border-radius:16px;
+  padding:.8rem 1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.certTools label{font-weight:900;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.certTools input{font:inherit;font-weight:800;padding:.5rem .7rem;border:2.5px solid var(--teal);border-radius:10px;min-height:48px}
+.certTools small{font-weight:700;opacity:.75}
+.certHint{font-weight:800}
+.certTools .bigBtn{flex:1;min-width:150px}
+@media print{
+  body *{visibility:hidden}
+  #certPaper,#certPaper *,#reportPaper,#reportPaper *{visibility:visible}
+  #certPaper{position:absolute;inset:0;box-shadow:none}
+}
+
+#donkeyState{display:block;font-size:.8rem;font-weight:900;color:#6e7a82}
+.certPresenter{font-weight:900;line-height:1.65;margin:.4rem auto;max-width:520px}
+.certExplain{font-size:.88rem;line-height:1.65;margin:.7rem auto 0;max-width:540px;font-weight:700;
+  border-top:2.5px dashed #d9b978;padding-top:.6rem}
+.certPaper.devilCert{background:#2a123f;color:#f3e8ff;border-color:#e23b3b}
+.certPaper.devilCert .certTop{color:#ffb3c1}
+.certPaper.devilCert .certTitle{color:#ffd83d}
+.certPaper.devilCert .certSec{color:#ffb3c1}
+.certPaper.devilCert .certStats{background:#3d1d5c;color:#fff;border-color:#e23b3b}
+.certPaper.devilCert .certExplain{border-top-color:#8e63b8}
+.certIcons{display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-bottom:.3rem}
+.iconStar{width:34px;height:34px;background:#ffd83d;box-shadow:inset -6px -6px rgba(0,0,0,.15);
+  clip-path:polygon(50% 0,63% 35%,100% 35%,70% 57%,82% 100%,50% 74%,18% 100%,30% 57%,0 35%,37% 35%)}
+.iconShield{width:32px;height:38px;background:#0e7c86;box-shadow:inset -7px 0 rgba(0,0,0,.2);
+  clip-path:polygon(50% 0,100% 12%,100% 55%,50% 100%,0 55%,0 12%)}
+.iconCat,.iconDog{position:relative;width:42px;height:38px;background:#f4a261;box-shadow:inset -8px 0 rgba(0,0,0,.15)}
+.iconDog{background:#cdb4db}
+.catEar,.dogEar{position:absolute;top:-13px;width:15px;height:15px;background:inherit}
+.catEar.l,.dogEar.l{left:1px}.catEar.r,.dogEar.r{right:1px}
+.catEar{clip-path:polygon(0 100%,0 0,100% 100%)}
+.dogEar{height:24px;top:-4px;background:#8e63b8}
+.catEye,.dogEye{position:absolute;top:14px;width:6px;height:8px;background:#17324a}
+.catEye.l,.dogEye.l{left:10px}.catEye.r,.dogEye.r{right:10px}
+.catNose,.dogNose{position:absolute;left:50%;top:25px;width:9px;height:6px;margin-left:-4px;background:#e63946}
+
+.certLayers{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;text-align:left;margin:.4rem 0}
+.certLayers>div{background:rgba(255,255,255,.55);border:2px solid #d9b978;border-radius:12px;padding:.55rem .65rem}
+.certPaper.devilCert .certLayers>div{background:rgba(255,255,255,.10);border-color:#8e63b8}
+.certLayers b{color:#8a5a00}
+.certPaper.devilCert .certLayers b{color:#ffb3c1}
+.certLayers .certList{font-size:.86rem;line-height:1.6}
+@media (max-width:560px){.certLayers{grid-template-columns:1fr}}
+
+/* ---------- 各載具文字與版面舒適度 ---------- */
+.msg{font-size:1rem;line-height:1.65}
+.msg.narr{font-size:1rem}
+.choiceBtn{line-height:1.5}
+.bubble{line-height:1.5}
+#cityCaption{font-size:.95rem;line-height:1.55}
+.sheet p{line-height:1.7}
+.shieldCard .scText{line-height:1.65}
+.certText,.certList{line-height:1.7}
+@media (min-width:600px) and (max-width:900px) and (max-aspect-ratio:4/5){
+  #phone{width:min(620px,94%)}
+  #objective{max-width:46vw}
+  #tug{width:40vw;top:10px}
+  .msg{font-size:1.05rem}
+  .choiceBtn{font-size:1.08rem;min-height:62px}
+  #controls button{min-width:76px;height:64px}
+  .heroCard span{font-size:.95rem}
+}
+@media (min-width:900px) and (max-width:1250px) and (min-aspect-ratio:4/5){
+  .msg{font-size:.98rem}
+  #tug{width:min(290px,38vw)}
+  #objective{max-width:min(380px,46vw)}
+}
+@media (max-height:500px) and (min-aspect-ratio:4/5){
+  #hud{flex-wrap:nowrap;overflow:hidden;font-size:.8rem;gap:.35rem;padding:.25rem .5rem}
+  #hud .who{display:none}
+  .meter .bar{width:40px}
+  .hudBtns button{font-size:.78rem;padding:.1rem .5rem;min-height:32px}
+  #objective{top:6px;left:6px;padding:.3rem .55rem;max-width:44vw}
+  #objText{font-size:.92rem}
+  #objDist,#segClock,#donkeyState{font-size:.74rem}
+  #tug{top:6px;right:6px;width:min(280px,40vw)}
+  .bubble{font-size:.76rem;padding:.25rem .45rem}
+  #tug .avatar{display:none}
+  #cityCaption{bottom:64px;font-size:.85rem;padding:.3rem .55rem}
+  #controls{padding:4px 10px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #controls button{min-width:58px;height:48px}
+  #phoneWrap{padding:6px}
+  #phone{height:98%;width:min(560px,96%)}
+  #phoneHead{padding:20px .8rem .4rem}
+  .msg{font-size:.94rem;line-height:1.6;padding:.45rem .65rem}
+  .choiceBtn{min-height:46px;font-size:.96rem;padding:.45rem .7rem}
+  #choices{gap:.4rem;padding:.5rem .65rem}
+  #world{--wrapScale:.8}
+  .zone{height:min(240px,48%)}
+  .zoneSign{top:-36px;font-size:.88rem;padding:.1rem .55rem}
+  #targetMark{bottom:calc(var(--feet) + 148px)}
+  .sheet h1{font-size:1.25rem}
+  .heroCard .char{--cs:.6}
+  .certPaper{padding:.9rem 1rem}
+  .certTitle{font-size:1.6rem}
+}
+@media (max-aspect-ratio:4/5) and (max-width:599px){
+  .msg{font-size:1rem;line-height:1.65}
+  .choiceBtn{font-size:1.02rem;min-height:56px}
+  #objText{font-size:1rem}
+  .bubble{font-size:.84rem;line-height:1.5}
+  #cityCaption{font-size:.92rem}
+  .sheet p{font-size:1rem;line-height:1.7}
+  .heroCard span{font-size:.88rem;line-height:1.55}
+  .certTop{font-size:1.3rem}
+  .certTitle{font-size:1.65rem}
+  .certName{font-size:1.6rem}
+}

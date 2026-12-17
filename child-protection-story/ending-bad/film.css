@@ -1,0 +1,381 @@
+/* =========================================================================
+   壞結局 60 秒電影感動畫 — 重製版（3D景深運鏡、角色湧出抱怨、讚愛心分享捲入、
+   多支手機飛來、空中旋轉床＋飛舞棉被捆綁拖進漩渦、惡魔大臉張口吞噬＋閤嘴奸笑、中央敘事詩）
+   ========================================================================= */
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#05020a;
+  font-family:"Noto Sans TC",system-ui,sans-serif;color:#f8f4ff}
+
+#cinema{
+  position:fixed; inset:0; overflow:hidden; background:#07030e;
+  perspective:1200px; user-select:none;
+}
+
+/* 電影寬銀幕上下黑邊（Letterbox）與暗角 */
+#cinema::before,#cinema::after{
+  content:""; position:absolute; left:0; right:0; height:36px; z-index:42;
+  background:#030106; pointer-events:none;
+}
+#cinema::before{top:0; box-shadow:0 12px 32px rgba(0,0,0,.75)}
+#cinema::after{bottom:0; height:58px; box-shadow:0 -12px 32px rgba(0,0,0,.85)}
+#vignette{
+  position:absolute; inset:0; z-index:34; pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 36%, rgba(8,2,18,.68) 78%, rgba(2,0,6,.94) 100%);
+}
+
+/* ---------- 3D 運鏡攝影機 ---------- */
+#camRig{
+  position:absolute; inset:-8%; transform-style:preserve-3d; transform-origin:50% 50%;
+  transition:transform 1.5s cubic-bezier(.22,.82,.28,1);
+  will-change:transform;
+}
+#cinema[data-act="1"] #camRig{transform:scale(1.04) rotate(-1.5deg)}
+#cinema[data-act="2"] #camRig{transform:scale(1.12) rotate(1.6deg)}
+#cinema[data-act="3"] #camRig{transform:scale(1.08) rotate(-2deg)}
+#cinema[data-act="4"] #camRig{transform:scale(1.18) rotate(3deg)}
+#cinema[data-act="5"] #camRig{transform:scale(1.26) rotate(0deg)}
+#cinema.shake #camRig{animation:camShake .45s ease-in-out}
+#cinema.hardShake #camRig{animation:camHardShake .7s ease-out}
+@keyframes camShake{
+  0%,100%{transform:scale(1.12) translate(0,0)}
+  25%{transform:scale(1.15) translate(-10px,6px) rotate(-1.2deg)}
+  55%{transform:scale(1.14) translate(9px,-7px) rotate(1.2deg)}
+  80%{transform:scale(1.12) translate(-5px,4px)}
+}
+@keyframes camHardShake{
+  0%,100%{transform:scale(1.26) translate(0,0)}
+  15%{transform:scale(1.34) translate(-22px,14px) rotate(-2.5deg)}
+  35%{transform:scale(1.31) translate(18px,-16px) rotate(2.5deg)}
+  60%{transform:scale(1.28) translate(-12px,-9px)}
+  80%{transform:scale(1.27) translate(8px,6px)}
+}
+
+/* ---------- 深淵背景、時空漩渦與光束 ---------- */
+#bgLayer{
+  position:absolute; inset:0; transition:background 2s ease;
+  background:radial-gradient(circle at 50% 48%,#2b1c4f 0,#150b29 52%,#06020d 92%);
+}
+#cinema[data-act="2"] #bgLayer{background:radial-gradient(circle at 50% 50%,#450c2b 0,#190622 50%,#06020b 92%)}
+#cinema[data-act="3"] #bgLayer{background:radial-gradient(circle at 50% 50%,#5b0d2e 0,#220624 48%,#05010a 90%)}
+#cinema[data-act="4"] #bgLayer{background:radial-gradient(circle at 50% 50%,#780a22 0,#290418 44%,#050108 86%)}
+#cinema[data-act="5"] #bgLayer{background:radial-gradient(circle at 50% 50%,#4f0518 0,#18020d 45%,#030005 85%)}
+
+#vortexTunnel{
+  position:absolute; inset:0; pointer-events:none; opacity:.65; transition:opacity 1s ease;
+}
+.vRing{
+  position:absolute; left:50%; top:50%; width:260px; height:260px;
+  margin:-130px 0 0 -130px; border-radius:50%;
+  border:3px solid rgba(255,77,109,.45);
+  box-shadow:0 0 32px rgba(230,57,70,.35), inset 0 0 32px rgba(155,93,229,.28);
+  animation:tunnelPull 2.4s linear infinite;
+}
+.vRing:nth-child(2){animation-delay:.6s; border-color:rgba(155,93,229,.52)}
+.vRing:nth-child(3){animation-delay:1.2s; border-color:rgba(255,183,3,.36)}
+.vRing:nth-child(4){animation-delay:1.8s; border-color:rgba(230,57,70,.58)}
+@keyframes tunnelPull{
+  0%{transform:scale(4.6) rotate(0deg); opacity:0}
+  20%{opacity:.95}
+  100%{transform:scale(.08) rotate(220deg); opacity:0}
+}
+
+#speedLines{
+  position:absolute; inset:0; pointer-events:none; opacity:.45;
+  background-image:repeating-linear-gradient(90deg,
+    transparent 0 46px, rgba(255,255,255,.07) 46px 48px,
+    transparent 48px 124px, rgba(255,77,109,.11) 124px 127px);
+  background-size:240px 260px;
+  animation:fallStreaks .5s linear infinite;
+}
+@keyframes fallStreaks{from{background-position:0 0}to{background-position:0 -260px}}
+
+/* ---------- 0–20s：大量角色從四面八方湧出，帶著抱怨泡泡與眼淚 ---------- */
+#crowdSurge{
+  position:absolute; inset:0; z-index:12; pointer-events:none;
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+#crowdSurge.fadeOut{opacity:0; transform:scale(1.35)}
+.surgeSlot{
+  position:absolute; width:116px; text-align:center;
+  opacity:0; transform:translate(-50%,-50%) scale(.5);
+  transition:left 1.5s cubic-bezier(.18,.86,.28,1), top 1.5s cubic-bezier(.18,.86,.28,1),
+             opacity .7s ease, transform 1.2s ease;
+}
+.surgeSlot.in{opacity:1; transform:translate(-50%,-50%) scale(var(--sc,.84))}
+.surgeSlot .char{--cs:.78}
+.surgeSlot .tearDot{
+  position:absolute; top:48px; width:7px; height:12px; border-radius:50% 50% 60% 60%;
+  background:linear-gradient(180deg,#e0f7ff,#38bdf8);
+  box-shadow:0 0 8px rgba(56,189,248,.9); z-index:18;
+  animation:tearDrop 1.2s ease-in infinite;
+}
+.surgeSlot .tearDot.l{left:calc(50% - 19px)}
+.surgeSlot .tearDot.r{left:calc(50% + 12px); animation-delay:.5s}
+@keyframes tearDrop{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateY(46px) scale(1.05);opacity:0}
+}
+.complainBubble{
+  position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%) scale(.86);
+  width:max-content; max-width:min(285px,44vw); padding:9px 14px; border-radius:16px;
+  background:rgba(20,10,32,.95); color:#ffe4ec; border:2.5px solid #ff4d6d;
+  font-size:clamp(1rem,1.8vw,1.22rem); font-weight:900; line-height:1.48; text-align:left;
+  box-shadow:0 8px 22px rgba(230,57,70,.42);
+  opacity:0; transition:opacity .45s ease, transform .45s ease;
+}
+.complainBubble::after{
+  content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%) rotate(45deg);
+  width:10px; height:10px; background:rgba(22,12,34,.94);
+  border-right:2px solid #ff4d6d; border-bottom:2px solid #ff4d6d;
+}
+.surgeSlot.talk .complainBubble{opacity:1; transform:translateX(-50%) scale(1)}
+
+/* ---------- 20–34s：讚、愛心、分享、推 從外圍旋轉捲進主角背後 ---------- */
+#iconSwirlLayer{
+  position:absolute; inset:0; z-index:14; pointer-events:none;
+  opacity:0; transition:opacity .9s ease;
+}
+#iconSwirlLayer.show{opacity:1}
+.swirlIcon{
+  position:absolute; left:50%; top:50%;
+  padding:6px 14px; border-radius:999px; font-weight:900; font-size:1.05rem;
+  box-shadow:0 0 22px rgba(255,77,109,.6); white-space:nowrap;
+  animation:swirlIn var(--dur,3.4s) cubic-bezier(.35,.05,.65,.95) infinite;
+  animation-delay:var(--del,0s);
+}
+.swirlIcon.like{background:#2563eb;color:#fff;border:2px solid #93c5fd}
+.swirlIcon.heart{background:#e63946;color:#fff;border:2px solid #ffccd5}
+.swirlIcon.share{background:#f59e0b;color:#3b1e00;border:2px solid #fef08a}
+.swirlIcon.boost{background:#9333ea;color:#fff;border:2px solid #e9d5ff}
+@keyframes swirlIn{
+  0%{transform:rotate(var(--ang,0deg)) translateX(52vmax) rotate(calc(-1 * var(--ang,0deg))) scale(1.35); opacity:0}
+  18%{opacity:1}
+  85%{opacity:.95}
+  100%{transform:rotate(calc(var(--ang,0deg) + 340deg)) translateX(18px) rotate(calc(-1 * var(--ang,0deg) - 340deg)) scale(.28); opacity:0}
+}
+
+/* ---------- 20–38s：手機一隻一隻從主角周遭飛進來（螢幕上是恐怖短影音與洩漏個資） ---------- */
+#flyingPhones{
+  position:absolute; inset:0; z-index:16; pointer-events:none;
+  opacity:0; transition:opacity .9s ease;
+}
+#flyingPhones.show{opacity:1}
+.flyPhone{
+  position:absolute; left:50%; top:50%; width:216px; height:306px;
+  margin:-153px 0 0 -108px; border-radius:26px;
+  background:#0e121a; border:5px solid #2b3446;
+  box-shadow:0 0 38px rgba(230,57,70,.58), 0 22px 54px rgba(0,0,0,.82);
+  overflow:hidden; display:flex; flex-direction:column;
+  opacity:0; transform:translate(var(--sx,0px), var(--sy,0px)) scale(.4) rotate(var(--sr,0deg));
+  transition:transform 1.35s cubic-bezier(.18,.85,.3,1), opacity .75s ease;
+}
+.flyPhone.in{
+  opacity:1;
+  transform:translate(var(--tx,0px), var(--ty,0px)) scale(var(--sc,1)) rotate(var(--tr,0deg));
+}
+.flyPhone.suck{
+  transition:transform 1.4s ease-in, opacity 1.1s ease-in;
+  transform:translate(0,0) scale(.06) rotate(420deg) !important;
+  opacity:0 !important;
+}
+.fpHead{
+  padding:8px 12px; background:#b91c1c; color:#fff; font-size:.88rem; font-weight:900;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.fpScreen{
+  flex:1; padding:10px; display:flex; flex-direction:column; justify-content:space-between;
+  background:linear-gradient(180deg,#1a1026,#2b0b1e 55%,#120816);
+}
+.fpVisual{
+  height:132px; border-radius:12px; border:2px solid rgba(255,77,109,.7);
+  background:radial-gradient(circle at 50% 42%,#6a040f,#1b0718 75%);
+  display:grid; place-items:center; text-align:center; padding:8px;
+  font-weight:900; font-size:1.02rem; color:#ffe082; line-height:1.42;
+}
+.fpLeak{
+  background:rgba(230,57,70,.28); border:1.5px solid #ff4d6d; border-radius:10px;
+  padding:7px 9px; font-size:.9rem; font-weight:900; color:#ffe4ec; line-height:1.4;
+}
+.fpBar{font-size:.84rem; font-weight:900; color:#ff6b8b; display:flex; justify-content:space-between}
+
+/* ---------- 中央墜落與旋轉的主角（放大突顯表情！） ---------- */
+#fallingHero{
+  position:absolute; left:50%; top:40%; z-index:20;
+  transform:translate(-50%,-50%);
+  transition:transform 1.2s ease, opacity 1s ease;
+  pointer-events:none;
+}
+#fallingHero .char{--cs:1.75}
+#fallingHero.spinSlow{animation:heroSpinSlow 4.8s linear infinite}
+#fallingHero.spinFast{animation:heroSpinFast 1.9s linear infinite}
+#fallingHero.boundDrag{animation:heroBoundDrag 1.3s linear infinite}
+#fallingHero.swallowed{
+  animation:none !important;
+  transform:translate(-50%,-50%) scale(.03) rotate(720deg) !important;
+  opacity:0 !important;
+  transition:transform 1.15s ease-in, opacity .95s ease-in;
+}
+@keyframes heroSpinSlow{
+  from{transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+  50%{transform:translate(-50%,-46%) rotate(180deg) scale(.94)}
+  to{transform:translate(-50%,-50%) rotate(360deg) scale(1)}
+}
+@keyframes heroSpinFast{
+  from{transform:translate(-50%,-50%) rotate(0deg) scale(.95)}
+  50%{transform:translate(-50%,-50%) rotate(180deg) scale(.82)}
+  to{transform:translate(-50%,-50%) rotate(360deg) scale(.95)}
+}
+@keyframes heroBoundDrag{
+  0%{transform:translate(-50%,-50%) rotate(0deg) scale(.84)}
+  50%{transform:translate(-50%,-50%) rotate(180deg) scale(.64)}
+  100%{transform:translate(-50%,-50%) rotate(360deg) scale(.52)}
+}
+
+/* ---------- 48–60s：惡魔大臉（巨角、燃燒雙眼、張開大嘴吞噬、閤嘴、露出奸笑！） ---------- */
+#demonFace{
+  position:absolute; inset:0; z-index:28; pointer-events:none;
+  display:grid; place-items:center;
+  opacity:0; transform:scale(.55);
+  transition:opacity 1.1s ease, transform 1.2s cubic-bezier(.2,.85,.3,1);
+}
+#demonFace.show{opacity:1; transform:scale(1)}
+
+.dHead{
+  position:relative; width:min(760px,96vw); height:min(620px,92vh);
+  background:radial-gradient(ellipse at 50% 44%,#4a1b66 0 42%,#280c3b 74%,#12041d 100%);
+  border:8px solid #160524; border-radius:42% 42% 38% 38%;
+  box-shadow:0 0 110px rgba(230,57,70,.55), inset 0 -30px 70px rgba(0,0,0,.65);
+}
+/* 惡魔巨角 */
+.dHorn{
+  position:absolute; top:-72px; width:110px; height:160px;
+  background:linear-gradient(180deg,#ff4d6d 0 26%,#6a040f 55%,#1f082e 100%);
+  clip-path:polygon(50% 0, 100% 100%, 10% 100%);
+  filter:drop-shadow(0 0 18px rgba(230,57,70,.55));
+}
+.dHorn.l{left:10%; transform:rotate(-26deg)}
+.dHorn.r{right:10%; transform:rotate(26deg)}
+
+/* 惡魔眉毛與眼睛 */
+.dBrow{
+  position:absolute; top:20%; width:26%; height:22px; background:#14041f;
+  border-radius:10px; transition:transform .45s ease;
+}
+.dBrow.l{left:15%; transform:rotate(18deg)}
+.dBrow.r{right:15%; transform:rotate(-18deg)}
+.dEye{
+  position:absolute; top:26%; width:22%; height:13%;
+  background:radial-gradient(circle at 50% 50%,#fff7c2 0 18%,#ff2d2d 24% 62%,#6a040f 100%);
+  border:6px solid #14041f; border-radius:50%;
+  box-shadow:0 0 42px #ff2d2d, 0 0 80px rgba(230,57,70,.75);
+  transition:transform .45s ease, border-radius .45s ease;
+}
+.dEye.l{left:17%}
+.dEye.r{right:17%}
+.dEye::after{
+  content:""; position:absolute; left:50%; top:50%; width:18px; height:42px;
+  transform:translate(-50%,-50%); background:#14041f; border-radius:50%;
+}
+
+/* 惡魔大嘴（張開吞噬 → 閤起 → 奸笑） */
+.dMouthWrap{
+  position:absolute; left:12%; right:12%; top:47%; height:44%;
+  overflow:hidden; border-radius:26px 26px 46% 46%;
+  border:7px solid #14041f;
+  background:radial-gradient(circle at 50% 52%,#7a0422 0 28%,#240210 66%,#050007 100%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9), 0 0 36px rgba(230,57,70,.4);
+  transition:height .28s cubic-bezier(.7,0,.95,1), top .28s ease, border-radius .45s ease;
+}
+.dTeeth{
+  position:absolute; left:0; right:0; height:52px;
+  display:flex; justify-content:space-around; padding:0 2%;
+  transition:transform .28s ease;
+}
+.dTeeth.top{top:0}
+.dTeeth.bot{bottom:0}
+.dTeeth i{
+  display:block; width:42px; height:50px;
+  background:linear-gradient(180deg,#fff8e7,#d8ccb8);
+}
+.dTeeth.top i{clip-path:polygon(0 0,100% 0,50% 100%)}
+.dTeeth.bot i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* 嘴巴閤起來（CHOMP!） */
+#demonFace.chomp .dMouthWrap{
+  top:64%; height:18px; border-radius:999px;
+}
+#demonFace.chomp .dTeeth.top{transform:translateY(-22px)}
+#demonFace.chomp .dTeeth.bot{transform:translateY(22px)}
+
+/* 露出奸笑（SMIRK!）：眼睛瞇起＋嘴角邪惡上揚＋露出一排白牙閃光 */
+#demonFace.smirk .dEye{
+  transform:scaleY(.46) rotate(-8deg); border-radius:50% 50% 30% 30%;
+}
+#demonFace.smirk .dEye.r{transform:scaleY(.46) rotate(8deg)}
+#demonFace.smirk .dBrow.l{transform:rotate(26deg) translateY(8px)}
+#demonFace.smirk .dBrow.r{transform:rotate(-26deg) translateY(8px)}
+#demonFace.smirk .dMouthWrap{
+  top:58%; height:92px; left:10%; right:10%;
+  border-radius:12px 12px 120px 120px;
+  background:linear-gradient(180deg,#fff8e7 0 42%,#3a0618 42% 58%,#fff8e7 58% 100%);
+  box-shadow:0 0 45px rgba(255,214,10,.55), inset 0 0 18px rgba(0,0,0,.45);
+  transition:all .55s cubic-bezier(.2,1.35,.4,1);
+}
+#demonFace.smirk .dTeeth{opacity:0}
+.smirkGlow{
+  position:absolute; left:50%; top:56%; transform:translate(-50%,-50%);
+  font-size:clamp(1.2rem,3vw,1.8rem); font-weight:900; color:#ffd60a;
+  letter-spacing:.2em; text-shadow:0 0 22px #e63946, 0 4px 12px #000;
+  opacity:0; transition:opacity .5s ease; z-index:32;
+}
+#demonFace.smirk .smirkGlow{opacity:1}
+
+/* ---------- 敘事詩：透明度 70%（30% 不透明薄霧）＋ 移到中下方不遮擋主角臉部 ---------- */
+#centerPoemWrap{
+  position:absolute; left:50%; bottom:74px; top:auto; transform:translateX(-50%);
+  z-index:38; width:min(700px,90vw); text-align:center; pointer-events:none;
+}
+#centerPoem{
+  display:inline-block; margin:0;
+  padding:14px 26px; border-radius:18px;
+  background:rgba(10,4,22,0.30); backdrop-filter:blur(2px);
+  border:2px solid rgba(255,214,10,0.45);
+  color:#fffdf5; font-size:clamp(1.18rem,2.5vw,1.52rem); font-weight:900;
+  line-height:1.72; letter-spacing:.04em; white-space:pre-line;
+  text-shadow:0 2px 10px rgba(0,0,0,.95), 0 0 18px rgba(0,0,0,.85);
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
+  transition:opacity .65s ease, transform .65s ease;
+}
+#centerPoem.swap{opacity:0; transform:translateY(10px) scale(.97)}
+
+/* 最後結尾暖光反思幕 */
+#finalReflection{
+  position:absolute; inset:0; z-index:40; background:rgba(5,2,10,.95);
+  display:grid; place-items:center; padding:24px; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity .9s ease;
+}
+#finalReflection.show{opacity:1; pointer-events:auto}
+#finalReflection p{
+  max-width:640px; font-size:clamp(1.15rem,2.6vw,1.55rem); font-weight:900;
+  line-height:1.95; color:#ffe082; white-space:pre-line;
+}
+
+/* ---------- 播放控制列 ---------- */
+#cinemaBar{
+  position:absolute; left:0; right:0; bottom:0; z-index:50;
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));
+}
+#timeTrack{flex:1;min-width:140px;height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+#timeFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5d8f,#ffd60a)}
+#timeLabel{font-weight:900;font-size:.86rem;color:#dbeafe;min-width:74px;text-align:center}
+#cinemaBar button{
+  border:2px solid rgba(255,255,255,.55); background:rgba(20,16,38,.9); color:#fff;
+  border-radius:999px; padding:.38rem .95rem; font-weight:900; font-size:.9rem; min-height:40px; cursor:pointer;
+}
+#skipBtn{background:#e63946 !important; border-color:#ff8fab !important; color:#fff !important}
+#cinema.paused *{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){
+  #cinema *{animation:none !important}
+}

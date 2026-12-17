@@ -1,0 +1,290 @@
+<!doctype html>
+<!--
+  兒少保護故事：小宇與小晴的七天
+  製作團隊（隱藏彩蛋）：Antigravity ＋ Muse（咪咪）＋ 貓老師
+  貓老師臉書：https://www.facebook.com/kemi.tang
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Antigravity + Muse(咪咪) + 貓老師 (https://www.facebook.com/kemi.tang)">
+<link rel="icon" href="data:,">
+<title>小宇與小晴的七天｜兒少保護互動故事</title>
+<link rel="canonical" href="https://tangcat1125.github.io/child-protection-story/">
+<meta name="description" content="跟著小宇與小晴走過七天，在互動故事裡練習察覺危險、守住身體與隱私界線，並向信任的大人求助。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/voxel.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/endings.css">
+<link rel="stylesheet" href="guide/tutorial.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <span class="day" id="dayLabel">小鎮七天</span>
+    <span class="who" id="whoLabel">選一位主角</span>
+    <span class="lamp" aria-label="危險燈號"><span>危險燈</span>
+      <span class="segs" id="lampSegs"></span><span id="lampName">—</span></span>
+    <span class="meter">心裡壓力<span class="bar"><span class="fill" id="burdenFill" style="display:block"></span></span><span id="burdenVal">18</span></span>
+    <span class="meter">保護力量<span class="bar"><span class="fill" id="protFill" style="display:block"></span></span><span id="protVal">0</span></span>
+    <span id="shieldCount" hidden>保護卡 0/10</span>
+    <span id="scoreChip">分數 0</span>
+    <span class="hudBtns">
+      <button id="phoneBtn" type="button">查手機</button>
+      <button id="bgmBtn" type="button" aria-pressed="true">音樂：開</button>
+      <button id="guideBtn" type="button">教學指引</button>
+      <button id="pauseBtn" type="button">暫停</button>
+      <button id="shieldBtn" type="button" hidden>保護卡</button>
+      <button id="mapBtn" type="button" hidden>走過的路</button>
+      <button id="formulaBtn" type="button" hidden>老師分析</button>
+      <button id="helpBtn" type="button" hidden>找人幫忙</button>
+    </span>
+  </header>
+
+  <div id="main">
+    <button id="uneToast" type="button" hidden aria-live="polite">
+      <span class="utIcon">UNE</span>
+      <span class="utBody"><b id="utFrom">媽媽（家人）</b><span id="utText">放學記得回家吃晚餐喔！</span></span>
+      <span class="utBadge" id="utBadge">新</span>
+    </button>
+    <section id="world" aria-label="可以走動的小鎮">
+      <div class="sunBlock"></div>
+      <div class="cloud" style="top:9%;left:10%;width:92px"></div>
+      <div class="cloud" style="top:20%;left:62%;width:70px"></div>
+      <div id="track"></div>
+      <button id="objective" type="button" aria-label="點我自動走到目標"><span id="objText">先選一位主角</span><span id="objDist">選好以後，就可以開始走路</span><span id="segClock">本段 0:00 / 約 3 分鐘</span><span id="donkeyState">現在：人形</span></button>
+      <div id="tug">
+        <div class="tugRow"><div class="avatar" id="devilAvatar"></div>
+          <div class="bubble" id="devilBubble"><small>壞帳號的話</small><span id="devilText">……</span></div></div>
+        <div class="tugRow" id="advisorRow" hidden><div class="avatar" id="teacherAvatar"></div>
+          <div class="bubble" id="advisorBubble"><small>事後想一想</small><span id="advisorText"></span></div></div>
+      </div>
+      <div id="reactions"></div>
+      <div id="cityCaption">小鎮的人來來去去。</div>
+    </section>
+
+    <section id="phoneWrap" aria-label="手機對話" hidden>
+      <div id="phone">
+        <div id="phoneHead"><div class="app" id="phoneApp">手機故事</div><div class="title" id="phoneTitle">小宇與小晴的七天</div><button id="threadsBtn" type="button">查手機</button></div>
+        <div id="chat" aria-live="polite"></div>
+        <div id="choices"></div>
+      </div>
+    </section>
+
+    <div id="photoOverlay" hidden>
+      <div id="photoPhone" role="dialog" aria-label="拍照發文介面">
+        <div id="photoHead"><span class="tLogo">@</span>
+          <div><div class="tTitle" id="photoTitle">發文</div><div class="tSub" id="photoSub">照片預覽</div></div>
+          <button id="photoClose" type="button">關閉</button></div>
+        <div id="photoStage"><div id="photoFlash"></div><div id="pixelPhoto"></div>
+          <div id="danceNotes" hidden>♪ ♫ ♪</div>
+          <div id="beatBars" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="photoTag"></div></div>
+        <div id="photoCaption"></div>
+        <div id="photoClues" hidden></div>
+        <div id="photoFoot">
+          <button id="photoCheckBtn" type="button">放大看照片</button>
+          <span id="photoFootNote"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="threadsOverlay" hidden>
+      <div id="threadsPhone" role="dialog" aria-label="查手機頁面">
+        <div id="threadsHead"><div class="tLogo" id="threadsLogo">@</div>
+          <div><div class="tTitle" id="threadsTitle">手機桌面</div><div class="tSub" id="threadsSub">大家正在看什麼</div></div>
+          <button id="threadsClose" type="button">關閉</button></div>
+        <div id="phoneHome">
+          <p class="homeHint">點一個 App 看看。<br>紅色數字是沒看的訊息。</p>
+          <div id="appGrid"></div>
+        </div>
+        <div id="platformTabs" hidden></div>
+        <div id="threadsFeed" hidden></div>
+        <div id="threadsFoot"></div>
+      </div>
+    </div>
+
+    <div id="profileOverlay" hidden>
+      <div id="profilePhone" role="dialog" aria-modal="true" aria-label="個人資料頁">
+        <div id="pfTop">
+          <button id="pfBack" type="button" aria-label="回到上一頁">‹</button>
+          <div><div id="pfTopHandle">@</div><div id="pfTopSub">個人資料</div></div>
+          <button id="pfMenuBtn" type="button" aria-label="更多選項：封鎖和檢舉">⋯</button>
+        </div>
+        <div id="pfScroll"></div>
+        <div id="pfSheet" hidden></div>
+        <div id="pfFoot"><button id="pfDoneBtn" type="button">回到上一頁</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="introOverlay">
+    <div class="sheet" role="dialog" aria-label="遊戲開始">
+      <div class="sheetBody">
+        <h1>小宇與小晴的七天</h1>
+        <p>小宇和小晴是同班同學。<br>
+        他們的手機裡有抖影、小紅薯、紅菓、黃菓、UNE和脆。<br>
+        這七天，手機會一直響，同學也有話想說。<br>
+        <b>選一位主角就好：你只扮演他一個人走路。</b><br>
+        另一位是你的同學，會在教室和校門口等你，不會跟著你走。<br>
+        遊戲分七關：上學路上→超商騎樓→學校門口→教室→放學校門口→回家路上→晚上家裡。<br>
+        走完一關，進下一關。前一關的選擇會累積，影響後面的關卡。<br>
+        用方向鍵或按鈕走路，走到人物旁邊。<br>每段約 3 分鐘。選牌時，只有 30 秒。<br>照你平常的樣子玩就好。</p>
+        <div class="heroPick" id="heroPick"></div>
+      </div>
+      <div class="sheetFoot">
+        <button class="ghostBtn" id="guideStartBtn" type="button">新手老師全自動教學（免點擊看示範）</button>
+        <button class="bigBtn" id="startBtn" type="button">開始第一天</button>
+        <div class="startCredit">muse・gemini・<a href="https://www.facebook.com/kemi.tang" target="_blank" rel="noopener">貓老師</a> 開發</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="sleepOverlay" hidden>
+    <div class="sheet sleepSheet" role="dialog" aria-label="每日睡前星芒圖">
+      <div class="sheetBody">
+        <div class="sleepSky" aria-hidden="true"><span>✦</span><span class="sleepMoon">🌙</span><span>Zzz</span><span>✦</span></div>
+        <h1 id="sleepTitle">第一天結束・晚安</h1>
+        <p id="sleepSub">睡覺前，看看你今天的守護星芒圖。</p>
+        <div id="sleepStarburst" class="starburstWrap"></div>
+        <p id="sleepCarry"></p>
+      </div>
+      <div class="sheetFoot">
+        <button class="bigBtn" id="sleepBtn" type="button">睡一覺，迎接明天 →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="awardBackdrop" hidden aria-hidden="true"></div>
+  <div class="overlay" id="certOverlay" hidden>
+    <div class="certSheet" role="dialog" aria-label="守護獎狀">
+      <div class="certPaper" id="certPaper">
+        <div class="certInnerFrame">
+          <span class="certCorner tl" aria-hidden="true">✦</span>
+          <span class="certCorner tr" aria-hidden="true">✦</span>
+          <span class="certCorner bl" aria-hidden="true">♥</span>
+          <span class="certCorner br" aria-hidden="true">♥</span>
+          <div class="certIcons" aria-hidden="true">
+            <span class="iconStar"></span>
+            <span class="iconCat"><i class="catEar l"></i><i class="catEar r"></i><i class="catEye l"></i><i class="catEye r"></i><i class="catNose"></i></span>
+            <span class="iconShield"></span>
+            <span class="iconDog"><i class="dogEar l"></i><i class="dogEar r"></i><i class="dogEye l"></i><i class="dogEye r"></i><i class="dogNose"></i></span>
+            <span class="iconStar"></span>
+          </div>
+          <div class="certTop">兒少保護守護獎狀</div>
+          <div class="certTierBadge" id="certTierBadge">🥇 金賞</div>
+          <div class="certTitle" id="certTitle">安全守護者</div>
+          <p class="certLine">頒給</p>
+          <div class="certName" id="certName">小宇</div>
+          <p class="certLine" id="certHeroLine">扮演小宇，走完七天</p>
+          <div class="certChars" id="certChars"></div>
+          <p class="certPresenter" id="certPresenter"></p>
+          <div class="certAdviceBox" id="certAdviceBox">
+            <b>給你的小建議與評語</b>
+            <p id="certAdvice"></p>
+          </div>
+          <div class="certSec">三層守護圈</div>
+          <div class="certLayers">
+            <div><b>守護自己</b><span id="certLayerSelf"></span><ul class="certList" id="certGuardedSelf"></ul></div>
+            <div><b>守護同學</b><span id="certLayerMate"></span><ul class="certList" id="certGuardedMate"></ul></div>
+            <div><b>守護家人</b><span id="certLayerFamily"></span><ul class="certList" id="certGuardedFamily"></ul></div>
+          </div>
+          <p class="certText" id="certCross"></p>
+          <div class="certSec">法律保護卡</div>
+          <p class="certText" id="certShields"></p>
+          <p class="certStats" id="certStats"></p>
+          <p class="certExplain" id="certExplain"></p>
+          <div class="certFoot">
+            <span id="certDate"></span>
+            <div class="certSignBlock">
+              <div class="certSignerAvatar" id="certSignerAvatar" aria-hidden="true"></div>
+              <div class="certSignerMeta">
+                <span class="certSignerRole" id="certSignerRole">守護天使 親簽</span>
+                <div class="certSignerSig" id="certSignerSig"></div>
+              </div>
+              <span class="certSeal" id="certSeal">金賞<br>認證</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="certTools">
+        <label>寫上你的名字
+          <input id="certNameInput" type="text" maxlength="12" placeholder="輸入名字">
+          <small>只顯示在這裡，不會收集</small>
+        </label>
+        <span class="certHint">可以截圖保存，或用瀏覽器列印這一頁。</span>
+        <button class="ghostBtn" id="certReportBtn" type="button">看行為分析報告</button>
+        <button class="bigBtn" id="certClose" type="button">回到結局</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="reportOverlay" hidden>
+    <div class="reportSheet" role="dialog" aria-label="行為分析報告">
+      <div id="reportPaper"></div>
+      <div class="certTools">
+        <span class="certHint">可以截圖保存，或用瀏覽器列印這一頁。</span>
+        <button class="ghostBtn" id="reportCertBtn" type="button">看獎狀</button>
+        <button class="bigBtn" id="reportClose" type="button">回到結局</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="modalOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheetBody" id="modalBody"></div>
+      <div class="sheetFoot"><button class="bigBtn" id="modalClose" type="button">回到遊戲</button></div>
+    </div>
+  </div>
+
+  <!-- 新手老師實戰教學指引：聚光燈與引導卡 -->
+  <div id="guideSpot" hidden aria-hidden="true"></div>
+  <aside id="guideDock" class="dockBottom" hidden role="dialog" aria-label="新手老師教學指引">
+    <div class="guideHead">
+      <span class="guideBadge">新手老師教學指引</span>
+      <span class="guideStepNum" id="guideStepNum">第 1 / 8 步</span>
+    </div>
+    <h2 id="guideTitle">準備開始</h2>
+    <p id="guideBody"></p>
+    <div class="guideProg" aria-hidden="true"><i id="guideProgFill" style="width:12%"></i></div>
+    <div class="guideBtns">
+      <button id="guideActBtn" type="button">幫我示範這一步 ▶</button>
+      <button id="guideReplayBtn" type="button" hidden>再看一次教學</button>
+      <button id="guideSkipBtn" type="button">跳過教學</button>
+    </div>
+  </aside>
+</div>
+
+<!-- 分層腳本載入（支援 file:// 直接雙擊離線遊玩與本機伺服器） -->
+<script src="data/credits.js"></script>
+<script src="data/shields.js"></script>
+<script src="data/characters.js"></script>
+<script src="data/scenes.js"></script>
+<script src="data/story.js"></script>
+<script src="data/pixel_art.js"></script>
+<script src="data/platforms.js"></script>
+<script src="data/profiles.js"></script>
+<script src="models/voxel.js"></script>
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/risk.js"></script>
+<script src="js/world.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/ending_views.js"></script>
+<script src="js/ending_bridge.js"></script>
+<script src="js/award_backdrop.js"></script>
+<script src="js/ending.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/main.js"></script>
+<script src="guide/tutorial.js"></script>
+</body>
+</html>

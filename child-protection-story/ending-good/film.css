@@ -1,0 +1,351 @@
+/* =========================================================================
+   善結局 60 秒電影感動畫 — 重製版
+   戲劇破曉 → 12角色湧出感謝泡泡 → 抬頭看彩虹天空 → 空拍俯視大圓圈跳圈圈舞 → 煙火大結局
+   ========================================================================= */
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0d2137;
+  font-family:"Noto Sans TC",system-ui,sans-serif;color:#17324a}
+
+#cinema{
+  position:fixed; inset:0; overflow:hidden; background:#0d2137;
+  perspective:1200px; user-select:none;
+}
+
+/* 電影寬銀幕上下黑邊（與壞結局呼應的電影感） */
+#cinema::before,#cinema::after{
+  content:""; position:absolute; left:0; right:0; height:34px; z-index:44;
+  background:#081826; pointer-events:none;
+}
+#cinema::before{top:0; box-shadow:0 10px 28px rgba(8,24,38,.55)}
+#cinema::after{bottom:0; height:58px; box-shadow:0 -10px 28px rgba(8,24,38,.65)}
+
+/* ---------- 3D 運鏡攝影機 ---------- */
+#camRig{
+  position:absolute; inset:-6%; transform-style:preserve-3d; transform-origin:50% 50%;
+  transition:transform 2.2s cubic-bezier(.22,.85,.32,1);
+  will-change:transform;
+}
+#cinema[data-act="1"] #camRig{transform:scale(1.12) rotate(-1deg)}
+#cinema[data-act="2"] #camRig{transform:scale(1.04) rotate(0deg)}
+#cinema[data-act="3"] #camRig{transform:scale(1.14) translateY(9%)}    /* 抬頭仰望天空 */
+#cinema[data-act="4"] #camRig{transform:scale(1.03) rotate(.6deg)}     /* 空拍機起飛俯視圈圈舞 */
+#cinema[data-act="5"] #camRig{transform:scale(1.08) translateY(-1%)}   /* 高空煙火大慶典 */
+
+/* ---------- 天空隨劇情由陰暗破曉轉為燦爛晴空 ---------- */
+#skyBg{
+  position:absolute; inset:0; transition:background 2.8s ease;
+  background:linear-gradient(180deg,#1b2a49,#38598b 56%,#2a4d5c);
+}
+#cinema[data-act="2"] #skyBg{background:linear-gradient(180deg,#4db6e5,#b3ecff 55%,#7fd17c 56%,#4da35c)}
+#cinema[data-act="3"] #skyBg{background:linear-gradient(180deg,#2da9e8,#9de4ff 52%,#fff3c4 84%,#86d67a)}
+#cinema[data-act="4"] #skyBg{background:radial-gradient(ellipse at 50% 52%,#8be082 0 36%,#57b863 62%,#2d8a5b 100%)}
+#cinema[data-act="5"] #skyBg{background:radial-gradient(ellipse at 50% 44%,#ffe082 0 18%,#5ec8f2 52%,#2a7ab0 100%)}
+
+/* 破曉斜射陽光光束（戲劇張力！） */
+#sunBeams{
+  position:absolute; inset:-20%; pointer-events:none; opacity:0;
+  background:conic-gradient(from 215deg at 82% 14%,
+    transparent 0deg, rgba(255,244,180,.42) 14deg, transparent 28deg,
+    rgba(255,224,110,.32) 44deg, transparent 60deg,
+    rgba(255,248,200,.38) 78deg, transparent 96deg);
+  transition:opacity 2s ease; animation:beamSweep 14s ease-in-out infinite alternate;
+}
+#sunBeams.show{opacity:1}
+@keyframes beamSweep{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+
+#skySun{
+  position:absolute; right:10%; top:9%; width:92px; height:92px; border-radius:50%;
+  background:radial-gradient(circle,#fffef0 0 42%,#ffd60a 68%,#ffb703 100%);
+  box-shadow:0 0 0 22px rgba(255,214,10,.22), 0 0 80px rgba(255,214,10,.78);
+  opacity:0; transform:scale(.4); transition:opacity 1.8s ease, transform 1.8s ease;
+}
+#skySun.show{opacity:1; transform:scale(1)}
+
+/* 雙層大彩虹 */
+#rainbow{
+  position:absolute; left:50%; top:13%; width:min(860px,94vw); height:min(430px,47vw);
+  transform:translateX(-50%) scale(.88); border-radius:999px 999px 0 0;
+  opacity:0; transition:opacity 1.8s ease, transform 1.8s ease; pointer-events:none;
+  box-shadow:
+    inset 0 12px 0 rgba(255,93,143,.58),
+    inset 0 24px 0 rgba(255,169,77,.58),
+    inset 0 36px 0 rgba(255,214,10,.62),
+    inset 0 48px 0 rgba(87,204,122,.58),
+    inset 0 60px 0 rgba(56,189,248,.58),
+    inset 0 72px 0 rgba(167,139,250,.50);
+}
+#rainbow.show{opacity:1; transform:translateX(-50%) scale(1)}
+
+/* 飄過鏡頭的立體雲層（強化空拍與仰望景深） */
+.cloud{
+  position:absolute; background:rgba(255,255,255,.92); border-radius:999px; height:30px;
+  box-shadow:0 8px 20px rgba(14,124,134,.14); pointer-events:none; z-index:24;
+  animation:cloudFly 18s linear infinite;
+}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:54%;height:38px;top:-18px;left:16%}
+.cloud::after{width:40%;height:28px;top:-12px;right:14%}
+@keyframes cloudFly{from{transform:translateX(-8vw)}to{transform:translateX(14vw)}}
+
+/* ---------- Act 1：打破陰霾的星光爆發＋主角放大突顯笑容表情 ---------- */
+#dawnHero{
+  position:absolute; left:50%; top:40%; transform:translate(-50%,-50%);
+  z-index:16; text-align:center; transition:opacity 1s ease, transform 1.2s ease;
+}
+#dawnHero.hide{opacity:0; transform:translate(-50%,-50%) scale(.7)}
+#dawnHero .char{--cs:1.75}
+.shatterBurst{
+  position:absolute; left:50%; top:46%; width:260px; height:260px;
+  margin:-130px 0 0 -130px; border-radius:50%; pointer-events:none; z-index:15;
+  border:4px solid rgba(255,214,10,.75);
+  box-shadow:0 0 40px rgba(255,214,10,.65);
+  opacity:0; transform:scale(.2); transition:transform 1.6s ease-out, opacity 1.6s ease-out;
+}
+.shatterBurst.boom{opacity:0; transform:scale(3.6); animation:dawnWave 1.8s ease-out}
+@keyframes dawnWave{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(3.8)}}
+
+/* ---------- Act 2 & 3：12 位同學、朋友與家人湧出來感謝＋一起抬頭看天空 ---------- */
+#cheerSurge{
+  position:absolute; inset:0; z-index:14; pointer-events:none;
+  transition:opacity 1.1s ease, transform 1.1s ease;
+}
+#cheerSurge.hide{opacity:0; transform:scale(.85)}
+.cheerSlot{
+  position:absolute; width:112px; text-align:center;
+  opacity:0; transform:translate(-50%,-50%) scale(.55);
+  transition:left 1.6s cubic-bezier(.18,.86,.28,1), top 1.6s cubic-bezier(.18,.86,.28,1),
+             opacity .7s ease, transform 1.2s ease;
+}
+.cheerSlot.in{opacity:1; transform:translate(-50%,-50%) scale(var(--sc,.86))}
+.cheerSlot .char{--cs:.78}
+.thankBubble{
+  position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%) scale(.86);
+  width:max-content; max-width:min(285px,44vw); padding:9px 14px; border-radius:16px;
+  background:rgba(255,255,255,.96); color:#0a5a63; border:2.5px solid #0e7c86;
+  font-size:clamp(1rem,1.8vw,1.22rem); font-weight:900; line-height:1.48; text-align:left;
+  box-shadow:0 8px 22px rgba(14,124,134,.28);
+  opacity:0; transition:opacity .45s ease, transform .45s ease;
+}
+.thankBubble::after{
+  content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%) rotate(45deg);
+  width:10px; height:10px; background:rgba(255,255,255,.95);
+  border-right:2.5px solid #0e7c86; border-bottom:2.5px solid #0e7c86;
+}
+.cheerSlot.talk .thankBubble{opacity:1; transform:translateX(-50%) scale(1)}
+
+/* 集體抬頭仰望天空 */
+#cheerSurge.lookUp .vox{
+  animation:none !important;
+  transform:rotateX(26deg) rotateY(-10deg) translateY(-5px) !important;
+  transition:transform 1.1s ease;
+}
+#cheerSurge.lookUp .vPupil{transform:translate(0,-5px) !important; animation:none !important}
+
+/* ---------- Act 3：多支手機飛進來圍著主角發愛心與讚（呼應壞結局系統，螢幕上是主角做對的事蹟） ---------- */
+#goodIconSwirl{
+  position:absolute; inset:0; z-index:21; pointer-events:none;
+  opacity:0; transition:opacity .9s ease;
+}
+#goodIconSwirl.show{opacity:1}
+.joyIcon{
+  position:absolute; left:50%; top:42%;
+  padding:6px 14px; border-radius:999px; font-weight:900; font-size:1.02rem;
+  box-shadow:0 0 22px rgba(255,214,10,.65); white-space:nowrap;
+  animation:joySwirlOut var(--dur,3.4s) cubic-bezier(.25,.7,.45,1) infinite;
+  animation-delay:var(--del,0s);
+}
+.joyIcon.heart{background:#ff5d8f; color:#fff; border:2px solid #fff0f5}
+.joyIcon.like{background:#0e7c86; color:#fff; border:2px solid #bff5f0}
+.joyIcon.star{background:#ffd60a; color:#4a2c00; border:2px solid #fffef0}
+@keyframes joySwirlOut{
+  0%{transform:rotate(var(--ang,0deg)) translateX(28px) rotate(calc(-1 * var(--ang,0deg))) scale(.35); opacity:0}
+  20%{opacity:1}
+  82%{opacity:.95}
+  100%{transform:rotate(calc(var(--ang,0deg) + 210deg)) translateX(46vmax) rotate(calc(-1 * var(--ang,0deg) - 210deg)) scale(1.25); opacity:0}
+}
+
+#goodPhones{
+  position:absolute; inset:0; z-index:22; pointer-events:none;
+  opacity:0; transition:opacity .9s ease;
+}
+#goodPhones.show{opacity:1}
+.gPhone{
+  position:absolute; left:50%; top:44%; width:216px; height:296px;
+  margin:-148px 0 0 -108px; border-radius:26px;
+  background:#ffffff; border:5px solid #0e7c86;
+  box-shadow:0 0 36px rgba(255,214,10,.58), 0 20px 46px rgba(10,50,70,.3);
+  overflow:hidden; display:flex; flex-direction:column;
+  opacity:0; transform:translate(var(--sx,0px), var(--sy,0px)) scale(.4) rotate(var(--sr,0deg));
+  transition:transform 1.25s cubic-bezier(.18,.88,.3,1), opacity .75s ease;
+}
+.gPhone.in{
+  opacity:1;
+  transform:translate(var(--tx,0px), var(--ty,0px)) scale(var(--sc,1)) rotate(var(--tr,0deg));
+}
+.gPhone.liftOut{
+  transition:transform 1.2s ease-in, opacity .9s ease-in;
+  transform:translate(var(--tx,0px), calc(var(--ty,0px) - 260px)) scale(.5) !important;
+  opacity:0 !important;
+}
+.gpHeader{
+  padding:8px 12px; background:linear-gradient(90deg,#0e7c86,#2a9d5c); color:#fff;
+  font-size:.88rem; font-weight:900; display:flex; justify-content:space-between; align-items:center;
+}
+.gpBody{
+  flex:1; padding:10px; display:flex; flex-direction:column; justify-content:space-between;
+  background:linear-gradient(180deg,#f5fcff,#e8f8f0);
+}
+.gpDeed{
+  height:132px; border-radius:12px; border:2px solid #8be09a;
+  background:linear-gradient(135deg,#ffffff,#e6faee);
+  display:grid; place-items:center; text-align:center; padding:10px;
+  font-weight:900; font-size:1.02rem; color:#0a5a63; line-height:1.45;
+}
+.gpBadge{
+  background:#fff8d6; border:1.5px solid #f4a261; border-radius:10px;
+  padding:6px 9px; font-size:.9rem; font-weight:900; color:#7a4a00; text-align:center;
+}
+.gpPraise{
+  font-size:.88rem; font-weight:900; color:#e63946;
+  display:flex; justify-content:space-between; align-items:center;
+}
+
+/* ---------- Act 4 & 5：絕美空拍俯視（Aerial Drone Shot）12人快樂圈圈舞 ---------- */
+#aerialStage{
+  position:absolute; inset:0; z-index:18; pointer-events:none;
+  display:grid; place-items:center;
+  opacity:0; transform:scale(1.35);
+  transition:opacity 1.4s ease, transform 1.8s cubic-bezier(.2,.85,.3,1);
+}
+#aerialStage.show{opacity:1; transform:scale(1)}
+
+/* 空拍俯視草地與陽光花瓣大廣場（3D 傾斜鳥瞰！） */
+#dronePlaza{
+  position:relative; width:min(760px,92vw); height:min(760px,92vw);
+  transform-style:preserve-3d;
+  transform:rotateX(52deg) scale(.96);
+  animation:droneOrbitTilt 12s ease-in-out infinite alternate;
+}
+@keyframes droneOrbitTilt{
+  0%{transform:rotateX(54deg) rotateZ(-6deg) scale(.94)}
+  50%{transform:rotateX(46deg) rotateZ(0deg) scale(1.02)}
+  100%{transform:rotateX(52deg) rotateZ(6deg) scale(.96)}
+}
+.plazaDisc{
+  position:absolute; inset:8%; border-radius:50%;
+  background:radial-gradient(circle,#fffef4 0 24%,#ffe8a3 24% 48%,#bfefff 48% 66%,rgba(255,255,255,.35) 66% 100%);
+  border:8px dashed rgba(14,124,134,.45);
+  box-shadow:0 0 80px rgba(255,214,10,.55), inset 0 0 50px rgba(255,183,3,.35);
+}
+.plazaPulse{
+  position:absolute; inset:16%; border-radius:50%;
+  border:5px solid rgba(255,214,10,.75);
+  animation:joyPulse 2.4s ease-out infinite;
+}
+.plazaPulse.p2{animation-delay:1.2s; border-color:rgba(87,204,122,.7)}
+@keyframes joyPulse{
+  0%{transform:scale(.45); opacity:.95}
+  100%{transform:scale(1.65); opacity:0}
+}
+
+/* 12 人大圓圈舞者（在 3D 鳥瞰廣場上保持立體直立、手牽手旋轉跳躍！） */
+#circleDancers{
+  position:absolute; left:50%; top:50%; width:0; height:0; z-index:20;
+}
+.dancer{
+  position:absolute; left:0; top:0; width:96px; margin-left:-48px; margin-top:-124px;
+  text-align:center; will-change:transform;
+}
+.dancer .char{--cs:.76; animation:joyHop .48s ease-in-out infinite alternate}
+.dancer:nth-child(even) .char{animation-delay:.24s}
+@keyframes joyHop{
+  from{transform:translateY(0) scaleX(var(--face,1))}
+  to{transform:translateY(-20px) scaleX(var(--face,1))}
+}
+.dancer .dTag{
+  display:inline-block; background:rgba(255,255,255,.95); color:#0a5a63;
+  font-size:.7rem; font-weight:900; padding:1px 8px; border-radius:999px;
+  border:1.5px solid #0e7c86; white-space:nowrap;
+}
+
+#centerAngel{
+  position:absolute; left:50%; top:46%; transform:translate(-50%,-68%);
+  z-index:21; text-align:center; opacity:0; transition:opacity 1s ease;
+}
+#centerAngel.show{opacity:1; animation:angelFloat 2.4s ease-in-out infinite alternate}
+@keyframes angelFloat{from{transform:translate(-50%,-66%)}to{transform:translate(-50%,-76%)}}
+#centerAngel .char{--cs:.96}
+
+/* 高空煙火與彩帶 */
+#fxLayer{position:absolute;inset:0;z-index:28;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s ease}
+#fxLayer.show{opacity:1}
+.confetti{
+  position:absolute; top:-24px; width:13px; height:17px; border-radius:3px;
+  animation:confettiFall var(--dur,3.8s) linear infinite;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(105vh) rotate(600deg);opacity:.9}
+}
+.firework{
+  position:absolute; width:14px; height:14px; border-radius:50%;
+  box-shadow:
+    0 -56px 0 3px var(--fw,#ffd60a), 40px -40px 0 3px var(--fw,#ff5d8f),
+    56px 0 0 3px var(--fw,#57cc7a), 40px 40px 0 3px var(--fw,#38bdf8),
+    0 56px 0 3px var(--fw,#ffd60a), -40px 40px 0 3px var(--fw,#ff5d8f),
+    -56px 0 0 3px var(--fw,#57cc7a), -40px -40px 0 3px var(--fw,#38bdf8);
+  opacity:0; animation:fwBloom 2.2s ease-out infinite;
+}
+@keyframes fwBloom{
+  0%{transform:scale(.1) rotate(0deg);opacity:0}
+  20%{opacity:1}
+  100%{transform:scale(1.8) rotate(35deg);opacity:0}
+}
+
+/* ---------- 敘事詩：透明度 70%（30% 不透明薄霧）＋ 移到中下方不遮擋主角臉部 ---------- */
+#centerPoemWrap{
+  position:absolute; left:50%; bottom:74px; top:auto; transform:translateX(-50%);
+  z-index:38; width:min(700px,90vw); text-align:center; pointer-events:none;
+}
+#centerPoem{
+  display:inline-block; margin:0;
+  padding:14px 26px; border-radius:18px;
+  background:rgba(255,255,255,0.30); backdrop-filter:blur(2px);
+  border:2px solid rgba(14,124,134,0.55); color:#0b2a3c;
+  font-size:clamp(1.18rem,2.5vw,1.52rem); font-weight:900;
+  line-height:1.72; letter-spacing:.04em; white-space:pre-line;
+  text-shadow:0 1px 8px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.9);
+  box-shadow:0 8px 24px rgba(10,50,70,.16);
+  transition:opacity .65s ease, transform .65s ease;
+}
+#centerPoem.swap{opacity:0; transform:translateY(10px) scale(.97)}
+
+/* 結尾大慶典標語 */
+#finalJoy{
+  position:absolute; inset:0; z-index:40;
+  background:radial-gradient(circle at 50% 48%, rgba(255,250,230,.94), rgba(200,242,255,.92));
+  display:grid; place-items:center; padding:24px; text-align:center;
+  opacity:0; pointer-events:none; transition:opacity 1s ease;
+}
+#finalJoy.show{opacity:1; pointer-events:auto}
+#finalJoy h1{margin:0 0 12px; font-size:clamp(1.6rem,4vw,2.5rem); color:#0a5a63}
+#finalJoy p{max-width:640px; font-size:clamp(1.1rem,2.5vw,1.45rem); font-weight:900; line-height:1.9; color:#17324a; margin:0}
+
+/* ---------- 播放控制列 ---------- */
+#cinemaBar{
+  position:absolute; left:0; right:0; bottom:0; z-index:50;
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));
+}
+#timeTrack{flex:1;min-width:140px;height:10px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden}
+#timeFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd60a,#57cc7a)}
+#timeLabel{font-weight:900;font-size:.86rem;color:#fff;min-width:74px;text-align:center}
+#cinemaBar button{
+  border:2px solid #fff; background:rgba(14,124,134,.92); color:#fff;
+  border-radius:999px; padding:.38rem .95rem; font-weight:900; font-size:.9rem; min-height:40px; cursor:pointer;
+}
+#skipBtn{background:#ffb703 !important; border-color:#fff !important; color:#4a2c00 !important}
+#cinema.paused *{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){
+  #cinema *{animation:none !important}
+}
