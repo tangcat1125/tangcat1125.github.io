@@ -475,3 +475,5 @@ function openCertificate(){
   if(typeof AwardBackdrop!=="undefined")AwardBackdrop.show();
 }
 $("certClose").addEventListener("click",()=>{$("certOverlay").hidden=true;if(typeof AwardBackdrop!=="undefined")AwardBackdrop.hideIfClosed();});
+$("certPrintBtn")?.addEventListener("click",()=>window.print());
+$("reportPrintBtn")?.addEventListener("click",()=>window.print());

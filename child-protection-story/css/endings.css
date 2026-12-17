@@ -145,11 +145,7 @@
 .certTools small{font-weight:700;opacity:.75}
 .certHint{font-weight:800}
 .certTools .bigBtn{flex:1;min-width:150px}
-@media print{
-  body *{visibility:hidden}
-  #certPaper,#certPaper *,#reportPaper,#reportPaper *{visibility:visible}
-  #certPaper{position:absolute;inset:0;box-shadow:none}
-}
+
 
 #donkeyState{display:block;font-size:.8rem;font-weight:900;color:#6e7a82}
 .certPresenter{font-weight:900;line-height:1.65;margin:.4rem auto;max-width:520px}

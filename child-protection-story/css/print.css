@@ -1,0 +1,31 @@
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{height:auto!important;min-height:0!important;width:auto!important;margin:0!important;padding:0!important;display:block!important;background:#fff!important;overflow:visible!important}
+  #stage{width:100%!important;min-height:0!important;max-height:none!important;height:auto!important;aspect-ratio:auto!important;display:block!important;position:static!important;overflow:visible!important;box-shadow:none!important;background:#fff!important}
+  #stage>:not(#certOverlay):not(#reportOverlay),#stage>[hidden],.certTools{display:none!important}
+  body:has(#certOverlay:not([hidden])) #reportOverlay{display:none!important}
+  #certOverlay:not([hidden]),#reportOverlay:not([hidden]){position:static!important;display:block!important;inset:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:none!important;backdrop-filter:none!important}
+  .certSheet,.reportSheet{display:block!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
+  #certPaper{position:static!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:3mm!important;box-shadow:none!important;border:1.25mm solid #473461!important;border-radius:4mm!important;background:#fff!important;color:#1d2534!important;break-inside:avoid-page;font:10pt/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+  #certPaper .certInnerFrame{display:block!important;padding:5mm!important;border:0.45mm dashed #8a719b!important;border-radius:3mm!important;background:#fff!important}
+  #certPaper .certIcons,#certPaper .certChars,#certPaper .certCorner,#certPaper .certSignerAvatar,#certPaper .certList{display:none!important}
+  #certPaper .certTop,#certPaper .certSec,#certPaper .certTitle,#certPaper .certName,#certPaper .certAdviceBox b{color:#231936!important}
+  #certPaper .certTop{font-size:17pt;letter-spacing:.12em}
+  #certPaper .certTitle{font-size:20pt;line-height:1.2;margin:2mm 0}
+  #certPaper .certTierBadge{font-size:10pt;line-height:1.25;border:1px solid #6c527f!important;background:#fff!important;color:#231936!important;box-shadow:none!important;margin:1.5mm auto;padding:1mm 5mm}
+  #certPaper .certName{font-size:19pt}
+  #certPaper .certLine{margin:.8mm 0}
+  #certPaper .certPresenter,#certPaper .certText,#certPaper .certExplain{font-size:9.5pt;line-height:1.4;max-width:none;margin:2.5mm 0}
+  #certPaper .certAdviceBox,#certPaper .certStats{background:#fff!important;color:#1d2534!important;border:1px solid #ab9ab7!important;max-width:none;padding:2.8mm 3.5mm;margin:3mm 0}
+  #certPaper .certAdviceBox p{font-size:10pt;line-height:1.45}
+  #certPaper .certLayers{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm}
+  #certPaper .certLayers>div{background:#fff!important;border:1px solid #ab9ab7!important;padding:2mm;text-align:center}
+  #certPaper .certLayers b{color:#231936!important}
+  #certPaper .certSec{margin:3mm 0 1mm}
+  #certPaper .certFoot{margin-top:4mm;padding-top:2mm;border-top:1px solid #ab9ab7;break-inside:avoid}
+  #certPaper .certSignBlock{flex-wrap:nowrap}
+  #certPaper .certSignerSig svg{width:33mm;height:11mm}
+  #certPaper .certSeal{width:15mm;height:15mm;font-size:8.5pt}
+  #reportPaper{position:static!important;width:100%!important;max-width:none!important;height:auto!important;overflow:visible!important;margin:0!important;box-shadow:none!important}
+  #reportPaper :is(.k108Card,.reportShield,.behaviorRow,.starburstWrap,.paceBox,.designRisk){break-inside:avoid-page}
+}

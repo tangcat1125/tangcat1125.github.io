@@ -18,11 +18,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/voxel.css">
-<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/overlays.css?v=a4-20261217">
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/phone.css">
-<link rel="stylesheet" href="css/endings.css?v=hud-20261217">
+<link rel="stylesheet" href="css/endings.css?v=a4-20261217">
 <link rel="stylesheet" href="guide/tutorial.css">
+<link rel="stylesheet" href="css/print.css?v=a4-20261217" media="print">
 </head>
 <body>
 <div id="stage">
@@ -217,6 +218,7 @@
           <small>只顯示在這裡，不會收集</small>
         </label>
         <span class="certHint">可以截圖保存，或用瀏覽器列印這一頁。</span>
+        <button class="bigBtn" id="certPrintBtn" type="button">🖨️ 列印 A4 獎狀</button>
         <button class="ghostBtn" id="certReportBtn" type="button">看行為分析報告</button>
         <button class="bigBtn" id="certClose" type="button">回到結局</button>
       </div>
@@ -228,6 +230,7 @@
       <div id="reportPaper"></div>
       <div class="certTools">
         <span class="certHint">可以截圖保存，或用瀏覽器列印這一頁。</span>
+        <button class="bigBtn" id="reportPrintBtn" type="button">🖨️ 列印分析報告</button>
         <button class="ghostBtn" id="reportCertBtn" type="button">看獎狀</button>
         <button class="bigBtn" id="reportClose" type="button">回到結局</button>
       </div>
@@ -280,7 +283,7 @@
 <script src="js/ending_views.js"></script>
 <script src="js/ending_bridge.js"></script>
 <script src="js/award_backdrop.js"></script>
-<script src="js/ending.js?v=oneday-20261217"></script>
+<script src="js/ending.js?v=a4-20261217"></script>
 <script src="js/modals.js"></script>
 <script src="js/main.js?v=oneday-20261217"></script>
 <script src="guide/tutorial.js?v=oneday-20261217"></script>
