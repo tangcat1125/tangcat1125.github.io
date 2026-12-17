@@ -248,3 +248,11 @@
   .certTitle{font-size:1.65rem}
   .certName{font-size:1.6rem}
 }
+
+/* Keep the world location tag; suppress only the separate event caption.
+   Give the conversation the full usable height, including on short devices. */
+#cityCaption[hidden]{display:none}
+#phoneWrap{padding:clamp(3px,1vh,9px) clamp(4px,1.6vw,16px) 0}
+#phone{width:min(680px,100%);max-width:none;height:100%;min-height:0;border-bottom-left-radius:10px;border-bottom-right-radius:10px}
+#chat{overscroll-behavior:contain}
+#choices{max-height:48%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(.65rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
