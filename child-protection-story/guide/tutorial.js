@@ -244,7 +244,7 @@ window.tutorialActive = false;
     },
     {
       title: "第 8 步：自動示範完畢！即將回到首頁",
-      body: "走完七天後，系統會自動產生「行為分析報告」與「天神／惡魔獎狀」。示範結束，馬上自動帶你回到首頁，重新選角開始玩！",
+      body: "今晚故事結束後，系統會自動產生「行為分析報告」與「天神／惡魔獎狀」。示範結束，馬上自動帶你回到首頁，重新選角開始玩！",
       target: "#hud",
       dock: "bottom",
       readMs: 2800,
@@ -329,7 +329,7 @@ window.tutorialActive = false;
         donkeyPts:0,goodCount:0,fastGood:0,guarded:[],segmentDay:1,segmentStart:performance.now(),segmentTimes:[],segmentDone:false,
         log:newBehaviorLog(),ctx:null,ended:false,earnedShields:null,reportAwarded:false};
       hideOther(); setCast("neutral"); updateHUD(0);
-      $("dayLabel").textContent = "小鎮七天";
+      $("dayLabel").textContent = "小鎮的一天";
       $("whoLabel").textContent = "選一位主角";
       $("lampName").textContent = "—";
       $("objText").textContent = "先選一位主角";

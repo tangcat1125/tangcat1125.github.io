@@ -27,7 +27,7 @@
 <body>
 <div id="stage">
   <header id="hud">
-    <span class="day" id="dayLabel">小鎮七天</span>
+    <span class="day" id="dayLabel">小鎮的一天</span>
     <span class="who" id="whoLabel">選一位主角</span>
     <span class="lamp" aria-label="危險燈號"><span>危險燈</span>
       <span class="segs" id="lampSegs"></span><span id="lampName">—</span></span>
@@ -128,19 +128,17 @@
     <div class="sheet" role="dialog" aria-label="遊戲開始">
       <div class="sheetBody">
         <h1>小宇與小晴的一天</h1>
-        <p>小宇和小晴是同班同學。<br>
-        他們的手機裡有抖影、小紅薯、紅菓、黃菓、UNE和脆。<br>
-        這七天，手機會一直響，同學也有話想說。<br>
-        <b>選一位主角就好：你只扮演他一個人走路。</b><br>
-        另一位是你的同學，會在教室和校門口等你，不會跟著你走。<br>
-        遊戲分七關：上學路上→超商騎樓→學校門口→教室→放學校門口→回家路上→晚上家裡。<br>
-        走完一關，進下一關。前一關的選擇會累積，影響後面的關卡。<br>
-        用方向鍵或按鈕走路，走到人物旁邊。<br>每段約 3 分鐘。選牌時，只有 30 秒。<br>照你平常的樣子玩就好。</p>
+        <p>叮咚！一大早，書包才剛背好，手機就「嗡嗡嗡」響個不停！<br>
+        裡面塞滿了抖影、小紅薯、紅菓、黃菓、UNE 和脆，班群裡大家七嘴八舌，還有好多陌生人偷偷傳訊息來……<br>
+        今天，從上學路上、超商、教室一路到晚上回家，<strong>每一個小小的決定，都會悄悄改變後面的故事喔！</strong><br>
+        快選你要當「小宇」還是「小晴」——另一位好同學會在教室和校門口等你！<br>
+        用鍵盤方向鍵到處走一走，遇到突發狀況時有 30 秒可以想一想。<br>
+        別緊張，照你平常真正的想法選就好，我們出發吧！</p>
         <div class="heroPick" id="heroPick"></div>
       </div>
       <div class="sheetFoot">
         <button class="ghostBtn" id="guideStartBtn" type="button">新手老師全自動教學（免點擊看示範）</button>
-        <button class="bigBtn" id="startBtn" type="button">開始第一天</button>
+        <button class="bigBtn" id="startBtn" type="button">開始遊戲</button>
         <div class="startCredit">muse・gemini・<a href="https://www.facebook.com/kemi.tang" target="_blank" rel="noopener">貓老師</a> 開發</div>
       </div>
     </div>
@@ -182,7 +180,7 @@
           <div class="certTitle" id="certTitle">安全守護者</div>
           <p class="certLine">頒給</p>
           <div class="certName" id="certName">小宇</div>
-          <p class="certLine" id="certHeroLine">扮演小宇，走完七天</p>
+          <p class="certLine" id="certHeroLine">扮演小宇，走完今天</p>
           <div class="certChars" id="certChars"></div>
           <p class="certPresenter" id="certPresenter"></p>
           <div class="certAdviceBox" id="certAdviceBox">

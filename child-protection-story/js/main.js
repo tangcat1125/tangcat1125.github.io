@@ -27,7 +27,7 @@ S={hero:"yu",idx:0,events:[],B:18,shields:new Set(),learnedAdult:false,secrecy:f
    score:0,privacyExp:0,layerScore:{self:[0,0],mate:[0,0],family:[0,0]},guardedByLayer:{self:[],mate:[],family:[]},donkeyPts:0,goodCount:0,fastGood:0,guarded:[],segmentDay:1,segmentStart:performance.now(),segmentTimes:[],segmentDone:false,
    log:newBehaviorLog(),ctx:null,ended:false,earnedShields:null,reportAwarded:false};
 hideOther(); setCast("neutral"); updateHUD(0);
-$("dayLabel").textContent="小鎮七天"; $("whoLabel").textContent="選一位主角"; $("lampName").textContent="—";
+$("dayLabel").textContent="小鎮的一天"; $("whoLabel").textContent="選一位主角"; $("lampName").textContent="—";
 $("objText").textContent="先選一位主角";
 $("objDist").textContent="選好以後，就可以開始走路";
 requestAnimationFrame(loop);

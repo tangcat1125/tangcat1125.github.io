@@ -9,40 +9,39 @@ function endingKind(){
 }
 
 function showEnding(skipFilm){
-  placeOtherAt(OTHER_GATE_X);
-  dialogueOpponent="otherWrap"; applyDialogueFacing();
-  unlockHelp(null,true);
-  finishSegment(); S.segmentDone=true;
-  const kind=endingKind(); S.endKind=kind;
-  const isBad=(kind==="support"||donkeyLevel()>=4);
+  if(!S||S.ended)return;
+  if(!S.endingStarted){
+    S.endingStarted=true;
+    walkEnabled=false;
+    autoWalk=false;
+    walkTarget=null;
+    closeDialogue();
+    unlockHelp(null,true);
+    finishSegment(); S.segmentDone=true;
+    S.endKind=endingKind();
+    S.endingIsBad=(S.endKind==="support"||donkeyLevel()>=4);
+    awardReportShields();
+    S.endAnalysis=analyzeBehavior();
+  }else if(!skipFilm)return;
+  const kind=S.endKind;
   if(!skipFilm){
-    if(isBad&&typeof playBadEndingFilm==="function"){
-      playBadEndingFilm(()=>{
-        showEnding(true);
-        openReport();
-      });
-      return;
-    }
-    if(!isBad&&typeof playGoodEndingFilm==="function"){
-      playGoodEndingFilm(()=>{
-        showEnding(true);
-        openCertificate();
-      });
-      return;
-    }
+    const finish=()=>{showEnding(true);openReport(S.endAnalysis);};
+    if(S.endingIsBad&&typeof playBadEndingFilm==="function"){playBadEndingFilm(finish);return;}
+    if(!S.endingIsBad&&typeof playGoodEndingFilm==="function"){playGoodEndingFilm(finish);return;}
   }
+  dialogueOpponent=null; applyDialogueFacing();
   openDialogue();
-  S.ended=true; awardReportShields(); updateHUD(7);
+  S.ended=true; updateHUD(7);
   if(typeof playBgm==="function")playBgm(kind==="support"?"bad":"good");
   const titles={guardian:"結局：安全守護者",close:"結局：驚險過關",support:"結局：需要支援"};
   const texts={
-    guardian:fill("七天過去了。\n{hero}看懂陌生人的陷阱，也聽見{mate}的求救。\n{mate}的家裡有人幫忙了，陌生帳號也消失了。\n你帶走的是：「我知道怎麼做。」"),
-    close:fill("七天驚險地過去了。\n有些時候拖太久，壓力變大了。\n但{hero}最後還是找到幫忙的路。\n重玩一次，試試更早找大人。"),
-    support:fill("七天過去，{hero}累積了很多壓力。\n這不是失敗，也不是你的錯。\n這代表你需要支援。\n我們一起把找大人幫忙的路，走一次。")};
-  $("phoneApp").textContent="第七天・結算";
+    guardian:fill("這一天結束了。\n{hero}看懂陌生人的陷阱，也聽見{mate}的求救。\n{mate}的家裡有人幫忙了，陌生帳號也消失了。\n你帶走的是：「我知道怎麼做。」"),
+    close:fill("這一天有驚無險地結束了。\n有些時候拖太久，壓力變大了。\n但{hero}最後還是找到幫忙的路。\n重玩一次，試試更早找大人。"),
+    support:fill("一天結束，{hero}累積了很多壓力。\n這不是失敗，也不是你的錯。\n這代表你需要支援。\n我們一起把找大人幫忙的路，走一次。")};
+  $("phoneApp").textContent="今晚・結算";
   $("phoneTitle").textContent=titles[kind];
   setTug(kind==="guardian"?"這次算你厲害……":"嘿嘿，還有下次。",
-         kind==="support"?"我們一起走一次，你不孤單。":"七天走完了。現在一起看你的行為分析報告。",true);
+         kind==="support"?"我們一起走一次，你不孤單。":"今天的故事走完了。現在一起看你的行為分析報告。",true);
   if(kind==="support")S.donkeyPts=4.4;
   changeDonkey(0);
   setCast(kind==="support"?"worry":"happy");
@@ -50,7 +49,7 @@ function showEnding(skipFilm){
   react(kind==="support"?"mid":"good");
   $("cityCaption").textContent=kind==="support"
     ?"小鎮的人圍過來：需要幫忙時，開口就是第一步。"
-    :fill("小鎮的傍晚很平靜。{other}在校門口等{hero}，{mate}也傳來謝謝的訊息。");
+    :fill("夜晚，小鎮安靜下來。{hero}回想今天的選擇，也想起了{mate}。");
   addMsg("narr",texts[kind]);
   const totalSec=S.segmentTimes.reduce((a,x)=>a+x.sec,0);
   const stats=document.createElement("div"); stats.className="endStats"; stats.id="endStats";
@@ -58,7 +57,7 @@ function showEnding(skipFilm){
     <div class="endStat"><b>${S.score}</b><span>遊戲分數</span></div>
     <div class="endStat"><b>${S.fastGood} 次</b><span>快速又正確的決定</span></div>
     <div class="endStat"><b>${(S.earnedShields||[]).length}/${Object.keys(SHIELDS).length}</b><span>守住的護盾卡<br>（報告裡頒發）</span></div>
-    <div class="endStat"><b>${fmtTime(totalSec)}</b><span>七天總時間<br>（每段約 3 分鐘）</span></div>
+    <div class="endStat"><b>${fmtTime(totalSec)}</b><span>今日遊玩時間<br>（每段約 3 分鐘）</span></div>
     <div class="endStat"><b>${Math.round(S.maxN)}</b><span>最高危險<br>（${LAMPS[lampOf(S.maxN)]}）</span></div>
     <div class="endStat"><b>${Math.round(S.B)}</b><span>最後的心裡壓力</span></div>`;
   $("chat").appendChild(stats);
@@ -87,6 +86,7 @@ function showEnding(skipFilm){
     bf.addEventListener("click",()=>playBadEndingFilm(null));
     $("choices").append(b,br,bc,bf);
   }else endingButtons();
+  if(!skipFilm)openReport(S.endAnalysis);
 }
 
 function endingButtons(){
@@ -212,7 +212,7 @@ function analyzeBehavior(){
   if(S.fastGood>=3)strengths.push("快速又正確：有 "+S.fastGood+" 次在 15 秒內做出守護的決定。");
   if(good.length>=8)strengths.push("守護決定多："+cs.length+" 次選擇裡，有 "+good.length+" 次守住了自己、同學或家人。");
   if(log.helpOpened>0)strengths.push("會用求助出口：「找人幫忙」出現後，有主動點開看。");
-  if(!strengths.length)strengths.push("走完了七天，也走完求助練習。這就是下一次的起點。");
+  if(!strengths.length)strengths.push("你走完今天的故事。遇到拿不定主意的事，可以找信任的大人。這就是下一次的起點。");
   if(fastBad.length)questions.push("對方催你的時候，你心裡在想什麼？如果先停 10 秒，會不一樣嗎？");
   if(uncheckedProfile.length)questions.push("點開一個陌生帳號，你會先看哪三個地方？");
   if(uncheckedPhoto.length)questions.push("一張照片傳出去之前，你會檢查照片裡的什麼？");
@@ -223,7 +223,7 @@ function analyzeBehavior(){
   if(yellowPay.length)questions.push("像黃菓這種免費禮包 App 要求『讀取簡訊』和『無障礙權限』，為什麼可能偷走手機支付？發現扣款要立刻找誰？");
   if(secrecy.length||mateHelp.length)questions.push("同學拜託你保密，可是他正在受傷——保密和保護，哪一個才是幫他？");
   if(mid.length>=2)questions.push("拖著不處理的時候，事情有變好嗎？壓力為什麼會變大？");
-  questions.push("這七天裡，哪一次你最想找大人幫忙？你知道可以找誰嗎？");
+  questions.push("今天一路上，哪一次你最想找大人幫忙？你知道可以找誰嗎？");
   return {log:log,cs:cs,good:good,mid:mid,bad:bad,timeouts:timeouts,fastBad:fastBad,avg:avg,
     fastest:fastest,slowest:slowest,paceType:paceType,paceNote:paceNote,k108:k108,
     dwell:dwell,patterns:patterns,strengths:strengths,questions:questions.slice(0,6)};
@@ -263,7 +263,7 @@ function certAwardTier(){
     key:"bronze", cls:"bronzeCert", isDevil:false,
     badge:"🥉 天神銅賞", title:"銅賞・勇敢守護新星",
     seal:"銅賞<br>認證", role:"守護天使 親簽",
-    presenter:"守護天使鼓勵你：「雖然中間有幾次差點被勾住，但你還是勇敢走完七天、學會找大人幫忙，這份銅賞肯定你的進步！」"
+    presenter:"守護天使鼓勵你：「雖然中間有幾次差點被勾住，但你還是勇敢走完今天、練習保護自己，這份銅賞肯定你的進步！」"
   };
 }
 
@@ -300,11 +300,11 @@ function buildStudentAdvice(tier,a){
   return tips.join("\n");
 }
 
-function openReport(){
+function openReport(snapshot){
   if(!S)return;
   leavePlatform();
   awardReportShields();
-  const a=analyzeBehavior();
+  const a=snapshot?.log?snapshot:analyzeBehavior();
   const h=HEROES[S.hero];
   const kind=S.endKind||endingKind();
   const kindName={guardian:"安全守護者",close:"驚險過關",support:"需要支援"}[kind];
@@ -331,14 +331,14 @@ function openReport(){
       (c.exp?"・個資暴露 +"+c.exp:"")+"<br>"+checks.join("・")+"</div></div>";
   }).join("");
   const helpLine=a.log.helpUnlockDay
-    ?"「找人幫忙」在第 "+a.log.helpUnlockDay+" 天出現"+
+    ?"「找人幫忙」在第 "+a.log.helpUnlockDay+" 段出現"+
       (a.log.helpOpened?"，你點開了 "+a.log.helpOpened+" 次"+
-        (a.log.helpFirstOpenedDay?"（第一次在第 "+a.log.helpFirstOpenedDay+" 天）":"")
+        (a.log.helpFirstOpenedDay?"（第一次在第 "+a.log.helpFirstOpenedDay+" 段）":"")
         :"，但你沒有點開它")+"。"
     :"「找人幫忙」在結局才出現。";
   $("reportPaper").innerHTML=
     "<h2>行為分析報告</h2>"+
-    '<p class="reportScope">扮演'+escHtml(h.name)+"走完七天・結局："+kindName+"・由"+presenter+
+    '<p class="reportScope">扮演'+escHtml(h.name)+"走完今天・結局："+kindName+"・由"+presenter+
     "頒獎・現在是"+DONKEY_NAMES[donkeyLevel()]+"<br>這份紀錄只在這台裝置的這次遊戲裡，不收集真實個資、不上傳。</p>"+
     '<div class="reportStats">'+
       '<div class="reportStat"><b>'+a.good.length+" / "+a.cs.length+"</b><span>守住的選擇</span></div>"+
@@ -348,7 +348,7 @@ function openReport(){
       '<div class="reportStat"><b>'+S.privacyExp+"</b><span>個資暴露度（越低越好）</span></div>"+
       '<div class="reportStat"><b>'+S.score+"</b><span>遊戲分數</span></div>"+
     "</div>"+
-    "<h3>七天最終・六維守護星芒圖</h3>"+
+    "<h3>今日結算・六維守護星芒圖</h3>"+
     '<div class="starburstWrap">'+buildStarburstSVG(computePlayerStarburst(),true)+"</div>"+
     "<h3>決策時間與反應節奏分析</h3>"+
     '<div class="paceBox">決策風格：<b>'+escHtml(a.paceType)+"</b>（平均 "+a.avg.toFixed(1)+" 秒・快速衝動踩雷 "+
@@ -440,7 +440,7 @@ function openCertificate(){
   paper.classList.add(tier.cls);
   $("certTierBadge").textContent=tier.badge;
   $("certTitle").textContent=tier.title;
-  $("certHeroLine").textContent="扮演"+h.name+"，陪"+h.mate+"走完七天";
+  $("certHeroLine").textContent="扮演"+h.name+"，陪"+h.mate+"走完今天";
   const layerFill=(key,listId,scoreId)=>{
     const items=S.guardedByLayer[key];
     $(listId).innerHTML=(items.length?items:["這次先練習，下次再守護"]).map(g=>`<li>✓ ${g}</li>`).join("");

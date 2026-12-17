@@ -48,7 +48,7 @@ function applyChoice(node,ch){
 }
 
 function updateHUD(day){
-  $("dayLabel").textContent=day?("第 "+["一","二","三","四","五","六","七"][day-1]+" 天"):"小鎮七天";
+  $("dayLabel").textContent=(S&&S.ended)?"今晚・結算":day?("第 "+day+" 關"):"小鎮的一天";
   $("whoLabel").textContent=S?("扮演："+HEROES[S.hero].name):"選一位主角開始";
   const N=S?S.curN:0, lv=S?lampOf(N):1;
   const segs=$("lampSegs"); segs.innerHTML="";

@@ -237,19 +237,7 @@ function choose(node,ch,elapsed,timeout){
 function afterNode(node){
   const next=S.idx+1;
   if(next<currentRunNodes().length)return goToNode(next);
-  const toEnding=()=>showSleepStarburst(node.day||6,7,()=>{
-    switchSceneNow("gateMorning");
-    setWalkTarget(1080,"走到校門口，看這七天的結果",showEnding,false,OTHER_GATE_X);
-    upcomingOpponent="otherWrap"; refreshCrowdCast();
-  });
-  if(!S.trustDone){
-    switchSceneNow("classroom");
-    placeOtherAt(OTHER_CLASSROOM_X);
-    setWalkTarget(940,"去教室找老師",()=>showTrust(0,toEnding),false);
-    upcomingOpponent="teacherWrap"; refreshCrowdCast();
-    return;
-  }
-  toEnding();
+  showEnding(false);
 }
 
 function showRescue(node){
