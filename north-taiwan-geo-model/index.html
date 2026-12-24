@@ -1,157 +1,147 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>北北桃基 MERS 交通風險與 14 天趨勢預測地圖</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>北北桃基 MERS 官方疫情追蹤與七天病例模型</title>
 <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-<div id="app">
-  <!-- 簡潔頂部標題列 -->
-  <header>
-    <div class="titleBlock">
-      <h1>北北桃基交通與疫情趨勢預測地圖</h1><p class="sub" style="color:#fef08a;font-weight:700">情境推演（非官方預警、非即時監測）｜基準日 2026/12/24；車流倍率與風險燈號為模型假設，未經實際疫情驗證。防疫依疾管署最新公告。</p>
-      <p class="sub">
-        參考資料：
-        <a href="https://www.cdc.gov.tw/Bulletin/Detail/0aoXWw0V8DihGy5YzTwF0w?typeid=9" target="_blank" rel="noopener">疾管署 2026/12/19 MERS 通報</a>
-        ＋
-        <a href="https://www.motc.gov.tw/" target="_blank" rel="noopener">交通部（交通資訊參考）</a>
-        ｜依 12/19 公告：台灣零確診
-      </p>
-    </div>
-    <div id="statusPill" class="pill low">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">目前安心常態</span>
-    </div>
-  </header>
-
-  <main>
-    <!-- 左側主視覺：乾淨的北台灣線狀地圖（完全移除數值 HUD） -->
-    <section id="mapStage" aria-label="北台灣交通幹線與風險趨勢地圖">
-      <div class="mapLegend">
-        <span><i class="lg low"></i>安心常態</span>
-        <span><i class="lg med"></i>留意觀察</span>
-        <span><i class="lg high"></i>高度警戒</span>
-      </div>
-
-      <svg id="geoSvg" role="img" aria-label="台灣北部線狀地圖"></svg>
-
-      <!-- 點擊地圖節點／路線時才浮現的一句話白話說明 -->
-      <div id="mapCaption" class="caption">
-        點選地圖上的城市、車站或交通幹線，即可查看白話風險說明。
-      </div>
-
-      <!-- 底部正式日曆 14 天趨勢預測時間軸 -->
-      <div id="timelineBar" aria-label="正式日期兩週趨勢預測">
-        <button id="btnPlay" class="playBtn" title="播放／暫停兩週趨勢">▶ 播放預測</button>
-        <div class="tlTrack">
-          <div class="tlHeader">
-            <span id="dayLabel">2026/12/24（週四・今日）</span>
-            <span id="phaseLabel" class="phaseTag">交通部車流基準：平日通勤型態</span>
-          </div>
-          <div id="dayBars" class="dayBars" role="group" aria-label="兩週正式日期風險走勢"></div>
-          <div id="dayDates" class="dayDates"></div>
-          <input type="range" id="daySlider" min="1" max="14" step="1" value="6" aria-label="選擇正式預測日期">
-        </div>
-      </div>
-    </section>
-
-    <!-- 右側：民眾看得懂的白話預測與行動面板 -->
-    <aside class="sidePanel" aria-label="趨勢預測與生活防護建議">
-      <!-- 疾管署＋交通部官方基準卡片 -->
-      <div class="cdcCard">
-        <div class="cdcHead">
-          <span class="cdcBadge">疾管署公告與交通情境參考</span>
-          <a href="https://www.cdc.gov.tw/Bulletin/Detail/0aoXWw0V8DihGy5YzTwF0w?typeid=9" target="_blank" rel="noopener">疾管署公告 ↗</a>
-        </div>
-        <p class="cdcBody">
-          <b>疾病基準（疾管署）</b>：烏魯木齊 2026/11/30 起發現、12/17 確診 3 例 MERS，疾管署於 <b>12/19</b> 升為第一級「注意」；<b>依 12/19 公告：台灣零確診</b>。<br>
-          <b>車流基準（交通部）</b>：依正式國曆日期自動切換平日通勤、週末與 <b>12/31 跨年／1/1 元旦</b> 疏運人潮型態。
-        </p>
-        <div class="anchorRow" id="anchorRow">
-          <button data-anchor="cdc" class="on">自公告日起算（12/19–1/1）</button>
-          <button data-anchor="today">自今日起算（12/24–1/6）</button>
-        </div>
-      </div>
-
-      <!-- 一鍵情境切換（無複雜數字滑桿） -->
-      <div class="block">
-        <h2>選擇預測情境</h2>
-        <div class="scenarioGroup" id="scenarioGroup">
-          <button data-sc="cdc_now" class="scBtn on">
-            <b>目前台灣現況</b>
-            <span>零確診・邊境與醫院維持日常警戒</span>
-          </button>
-          <button data-sc="hidden_entry" class="scBtn">
-            <b>假設推演：出現未察覺入境者</b>
-            <span>觀察潛伏期內沿機場捷運、國道往首都圈擴散趨勢</span>
-          </button>
-          <button data-sc="peak_stress" class="scBtn">
-            <b>壓力推演：通勤尖峰交雜＋延遲就醫</b>
-            <span>模擬北車／板橋高密度轉乘且未即時問診之風險</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 日常防護開關 -->
-      <div class="block">
-        <h2>生活與防疫作為（點擊觀察變化）</h2>
-        <div class="toggleList">
-          <label class="toggleItem">
-            <input type="checkbox" id="chkBorderScreen" checked>
-            <span>
-              <b>加強中國抵台航班邊境檢疫</b>
-              <small>針對桃園／松山機場兩岸直航與轉機旅客主動問診</small>
-            </span>
-          </label>
-          <label class="toggleItem">
-            <input type="checkbox" id="chkReduceCommute">
-            <span>
-              <b>尖峰分流／減少非必要搭車</b>
-              <small>降低大眾運輸人潮擁擠與樞紐交雜度</small>
-            </span>
-          </label>
-          <label class="toggleItem">
-            <input type="checkbox" id="chkHospitalTocc" checked>
-            <span>
-              <b>醫療院所落實 TOCC 旅遊史問診</b>
-              <small>提早分流急診疑似個案，避免院內群聚</small>
-            </span>
-          </label>
-          <label class="toggleItem">
-            <input type="checkbox" id="chkSelfReport" checked>
-            <span>
-              <b>返國主動通報與配戴口罩</b>
-              <small>縮短潛伏期內未察覺的社區接觸時間</small>
-            </span>
-          </label>
-        </div>
-      </div>
-
-      <!-- 北北桃基生活圈白話預測燈號 -->
-      <div class="block">
-        <h2>北北桃基生活圈預測狀態</h2>
-        <div id="cityList" class="cityList"></div>
-      </div>
-
-      <!-- 給民眾的具體行動提醒 -->
-      <div class="tipsBox">
-        <h3>給一般民眾的安心提醒</h3>
-        <ul>
-          <li>曾赴新疆或中東地區，返國後請留意自身健康（發燒、咳嗽、呼吸不適）。</li>
-          <li>就醫時請配戴口罩，並主動告知醫師近期旅遊史與接觸史（TOCC）。</li>
-          <li>有任何疑問可撥打疾管署免付費防疫專線 <b>1922</b>。</li>
-        </ul>
-      </div>
-    </aside>
-  </main>
-</div>
-
-<script src="data/geo_data.js"></script>
-<script src="js/model.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>
+<style>
+#statusPill .dot{background:#94a3b8}#statusPill.caseOn .dot{background:#38bdf8}
+#statusPill{color:#e2e8f0}#geoSvg{filter:none}
+.dayBars,.dayDates{grid-template-columns:repeat(7,1fr)}
+.dayBars{height:25px}.dayBar{height:25px;background:#334155;border:1px solid #64748b;color:#e2e8f0}.dayBar.active{background:#0284c7}.dayBar:disabled{cursor:default;opacity:.5}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+.newsItem{padding:9px 0;border-top:1px solid #334155;font-size:12px;line-height:1.55}.newsItem b{color:#7dd3fc}.newsItem p{margin:3px 0;color:#dbeafe}
+.caseCard{border:1px solid #52657d;border-radius:10px;background:#101c2f;padding:12px;font-size:12px;line-height:1.6}.caseCard p{margin:6px 0}
+.caption{max-width:90%}.mapLegend{color:#cbd5e1}.sub{line-height:1.5}.formula{font-size:12px;line-height:1.6;color:#b9cce3}.formula summary{cursor:pointer;color:#7dd3fc;font-weight:bold}
+</style></head>
+<body><div id="app"><header><div class="titleBlock"><h1>北北桃基 MERS 官方疫情追蹤與七天病例模型</h1>
+<p class="sub" style="color:#fef08a;font-weight:700">非官方預警、非即時監測。只有官方確認病例才啟動；模型尚未經臨床或流行病學驗證，不代表實際感染或確診。</p>
+<p class="sub">每日 08:00、12:00、16:00、20:00（台灣時間）查核｜最近查核：<span id="lastChecked">載入中</span></p></div>
+<div class="pill" id="statusPill"><span class="dot"></span><span id="statusText">讀取資料中</span></div></header>
+<main><section id="mapStage" aria-label="北部交通地理與官方公布縣市">
+<div class="mapLegend"><span>● 灰色：交通地理參考</span><span style="color:#38bdf8">● 藍色：官方公布相關縣市（非感染圈）</span></div>
+<svg id="geoSvg" role="img" aria-label="北台灣交通地理底圖"></svg>
+<div id="mapCaption" class="caption">交通底圖只供地理參考。首例確認後才呈現官方公告的廣域資料。</div>
+<div id="timelineBar" aria-label="一週病例觀察時間軸"><button id="btnPlay" class="playBtn" disabled>▶ 播放一週</button><div class="tlTrack"><div class="tlHeader"><span id="dayLabel">等待首例</span><span id="phaseLabel" class="phaseTag">尚未啟動</span></div><div id="dayBars" class="dayBars"></div><div id="dayDates" class="dayDates"></div><input type="range" id="daySlider" min="1" max="7" value="1" disabled aria-label="選擇七天日期"></div></div>
+</section><aside class="sidePanel">
+<div class="cdcCard"><div class="cdcHead"><span class="cdcBadge">台灣官方疫情現況</span><a href="https://www.cdc.gov.tw/" target="_blank" rel="noopener">疾管署 ↗</a></div><p class="cdcBody" id="twStatus">資料載入中</p><p class="cdcBody" id="watch"></p></div>
+<div class="caseCard"><div class="cdcHead"><span class="cdcBadge">首例追蹤與一週推算</span></div><p id="caseFacts"></p><div id="caseSource"></div><p id="scope"></p><p id="window"></p><p id="estimate" style="color:#fef08a;font-weight:bold"></p>
+<details class="formula"><summary>如何推算下一個病例與可能影響圈？</summary><p>官方匡列的去重接觸者數 N 與適用感染機率區間 p 為基礎；原模型使用 1−(1−p)^N 計算至少一次事件的機率。若官方提供暴露日期，以原潛伏期曲線歸一化的 F(d) 計算截至 d 日的條件性出現症狀期望值 N×p×F(d)，以及至少一人的近似機率 1−(1−p×F(d))^N。這是獨立接觸、有相同機率的簡化近似，非已驗證預警；p 未有適用證據、接觸數或暴露日缺失，就保留未知，不假設傳播。後續新增確診與接觸者以疾管署公告更新，不能預測個人身分或行蹤。</p><p>地理範圍只根據官方疫調公布的廣域相關地區；若有多個縣市，使用原模型 WGS84 距離計算市中心間尺度，不推定感染半徑或把交通線當成實際傳播路線。7 天觀察不排除第 8–14 天發病。</p></details></div>
+<div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
+<div class="block"><h2>北北桃基公開病例地區</h2><div id="cityList" class="cityList"></div></div>
+<div class="tipsBox"><h3>防疫依官方指引</h3><ul><li>近期曾赴 MERS 疫區且出現不適，請配戴口罩儘速就醫，告知旅遊與接觸史。</li><li>疾管署防疫專線 1922；有呼吸困難等急症應及時求醫。</li></ul></div>
+</aside></main></div>
+<!-- OFFICIAL_DATA_START -->
+<script id="official-data" type="application/json">
+{
+  "checkedAt": "2026-12-24 14:44（台灣時間）",
+  "twStatus": "疾管署 12/22 通函：台灣尚無本土或境外移入 MERS 確診；累計通報 36 例均排除。",
+  "watch": "新疆旅遊疫情建議第一級「注意」，依疾管署最新官方公告為準。",
+  "summary": [
+    {
+      "title": "台灣｜疾管署 12/22",
+      "text": "累計36例通報經檢驗均排除。醫療院所加強 TOCC 與疑似病例通報。",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/FIvSnNJrAzH6m-yEM26OKg?typeId=48"
+    },
+    {
+      "title": "台灣｜疾管署 12/21",
+      "text": "加強國際及小三通港埠篩檢與入境後健康追蹤；WHO 尚未公布本次事件新的風險等級。",
+      "url": "https://www.cdc.gov.tw/Disease/InfectiousContent/dQEFG4IXV5c44qbgU4jHlA?uaid=c6Uur9_5S5ZfyzswypcMmA"
+    },
+    {
+      "title": "新疆｜烏魯木齊疾控 12/18",
+      "text": "官方通報3例確診，1人死亡、1人康復、1人好轉；當時未發現新增病例。",
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml"
+    },
+    {
+      "title": "WHO｜12/20 官方疫情報告",
+      "text": "已識別367名接觸者，截至12/16有281人完成14天醫學觀察；未報告續發病例，感染來源與關聯仍在調查。",
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638"
+    },
+    {
+      "title": "上海媒體｜上觀新聞 12/18",
+      "text": "轉述烏魯木齊3例官方通報，非上海本地確診公告。",
+      "url": "https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=1232907"
+    },
+    {
+      "title": "上海媒體｜澎湃新聞 12/18",
+      "text": "轉載烏魯木齊市政府通報，與上觀為同一事件，不重複計數。",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34732278"
+    },
+    {
+      "title": "官方澄清｜中國互聯網聯合闢謠平台 12/22",
+      "text": "阿克蘇官方澄清：因降雪臨時停課的事件被錯誤連結至 MERS；不能據此認定疫情停課或新增病例。",
+      "url": "https://www.piyao.org.cn/20261222/98a72663036541df89aa6c907d36ec90/c.html"
+    },
+    {
+      "title": "上海地方衛生機關",
+      "text": "本次未找到上海市衛健委或上海疾控另行發布的確診或相關澄清；未找到不等於證明沒有病例。",
+      "url": "https://wsjkw.sh.gov.cn/"
+    }
+  ],
+  "caseData": null
+}
+</script>
+<!-- OFFICIAL_DATA_END -->
+<script src="data/geo_data.js"></script><script src="js/model.js"></script>
+<script>(function(){
+"use strict";
+const D=JSON.parse(document.getElementById("official-data").textContent), C=D.caseData, G=window.NORTH_TW_GEO,M=window.NORTH_TW_MODEL;
+const $=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg"; const known=v=>Number.isInteger(v)&&v>=0;
+const add=(date,d)=>{const t=new Date(date+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+d);return t.toISOString().slice(0,10)};
+const validDate=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x+"T00:00:00Z"));
+const confirmed=!!(C&&C.confirmed===true&&validDate(C.confirmDate)&&C.sourceUrl&&/^https:\/\/www\.cdc\.gov\.tw\//.test(C.sourceUrl));
+const txt=(el,t)=>{el.textContent=t;return el};
+const make=(tag,t,p)=>{const el=document.createElement(tag);if(t!=null)txt(el,t);if(p)p.appendChild(el);return el};
+const officialLink=(p,label,url)=>{if(!/^https:\/\//.test(url))return;const a=make("a",label,p);a.href=url;a.target="_blank";a.rel="noopener noreferrer"};
+txt($("lastChecked"),D.checkedAt);txt($("twStatus"),D.twStatus);txt($("watch"),D.watch);
+D.summary.forEach(s=>{const item=make("article",null,$("newsList"));item.className="newsItem";make("b",s.title,item);make("p",s.text,item);officialLink(item,"原始來源 ↗",s.url)});
+const svg=$("geoSvg");svg.setAttribute("viewBox","0 0 "+M.VIEW_W+" "+M.VIEW_H);
+function el(tag,attrs,p=svg){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);p.appendChild(e);return e}
+function path(pts){return pts.map((a,i)=>{const p=M.project(a[0],a[1]);return (i?"L":"M")+p.x.toFixed(1)+","+p.y.toFixed(1)}).join(" ")}
+const lines=G.MAP_LINES;
+[lines.coastline,lines.coastlineNorth].forEach(p=>el("path",{d:path(p),class:"coast-line"}));
+Object.values(lines.borders).forEach(p=>el("path",{d:path(p),class:"border-line"}));
+lines.rivers.forEach(r=>el("path",{d:path(r.pts),class:"river-line"}));
+const regions=confirmed&&Array.isArray(C.regions)?C.regions.filter(r=>G.CITIES.some(c=>c.id===r.id)):[], regionIds=new Set(regions.map(r=>r.id));
+G.TRUNK_LINES.forEach(t=>{const p=el("path",{d:path(t.waypoints),stroke:"#60758d","stroke-width":2.1,fill:"none",opacity:0.6,class:"trunk-path"});p.addEventListener("click",()=>txt($("mapCaption"),t.name+"｜交通參考線，非病患足跡或確診風險線。"))});
+G.CITIES.forEach(c=>{const point=M.project(c.lat,c.lon), hit=regionIds.has(c.id), group=el("g",{transform:"translate("+point.x+","+point.y+")",class:"city-anchor"});el("circle",{r:hit?25:17,fill:hit?"#38bdf833":"#64748b22",stroke:hit?"#38bdf8":"#94a3b8","stroke-width":2},group);txt(el("text",{y:-23,"text-anchor":"middle",class:"city-name"},group),c.name);group.addEventListener("click",()=>{const r=regions.find(x=>x.id===c.id);txt($("mapCaption"),r?c.name+"｜"+r.note:c.name+"｜未有可用的官方病例地理資料，不代表無風險。")});
+const row=make("div",null,$("cityList"));row.className="cityItem";make("b",c.name,row);make("p",hit?regions.find(r=>r.id===c.id).note:"尚無官方可用地區資料",row)});
+G.NODES.filter(n=>["tpe","tsa","tpeMain","banqiao","thsrTao","keelungSt"].includes(n.id)).forEach(n=>{const p=M.project(n.lat,n.lon);el("circle",{cx:p.x,cy:p.y,r:3.5,fill:"#94aac9"});txt(el("text",{x:p.x+5,y:p.y-6,class:"node-lbl"}),n.name)});
+let day=0,timer=null;const dateAnchor=confirmed?(validDate(C.arrivalDate)?C.arrivalDate:C.confirmDate):null;const officialExposure=confirmed&&validDate(C.exposureDate)?C.exposureDate:null;
+/* 七天觀察不等於完整潛伏期。保留原模型的 log-normal 形狀，但離散化為 2–14 日並歸一化；不是臨床驗證分布。 */
+const f=Array.from({length:15},(_,d)=>d<2?0:Math.exp(-Math.pow(Math.log(d)-Math.log(5.6),2)/(2*.52*.52))/(d*.52));const s=f.reduce((a,b)=>a+b,0);const F=d=>f.reduce((sum,v,i)=>sum+(i<=d?v/s:0),0);
+function forecast(date){
+ if(!confirmed||!officialExposure||!known(C.contacts)||!C.riskEvidence||!/^https:\/\//.test(C.riskEvidence.url)||typeof C.riskEvidence.low!=="number"||typeof C.riskEvidence.high!=="number"||C.riskEvidence.low<0||C.riskEvidence.high>1||C.riskEvidence.low>C.riskEvidence.high)return null;
+ const age=Math.round((Date.parse(date+"T00:00:00Z")-Date.parse(officialExposure+"T00:00:00Z"))/86400000);
+ const fraction=F(age), lo=C.riskEvidence.low*fraction, hi=C.riskEvidence.high*fraction;
+ return {expected:[C.contacts*lo,C.contacts*hi],prob:[M.encounter(lo,C.contacts),M.encounter(hi,C.contacts)]};
+}
+function render(){
+ const date=confirmed?add(dateAnchor,day):null;
+ txt($("dayLabel"),confirmed?date+"｜第 "+(day+1)+" 天":"首例待確認｜第 1–7 天未啟動");
+ txt($("phaseLabel"),confirmed?"病例確認後觀察（不等於確診預報）":"只顯示交通地理底圖");
+ Array.from($("dayBars").children).forEach((b,i)=>b.classList.toggle("active",i===day&&confirmed));
+ $("daySlider").value=day+1;
+ const estimate=date?forecast(date):null;
+ txt($("estimate"),estimate?"條件估計累計出現症狀之次級病例期望值 "+estimate.expected.map(x=>x.toFixed(2)).join("–")+"；至少一人之機率 "+estimate.prob.map(x=>(x*100).toFixed(1)+"%").join("–")+"（獨立接觸近似；非確診、不是個人預測）":confirmed?"接觸者數、暴露日、適用的感染機率區間及來源須齊備；現有資料不足，不產生感染數預測。":"等待疾管署確認台灣首例，暫不推算。");
+}
+if(confirmed){
+ txt($("statusText"),"官方首例已確認｜病例追蹤中");$("statusPill").classList.add("caseOn");
+ txt($("caseFacts"),"確診日："+C.confirmDate+"｜入境日："+(C.arrivalDate||"官方未公布")+"｜官方收治區域："+(C.treatmentRegion||"官方未公布")+"｜隔離/控制："+(C.control||"待官方確認")+"｜匡列："+(known(C.contacts)?C.contacts+"人":"待公布")+"｜接觸者追蹤："+(C.contactFollowup||"待公布")+"｜續發病例："+(C.secondaryStatus||"待官方確認"));
+ officialLink($("caseSource"),"首例疾管署公告 ↗",C.sourceUrl);
+ if(C.riskEvidence&&C.riskEvidence.url)officialLink($("caseSource"),"感染機率依據 ↗",C.riskEvidence.url);
+ if(officialExposure)txt($("window"),"公開暴露日 "+officialExposure+"；依 2–14 天潛伏期應持續觀察至 "+add(officialExposure,14)+"，一週只是第一段。");
+ else txt($("window"),"尚無官方確認之暴露日期；不能以入境日取代接觸者的最後暴露日，不推定解除觀察日。");
+ if(regions.length>=2){let km=0;const cs=G.CITIES.filter(c=>regionIds.has(c.id));for(const a of cs)for(const b of cs)km=Math.max(km,M.haversineKm(a.lat,a.lon,b.lat,b.lon));if(Number.isFinite(km))txt($("scope"),"官方已公告 "+regions.length+" 個北部縣市相關區域；市中心間最遠約 "+Math.round(km)+" 公里（僅地理尺度，不是傳播半徑）。")}
+ else txt($("scope"),regions.length?"已公告一個北部縣市；不能由此推定傳播半徑。":"北部接觸區域未公開，無法估計圈子。");
+}else{
+ txt($("statusText"),"尚未啟動病例模型");txt($("caseFacts"),"尚無官方確認的台灣首例。等疾管署公告後啟動，未公布欄位保持待確認。");txt($("scope"),"沒有病例疫調資料，不畫感染圈、不標示高低風險。");txt($("window"),"MERS 潛伏期通常 2–14 天；一週推算不等同完整觀察期。");
+}
+for(let i=0;i<7;i++){const b=make("button",String(i+1),$("dayBars"));b.className="dayBar";b.disabled=!confirmed;b.setAttribute("aria-label","第"+(i+1)+"天");b.addEventListener("click",()=>{day=i;render()});make("span",confirmed?add(dateAnchor,i).slice(5).replace("-","/"):"第"+(i+1)+"天",$("dayDates"))}
+$("daySlider").disabled=!confirmed;$("btnPlay").disabled=!confirmed;
+$("daySlider").oninput=()=>{day=+$("daySlider").value-1;render()};
+$("btnPlay").onclick=()=>{if(timer){clearInterval(timer);timer=null;txt($("btnPlay"),"▶ 播放一週");return}txt($("btnPlay"),"⏸ 暫停");timer=setInterval(()=>{day=(day+1)%7;render()},900)};
+render();
+})();</script>
+</body></html>
