@@ -5,6 +5,7 @@
 <meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>北北桃基 MERS 官方疫情追蹤與七天病例模型</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+#coverageList summary{font-size:13px;font-weight:700;cursor:pointer;color:#cfe3ff}#coverageList details{margin:6px 0}#coverageDays{margin:8px 0}
 #statusPill .dot{background:#94a3b8}#statusPill.caseOn .dot{background:#38bdf8}
 #statusPill{color:#e2e8f0}#geoSvg{filter:none}
 .dayBars,.dayDates{grid-template-columns:repeat(7,1fr)}
@@ -27,14 +28,14 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 <div class="cdcCard"><div class="cdcHead"><span class="cdcBadge">台灣官方疫情現況</span><a href="https://www.cdc.gov.tw/" target="_blank" rel="noopener">疾管署 ↗</a></div><p class="cdcBody" id="twStatus">資料載入中</p><p class="cdcBody" id="watch"></p></div>
 <div class="caseCard"><div class="cdcHead"><span class="cdcBadge">首例追蹤與一週推算</span></div><p id="caseFacts"></p><div id="caseSource"></div><p id="scope"></p><p id="window"></p><p id="estimate" style="color:#fef08a;font-weight:bold"></p>
 <details class="formula"><summary>如何推算下一個病例與可能影響圈？</summary><p>官方匡列的去重接觸者數 N 與適用感染機率區間 p 為基礎；原模型使用 1−(1−p)^N 計算至少一次事件的機率。若官方提供暴露日期，以原潛伏期曲線歸一化的 F(d) 計算截至 d 日的條件性出現症狀期望值 N×p×F(d)，以及至少一人的近似機率 1−(1−p×F(d))^N。這是獨立接觸、有相同機率的簡化近似，非已驗證預警；p 未有適用證據、接觸數或暴露日缺失，就保留未知，不假設傳播。後續新增確診與接觸者以疾管署公告更新，不能預測個人身分或行蹤。</p><p>地理範圍只根據官方疫調公布的廣域相關地區；若有多個縣市，使用原模型 WGS84 距離計算市中心間尺度，不推定感染半徑或把交通線當成實際傳播路線。7 天觀察不排除第 8–14 天發病。</p></details></div>
-<div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
+<div class="block"><h2>跨國新聞與事證交集統計</h2><div class="caseCard" id="intersection"></div><p class="formula" style="margin:6px 0">下列是本系統已查核且收錄的篇數，非各國全部新聞數。媒體與官方分開計數；同篇的轉載/語言版本不重複入列。同事件病例數也不跨國相加。</p><div id="coverageList"></div><div id="coverageDays" class="formula"></div></div><div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
 <div class="block"><h2>北北桃基公開病例地區</h2><div id="cityList" class="cityList"></div></div>
 <div class="tipsBox"><h3>防疫依官方指引</h3><ul><li>近期曾赴 MERS 疫區且出現不適，請配戴口罩儘速就醫，告知旅遊與接觸史。</li><li>疾管署防疫專線 1922；有呼吸困難等急症應及時求醫。</li></ul></div>
 </aside></main></div>
 <!-- OFFICIAL_DATA_START -->
 <script id="official-data" type="application/json">
 {
-  "checkedAt": "2026-12-24 14:44（台灣時間）",
+  "checkedAt": "2026-12-24 14:48（台灣時間）",
   "twStatus": "疾管署 12/22 通函：台灣尚無本土或境外移入 MERS 確診；累計通報 36 例均排除。",
   "watch": "新疆旅遊疫情建議第一級「注意」，依疾管署最新官方公告為準。",
   "summary": [
@@ -79,7 +80,184 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
       "url": "https://wsjkw.sh.gov.cn/"
     }
   ],
-  "caseData": null
+  "caseData": null,
+  "coverage": [
+    {
+      "group": "中國",
+      "date": "2026-12-18",
+      "title": "烏魯木齊市疾控中心通報",
+      "type": "官方",
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "中國原始通報",
+      "note": "12/17 診斷，12/18 公布",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "中國",
+      "date": "2026-12-18",
+      "title": "上海上觀新聞（央視來源）",
+      "type": "媒體",
+      "url": "https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=1232907",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "中國原始通報",
+      "note": "上海媒體轉述新疆病例，非上海病例",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "中國",
+      "date": "2026-12-18",
+      "title": "上海澎湃新聞（市政府來源）",
+      "type": "媒體",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34732278",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "中國原始通報",
+      "note": "",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "中國",
+      "date": "2026-12-22",
+      "title": "中國互聯網聯合闢謠平台",
+      "type": "澄清",
+      "url": "https://www.piyao.org.cn/20261222/98a72663036541df89aa6c907d36ec90/c.html",
+      "caseCount": null,
+      "deathCount": null,
+      "origin": "阿克蘇官方澄清",
+      "note": "因雪停課被誤傳為疫情停課，不屬新增病例",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "BBC（英國）",
+      "date": "2026-12-21",
+      "title": "BBC 中文：新疆報告三例",
+      "type": "媒體",
+      "url": "https://stations-cms.astroaudio.com.my/zh-hans/bbc/xinjiangbaogaosanliMERS-yirensiwang-womendouzhidaoshenme",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "中國公告／WHO",
+      "note": "BBC RSS 轉載，12/18 公告",
+      "originalUrl": "https://www.bbc.com/zhongwen/articles/c6gmm7lgzjlwo/simp",
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "BBC（英國）",
+      "date": "2026-12-23",
+      "title": "BBC 健康記者：感染源未明",
+      "type": "媒體",
+      "url": "https://syok.my/cn/bbc/xinjiang-MERS-sanbinglideweijieyituan",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／專家訪問",
+      "note": "BBC RSS 轉載；文中把向 WHO 通報日期寫為12/17，WHO 原始資料為12/18。",
+      "originalUrl": "https://www.bbc.com/zhongwen/articles/cme33wpz2v4no/simp",
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "美國",
+      "date": "2026-12-21",
+      "title": "ABC News（含美國 HHS 回應）",
+      "type": "媒體",
+      "url": "https://abcnews.com/Health/mers-cases-china-after-1st-cases-reported-decade/story?id=139088934",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／美國HHS回應",
+      "note": "HHS 回應美國民眾風險很低，病例數來自 WHO",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "日本",
+      "date": "2026-12-22",
+      "title": "厚生勞動省醫療通知",
+      "type": "官方",
+      "url": "https://www.mhlw.go.jp/content/001784458.pdf#page=1",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／中國通報",
+      "note": "加強疑似個案通報與院感防護",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "日本",
+      "date": "2026-12-22",
+      "title": "國立健康危機管理研究機構（JIHS）風險評估",
+      "type": "官方",
+      "url": "https://idsc.nih.go.jp/risk-assessment/middle-east-respiratory-syndrome-coronavirus/20261222/index.html",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／中國通報",
+      "note": "評估日本影響有限；仍需監測",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-19",
+      "title": "韓聯社：中國確認三例",
+      "type": "媒體",
+      "url": "https://www.yna.co.kr/view/AKR20261219026400083",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "中國公告／新華社",
+      "note": "",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-21",
+      "title": "韓國疾病管理廳（KDCA）應對公告",
+      "type": "官方",
+      "url": "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzEzODkwJTJGYXJ0Y2xWaWV3LmRvJTNG",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／中國通報",
+      "note": "韓國國內風險評估為低",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-22",
+      "title": "KDCA：新疆列重點檢疫管理區",
+      "type": "官方",
+      "url": "https://www.kdca.go.kr/bbs/kdca/42/311560/download.do#page=1",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "WHO／中國通報",
+      "note": "12/23起強化健康申報",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-22",
+      "title": "韓聯社：重點檢疫區",
+      "type": "媒體",
+      "url": "https://www.yna.co.kr/view/AKR20261222117100530",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "KDCA公告",
+      "note": "與KDCA公告同一措施，非另一批確診",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    }
+  ],
+  "crossCheck": {
+    "event": "2026/12/18 中國公開通報新疆烏魯木齊 MERS 3 例（確診日期與公布日期須分開）",
+    "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+    "primaryUrl": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
+    "note": "中國疾控12/18公開通報；WHO 12/20亦明確記載中方於12/18通知WHO。BBC 12/23轉載文的12/17通報日期與官方有異，以原始通報校正。感染源仍未釐清；五組資訊多引用同一批官方資料，不是五次獨立採檢。只確認官方報告的一致事實，不宣稱已獨立核實每位病例。"
+  }
 }
 </script>
 <!-- OFFICIAL_DATA_END -->
@@ -96,6 +274,34 @@ const make=(tag,t,p)=>{const el=document.createElement(tag);if(t!=null)txt(el,t)
 const officialLink=(p,label,url)=>{if(!/^https:\/\//.test(url))return;const a=make("a",label,p);a.href=url;a.target="_blank";a.rel="noopener noreferrer"};
 txt($("lastChecked"),D.checkedAt);txt($("twStatus"),D.twStatus);txt($("watch"),D.watch);
 D.summary.forEach(s=>{const item=make("article",null,$("newsList"));item.className="newsItem";make("b",s.title,item);make("p",s.text,item);officialLink(item,"原始來源 ↗",s.url)});
+
+const groups=["中國","BBC（英國）","美國","日本","韓國"];
+const coverage=Array.isArray(D.coverage)?D.coverage:[];
+const unique=Array.from(new Map(coverage.filter(a=>a&&typeof a.url==="string"&&typeof a.date==="string").map(a=>[a.url,a])).values());
+const eventId="CN-XJ-MERS-2026-12-18";
+const counted=unique.filter(a=>a.eventId===eventId&&known(a.caseCount)&&known(a.deathCount));
+const sameCases=new Set(counted.map(a=>a.caseCount)),sameDeaths=new Set(counted.map(a=>a.deathCount));
+const covered=groups.filter(g=>counted.some(a=>a.group===g));
+const intersection=$("intersection");
+if(D.crossCheck){
+make("b",D.crossCheck.event,intersection);
+make("p","報導交集："+covered.length+"/"+groups.length+" 組提供病例與死亡數；"+(sameCases.size===1&&sameDeaths.size===1&&counted.length?"共同數值："+counted[0].caseCount+" 例確診、"+counted[0].deathCount+" 例死亡（同一事件，只計一次）。":"數值尚有不一致，待原始通報查核。"),intersection);
+make("p",D.crossCheck.note,intersection);
+officialLink(intersection,"原始中國公告 ↗",D.crossCheck.primaryUrl);make("span"," ｜ ",intersection);officialLink(intersection,"WHO 官方核對 ↗",D.crossCheck.sourceUrl);
+}
+groups.forEach(g=>{
+ const rows=unique.filter(a=>a.group===g);const card=make("details",null,$("coverageList"));card.className="cityItem";card.open=true;
+ const num=rows.filter(a=>a.type==="媒體").length,auth=rows.filter(a=>a.type==="官方").length,cor=rows.filter(a=>a.type==="澄清").length;
+ make("summary",g+"｜"+rows.length+" 筆（媒體 "+num+"／官方 "+auth+"／澄清 "+cor+"）",card);
+ rows.sort((a,b)=>a.date.localeCompare(b.date)).forEach(a=>{const item=make("div",null,card);item.className="newsItem";
+ make("b",a.date+"｜"+a.title,item);make("p",known(a.caseCount)?"報導數值："+a.caseCount+" 例確診、"+a.deathCount+" 例死亡；"+a.origin:"非病例通報｜"+a.origin,item);
+ if(a.note)make("p",a.note,item);officialLink(item,a.originalUrl?"已核對來源（RSS轉載）↗":"報導／公告 ↗",a.url);if(a.originalUrl){make("span"," ｜ ",item);officialLink(item,"原文 ↗",a.originalUrl)}});
+ if(!rows.length)make("p","本次尚未找到可核實資料；不是新聞總數為零。",card);
+});
+const dayCounts={};unique.forEach(a=>{dayCounts[a.date]=(dayCounts[a.date]||0)+1});
+make("b","收錄時間分布｜"+unique.length+" 筆", $("coverageDays"));
+Object.keys(dayCounts).sort().forEach(date=>{const row=make("div",date+"　"+dayCounts[date]+" 筆", $("coverageDays"));let bar=make("span","",row);bar.style.cssText="display:inline-block;margin-left:8px;height:7px;border-radius:3px;background:#38bdf8;width:"+Math.min(120,dayCounts[date]*15)+"px;"});
+
 const svg=$("geoSvg");svg.setAttribute("viewBox","0 0 "+M.VIEW_W+" "+M.VIEW_H);
 function el(tag,attrs,p=svg){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);p.appendChild(e);return e}
 function path(pts){return pts.map((a,i)=>{const p=M.project(a[0],a[1]);return (i?"L":"M")+p.x.toFixed(1)+","+p.y.toFixed(1)}).join(" ")}
