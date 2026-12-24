@@ -25,6 +25,10 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 #formulaPanel summary small{display:block;color:#b6cadb;font-size:12px;font-weight:400}
 #formulaClose{float:right;border:1px solid #87a8c1;border-radius:7px;background:#152e46;color:#fff;padding:8px 13px;cursor:pointer}
 #matrixLive{overflow:auto}.matrixTable{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5;margin:9px 0}.matrixTable th,.matrixTable td{border-bottom:1px solid #40556d;text-align:left;padding:6px 4px;white-space:nowrap}.matrixTable th{color:#9bdcff}.matrixTable .agree{color:#86efac}.matrixTable .conflict{color:#fca5a5}.matrixTable .missing{color:#cbd5e1}.matrixKpi{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.matrixKpi span{background:#133549;border:1px solid #47738a;border-radius:7px;padding:6px;color:#d9f7ff;font-weight:700;font-size:12px}
+
+#newsGraph{overflow:auto;border:1px solid #31516d;border-radius:9px;background:#0d1c2b;padding:6px;margin:8px 0}#newsGraph svg{display:block;width:100%;min-width:600px;height:auto}#newsGraph a:focus{outline:2px solid white}#newsGraph .graphLabel{fill:#c8e4fb;font-size:11px}#newsGraph .graphSmall{fill:#9fb4cb;font-size:10px}#newsGraph .graphTitle{fill:#e2f5ff;font-weight:bold;font-size:12px}
+#graphLegend{display:flex;flex-wrap:wrap;gap:7px;font-size:12px;color:#dceaf6;line-height:1.5}#graphLegend span{display:inline-flex;align-items:center;gap:4px}#graphLegend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+#provenanceWarning{border-left:3px solid #c084fc;background:#291b3a;color:#f0d8ff;padding:7px;margin:6px 0;font-size:12px;line-height:1.5}.graphHint{color:#dbeafe;font-size:12px;line-height:1.5}
 </style></head>
 <body><div id="app"><header><div class="titleBlock"><h1>北北桃基 MERS 官方疫情追蹤與七天病例模型</h1>
 <p class="sub" style="color:#fef08a;font-weight:700">非官方預警、非即時監測。只有官方確認病例才啟動；模型尚未經臨床或流行病學驗證，不代表實際感染或確診。</p>
@@ -39,7 +43,7 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 <div class="cdcCard"><div class="cdcHead"><span class="cdcBadge">台灣官方疫情現況</span><a href="https://www.cdc.gov.tw/" target="_blank" rel="noopener">疾管署 ↗</a></div><p class="cdcBody" id="twStatus">資料載入中</p><p class="cdcBody" id="watch"></p></div>
 <div class="caseCard"><div class="cdcHead"><span class="cdcBadge">首例追蹤與一週推算</span></div><p id="caseFacts"></p><div id="caseSource"></div><p id="scope"></p><p id="window"></p><p id="estimate" style="color:#fef08a;font-weight:bold"></p>
 <button id="formulaOpen" type="button" aria-haspopup="dialog">ƒ 查看模型算式與推算依據 ▸</button></div>
-<div class="block"><h2>跨國新聞與事證交集統計</h2><div class="caseCard" id="intersection"></div><div id="matrixLive" aria-label="五組報導事證交集矩陣"></div><button id="intersectionOpen" type="button" aria-haspopup="dialog">ƒ 查看新聞交集算式 ▸</button><p class="formula" style="margin:6px 0">下列是本系統已查核且收錄的篇數，非各國全部新聞數。媒體與官方分開計數；同篇的轉載/語言版本不重複入列。同事件病例數也不跨國相加。</p><div id="coverageList"></div><div id="coverageDays" class="formula"></div></div><div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
+<div class="block"><h2>跨國新聞與事證交集統計</h2><div class="caseCard" id="intersection"></div><div id="matrixLive" aria-label="五組報導事證交集矩陣"></div><h3 style="font-size:14px;margin:12px 0 4px;color:#b3e5fc">新聞擴散趨勢與事證交點</h3><p class="graphHint">日期由左至右；各組節點表示發布日收錄筆數。連線代表下列可追溯的資料鏈，不是疾病傳播路線。點節點可查看報導與數值。</p><div id="graphLegend"><span><i style="background:#22d3ee"></i>原始官方資料</span><span><i style="background:#4ade80"></i>可追溯／符合交集</span><span><i style="background:#fbbf24"></i>澄清或數值差異</span><span><i style="background:#c084fc"></i>來源未明、待查證</span></div><div id="newsGraph" aria-label="新聞擴散趨勢與來源交集關係圖"></div><div id="graphDetail" class="caseCard" aria-live="polite"></div><div id="provenanceWarning"></div><button id="intersectionOpen" type="button" aria-haspopup="dialog">ƒ 查看新聞交集算式 ▸</button><p class="formula" style="margin:6px 0">下列是本系統已查核且收錄的篇數，非各國全部新聞數。媒體與官方分開計數；同篇的轉載/語言版本不重複入列。同事件病例數也不跨國相加。</p><div id="coverageList"></div><div id="coverageDays" class="formula"></div></div><div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
 <div class="block"><h2>北北桃基公開病例地區</h2><div id="cityList" class="cityList"></div></div>
 <div class="tipsBox"><h3>防疫依官方指引</h3><ul><li>近期曾赴 MERS 疫區且出現不適，請配戴口罩儘速就醫，告知旅遊與接觸史。</li><li>疾管署防疫專線 1922；有呼吸困難等急症應及時求醫。</li></ul></div>
 </aside></main></div>
@@ -338,6 +342,53 @@ const dayCounts={};unique.forEach(a=>{dayCounts[a.date]=(dayCounts[a.date]||0)+1
 make("b","收錄時間分布｜"+unique.length+" 筆", $("coverageDays"));
 Object.keys(dayCounts).sort().forEach(date=>{const row=make("div",date+"　"+dayCounts[date]+" 筆", $("coverageDays"));let bar=make("span","",row);bar.style.cssText="display:inline-block;margin-left:8px;height:7px;border-radius:3px;background:#38bdf8;width:"+Math.min(120,dayCounts[date]*15)+"px;"});
 
+
+/* Event-specific publication timeline: deduplicated outlets, documented origin chains, no fake-news probability. */
+const graphRows=unique.filter(a=>a.eventId===eventId&&groups.includes(a.group));
+const originKind=a=>{
+ const v=String(a.origin||"");
+ if(/阿克蘇官方澄清/.test(v))return "clarification";
+ if(/WHO/.test(v))return "who";
+ if(/中國原始通報|中國公告|中國通報/.test(v))return "china";
+ if(/KDCA公告/.test(v))return "kdca";
+ return "unknown";
+};
+const unknown=graphRows.filter(a=>originKind(a)==="unknown");
+const unknownClusters=new Map();
+unknown.forEach(a=>{const k=String(a.claimId||a.eventId+"|"+(known(a.caseCount)?a.caseCount:"?")+"|"+(known(a.deathCount)?a.deathCount:"?"));const rows=unknownClusters.get(k)||[];rows.push(a);unknownClusters.set(k,rows)});
+const warnings=[...unknownClusters.values()].filter(rows=>rows.length>=3||rows.some(a=>known(a.citationCount)&&a.citationCount>=3));
+txt($("provenanceWarning"),unknown.length?"紫色待查證："+unknown.length+" 筆資料鏈未明；其中 "+warnings.length+" 群重複引用達 3 筆或有 3 次以上引用紀錄（人工查核優先，不是證實假新聞）。":"目前收錄的此事件報導皆有可辨識的來源鏈；紫色高引用警示 0 群。仍不代表已獨立驗證全部新聞或整個網路沒有假訊息。");
+const drawGraph=()=>{
+ const host=$("newsGraph");const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 800 400");svg.setAttribute("role","img");svg.setAttribute("aria-label","新聞擴散時間線與官方事證交會");host.appendChild(svg);
+ const node=(tag,attrs,parent=svg,body=null)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(body!==null)el.textContent=body;parent.appendChild(el);return el};
+ const T=(x,y,t,cl="graphLabel",p=svg)=>node("text",{x,y,class:cl},p,t);
+ const point=(x,y,c,r=6,p=svg)=>node("circle",{cx:x,cy:y,r,fill:c,stroke:"#081421","stroke-width":1.5},p);
+ const line=(x1,y1,x2,y2,c,dash="",p=svg)=>node("line",{x1,y1,x2,y2,stroke:c,"stroke-width":1.15,opacity:.48,"stroke-dasharray":dash},p);
+ const dates=[...new Set(["2026-12-18","2026-12-20",...graphRows.map(a=>a.date)])].sort();
+ const xAt=d=>145+dates.indexOf(d)*560/Math.max(1,dates.length-1);
+ const yAt=g=>147+groups.indexOf(g)*39;
+ const rootChina={x:xAt("2026-12-18"),y:55},rootWho={x:xAt("2026-12-20"),y:87},rootKDCA={x: xAt("2026-12-21"),y:yAt("韓國")},joint={x:758,y:72};
+ T(10,19,"官方原始報告與新聞發布時間","graphTitle");T(10,57,"中國疾控");T(10,89,"WHO");
+ dates.forEach(d=>{const x=xAt(d);line(x,119,x,350,"#45647c","3 4");T(x-13,115,d.slice(5).replace("-","/"),"graphSmall")});
+ groups.forEach(g=>{T(10,yAt(g)+3,g);line(116,yAt(g),730,yAt(g),"#38516b")});
+ line(rootChina.x,rootChina.y,rootWho.x,rootWho.y,"#22d3ee");line(rootChina.x,rootChina.y,joint.x,joint.y,"#22d3ee");line(rootWho.x,rootWho.y,joint.x,joint.y,"#22d3ee");
+ point(rootChina.x,rootChina.y,"#22d3ee",8);T(rootChina.x+12,rootChina.y+4,"12/18：官方原始通報","graphSmall");point(rootWho.x,rootWho.y,"#22d3ee",8);T(rootWho.x+11,rootWho.y+4,"12/20：WHO 核對","graphSmall");
+ const buckets=new Map();graphRows.forEach(a=>{const key=a.group+"|"+a.date;const rows=buckets.get(key)||[];rows.push(a);buckets.set(key,rows)});
+ const detail=$("graphDetail");function describe(rows,title){detail.replaceChildren();make("b",title,detail);rows.forEach(a=>{const p=make("p",a.date+"｜"+a.title+"｜"+(known(a.caseCount)?a.caseCount+" 例確診；"+(known(a.deathCount)?a.deathCount+" 例死亡":"死亡數未公布"):"非病例通報")+"｜"+(originKind(a)==="unknown"?"來源未明，需人工查證":a.origin),detail);make("span","　",p);officialLink(p,"來源 ↗",a.url)})}
+ buckets.forEach(rows=>{
+  const a=rows[0],x=xAt(a.date),y=yAt(a.group);
+  const unknownHere=rows.some(r=>originKind(r)==="unknown"),clarification=rows.some(r=>originKind(r)==="clarification");
+  const disagreement=rows.some(r=>metrics.some((m,i)=>known(r[m.key])&&facts[i].best&&r[m.key]!==facts[i].best.v));
+  const color=unknownHere?"#c084fc":clarification||disagreement?"#fbbf24":"#4ade80";
+  [...new Set(rows.map(originKind))].forEach(kind=>{const origin=kind==="china"?rootChina:kind==="who"?rootWho:kind==="kdca"&&rootKDCA.x>=145?rootKDCA:null;if(origin&&!(origin.x===x&&origin.y===y))line(origin.x,origin.y,x,y,color,kind==="kdca"?"4 3":"");});
+  if(!unknownHere&&!disagreement&&!clarification&&rows.some(r=>known(r.caseCount)))line(x,y,joint.x,joint.y,"#4ade80","3 4");
+  const g=node("g",{role:"button",tabindex:"0","aria-label":a.group+" "+a.date+" "+rows.length+" 筆，查看報導"});g.style.cursor="pointer";point(x,y,color,rows.length>1?10:7,g);T(x+10,y+4,String(rows.length),"graphSmall",g);node("title",{},g,a.group+" "+a.date+"｜"+rows.length+" 筆");g.addEventListener("click",()=>describe(rows,a.group+"｜"+a.date));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();describe(rows,a.group+"｜"+a.date)}});
+ });
+ point(joint.x,joint.y,complete?"#4ade80":"#fbbf24",13);T(joint.x-39,joint.y-20,"事證交點","graphTitle");T(joint.x-64,joint.y+24,complete?"同批 "+facts[0].common[0]+" 例／"+facts[1].common[0]+" 死亡":"待核對","graphSmall");
+ const daily=dates.map(d=>graphRows.filter(a=>a.date===d).length),max=Math.max(1,...daily);T(10,362,"每日收錄","graphTitle");
+ daily.forEach((n,i)=>{const x=xAt(dates[i]);node("rect",{x:x-10,y:390-n/max*32,width:20,height:n/max*32,rx:3,fill:"#60a5fa"});T(x-3,395-n/max*32-4,String(n),"graphSmall")});
+ make("b","事證交點："+(complete?"五組一致報告確診 "+facts[0].common[0]+" 例、死亡 "+facts[1].common[0]+" 例":"尚未達完整交集"),detail);make("p","點選任一日期節點以核對該組原文及數值。官方紀錄由同一批病例衍生，不能算成五個獨立實驗。",detail);
+};drawGraph();
 const svg=$("geoSvg");svg.setAttribute("viewBox","0 0 "+M.VIEW_W+" "+M.VIEW_H);
 function el(tag,attrs,p=svg){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);p.appendChild(e);return e}
 function path(pts){return pts.map((a,i)=>{const p=M.project(a[0],a[1]);return (i?"L":"M")+p.x.toFixed(1)+","+p.y.toFixed(1)}).join(" ")}
