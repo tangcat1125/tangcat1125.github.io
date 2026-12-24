@@ -64,8 +64,8 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 <!-- OFFICIAL_DATA_START -->
 <script id="official-data" type="application/json">
 {
-  "checkedAt": "2026-12-24 16:05（台灣時間）",
-  "twStatus": "疾管署 12/22 通函：累計通報36例均排除，尚無本土或境外移入MERS確診；12/24 16時查核未見更新的官方確診通報。",
+  "checkedAt": "2026-12-24 20:00（台灣時間）",
+  "twStatus": "疾管署 12/22 通函：累計通報36例均排除，尚無本土或境外移入MERS確診；12/24 20時查核未見更新的官方確診通報。",
   "watch": "新疆旅遊疫情建議第一級「注意」，依疾管署最新官方公告為準。",
   "summary": [
     {
@@ -85,7 +85,7 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
     },
     {
       "title": "WHO｜12/20 官方疫情報告",
-      "text": "已識別367名接觸者（124名密切接觸）；截至12/16有281人完成14天觀察，未報告續發病例，餘86人當時仍追蹤。12/24尚未找到更新結案資料。",
+      "text": "已識別367名接觸者（124名密切接觸）；截至12/16有281人完成14天觀察，未報告續發病例，餘86人當時仍追蹤。12/24 20時尚未找到更新結案資料。",
       "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638"
     },
     {
@@ -105,13 +105,18 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
     },
     {
       "title": "上海地方衛生機關",
-      "text": "12/24 16時查核上海市衛健委、上海疾控、上海發布等，未找到另行發布的確診或相關澄清；不等於證明沒有病例。",
+      "text": "12/24 20時查核上海市衛健委、上海疾控、上海發布等，未找到另行發布的確診或相關澄清；不等於證明沒有病例。",
       "url": "https://wsjkw.sh.gov.cn/"
     },
     {
       "title": "日本｜厚生勞動省 12/22 檢疫通知",
       "text": "另對檢疫所發出新疆旅客檢疫及旅遊防疫資訊通知；未另列病例數，非日本確診通報。",
       "url": "https://www.mhlw.go.jp/content/001784680.pdf#page=1"
+    },
+    {
+      "title": "韓國｜疾病管理廳 12/24 全球傳染病周報",
+      "text": "第49期周報仍引用新疆12/18的3例確診、1例死亡，感染來源及傳播途徑仍在調查；未提供更新病例數。",
+      "url": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261224175205741&q_bbsSn=1009"
     }
   ],
   "caseData": null,
@@ -297,13 +302,39 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
       "note": "獨立檢疫行政通知；未列病例數，不參與病例數交集。",
       "originalUrl": null,
       "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-24",
+      "title": "KDCA 全球傳染病周報第49期",
+      "type": "官方",
+      "url": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261224175205741&q_bbsSn=1009",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "KDCA公告／中國通報",
+      "note": "12/24發布，病例數仍為12/18同一批，無新增病例通報。",
+      "originalUrl": null,
+      "eventId": "CN-XJ-MERS-2026-12-18"
+    },
+    {
+      "group": "韓國",
+      "date": "2026-12-24",
+      "title": "亞洲經濟日報：地方防疫準備",
+      "type": "媒體",
+      "url": "https://view.asiae.co.kr/en/article/honam/2026122410054492020",
+      "caseCount": 3,
+      "deathCount": 1,
+      "origin": "KDCA公告",
+      "note": "報導地方衛生單位強化醫療監測；英文版為機器輔助翻譯，韓文原文未能開啟。非韓國新增確診。",
+      "originalUrl": "https://www.asiae.co.kr/article/2026122410054492020",
+      "eventId": "CN-XJ-MERS-2026-12-18"
     }
   ],
   "crossCheck": {
     "event": "2026/12/18 中國公開通報新疆烏魯木齊 MERS 3 例（確診日期與公布日期須分開）",
     "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
     "primaryUrl": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
-    "note": "中國疾控12/18公開通報；WHO 12/20亦明確記載中方於12/18通知WHO。BBC 12/23轉載文的12/17通報日期與官方有異，以原始通報校正。感染源仍未釐清；五組資訊多引用同一批官方資料，不是五次獨立採檢。只確認官方報告的一致事實，不宣稱已獨立核實每位病例。 12/24 16時複查：未見新增官方確診、風險等級或結案更新；日本另補錄12/22檢疫通知（未列數字），不影響數值交集。"
+    "note": "中國疾控12/18公開通報；WHO 12/20亦明確記載中方於12/18通知WHO。BBC 12/23轉載文的12/17通報日期與官方有異，以原始通報校正。感染源仍未釐清；五組資訊多引用同一批官方資料，不是五次獨立採檢。只確認官方報告的一致事實，不宣稱已獨立核實每位病例。 12/24 20時複查：未見新增官方確診、風險等級或結案更新；韓國KDCA第49期周報仍引用同一批病例，另收錄地方防疫報導，均非新增確診。"
   }
 }
 </script>
