@@ -5,6 +5,7 @@
 <meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>北北桃基 MERS 官方疫情追蹤與七天病例模型</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+#twCoverageList .twCitation,.twCitation{color:#f87171;font-weight:800}#twCoverageList .twOwn{color:#67e8f9;font-weight:700}.twBadges{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.twBadges span{border:1px solid #7f1d1d;background:#411717;padding:3px 7px;border-radius:6px}.twBadges .twOwn{border-color:#155e75;background:#083344}#twCoverageList details{margin:6px 0}#twCoverageList summary{cursor:pointer;color:#cfe3ff;font-weight:700}
 #coverageList summary{font-size:13px;font-weight:700;cursor:pointer;color:#cfe3ff}#coverageList details{margin:6px 0}#coverageDays{margin:8px 0}
 #statusPill .dot{background:#94a3b8}#statusPill.caseOn .dot{background:#38bdf8}
 #statusPill{color:#e2e8f0}#geoSvg{filter:none}
@@ -49,11 +50,11 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 <div class="cdcCard"><div class="cdcHead"><span class="cdcBadge">台灣官方疫情現況</span><a href="https://www.cdc.gov.tw/" target="_blank" rel="noopener">疾管署 ↗</a></div><p class="cdcBody" id="twStatus">資料載入中</p><p class="cdcBody" id="watch"></p></div>
 <div class="caseCard"><div class="cdcHead"><span class="cdcBadge">首例追蹤與一週推算</span></div><p id="caseFacts"></p><div id="caseSource"></div><p id="scope"></p><p id="window"></p><p id="estimate" style="color:#fef08a;font-weight:bold"></p>
 <button id="formulaOpen" type="button" aria-haspopup="dialog">ƒ 查看模型算式與推算依據 ▸</button></div>
-<div class="block"><h2>跨國新聞與事證交集統計</h2><div class="caseCard" id="intersection"></div><div id="graphQuick" aria-live="polite"></div><button id="graphExpand" aria-haspopup="dialog" type="button">⤢ 新聞擴散趨勢、交集矩陣與來源關係</button><button id="intersectionOpen" type="button" aria-haspopup="dialog">ƒ 查看新聞交集算式 ▸</button><p class="formula" style="margin:6px 0">下列是本系統已查核且收錄的篇數，非各國全部新聞數。媒體與官方分開計數；同篇的轉載/語言版本不重複入列。同事件病例數也不跨國相加。</p><div id="coverageList"></div><div id="coverageDays" class="formula"></div></div><div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
+<div class="block"><h2>跨國新聞與事證交集統計</h2><div class="caseCard" id="intersection"></div><div id="graphQuick" aria-live="polite"></div><button id="graphExpand" aria-haspopup="dialog" type="button">⤢ 新聞擴散趨勢、交集矩陣與來源關係</button><button id="intersectionOpen" type="button" aria-haspopup="dialog">ƒ 查看新聞交集算式 ▸</button><p class="formula" style="margin:6px 0">下列是本系統已查核且收錄的篇數，非各國全部新聞數。媒體與官方分開計數；同篇的轉載/語言版本不重複入列。同事件病例數也不跨國相加。</p><div id="twCoverageSummary" class="caseCard" style="margin:8px 0"></div><div id="coverageList"></div><div id="coverageDays" class="formula"></div><div id="twCoverageList"></div></div><div class="block"><h2>上海、新疆與 WHO 報導及官方澄清</h2><div id="newsList"></div></div>
 <div class="block"><h2>北北桃基公開病例地區</h2><div id="cityList" class="cityList"></div></div>
 <div class="tipsBox"><h3>防疫依官方指引</h3><ul><li>近期曾赴 MERS 疫區且出現不適，請配戴口罩儘速就醫，告知旅遊與接觸史。</li><li>疾管署防疫專線 1922；有呼吸困難等急症應及時求醫。</li></ul></div>
 </aside></main></div>
-<div id="graphOverlay" hidden><section id="graphPanel" role="dialog" aria-modal="true" aria-labelledby="graphTitle"><button id="graphClose" type="button" aria-label="關閉新聞擴散圖">✕ 關閉</button><h2 id="graphTitle">新聞擴散與事證｜快速判讀</h2><p class="decisionNote">先看官方原始報告，再看五組報導數值。綠色為可追溯且符合共同數值；黃色表示澄清、數值或日期差異；紫色表示來源未明、應優先查證，而非證實假新聞。點節點核對報導、公告及引用來源，點面板外回地圖。</p><h3 style="font-size:14px;margin:12px 0 4px;color:#b3e5fc">新聞擴散趨勢與事證交點</h3><p class="graphHint">日期由左至右；各組節點表示發布日收錄筆數。連線代表下列可追溯的資料鏈，不是疾病傳播路線。點節點可查看報導與數值。</p><div id="graphLegend"><span><i style="background:#22d3ee"></i>原始官方資料</span><span><i style="background:#4ade80"></i>可追溯／符合交集</span><span><i style="background:#fbbf24"></i>澄清／數值或日期差異</span><span><i style="background:#c084fc"></i>來源未明、待查證</span></div><div id="dateDifferenceNotice" class="decisionNote" style="color:#fbd267" role="status" hidden></div><div id="newsGraph" aria-label="新聞擴散趨勢與來源交集關係圖"></div><div id="graphDetail" class="caseCard" aria-live="polite"></div><div id="provenanceWarning"></div><h3 style="font-size:15px;color:#b3e5fc;margin:12px 0 4px">五組報導交集矩陣｜詳細數值</h3><div id="matrixLive" aria-label="五組報導事證交集矩陣"></div></section></div><div id="formulaOverlay" hidden><section id="formulaPanel" role="dialog" aria-modal="true" aria-labelledby="formulaTitle" tabindex="-1"><button id="formulaClose" aria-label="關閉算式並返回監控">✕ 關閉</button><h2 id="formulaTitle">模型與事證交集算式</h2><p class="practical">先讀用途及限制；公式不是醫療診斷、行政決策或感染預警的唯一依據。</p><p>點選各算式展開細節。點擊面板外的透明區域，即回到監控地圖及新聞。</p>
+<div id="graphOverlay" hidden><section id="graphPanel" role="dialog" aria-modal="true" aria-labelledby="graphTitle"><button id="graphClose" type="button" aria-label="關閉新聞擴散圖">✕ 關閉</button><h2 id="graphTitle">新聞擴散與事證｜快速判讀</h2><p class="decisionNote">先看官方原始報告，再看五組報導數值。綠色為可追溯且符合共同數值；黃色表示澄清、數值或日期差異；紫色表示來源未明、應優先查證。紅色 × 是台灣引用，不算獨立病例事證，並非判定報導為假。點節點核對報導、公告及引用來源，點面板外回地圖。</p><h3 style="font-size:14px;margin:12px 0 4px;color:#b3e5fc">新聞擴散趨勢與事證交點</h3><p class="graphHint">日期由左至右；各組節點表示發布日收錄筆數。連線代表下列可追溯的資料鏈，不是疾病傳播路線。點節點可查看報導與數值。</p><div id="graphLegend"><span><i style="background:#22d3ee"></i>原始官方資料</span><span><i style="background:#4ade80"></i>可追溯／符合交集</span><span><i style="background:#fbbf24"></i>澄清／數值或日期差異</span><span><i style="background:#c084fc"></i>來源未明、待查證</span><span><b style="color:#f87171;font-size:17px">×</b> 台灣援引（排除原始事證）</span></div><div id="dateDifferenceNotice" class="decisionNote" style="color:#fbd267" role="status" hidden></div><div id="newsGraph" aria-label="新聞擴散趨勢與來源交集關係圖"></div><div id="graphDetail" class="caseCard" aria-live="polite"></div><div id="provenanceWarning"></div><h3 style="font-size:15px;color:#b3e5fc;margin:12px 0 4px">五組報導交集矩陣｜詳細數值</h3><div id="matrixLive" aria-label="五組報導事證交集矩陣"></div></section></div><div id="formulaOverlay" hidden><section id="formulaPanel" role="dialog" aria-modal="true" aria-labelledby="formulaTitle" tabindex="-1"><button id="formulaClose" aria-label="關閉算式並返回監控">✕ 關閉</button><h2 id="formulaTitle">模型與事證交集算式</h2><p class="practical">先讀用途及限制；公式不是醫療診斷、行政決策或感染預警的唯一依據。</p><p>點選各算式展開細節。點擊面板外的透明區域，即回到監控地圖及新聞。</p>
 <details class="formulaCard" id="formulaIntersection"><summary>01｜跨國新聞交集<span class="equation">I = S₁ ∩ S₂ ∩ S₃ ∩ S₄ ∩ S₅</span><small>同一事件、同一口徑的共同事證；不是機率或真實性分數。</small></summary><p>每組 Sᵢ 是該組已核對報導對同一事件的數值集合。以事件識別、報告時間與數值口徑比對。只有五組都有且各組內數值不矛盾，才列為完整交集；缺漏或矛盾獨立標示，不取平均掩蓋。</p><p id="formulaIntersectLive"></p><p>來源共同引用中國疾控或 WHO，不能當成五次獨立採檢。只確認官方報告所載事實一致，不等於病例經本系統獨立證實。</p><p class="practical">閱讀例：本次五組同樣報導 3 例與 1 死，就記作一批 3 例，而非 15 例；若某組報 4 例或沒有數字，先查明日期、地區與定義，不直接平均或宣布假新聞。</p></details>
 <details class="formulaCard"><summary>02｜報導一致率與來源去重<span class="equation">A(v) = |{g : Sg = {v}}| / 5</span><small>分母固定五組；同組轉載只增加收錄篇數，不提高一致組數。</small></summary><p id="formulaAgreeLive"></p><p>依原始資料鏈分類，原始官方公告與媒體引用分開。不同組別皆採同一批病例數，僅計一批病例；收錄率、一致率與來源獨立性不是同一件事。</p><p class="practical">5÷5＝100% 表示五組在該項數字上同意，不是事件有100%機率為真。即使一百篇文章引用同一通報，仍只有同一事件的資料鏈。</p></details>
 <details class="formulaCard"><summary>03｜潛伏期累計函數<span class="equation">F(d) = Σᵢ≤d f(i) / Σᵢ₌₂¹⁴ f(i)</span><small>以原模型曲線離散化，2–14 天，無官方暴露日則不推算。</small></summary><p>f(i) ∝ exp[−(ln(i)−ln(5.6))²/(2×0.52²)]/(i×0.52)。這是原始模型近似，非經本事件驗證的臨床分布；從暴露日計算經過天數，不用入境日冒充暴露日。</p><p class="practical">這個函數描述「假如已感染，症狀在第 d 天前出現的比例」。第7天以後仍可能出現症狀，不可當解除追蹤依據。</p></details>
@@ -448,7 +449,178 @@ button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
     "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
     "primaryUrl": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
     "note": "中國疾控12/18公開通報；WHO 12/20亦明確記載中方於12/18通知WHO。BBC 12/23轉載文的12/17通報日期與官方有異，以原始通報校正。感染源仍未釐清；五組資訊多引用同一批官方資料，不是五次獨立採檢。只確認官方報告的一致事實，不宣稱已獨立核實每位病例。 12/26 12時複查：疾管署12/24澄清及對台整體低風險評估未變，新疆旅遊第一級注意；未見台灣首例、新疆新增官方確診或接觸者追蹤結案。WHO 12/24專家聲明仍指感染來源待查。烏魯木齊原始網站本次受限，保留已查證原資料，WHO及京報網12/21引述支持原通報數字，非新增案例。BBC原站受限，已核對既有RSS轉載。上海市衛健委、上海疾控入口未能直接開啟，公開索引未找到另發公告；中國國家疾控、美國CDC/HHS、日本厚生勞動省/JIHS、韓國KDCA未見更新本事件的官方通報。五組收錄維持21篇、18篇有同事件病例數，非獨立確診或全部新聞。"
-  }
+  },
+  "taiwanCoverage": [
+    {
+      "date": "2026-12-19",
+      "title": "疾管署：新疆旅遊警示",
+      "type": "官方",
+      "url": "https://www.cdc.gov.tw/Disease/InfectiousContent/dQEFG4IXV5c44qbgU4jHlA?uaid=0aoXWw0V8DihGy5YzTwF0w",
+      "sourceUrl": "https://www.wlmq.gov.cn/wlmqs/c119054/202612/1f17bf8f205e42b7b5b2755fafce4a09.shtml",
+      "origin": "引用烏魯木齊12/18公告",
+      "note": "我國新疆旅遊警示第一級；公告時無台灣本土或境外移入確診。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": true
+    },
+    {
+      "date": "2026-12-21",
+      "title": "疾管署：WHO調查與邊境措施",
+      "type": "官方",
+      "url": "https://www.cdc.gov.tw/Disease/InfectiousContent/dQEFG4IXV5c44qbgU4jHlA?uaid=c6Uur9_5S5ZfyzswypcMmA",
+      "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "origin": "引用WHO 12/20疫情報告",
+      "note": "強化港埠及入境後健康追蹤。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": true
+    },
+    {
+      "date": "2026-12-22",
+      "title": "疾管署致醫界通函第624號",
+      "type": "官方",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/FIvSnNJrAzH6m-yEM26OKg?typeId=48",
+      "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "origin": "引用WHO 12/20疫情報告",
+      "note": "台灣自2012年累計36例通報經檢驗均排除；無本土或境外移入確診。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": true
+    },
+    {
+      "date": "2026-12-24",
+      "title": "疾管署：中國就醫潮澄清",
+      "type": "官方",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/pU2LMGdAtfYNFPo7RA0VIA?typeid=8772",
+      "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "origin": "引用中方監測與WHO病例資料",
+      "note": "我國評估此次事件對台整體風險低；新疆旅遊第一級注意。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": true
+    },
+    {
+      "date": "2026-12-19",
+      "title": "中央社：中國病例與新疆旅遊警示",
+      "type": "媒體",
+      "url": "https://www.cna.com.tw/news/ahel/202612190062.aspx",
+      "sourceUrl": "https://www.cdc.gov.tw/Disease/InfectiousContent/dQEFG4IXV5c44qbgU4jHlA?uaid=0aoXWw0V8DihGy5YzTwF0w",
+      "origin": "引用疾管署新聞稿，病例來自烏魯木齊公告",
+      "note": "轉述3例1死與台灣疫情警示，無新增獨立病例證據。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-22",
+      "title": "公視：新疆通報3例，疾管署籲防院內感染",
+      "type": "媒體",
+      "url": "https://news.pts.org.tw/article/841163",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/FIvSnNJrAzH6m-yEM26OKg?typeId=48",
+      "origin": "引用WHO及疾管署通函",
+      "note": "報導註明我國無確診；並非獨立的病例或檢驗紀錄。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-22",
+      "title": "聯合新聞網：疾管署發醫界通函",
+      "type": "媒體",
+      "url": "https://udn.com/news/story/7266/9955734",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/FIvSnNJrAzH6m-yEM26OKg?typeId=48",
+      "origin": "引用WHO及疾管署通函",
+      "note": "既有事件3例1死、台灣歷史通報均排除。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-24",
+      "title": "中央社：中國就醫潮與流感澄清",
+      "type": "媒體",
+      "url": "https://www.cna.com.tw/news/ahel/202612240174.aspx",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/pU2LMGdAtfYNFPo7RA0VIA?typeid=8772",
+      "origin": "引用疾管署澄清及記者會",
+      "note": "新疆3例為既有資料，報導未獨立檢驗；死亡數未列。",
+      "caseCount": 3,
+      "deathCount": null,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-24",
+      "title": "TVBS：中國北方流感高峰澄清",
+      "type": "媒體",
+      "url": "https://news.tvbs.com.tw/health/4070030",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/pU2LMGdAtfYNFPo7RA0VIA?typeid=8772",
+      "origin": "引用疾管署澄清與中國疾控監測",
+      "note": "同一新疆3例1死，非新增病例。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-24",
+      "title": "聯合新聞網：中國醫院就醫人潮說明",
+      "type": "媒體",
+      "url": "https://udn.com/news/story/7266/9959782",
+      "sourceUrl": "https://www.cdc.gov.tw/Bulletin/Detail/pU2LMGdAtfYNFPo7RA0VIA?typeid=8772",
+      "origin": "引用疾管署長及WHO官方資料",
+      "note": "新疆3例為既有數值；死亡數未列。",
+      "caseCount": 3,
+      "deathCount": null,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-24",
+      "title": "TVBS：新疆MERS病例與接觸史",
+      "type": "媒體",
+      "url": "https://news.tvbs.com.tw/world/4069841",
+      "sourceUrl": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638",
+      "origin": "引述紐約時報報導與WHO調查",
+      "note": "同一批3例，其中1人死亡；未有獨立病例證據。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    },
+    {
+      "date": "2026-12-25",
+      "title": "中央社：世衛收到中國實驗室資料",
+      "type": "媒體",
+      "url": "https://www.cna.com.tw/news/aopl/202612250022.aspx",
+      "sourceUrl": "https://www.who.int/news/item/24-12-2026-statement-of-the-who-technical-advisory-group-on-virus-evolution-%28tag-ve%29-on-mers-coronavirus",
+      "origin": "綜合外電引用WHO專家組聲明",
+      "note": "同一批3例1死；基因相似度不證明感染源。",
+      "caseCount": 3,
+      "deathCount": 1,
+      "eventId": "CN-XJ-MERS-2026-12-18",
+      "citation": true,
+      "domesticOfficial": false
+    }
+  ],
+  "taiwanCoverageCheckedAt": "2026-12-26 14:04（台灣時間）"
 }
 </script>
 <!-- OFFICIAL_DATA_END -->
@@ -471,6 +643,15 @@ const groups=["中國","BBC（英國）","美國","日本","韓國"];
 const coverage=Array.isArray(D.coverage)?D.coverage:[];
 const unique=Array.from(new Map(coverage.filter(a=>a&&typeof a.url==="string"&&typeof a.date==="string").map(a=>[a.url,a])).values());
 const eventId="CN-XJ-MERS-2026-12-18";
+const twRows=Array.from(new Map((Array.isArray(D.taiwanCoverage)?D.taiwanCoverage:[]).filter(a=>a&&typeof a.url==="string"&&validDate(a.date)).map(a=>[a.url,a])).values()).filter(a=>a.eventId===eventId);
+const twCitationRows=twRows.filter(a=>a.citation===true);
+const twDomestic=twRows.filter(a=>a.domesticOfficial===true);
+const twTag=(parent,text="× 援引：不列入原始病例事證")=>{const badge=make("b",text,parent);badge.className="twCitation";return badge};
+const twSummary=$("twCoverageSummary");make("b","台灣報導｜獨立整理，不併入五國交集",twSummary);
+const twBadges=make("div",null,twSummary);twBadges.className="twBadges";const twCount=make("span","× 援引 "+twCitationRows.length+" 筆",twBadges);twCount.className="twCitation";const twOwn=make("span","本國官方原始措施／監測 "+twDomestic.length+" 筆",twBadges);twOwn.className="twOwn";make("p","紅 × 指引用境外病例數，不能當作額外原始事證，並非假新聞。疾管署自身的台灣疫情、防疫及監測資料另列。收錄數非全體新聞。",twSummary);
+const twList=$("twCoverageList");make("h3","台灣來源追溯｜"+twRows.length+" 筆",twList);if(D.taiwanCoverageCheckedAt)make("p","台灣報導整理："+D.taiwanCoverageCheckedAt,twList);
+["媒體","官方"].forEach(type=>{const rows=twRows.filter(a=>a.type===type);const card=make("details",null,twList);card.className="cityItem";card.open=true;make("summary","台灣"+type+"｜"+rows.length+" 筆",card);rows.sort((a,b)=>a.date.localeCompare(b.date)).forEach(a=>{const item=make("div",null,card);item.className="newsItem";make("b",a.date+"｜"+a.title,item);const badgeRow=make("div",null,item);if(a.citation)twTag(badgeRow);if(a.domesticOfficial){const own=make("div","本國官方原始措施／監測資料（與境外數字分開）",badgeRow);own.className="twOwn"}make("p","引用數值："+(known(a.caseCount)?a.caseCount+" 例確診":"確診數未列")+"／"+(known(a.deathCount)?a.deathCount+" 例死亡":"死亡數未列")+"；"+a.origin,item);make("p",a.note,item);officialLink(item,"報導／公告 ↗",a.url);make("span"," ｜ ",item);officialLink(item,"引用來源 ↗",a.sourceUrl)});if(!rows.length)make("p","尚未收錄，不代表全部新聞為零。",card)});
+
 const counted=unique.filter(a=>a.eventId===eventId&&(known(a.caseCount)||known(a.deathCount)));
 const factSet=(rows,key)=>new Set(rows.filter(a=>known(a[key])).map(a=>a[key]));
 const metrics=[{key:"caseCount",label:"確診數",unit:"例"},{key:"deathCount",label:"死亡數",unit:"例"}];
@@ -532,17 +713,17 @@ unknown.forEach(a=>{const k=String(a.claimId||a.eventId+"|"+(known(a.caseCount)?
 const warnings=[...unknownClusters.values()].filter(rows=>rows.length>=3||rows.some(a=>known(a.citationCount)&&a.citationCount>=3));
 txt($("provenanceWarning"),unknown.length?"紫色待查證："+unknown.length+" 筆資料鏈未明；其中 "+warnings.length+" 群重複引用達 3 筆或有 3 次以上引用紀錄（人工查核優先，不是證實假新聞）。":"目前收錄的此事件報導皆有可辨識的來源鏈；紫色高引用警示 0 群。仍不代表已獨立驗證全部新聞或整個網路沒有假訊息。");
 const drawGraph=()=>{
- const host=$("newsGraph");const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 800 400");svg.setAttribute("role","img");svg.setAttribute("aria-label","新聞擴散時間線與官方事證交會");host.appendChild(svg);
+ const host=$("newsGraph");const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 800 445");svg.setAttribute("role","img");svg.setAttribute("aria-label","新聞擴散時間線與官方事證交會");host.appendChild(svg);
  const node=(tag,attrs,parent=svg,body=null)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(body!==null)el.textContent=body;parent.appendChild(el);return el};
  const T=(x,y,t,cl="graphLabel",p=svg)=>node("text",{x,y,class:cl},p,t);
  const point=(x,y,c,r=6,p=svg)=>node("circle",{cx:x,cy:y,r,fill:c,stroke:"#081421","stroke-width":1.5},p);
  const line=(x1,y1,x2,y2,c,dash="",p=svg)=>node("line",{x1,y1,x2,y2,stroke:c,"stroke-width":1.15,opacity:.48,"stroke-dasharray":dash},p);
- const dates=[...new Set(["2026-12-18","2026-12-20",...graphRows.map(a=>a.date)])].sort();
+ const dates=[...new Set(["2026-12-18","2026-12-20",...graphRows.map(a=>a.date),...twRows.map(a=>a.date)])].sort();
  const xAt=d=>145+dates.indexOf(d)*560/Math.max(1,dates.length-1);
  const yAt=g=>147+groups.indexOf(g)*39;
  const rootChina={x:xAt("2026-12-18"),y:55},rootWho={x:xAt("2026-12-20"),y:87},rootKDCA={x: xAt("2026-12-21"),y:yAt("韓國")},joint={x:758,y:72};
  T(10,19,"官方原始報告與新聞發布時間","graphTitle");T(10,57,"中國疾控");T(10,89,"WHO");
- dates.forEach(d=>{const x=xAt(d);line(x,119,x,350,"#45647c","3 4");T(x-13,115,d.slice(5).replace("-","/"),"graphSmall")});
+ dates.forEach(d=>{const x=xAt(d);line(x,119,x,374,"#45647c","3 4");T(x-13,115,d.slice(5).replace("-","/"),"graphSmall")});
  groups.forEach(g=>{T(10,yAt(g)+3,g);line(116,yAt(g),730,yAt(g),"#38516b")});
  line(rootChina.x,rootChina.y,rootWho.x,rootWho.y,"#22d3ee");line(rootChina.x,rootChina.y,joint.x,joint.y,"#22d3ee");line(rootWho.x,rootWho.y,joint.x,joint.y,"#22d3ee");
  point(rootChina.x,rootChina.y,"#22d3ee",8);T(rootChina.x+12,rootChina.y+4,"12/18：官方原始通報","graphSmall");point(rootWho.x,rootWho.y,"#22d3ee",8);T(rootWho.x+11,rootWho.y+4,"12/20：WHO 核對","graphSmall");
@@ -558,15 +739,19 @@ const drawGraph=()=>{
   if(!unknownHere&&!disagreement&&!clarification&&rows.some(r=>known(r.caseCount)))line(x,y,joint.x,joint.y,dateDisagreement?"#fbbf24":"#4ade80","3 4");
   const g=node("g",{role:"button",tabindex:"0","aria-label":a.group+" "+a.date+" "+rows.length+" 筆"+(dateDisagreement?"，日期差異":"")+"，查看報導"});g.style.cursor="pointer";point(x,y,color,rows.length>1?10:7,g);T(x+10,y+4,String(rows.length),"graphSmall",g);node("title",{},g,a.group+" "+a.date+"｜"+rows.length+" 筆"+(dateDisagreement?"｜日期記載差異":""));g.addEventListener("click",()=>describe(rows,a.group+"｜"+a.date));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();describe(rows,a.group+"｜"+a.date)}});
  });
+ // 台灣引用只展示發布趨勢；不連到真實事證交點、不計入五國每日收錄。
+ const twY=354;T(10,twY+4,"台灣援引（排除）");line(126,twY,730,twY,"#7f1d1d","4 4");
+ const twBuckets=new Map();twCitationRows.forEach(a=>{const bucket=twBuckets.get(a.date)||[];bucket.push(a);twBuckets.set(a.date,bucket)});
+ twBuckets.forEach((rows,date)=>{const x=xAt(date);const g=node("g",{role:"button",tabindex:"0","aria-label":"台灣 "+date+" "+rows.length+" 筆援引，不計入事證"});g.style.cursor="pointer";node("circle",{cx:x,cy:twY,r:11,fill:"#351116",stroke:"#f87171","stroke-width":1.5},g);node("path",{d:"M "+(x-5)+" "+(twY-5)+" L "+(x+5)+" "+(twY+5)+" M "+(x+5)+" "+(twY-5)+" L "+(x-5)+" "+(twY+5),stroke:"#f87171","stroke-width":2.6,"stroke-linecap":"round"},g);T(x+13,twY+4,String(rows.length),"graphSmall",g);const show=()=>{detail.replaceChildren();twTag(detail,"× 台灣援引｜"+date+"｜"+rows.length+" 筆");make("p","排除於原始證據及五國交集；不是假新聞判定。",detail);rows.forEach(a=>{make("b",a.title,detail);make("p","引用來源："+a.origin+"；"+a.note,detail);officialLink(detail,"報導／公告 ↗",a.url);make("span"," ｜ ",detail);officialLink(detail,"引用來源 ↗",a.sourceUrl)})};g.addEventListener("click",show);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}})});
  point(joint.x,joint.y,complete?"#4ade80":"#fbbf24",13);T(joint.x-39,joint.y-20,"事證交點","graphTitle");T(joint.x-64,joint.y+24,complete?"同批 "+facts[0].common[0]+" 例／"+facts[1].common[0]+" 死亡":"待核對","graphSmall");
- const daily=dates.map(d=>graphRows.filter(a=>a.date===d).length),max=Math.max(1,...daily);T(10,362,"每日收錄","graphTitle");
- daily.forEach((n,i)=>{const x=xAt(dates[i]);node("rect",{x:x-10,y:390-n/max*32,width:20,height:n/max*32,rx:3,fill:"#60a5fa"});T(x-3,395-n/max*32-4,String(n),"graphSmall")});
+ const daily=dates.map(d=>graphRows.filter(a=>a.date===d).length),max=Math.max(1,...daily);T(10,400,"五組每日收錄","graphTitle");
+ daily.forEach((n,i)=>{const x=xAt(dates[i]);node("rect",{x:x-10,y:430-n/max*32,width:20,height:n/max*32,rx:3,fill:"#60a5fa"});T(x-3,435-n/max*32-4,String(n),"graphSmall")});
  make("b","事證交點："+(complete?"五組一致報告確診 "+facts[0].common[0]+" 例、死亡 "+facts[1].common[0]+" 例":"尚未達完整交集"),detail);make("p","點選任一日期節點以核對報導、公告、引用來源、數值及日期差異。官方紀錄由同一批病例衍生，不能算成五個獨立實驗。",detail);
 };drawGraph();
 const quick=$("graphQuick");
 make("b",complete?"目前可核對的共同事實":"事證仍待核對",quick);
 make("div",complete?"五組一致報導 "+facts[0].common[0]+" 例確診、"+facts[1].common[0]+" 例死亡；不是五批病例。":"有數值缺漏或差異，需查看官方原始通報。",quick);
-make("div","來源可辨識 "+(graphRows.length-unknown.length)+" 筆；來源未明 "+unknown.length+" 筆。",quick);if(dateDifferences.length){const notice=make("div","日期記載差異 "+dateDifferences.length+" 筆（點圖查看）",quick);notice.style.color="#fbd267";}
+make("div","來源可辨識 "+(graphRows.length-unknown.length)+" 筆；來源未明 "+unknown.length+" 筆。",quick);twTag(quick,"× 台灣援引 "+twCitationRows.length+" 筆｜不列入事證交集");if(dateDifferences.length){const notice=make("div","日期記載差異 "+dateDifferences.length+" 筆（點圖查看）",quick);notice.style.color="#fbd267";}
 const graphOverlay=$("graphOverlay");
 function showGraph(){graphOverlay.hidden=false;$("graphClose").focus()}
 function hideGraph(){graphOverlay.hidden=true;$("graphExpand").focus()}
